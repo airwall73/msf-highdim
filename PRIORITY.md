@@ -122,6 +122,15 @@ The token binds the digest of that archive to that time. The archive is of the t
 tree, so the tag, the archive and the token all describe the same files; the token
 files themselves live outside the archive, which is why the digest is stable.
 
+### Independent archive
+
+The Software Heritage save request for this release is **pending**. As with version
+0.2.0, the anonymous API refuses it (`ValidationError` on both fields, and the path
+form returns an empty body); the working route is the web form at
+<https://archive.softwareheritage.org/save/>, entered by hand. When the visit exists,
+its `swh:1:dir` / `swh:1:rel` / `swh:1:snp` identifiers go here in a follow-up
+commit, exactly as they did for `claim-v0.1.0`.
+
 Build and check, from a clone:
 
 ```sh
