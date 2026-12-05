@@ -49,11 +49,21 @@ the TSA GenTime above: they should agree to within minutes.
 
 ## 5. Independent archives
 
-Once archived, the same tree is retrievable from parties that do not answer to
-the authors:
+The same tree is retrievable from parties that do not answer to the authors.
 
-- Software Heritage: `swh:1:dir:<identifier>` (recorded here after archiving)
-- Zenodo DOI: (recorded here after release)
+Software Heritage, archived 2026-12-05 10:50:29 UTC:
 
-If this repository is ever deleted or rewritten, those archives and the RFC 3161
-tokens still establish the release date.
+- directory of the released tree: `swh:1:dir:a93e796e6df64a70dc62fde8ad86d896cb7541ab`
+- release `claim-v0.1.0`: `swh:1:rel:277e1f534b4353e8f21029acbe831476cac62017`
+- snapshot: `swh:1:snp:a477c3dd430c86570e101299a68e0e9e505f09d5`
+
+Resolve any of them without trusting this repository:
+
+```bash
+curl -s https://archive.softwareheritage.org/api/1/revision/cfdd3eb4e7054aa9c831501d3aec75b1e202b0a2/
+```
+
+A Zenodo DOI will be recorded in `PRIORITY.md` once the deposit exists.
+
+If this repository is ever deleted or rewritten, the Software Heritage archive
+and the RFC 3161 tokens still establish the release date.

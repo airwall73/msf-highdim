@@ -42,6 +42,26 @@ The release is tagged `claim-v0.1.0`. See `VERIFY.md` for the signature check.
 Any later correction appears as a new commit and a new tag; this version is
 never rewritten or deleted.
 
+## Independent archive
+
+The repository was archived by Software Heritage on 2026-12-05 at 10:50:29 UTC,
+one visit, status `full`. The archive is independent of GitHub and of the
+authors: it retains the tree, the revision, and the signed tag even if the
+GitHub repository is deleted or rewritten.
+
+| Object | SWHID |
+| --- | --- |
+| origin | `swh:1:ori:9e69ba06b1298f0f548577b2afa52e0f5fd41130` |
+| snapshot | `swh:1:snp:a477c3dd430c86570e101299a68e0e9e505f09d5` |
+| release `claim-v0.1.0` | `swh:1:rel:277e1f534b4353e8f21029acbe831476cac62017` |
+| revision | `swh:1:rev:cfdd3eb4e7054aa9c831501d3aec75b1e202b0a2` |
+| directory (released tree) | `swh:1:dir:a93e796e6df64a70dc62fde8ad86d896cb7541ab` |
+
+Browse: <https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https://github.com/airwall73/msf-highdim>
+
+The signed tag is an annotated tag object, so Software Heritage files it under
+`refs/tags/claim-v0.1.0` as a *release* rather than under *branches*.
+
 ## What this establishes, and what it does not
 
 It establishes that the bound files, with exactly these hashes, existed no later
