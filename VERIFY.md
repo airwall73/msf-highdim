@@ -69,3 +69,40 @@ A Zenodo DOI will be recorded in `PRIORITY.md` once the deposit exists.
 
 If this repository is ever deleted or rewritten, the Software Heritage archive
 and the RFC 3161 tokens still establish the release date.
+
+## 6. The Lean verification (`verify-v0.1.0`)
+
+Three checks, none of which requires trusting this repository.
+
+Recompute the archive digest and compare with `PRIORITY.md`:
+
+```bash
+sha256sum lean.tar.gz
+```
+
+Verify the RFC 3161 token for it, from inside `timestamps/`:
+
+```bash
+cd timestamps
+openssl ts -verify -in lean/lean.tar.gz.tsr -queryfile lean/lean.tar.gz.tsq \
+  -CAfile freetsa-cacert.pem -untrusted freetsa-tsa.crt
+```
+
+Expected `Verification: OK`, serial `0x0B172108`.
+
+Check the tag and rebuild the development:
+
+```bash
+git -c gpg.ssh.allowedSignersFile=keys/allowed_signers tag -v verify-v0.1.0
+cd lean
+lake exe cache get
+lake build MSF.Highdim.Skeleton
+lake env lean MainAxioms.lean
+```
+
+The last command prints, for each entry point, the axioms it depends on. Every line
+must read `[propext, Classical.choice, Quot.sound]`; a line mentioning `sorryAx`
+means the development is not what it claims.
+
+Note that the Lean build is memory-hungry: each module compiles against all of Mathlib
+and peaks around 6 GB, so build one target at a time on a small machine.

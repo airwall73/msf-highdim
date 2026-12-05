@@ -9,3 +9,7 @@
 *.blg
 .DS_Store
 Thumbs.db
+
+# Lean build artifacts
+lean/.lake/
+

@@ -1,0 +1,12 @@
+name = "msf"
+defaultTargets = ["MSF"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+
+[[lean_lib]]
+name = "MSF"
+roots = ["MSF.Highdim.Defs", "MSF.Highdim.StatementsA", "MSF.Highdim.StatementsB", "MSF.Highdim.Skeleton"]
+globs = ["MSF.Highdim.+", "MSF.ModelChecks"]

@@ -90,3 +90,43 @@ on the manuscript are the evidence.
 
 Readers who need a citable, version-pinned identifier should wait for the arXiv
 listing or a DOI, both of which will be recorded here when issued.
+
+## Lean verification (2026-12-06)
+
+A Lean 4 development of the results of manuscript A is released under `lean/` and
+tagged `verify-v0.1.0` at commit `283c4b9`. It is self-contained: its only
+dependency is Mathlib, pinned by `lean/lean-toolchain` and
+`lean/lake-manifest.json` (Lean `v4.35.0-rc2`, Mathlib `0653561`).
+
+What the release contains, and what it does not, is stated in `lean/README.md` and
+`lean/CITED-INPUTS.md`. In one sentence: every numbered result of the paper has a
+Lean statement; results 10, 16, 19, 22, 23 and 26 and the dependency skeleton are
+proved by the kernel; every other premise is an explicit hypothesis carrying the
+reference it stands for; there is no `sorry` and no `axiom`, and
+`lake env lean MainAxioms.lean` prints the axiom profile of all ten entry points.
+
+### Released artifact
+
+The whole tree is archived as `lean.tar.gz` (the `lean/` directory only, no build
+artifacts).
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `lean.tar.gz` | 65179 | `61767d1cd811c1eba1c00f8c9cc7ae9cb215ce3ee32b7dca3eaec456307f0284` |
+
+| Artifact | Token | Policy OID | Serial | GenTime |
+| --- | --- | --- | --- | --- |
+| `lean.tar.gz` | `timestamps/lean/lean.tar.gz.tsr` | `tsa_policy1` | `0x0B172108` | 2026-12-05 19:24:32 UTC |
+
+The token binds the digest of that archive to that time. The archive is of the tagged
+tree, so the tag, the archive and the token all describe the same files; the token
+files themselves live outside the archive, which is why the digest is stable.
+
+Build and check, from a clone:
+
+```sh
+cd lean
+lake exe cache get
+lake build MSF.Highdim.Skeleton      # and the other targets, one at a time
+lake env lean MainAxioms.lean
+```
