@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The minimal spanning forest is disconnected in high dimensions"
+authors:
+  - family-names: Bai
+    given-names: Tianyi
+    affiliation: "State Key Laboratory of Mathematical Sciences, Academy of Mathematics and Systems Science, Chinese Academy of Sciences"
+    email: tianyi.bai73@amss.ac.cn
+  - family-names: Gu
+    given-names: Chenlin
+    affiliation: "Yau Mathematical Sciences Center, Tsinghua University"
+  - family-names: Peres
+    given-names: Yuval
+    affiliation: "Beijing Institute of Mathematical Sciences and Applications"
+version: 0.1.0
+date-released: 2026-12-05
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "The minimal spanning forest is disconnected in high dimensions"
+  authors:
+    - family-names: Bai
+      given-names: Tianyi
+    - family-names: Gu
+      given-names: Chenlin
+    - family-names: Peres
+      given-names: Yuval
+  year: 2026

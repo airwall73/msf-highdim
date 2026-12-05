@@ -1,0 +1,59 @@
+# Verification
+
+Every claim in `PRIORITY.md` can be checked with open tools. Nothing here
+requires trusting this repository, GitHub, or the authors.
+
+## 1. Recompute the hashes
+
+```bash
+sha256sum paper/main.pdf paper/main.tex
+```
+
+Compare with the table in `PRIORITY.md`. If the PDF is rebuilt from the source,
+its hash will change: PDFs embed a timestamp and a trailer ID, so byte-identical
+rebuilds are not reproducible. The hash pins *the released file*, not the
+build procedure.
+
+## 2. Verify the RFC 3161 tokens
+
+```bash
+openssl ts -verify \
+  -in timestamps/main.pdf.tsr \
+  -queryfile timestamps/main.pdf.tsq \
+  -CAfile timestamps/freetsa-cacert.pem \
+  -untrusted timestamps/freetsa-tsa.crt
+```
+
+Expected output: `Verification: OK`. Repeat with `main.tex`.
+
+The query file records the digest that was sent to the TSA; the token is the
+TSA's signed answer. `openssl ts -reply -in timestamps/main.pdf.tsr -text`
+prints the GenTime and serial number.
+
+## 3. Inspect the timestamp without OpenSSL
+
+The tokens are DER-encoded. `openssl ts -reply -text`, or any RFC 3161 viewer
+(`tsa-verify`, Adobe Acrobat's signature panel for embedded equivalents),
+displays the same GenTime and digest.
+
+## 4. Check the git tag
+
+```bash
+git tag -v claim-v0.1.0
+```
+
+The tag is signed with the release key published at `keys/`. The signature
+covers the tag object including its creation date, so the tag cannot be
+backdated without breaking the signature. Compare the tag's creation date with
+the TSA GenTime above: they should agree to within minutes.
+
+## 5. Independent archives
+
+Once archived, the same tree is retrievable from parties that do not answer to
+the authors:
+
+- Software Heritage: `swh:1:dir:<identifier>` (recorded here after archiving)
+- Zenodo DOI: (recorded here after release)
+
+If this repository is ever deleted or rewritten, those archives and the RFC 3161
+tokens still establish the release date.
