@@ -8,6 +8,17 @@
 > cryptographic timestamp record in [`PRIORITY.md`](PRIORITY.md) establish when
 > this version of the manuscript became public.
 
+## Manuscripts
+
+| Directory | Contents | Pages |
+| --- | --- | --- |
+| `paper/` | *The minimal spanning forest is disconnected in high dimensions* — nearest-neighbour $\mathbb{Z}^d$ for $d \ge 11$, spread-out lattices for $d \ge 7$ | 33 |
+| `dimension-ten/` | *Critical percolation and disconnection of the minimal spanning forest on $\mathbb{Z}^{10}$* — computer-assisted, lowers the nearest-neighbour threshold to $d = 10$ | 22 |
+
+The second note depends on four verification scripts and two companion notes
+that are not yet in this repository; see `dimension-ten/README.md` for the exact
+list. Read its status section before relying on any of its numerical claims.
+
 ## Abstract
 
 Give the edges of a graph independent uniform labels in $[0,1]$. We prove that
@@ -36,6 +47,8 @@ estimate the probability that both invasions enter a common critical cluster.
 | `paper/main.tex` | LaTeX source, single file, no external figures |
 | `paper/main.pdf` | Compiled manuscript, 33 pages |
 | `paper/Makefile` | Build target (`make`) |
+| `dimension-ten/main.tex` | Source of the $d = 10$ note |
+| `dimension-ten/main.pdf` | Compiled note, 22 pages |
 | `timestamps/` | RFC 3161 timestamp tokens for the source and the PDF |
 | `PRIORITY.md` | Hashes, timestamp serials, and verification instructions |
 | `VERIFY.md` | How to check every claim in `PRIORITY.md` yourself |

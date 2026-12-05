@@ -1,0 +1,1186 @@
+\documentclass[11pt]{article}
+\usepackage{xcolor,graphicx,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,hyperref}
+\usepackage[margin=.92in]{geometry}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\title{Critical percolation and disconnection of the minimal spanning forest on $\mathbb Z^{10}$}
+\author{}\date{Research manuscript, 5 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give a computer-assisted argument for infinitely many components of the minimal spanning forest on the ordinary ten-dimensional lattice. Starting at a rigorously subcritical parameter, we bound the remaining parameter interval by a susceptibility differential inequality. Integrating six weighted diagrams and checking five strict sets of inequalities for the non-backtracking lace expansion gives a uniform infrared bound. A weighted $\ell^2$ estimate and a finite-source invasion argument yield the forest result from $\tau_{p_c}\in\ell^{21/16}$. A separate classical lace argument yields the spatial asymptotic $\tau_{p_c}(x)\sim c|x|^{-8}$. The tables record strict bounds obtained by outward-rounded interval arithmetic.
+\end{abstract}
+\begin{theorem}
+For independent continuous identically distributed edge weights on the nearest-neighbour lattice $\mathbb Z^{10}$, the minimal spanning forest has infinitely many connected components almost surely.
+\end{theorem}
+
+\section{What has to be continued}
+We consider independent bond percolation on the ordinary nearest-neighbour graph of $\mathbb Z^{10}$. Write $J$ for the simple random walk step distribution, $j=\widehat J$, $G=\sum_{n\ge0}J^{*n}$, $\alpha=18/19$, $\tau_p(x)=\mathbb P_p(0\leftrightarrow x)$, and $\chi(p)=\sum_x\tau_p(x)$. Fourier integrals use normalized Haar measure. The sufficient pointwise exponent for MSF disconnection obtained in the accompanying note \cite{onesided} is $b>20/3$ in a uniform bound $\tau_{p_c}(x)\le C(1+|x|)^{-b}$. The proof below uses a summability criterion and reaches the forest without identifying a pointwise exponent.
+
+Blanc-Renaudie and Hutchcroft \cite[Lemma~2.1]{BH} give a first-pivotal identity on a general graph. Their exact finite-order expansion applies to this lattice. The convergent estimate on the coefficients in their Theorem~2.3 and the asymptotic hypothesis (A) enter their subsequent results; Remark~2.6 explains the role of these inputs. The numerical continuation considered here uses the non-backtracking organization of Fitzner and van der Hofstad \cite{FH,FHg}. Its main change is to integrate the weighted diagrams in the percolation parameter. This reduces the dimension-ten continuation to explicit strict inequalities on five subintervals.
+
+Let $W_{n,l,p}=(|\cdot|_2^2\tau_p)*\tau_p^{*n}*J^{*l}$ and define
+\[
+ F_2(p)=\alpha^{-1}\sup_k(1-j(k))\widehat\tau_p(k).
+\]
+Write $S_*=\mathbb Z^{10}\setminus\{0\}$ and take the following six suprema, in the order shown:
+\[
+\mathbf W(p)=\big(W_{1,6,p}(0),\ \sup_{S_*}W_{0,0,p},\ 
+             (\sup_{S_*}W_{1,l,p})_{0\le l\le3}\big).
+\]
+Fix $p_2=16972096665/321732209477$.
+
+\begin{proposition}\label{firstexit}
+Fix $[a,b]$ with $a<p_c$, a constant $g>0$, and six positive numbers $c_i$. Suppose $F_2(a)<g$ and $W_i(a)<c_i$ for every $i$. Suppose further that on each closed subinterval $[a,p]\subset[a,b]\cap[0,p_c)$ where $F_2\le g$, $\mathbf W\le\mathbf c$, the following estimates hold:
+\[
+ F_2(p)\le g'<g,\qquad W_i(p)\le c'_i<c_i .
+\]
+Then on $[a,b]\cap[0,p_c)$ the same improved bounds hold. In particular $\widehat\tau_p(k)\le\alpha g/(1-j(k))$ for $k\ne0$.
+\end{proposition}
+On a compact subcritical interval the two-point functions have a common exponential majorant. Monotone convergence and continuity in $p$ give continuity in all the weighted $\ell^1$ norms needed here. This gives continuity of each supremum in the proposition, including the one over all nonzero lattice sites. The first possible contact with a face of the closed box contradicts its strict improvement. To handle the additional NoBLE function, use $\mu_p=p\,\mathbb P_p(0\nleftrightarrow e_1\mid \{0,e_1\}\text{ vacant})$. The 18 three-bond square detours are edge-disjoint, giving $1.00262\,\mu_p\le1.00262\,p(1-p_2^3)^{18}<p$ when $p\ge p_2$. Thus the remaining function $F_1=19\max(p,1.00262\,\mu_p)$ is exactly $19p$ on the interval, and the interval-length estimate controls it directly.
+
+
+\section{The subcritical point}
+Set $v=19$, $q=1/v$, $K_1=290$, $K_2=306$, $H=342$ and $L_i=1+K_i/(v^4-H)$. Then $p_2=q\,2L_1L_2/(L_1+L_2)$. We recall the path comparison from \cite{start} and give its modification at $p_2$.
+
+Before each step of a self-avoiding walk, insert any number of oriented squares. Decode from left to right by erasing the next four steps whenever they return to their starting point, and keeping the next step otherwise. Write $A$ for the direction to the preceding genuine vertex. A second forbidden direction $B$ is present when the genuine vertex three steps back is adjacent to the insertion point. The first square has increments $a,b,-a,-b$, with $a\perp b$, $a\notin\{A,B\}$, $b\ne A$. In every square exclude $b=w$, where $w$ is the direction following that square. These rules exclude nonbacktracking violations and false four-step returns straddling a genuine segment. Specifically a false return using one genuine step forces $b=A$, one using two forces $a=A$ or $b=A$, and one using three forces $a=B$. With no previous genuine step use any fixed $A$; the first site has no $B$.
+When choosing squares backwards from the next genuine step, the number of choices for the first is at least $K_1$. At bases without $B$ it is at least $K_2$. Each additional square has $H$ choices. The resulting sum of the $q$-weights of all decorations of an edge is at least $L_1$ or $L_2$. Consecutive sites cannot both have a $B$, as their two three-sided-square words would complete a genuine square. At least half the edges use $L_2$, so summing the injected walks gives $\tau_{p_2}(x)\le (1-q)G(x)$. The rational number $p_*=130269/2469601$ is below $p_2$; the susceptibility calculation of \cite{start} gives $\chi(p_2)\ge\chi(p_*)>153.59$. The three-state matrix for paths avoiding reversals and elementary squares in \cite{start} bounds the susceptibility whenever $1-18p-18p^2-p^3>0$. At $p=p_2$ this polynomial is greater than $0.000222$, so $p_2<p_c$ strictly.
+
+
+\subsection{Initial weighted estimates}
+Write $D=J$, $C=G$, and $S=\mathbb Z^{10}\setminus\{0\}$ in the following simple-walk formulas. For $m\ge1$ let $I_m=C^{*m}$ and $I_{m,l}=D^{*l}*I_m$. At $p_2$, positive convolution bounds $W_{n,l,p_2}$ by $\alpha^{n+1}\mathcal J_{n,l}$, where $\mathcal J_{n,l}=D^{*l}*\mathcal J_{n,0}$ and $\mathcal J_{0,0}(x)=|x|_2^2 C(x)$. For the other required value $n=1$,
+\[
+ \mathcal J_{1,0}(x)=\frac{I_3(x)+(|x|_2^2-1)I_2(x)}{3} .
+\]
+Indeed, for a simple walk of length $t$ conditioned to end at $x$, exchangeability of its unit vector increments gives $\mathbb E [\sum_{j=0}^t |S_j|^2\mid S_t=x]=(t+1)(t+2|x|^2)/6$. Summing by $t$ proves the formula. For $|x|_1\ge 8$, (3.30) of the generalized NoBLE method implies
+\[
+ \mathcal J_{n,l}(x)\le \max_{|u|_1=8}I_{n+2}(u)+\frac1{10}\max_{|u|_1=6}I_{n+3}(u).
+\]
+Here we discarded a nonpositive term, used $I_{m,l}\le I_m$ coefficientwise, and used coordinatewise monotonicity of $I_m$ in the absolute values (also immediate from the Bessel representation). The upper bound is below $0.000825$ for $n=0$ and below $0.009449$ for $n=1$. Direct convolutions on all symmetry classes $1\le|x|_1\le7$ and the designated singleton $x=0$ give the following outward-rounded bounds in the order $(1,6,\{0\}), (0,0,S), (1,0,S),(1,1,S),(1,2,S),(1,3,S)$ with $S=\mathbb Z^{10}\setminus\{0\}$:
+\[
+ (.006897477,.056409867,.090518644,.037077718,.024966347,.014328973).
+\]
+For example, the ordinary unscaled $\mathcal J_{1,3}$ supremum on the seven shells is below $.015966$, already above the uniform exterior bound. To verify the numerical inputs evaluate
+\[
+ I_m(x)=\frac{10^m}{(m-1)!}\int_0^\infty t^{m-1}\prod_{j=1}^{10} [e^{-t}I^{\rm Bes}_{|x_j|}(t)]\,dt.
+\]
+Arb encloses the integral on $[0,1]$ and dyadic intervals through $T=2^{115}$. For the remainder use $e^{-t}I^{\rm Bes}_j(t)\le e^{-t}I^{\rm Bes}_0(t)\le(\pi/(8t))^{1/2}$, obtained by $1-\cos u\ge 2u^2/\pi^2$ on $[0,\pi]$. This supplies an independent check on the small radii. The uniform weighted calculation uses the full table through shell ten computed in the arithmetic appendix. The scripts \texttt{cert\_srw\_bessel.py} and \texttt{verify\_initial\_weights.py} evaluate these inequalities.
+
+The Fourier initializer uses the NoBLE coefficient bounds. In the initial branch of the percolation notebook set $z[i]=p_2$ and $\mathrm{VarGamma2}[i]=\alpha$. Each simple diagram here is bounded in position space by the nonnegative convolution obtained by substituting $\alpha C$ in its lines. Every resulting $I_{n,l}$ estimate and its $K_{n,l}$ upper bound therefore applies. The explicit initial weighted diagram estimates are the foregoing bounds. The NoBLE spectral formula then gives $f_2(p_2)<1.15$ for the box verified by the accompanying checker, using the direct nonnegative diagram sums. This bound comes from Fourier transformation of the NoBLE identity with its certified coefficient bounds, and the derivation nowhere infers a pointwise order between $\widehat\tau_{p_2}$ and $\alpha\widehat C$.
+
+
+\section{An upper bound on the length of the bootstrap interval}
+Let $D=2d$, let $J$ be the uniform nearest-neighbour step kernel, and fix a lattice edge $e=\{u,v\}$. Write $T_e(a,b)$ for the percolation two-point function after deleting $e$. All matrix powers of $T_e$ in this section are ordinary matrix products on the lattice with the edge deleted. Write $f(x)=\tau_p(0,x)$ and $\chi=\sum f$.
+
+For $0<p<p_c$ one has
+\begin{equation}\label{eq:del-susc}
+ \frac{\chi'(p)}{\chi(p)^2}\ge D\left[(1+p)^{-2}-T_e^3(u,v)\right].
+\end{equation}
+To see this, orient the edge $u\to v$. Expose the $u$-cluster $A$ after deletion of the underlying edge. Its contribution to Russo's formula for $\partial_p f(x)$ is
+$T_e(0,u)T_e(v,x)-O_e$, where
+\[
+ O_e=\mathbb E[\mathbf1_{\{0\in A\}}(T_e(v,x)-T_e^{A^c}(v,x))].
+\]
+A connection lost on removing $A$ visits some $y\in A$. Apply BK to the connection in an independent configuration, and use the tree-graph bound for the points $0,u,y$ in the exposed cluster to obtain
+\[
+ O_e\le \sum_{z,y}f(z)T_e(z,u)T_e(z,y)T_e(y,v)f(x-y).
+\]
+For all translates of this orientation together, summing over $x$ gives an upper bound $\chi^2 T_e^3(u,v)$ on the error and main term $\chi_e(u)\chi_e(v)$, where $\chi_e$ denotes the edge-deleted susceptibility. Indeed, for each translation the $x$-sum removes $f(x-y)$; summing the remaining $f(z)$ over translations then leaves exactly the stated matrix entry. Reflection interchanges the endpoint susceptibilities. Conditioning on $e$ shows $\chi\le \chi_e(u)+p\chi_e(v)$. This proves \eqref{eq:del-susc} after summing the $D$ orientations. All terms are summable subcritically, and the derivative identities follow first in finite volume and then by exhaustion (or the usual subcritical differentiability of connectivity).
+
+If the Fourier bootstrap supplies $\widehat f\le g\widehat G$ on an interval, where $G=(I-J)^{-1}$, then on that interval
+\begin{equation}\label{eq:del-trider}
+ \partial_p T_e^3(u,v)\le3D(J*f^{*4})(v-u)=3D(J^{*2}*f^{*4})(0)
+ \le 3Dg^4 \int\widehat J^2\widehat G^4.
+\end{equation}
+Russo's formula, after exposing each deleted pivot cluster as above, gives $\partial_pT_e(a,b)\le D(f*J*f)(b-a)$. Bound each of the three derivatives in the product and use $T_e(a,b)\le f(b-a)$ for every other factor. The right hand side is now an unrestricted, lattice-symmetric convolution, so its value at the specified neighbour equals its average over all neighbours. One has $\widehat f\ge0$ since the percolation connectivity matrix is positive semidefinite. The Fourier integral uses normalized Haar measure. Finiteness of the displayed integral in dimension ten follows from $d>8$.
+
+\paragraph{Preserving the deleted edge at the subcritical starting parameter.}
+Use the square-insertion construction at $p_2$ with $v_0=D-1$, $q=1/v_0$, $H=v_0(v_0-1)$, $K_1=(D-3)^2+1$, $K_2=(D-2)(D-3)$ and
+\[
+ L_i(s)=1+\frac{K_i-s}{v_0^4-H+s},\qquad
+ p_2=q\,\frac{2L_1(0)L_2(0)}{L_1(0)+L_2(0)}.
+\]
+For each self-avoiding path in the edge-deleted graph and each possible decoration base $w$, forbid oriented four-step squares that traverse $e$. If $w$ is one of the two endpoints, there are at most $s_w=2(D-2)$ such squares. Each of the $2(D-2)$ other vertices lying on a square through $e$ has $s_w=2$ forbidden squares, and all other sites have $s_w=0$. This counts the $D-2$ elementary plaquettes containing $e$ and both cyclic orientations starting at a given vertex. When inserting $m\ge1$ squares in reverse order at $w$, the first-square choice has at least $K_i-s_w$ possibilities and each remaining one at least $H-s_w$. Thus the available local factor is at least $L_i(s_w)$. Every self-avoiding path visits each affected site at most once. Its retained product is at least $A^{-1}$ times the full-lattice lower product $\prod L_i(0)\ge(p_2/q)^n$, where
+\[
+ A=\left[\max_i\frac{L_i(0)}{L_i(2(D-2))}\right]^2
+ \left[\max_i\frac{L_i(0)}{L_i(2)}\right]^{2(D-2)}.
+\]
+Deleting choices cannot disrupt the original injection. Its outputs now all avoid $e$. Hence $T_e(a,b;p_2)\le A B_e(a,b;q)$ for every pair $a,b$, where $B_e$ is the nonbacktracking walk generating matrix on the punctured graph. In particular
+\[T_e^3(u,v;p_2)\le A^3 B_e^3(u,v;q).\]
+The rank-two resolvent calculation below and the simple random walk return sum give, in dimension ten,
+\[
+ A<1.00111,\qquad B_e^3(u,v;q)<0.062166,\qquad
+ T_e^3(u,v;p_2)<0.063,\qquad \int\widehat J^2\widehat G^4<0.405.
+\]
+For the last two numerical integrals, the return estimate $\mathbb P(S_{2n}=0)\le2n^{-5}$ suffices for $n\ge100$. Indeed, on the positive half of the Fourier symbol $\widehat J^{2n}\le\prod_i\exp[-a(1-\cos k_i)]$ with $a=n/5$. By symmetry the integrated even power is at most twice the integral of this product. On $|k_i|\le1$ use $1-\cos k_i\ge11 k_i^2/24$. On its complement use $1-\cos k_i\ge11/24$. The one-dimensional integral is at most $(3/7+1/100)/\sqrt a<4/(9\sqrt a)$ for $a\ge20$. Since $4\sqrt5<9$, the asserted estimate follows. In particular the integral in \eqref{eq:del-trider} is $\sum_{n\ge1}\binom{2n+1}3\mathbb P(S_{2n}=0)$, whose remainder after the 160th term is at most $8/(3\cdot160)$.
+
+\paragraph{Integration before a hypothetical first bootstrap exit.}
+Suppose $\chi(p_2)>153.59$ and $\widehat f\le g\widehat G$ at each point of $[p_2,p]$ with $g=18\Gamma_2/19$. For $u=p-p_2$ such that $p_2+u\le0.054$, put $M=(1.054)^{-2}-0.063$ and $B=3Dg^4\int\widehat J^2\widehat G^4$. Equations \eqref{eq:del-susc}--\eqref{eq:del-trider} give
+\[
+ 0<\frac1{\chi(p_2+u)}\le\frac1{153.59}-D\left(Mu-\frac{B u^2}{2}\right).
+\]
+At the following rational values of $Du$, the right-hand side is strictly negative. Each test point lies before $0.054$, so a first-exit interval on which the Fourier bound holds cannot reach the indicated length:
+\[
+\begin{array}{c|ccc}
+\Gamma_2\text{ at most}&1.25&1.30&1.40\\ \hline
+ D(p-p_2)\text{ strictly less than}&0.00787&0.00790&0.00793.
+\end{array}
+\]
+All tests use rational arithmetic in \texttt{deleted\_time\_cert.py}. This interval estimate requires the Fourier bootstrap up to the parameter being tested. It does not assert that the bootstrap reaches criticality.
+
+
+\paragraph{The punctured nonbacktracking resolvent.}
+Here is the calculation used for $B_e^3(u,v;q)$. Write $B=(1-q)G$ for the full-lattice nonbacktracking kernel at $q$. On the graph with $e$ removed, the inverse nonbacktracking Green matrix has the finite-rank correction $B_e^{-1}=B^{-1}+C_e$, with diagonal entries $-q^2/(1-q^2)$ and off-diagonal entries $q/(1-q^2)$ on the two endpoints. This follows from the usual nonbacktracking recursion $(1-q^2)[I-q\,\mathrm{Adj}+q^2(\mathrm{Deg}-I)]^{-1}$, first below $q$, then by increasing limits. In the even and odd endpoint vectors $s_\pm=(\mathbf1_u\pm\mathbf1_v)/\sqrt2$ the two rank-one corrections have eigenvalues $c_+=q/(1+q)$ and $c_-=-q/(1-q)$ respectively. Put $F_j=\langle s_\pm,B^js_\pm\rangle$, $h=1+c_\pm F_1$. The rank-one resolvent identity, differentiated twice after introducing a spectral parameter, gives
+\[
+ \langle s_\pm,B_e^3s_\pm\rangle=F_3/h^2-c_\pm F_2^2/h^3.
+\]
+Half the difference between the two parity values gives the desired entry. With $S_j=G^{*j}(0)$, $S_0=1$, lattice symmetry gives $F_j=(1-q)^j[S_j\pm(S_j-S_{j-1})]$. All sums needed for these matrix entries are finite in dimension ten.
+
+
+\section{Continuing the weighted diagram estimates from a subcritical parameter}
+Let $D=2d$, let $J$ be the nearest-neighbour probability kernel,
+write $j(k)=\widehat J(k)$ and $g(k)=(1-j(k))^{-1}$. Fourier integrals
+use normalized Haar measure on the torus. Write
+\[
+ V_{n,l}=\tau_p^{*n}*J^{*l},\qquad
+ W_{n,l}=(|\cdot|_2^2\tau_p)*\tau_p^{*n}*J^{*l}.
+\]
+At every $p<p_c$ these functions and their polynomially weighted variants
+are summable. Russo's formula and the BK inequality give
+$\partial_p\tau_p\le D\tau_p*J*\tau_p$ pointwise. Indeed for each
+oriented pivotal bond, its two endpoints connect to the origin and
+the destination on edge-disjoint paths avoiding that bond. All
+differentiations can equivalently be obtained first in finite boxes.
+
+Let $F,\Phi$ denote the Fourier-space denominator kernel and numerator
+of the expansion, so $u=\widehat\tau_p=\Phi/(1-F)$. Suppose throughout
+the continuation interval that $0\le u\le Lg$, $0<(1-F)^{-1}\le Kg$,
+$|\Phi|\le M$, and
+\[
+  F=C_F+a_Fj+R_F,\qquad \Phi=C_\Phi+a_\Phi j+R_\Phi.
+\]
+Use upper bounds $a\ge|a_F|$, $b\ge|a_\Phi|$ and let
+$r_F,r_\Phi$ bound the sums of $|x|_2^2$ times the absolute spatial
+coefficients of $R_F,R_\Phi$, respectively. Put $A=a+r_F$,
+$B=b+r_\Phi$. By coordinate reflection and permutation invariance,
+$|\partial_i R_F(k)|\le(r_F/d)|\sin k_i|$: average the Fourier derivative
+over reflection in the $i$-th coordinate, use
+$|\sin(x_i k_i)|\le |x_i\sin k_i|$ and then use
+$\sum_x x_i^2|R_F(x)|\le r_F/d$. The same argument applies to $R_\Phi$.
+It follows that
+\[
+ |\partial_i u|\le |\partial_i j|\,[BKg+MAK^2g^2],\qquad
+ |\nabla j|^2\le(2/d)g^{-1}.
+\]
+Twice differentiating the quotient gives the bound
+\begin{align*}
+ |\Delta u|\le {}& BKg+MK^2g^2(a|j|+r_F)
+  +\tfrac4d\bigl(BAK^2g+MA^2K^3g^2\bigr).
+\end{align*}
+The coefficient of the term with $|j|$ uses $|\Delta F|\le a|j|+r_F$.
+All four derivative estimates hold pointwise, including at frequencies
+having a zero sine coordinate.
+
+For each invariant nonnegative integrand $v$, put $\mathcal I_x(v)=\int v(k)|c_x(k)|\,dk$, where $c_x$ is the signed-coordinate orbit average of $\cos(k\cdot x)$ and $dk$ is normalized.
+Use any upper bounds $Q_x(h,l)\ge \mathcal I_x(g^h |j|^l)$, where
+$h,l$ are nonnegative integers. For $n\ge0$ set
+\begin{align*}
+ U_{n,l}(x)={}&L^n\bigl[
+ B K Q_x(n+1,l)+M K^2\{a Q_x(n+2,l+1)+r_F Q_x(n+2,l)\}\\
+ &\hspace{33mm}
+ +\tfrac4d\{BAK^2Q_x(n+1,l)+MA^2K^3 Q_x(n+2,l)\}\bigr],\\
+ P_{n,l}(x)={}&L^n Q_x(n,l).
+\end{align*}
+Fourier inversion and orbit averaging give
+$W_{n,l}(x)\le U_{n,l}(x)$ and $V_{n,l}(x)\le P_{n,l}(x)$.
+In applying these upper bounds below, the parameters never require $h>4$.
+
+For each $x$, Russo's inequality and positivity of convolution imply
+\[
+ D^{-1}\partial_p W_{n,l}(x)\le
+ [\,(|\cdot|^2(\tau_p*J*\tau_p))*\tau_p^{*n}*J^{*l}\,](x)
+       +n W_{n+1,l+1}(x).
+\]
+Under Fourier inversion, the first term has integrand
+$[-\Delta(u^2j)]u^n j^l$. Its product rule has four terms,
+$2(-\Delta u)u^{n+1}j^{l+1}$, $u^{n+2}j^{l+1}$,
+$-2u^n j^{l+1}|\nabla u|^2$ and
+$-4 u^{n+1} j^l\nabla u\cdot\nabla j$. Consequently
+\begin{align*}
+ D^{-1}\partial_p W_{n,l}(x)\le {}&
+ (n+2)U_{n+1,l+1}(x)+P_{n+2,l+1}(x)\\
+ &+\tfrac4d L^n\bigl[B^2K^2 Q_x(n+1,l+1)
+ +2BMAK^3 Q_x(n+2,l+1)\\
+ &\hspace{34mm}+M^2A^2K^4 Q_x(n+3,l+1)\bigr]\\
+ &+\tfrac8d L^{n+1}\bigl[BK Q_x(n+1,l)
+       +MAK^2 Q_x(n+2,l)\bigr].
+\end{align*}
+An independent bound, sometimes smaller, is
+\[
+ D^{-1}\partial_p W_{n,l}(x)
+ \le \big(2\sqrt{U_{n+1,l+1}(x)}+\sqrt{P_{n+2,l+1}(x)}\big)^2
+       + n U_{n+1,l+1}(x).
+\]
+This follows from Minkowski's inequality in the (unnormalized) path
+measure corresponding to the convolution at $x$. The three displacements
+in the differentiated line have squared norms integrating respectively
+to $W_{n+1,l+1}(x),V_{n+2,l+1}(x),W_{n+1,l+1}(x)$.
+Taking the smaller bound at each endpoint class and integrating from the left endpoint of the current subinterval gives the continuation estimate. Only the cases $(n,l)=(1,6),(0,0),(1,0),
+(1,1),(1,2),(1,3)$ enter the calculation.
+
+
+\paragraph{Fourier inversion uniform in the endpoint.}
+For a signed-coordinate orbit $\mathcal O(x)$ write $c_x(k)=|\mathcal O(x)|^{-1}\sum_{y\in\mathcal O(x)}\cos(k\cdot y)$. Define $L_n(x)=\int g^n c_x^2$ and $I_{n,t}(x)=\int e^{ik\cdot x}g^n j^t$, with $j=\widehat J$. Orbit averaging and Cauchy--Schwarz give $Q_x(n,t)\le[I_{n,2t}(0)L_n(x)]^{1/2}$. For a neighbour, $c_x=j$ and the direct majorant is $Q_0(n,t+1)$; at the origin even powers integrate exactly, odd powers use Cauchy--Schwarz between the adjacent even powers. For $x=me_i$, $m\ge2$, the formula
+\[
+ L_n(x)=|\mathcal O(x)|^{-1}\sum_{y\in\mathcal O(x)} I_{n,0}(x+y)
+\]
+and coordinate monotonicity give $L_n(x)\le L_n(2e_1)$. For at least two nonzero coordinates the orbit has at least 180 elements in dimension ten. Indeed a support of size $k$ has at least $2^k{10\choose k}\ge180$ for $2\le k\le10$. Only one summand can have displacement zero. All the other displacements have even positive $\ell^1$ norm, so monotonicity bounds each by $M_n=\max(I_{n,0}(2e_1),I_{n,0}(e_1+e_2))$. This gives $L_n(x)\le I_{n,0}(0)/180+179 M_n/180$. These comparisons also hold for $n=0$ by the delta kernel. Thus an explicit supremum over the three indicated cases bounds every nonzero endpoint. In the checker the uniform bound is stored under the neighbour index when a supremum over all nonzero sites is required.
+
+
+\paragraph{Recovering the Fourier bound from the coefficient estimates.}
+The coefficient expansion converges absolutely under the positive matrix bounds in the appendix. The finite-order remainder tends to zero by the remainder estimate of \cite[Proposition 2.1 and Section 3]{FH}. Thus the subcritical Fourier identity holds in each box. Let $a_-$ be a lower bound for $a_F$ and let $s_-$ satisfy $R_F(0)-R_F(k)\ge s_-(1-j(k))$. The appendix bounds the signed difference directly from the expansion. The calculation also checks $\Phi(k)>0$ for every $k$. At zero frequency $1-F(0)=\Phi(0)/\chi(p)>0$. It follows that
+\[
+  1-F(k)\ge (a_-+s_-)(1-j(k)),\qquad
+  F_2(p)\le \frac{\sup_k|\Phi(k)|}{\alpha(a_-+s_-)} .
+\]
+The positive denominator coefficient gives $K=(a_-+s_-)^{-1}$ in the differentiated estimates above.
+
+\section{Five certified continuation intervals in dimension ten}
+Let $p_2=16972096665/321732209477$ and $p_j^{\star}=p_2+j(0.00787)/(5\cdot20)$
+for $j=0,\ldots,5$. The $j$th line applies on
+$[p_{j-1}^{\star},p_j^{\star}]\cap[p_2,p_c)$.
+The normalized parameter increment $20(p_j^{\star}-p_{j-1}^{\star})$ is
+exactly $0.001574$. In every row $c_\mu=1.00262$. The weighted entries
+are ordered as $W_{1,6}(0)$ and the off-origin suprema of
+$W_{0,0}, W_{1,0}, W_{1,1}, W_{1,2}, W_{1,3}$.
+The first table gives the boxes assumed in each interval. The second gives
+outward upper bounds derived under those assumptions. The $f_1$ column
+uses the separate bound $f_1(p)\le19p$ for $p\ge p_2$.
+\[\resizebox{\linewidth}{!}{$\begin{array}{c|cc|rrrrrr}
+j&\Gamma_1&\Gamma_2&W_{1,6}&W_{0,0}&W_{1,0}&W_{1,1}&W_{1,2}&W_{1,3}\\ \hline
+1 & 1.003789 & 1.148340 & .008290 & .058751 & .097015 & .041010 & .027810 & .016699\\
+2 & 1.005285 & 1.161513 & .009769 & .061232 & .104010 & .045235 & .030853 & .019230\\
+3 & 1.006780 & 1.176780 & .011354 & .063881 & .111614 & .049820 & .034141 & .021960\\
+4 & 1.008275 & 1.196551 & .013106 & .066777 & .120173 & .054968 & .037813 & .025001\\
+5 & 1.009771 & 1.220102 & .015054 & .069968 & .129853 & .060779 & .041936 & .028407\\
+\end{array}$}\]
+\[\resizebox{\linewidth}{!}{$\begin{array}{c|cc|rrrrrr}
+j&f_1&f_2&W_{1,6}&W_{0,0}&W_{1,0}&W_{1,1}&W_{1,2}&W_{1,3}\\ \hline
+1 & 1.0037880 & 1.1444476 & 0.0080184 & 0.0584776 & 0.0967921 & 0.0407620 & 0.0275524 & 0.0164365\\
+2 & 1.0052833 & 1.1576192 & 0.0094996 & 0.0609597 & 0.1037996 & 0.0449949 & 0.0306003 & 0.0189722\\
+3 & 1.0067786 & 1.1730404 & 0.0110893 & 0.0636142 & 0.1114294 & 0.0495943 & 0.0338983 & 0.0217098\\
+4 & 1.0082739 & 1.1918931 & 0.0128220 & 0.0664884 & 0.1198796 & 0.0546788 & 0.0375265 & 0.0247155\\
+5 & 1.0097692 & 1.2153793 & 0.0147719 & 0.0696806 & 0.1295713 & 0.0604964 & 0.0416540 & 0.0281255\\
+\end{array}$}\]
+The initialization gives $f_2(p_2)<1.126388$. The six independent weighted bounds appear in the initialization section. On the later intervals, the starting weights in
+the integrated derivative estimate are the preceding row of the first
+table. Every upper bound uses the right endpoint of the interval where a
+majorant on $p$ is needed. The two-point bound used inside the unweighted
+Russo increment is valid over all earlier intervals as well, by the
+increasing sequence of $\Gamma_2$ values. The interval computation also
+checks the numerical lower bound on $\widehat\Phi$ exceeds $.969$, the
+denominator lower coefficient exceeds $.890$, and the geometric series
+parameter is less than $.007$ throughout the five outer rows.
+For all $N\ge2$ the positive formulae of Propositions 5.5 and 5.6 are used
+directly. The Collatz test finds positive vectors for both diagram
+matrices with $Bh\le h/4$. No refined $N=2,3$ formulae enter the tables.
+All short-leg upper bounds use bond-avoiding counts, including those for
+unrestricted terminal connections. At length four a bond-avoiding trail
+with repeated vertex is necessarily a four-cycle, and cannot end at a
+nonzero displacement of $\ell^1$ length two. The forbidden six-step
+simple paths subtracted in restricted-edge upper bounds are also
+forbidden bond-avoiding trails.
+
+The repulsive path estimates use Tables 8 and 9. The positive-gap starred entries use the direct convolutions in the primitive matrix note. The right and left supplementary double triangles use the tablewise upper bounds of Tables 10 and 11--12, respectively. The $h$-vector computation takes the larger of all four single-direction matrix variants at every occurrence of $A^\iota$.
+
+
+
+If $p_c$ exceeded the last right endpoint, Proposition~\ref{firstexit} would apply successively on all five intervals. Since each Fourier ceiling is less than $1.25$, the integrated susceptibility inequality would then give a strictly negative upper bound for $1/\chi$ at that endpoint. Equality $p_c=p_2+0.00787/20$ is excluded by taking the limit in the same strict numerical inequality from below. Thus
+\[
+       p_2<p_c<p_2+0.00787/20<0.053146 .
+\]
+On each interval, up to $p_c$, the derivative estimate for the edge-deleted triangle also gives $T_e^3(u,v)<0.063+3(0.00787)(1.25\alpha)^4(0.405)<0.083$. In particular $\chi'(p)\ge15\chi(p)^2$ between $p_2$ and $p_c$.
+
+
+\section{A summability route from the Fourier bounds to the forest}
+We record a route in dimension ten that uses the infrared and derivative
+bounds without a pointwise spatial asymptotic. Assume those bounds on
+$[p_2,p_c)$, the uniform positive lower bound for the real-valued
+numerator $\Phi$, and $\chi'(p)\ge c\chi(p)^2$ on this interval.
+These are the estimates from the preceding continuation argument.
+
+Put $g=(1-\widehat J)^{-1}$, $H=\min(\chi(p),g)$ and $u=\widehat\tau_p$.
+Positivity and $\tau_p\ge0$ give $0\le u\le C H$.
+The expansion gives $(1-F)^{-1}=u/\Phi\le CH$. The proof of the
+quotient derivative estimates therefore yields
+$|\nabla u|\le C|\nabla\widehat J|(H+H^2)$ and
+$|\Delta u|\le CH^2$, since $|\nabla\widehat J|^2\le C/g\le C/H$
+and $H\ge1/2$. It follows that $|\Delta(u^2\widehat J)|\le C H^3$.
+Fourier inversion, Plancherel and the quadratic behavior
+$1-\widehat J(k)\asymp |k|^2$ near zero give
+\[
+ \big\||x|^2(\tau_p*J*\tau_p)(x)\big\|_2
+ \le C\|H^3\|_{L^2}\le C\chi(p)^{1/2}
+ \qquad(d=10).
+\]
+To see the last power, integrate $\min(\chi,|k|^{-2})^6$ in polar
+coordinates at radius $\chi^{-1/2}$. Russo's upper bound in space,
+Minkowski's inequality, monotone convergence, and the susceptibility
+differential lower bound now imply
+\[
+ \big\||x|^2(\tau_{p_c}-\tau_p)(x)\big\|_2
+ \le C\int_p^{p_c}\chi(q)^{1/2}\,dq\le C\chi(p)^{-1/2}.
+\]
+
+For $R$ large choose $p<p_c$ with $\chi(p)=R^{1/2}$. There is
+$1\le r\le C\chi(p)$ with $\phi_p(B_r)\le1/2$, where $\phi_p(B_r)=p\sum_{u\in B_r,v\notin B_r:u\sim v}\tau_p^{B_r}(0,u)$ for the $\ell^\infty$ cube $B_r$: the sum of these
+escape fluxes over integer radii is at most $D\chi(p)$ since each
+inner boundary site occurs at a single radius. The first-exit BK
+inequality across successive translated copies of $B_r$ then gives
+$\sup_{|x|_\infty\ge R}\tau_p(x)\le 2^{-\lfloor R/(r+1)\rfloor}$,
+up to an inessential factor two. Therefore for the dyadic shell
+$A_R=\{R\le|x|_\infty<2R\}$,
+$\|\tau_{p_c}\mathbf1_{A_R}\|_2\le CR^{-9/4}$.
+The infrared bound yields $\sum_{x\in B_R}\tau_{p_c}(x)\le CR^2$.
+For example test against $e^{-|x|^2/(2R^2)}$, use its positive
+periodized Fourier transform, and integrate the infrared majorant.
+Interpolating the shell $\ell^1$ and $\ell^2$ estimates gives
+$\|\tau_{p_c}\mathbf1_{A_R}\|_q\le C R^{17/(2q)-13/2}$.
+At $q=21/16$ the exponent is $-1/42$. Summing the dyadic shells shows
+\[
+                  \tau_{p_c}\in\ell^q(\mathbb Z^{10})
+                    \qquad(17/13<q<4/3).
+\]
+
+\subsection{From summability to invasion} We use the finite-source and entrance arguments of \cite{onesided}, replacing their comparison kernel by $\tau$. Write $P_n$ for the first $n$ sites invaded from the origin, $T(h)$ for the infinite $(p_c+h)$-cluster, and $X_h$ for the number of sites invaded before first entering $T(h)$. For a finite $U$, $\operatorname{cap}_\tau(U)$ is the maximum of $\mu(U)$ over nonnegative measures supported on $U$ with $\tau*\mu\le1$.
+If the critical kernel $\tau$ of nearest-neighbour percolation is in
+$\ell^q$ for some $1<q<4/3$, its decreasing rearrangement satisfies
+$\tau^*(j)\le C j^{-1/q}$. In particular the triangle condition holds
+by Young's inequality. The finite-source inequality of the accompanying note, applied with
+kernel $\tau$ therefore gives
+\[
+ \mathbb P(X_h\ge n)\le C e^{-c\min(h^2 M,hM^{2-q})}
+        +\mathbb P(\operatorname{cap}_{\tau}(P_n)<M);
+ \qquad \operatorname{cap}_{\tau}(P_n)\ge c n^{1/q}.
+\]
+In detail, for $\tau*\mu\le1$, $m=\mu(\mathbb Z^d)$, one has
+$\|\tau*\mu\|_q\le Cm$, so
+$\|\tau*\mu\|_2^2\le C m^q$. This is the summed tree bound in
+the finite-source proof. The displayed deterministic capacity bound
+follows by normalizing counting measure and summing the rearrangement.
+Thus initially $t=2q$ is admissible in the notation
+$\mathbb E X_h^j\le C_j h^{-jt}$.
+
+Write $q'=q/(q-1)$. Uniformly in nonnegative weights
+$w(z)\le\tau(y-z)$, the weighted occupation of a critical cluster
+satisfies $\mathbb E[\sum_{z\in C(o)}w(z)]^j\le C^j j!$.
+Indeed, the leaf kernel $H=\tau*w$ satisfies $\|H\|_{q'}\le C$
+by Young, since $\|w\|_{q'/2}\le C$ and $q\le q'/2$.
+An additional binary branch maps $H_1,H_2$ to
+$\tau*(H_1H_2)$ with $\ell^{q'}$ norm at most
+$\|\tau\|_q\|H_1\|_{q'}\|H_2\|_{q'}$. The BK labelled-tree
+expansion gives the moment bound, with the supremum over the root
+bounded by the $\ell^{q'}$ norm.
+Thinning paths as in the intrinsic-ball estimate transfers the
+same bound, with enlarged $C$, to the occupation of an open
+intrinsic ball of radius $2\lfloor h^{-1}\rfloor+2$ at $p_c+h$.
+
+For an admissible $t\ge2$, take $h=h_0n^{-a}$ with $0<a<1/t$.
+Except on a set of probability $O_H(n^{-H})$, the invasion prefix
+has at least $n/2$ sites $U$ in the infinite $(p_c+h)$-cluster.
+Put $v=(h/n)^{1/q}$ and
+$w_y(z)=\tau(y-z)\mathbf1_{\{\tau(y-z)>v\}}\mathbf1_{B(o,n)}(z)$.
+Then $\|w_y\|_1\le C v^{1-q}$. At most $C n^d v^{-q}$ centers
+$y$ give nonzero weights. The weighted intrinsic-ball moment estimate
+and a union bound over these centers and all roots in $B(o,n)$ give
+simultaneously a bound $C_H\log(2n)$ on every such intrinsic-ball
+weight, outside probability $O_H(n^{-H})$. Apply the separated
+representative argument to $\sum_{z\in T(h)} w_y(z)$: for $i$
+specified separated representatives its probability factor is
+$(Ch)^i$, and summing their weights costs $\|w_y\|_1^i$.
+For $j=\lceil C_H\log(2n)\rceil$, a tuple with $i$ representatives has at most $\binom ji j^{j-i}$ assignments. On the event of bounded intrinsic-ball mass, the nonrepresentative weights sum to at most $(C_H\log(2n))^{j-i}$ for each assignment. Taking the $j$th root and union bounding over the centers gives
+\[
+ \sup_y \sum_{z\in U}\tau(y-z)
+ \le C_H\log^2(2n)+C h v^{1-q}+nv
+ \le C_H\log^2(2n)+C n^{1-1/q}h^{1/q}.
+\]
+Thus $\operatorname{cap}_\tau(P_n)\ge c_H n^A$ for every
+$A<\min(1,(1+a)/q)$. Already the initial $t=2q$ permits $a=1/3$ since $q<4/3$. The power $1-4/(3q)$ is strictly negative, so the displayed bound is $O_H(\log^2(2n))$. Outside probability $O_H(n^{-H})$ this gives $\operatorname{cap}_\tau(P_n)\ge c_H n/\log^2(2n)$. In the transfer estimate choose $M=c_H n/\log^2(2n)$. Since $2-q>1/2$, summation of the two resulting exponential tails gives every $t>2$ admissible. The finite-set entrance recursion in \cite[section on entrance estimates]{onesided}, with $\lambda=1-1/q$, now gives $\pi_{\rm inv}^*(j)\le C_vj^{-v}$ whenever $v<1-t\lambda$. Here $\pi_{\rm inv}(x)=\mathbb P(x\in I(0))$ is the invasion occupation probability. For example, take $q=21/16$, $t=41/20$ and any $1/2<v<43/84$. Hence $\pi_{\rm inv}\in\ell^2$. The invasion-forest intersection criterion of Newman and Stein \cite[Sec.~5]{NS}, also derived in \cite{onesided}, gives infinitely many components almost surely. The invasion trees generate the wired MSF. The free and wired MSFs coincide on $\mathbb Z^{10}$ by uniqueness of the infinite Bernoulli cluster for each fixed parameter and \cite[Prop.~3.6]{LPS}.
+
+
+\section{A second deduction via the pointwise critical asymptotic}
+Let $D$ be the nearest-neighbour step distribution, $G=(I-D)^{-1}$,
+$\alpha=18/19$, and $A=(5/4)\alpha$. The inputs in this section are
+\[
+ \tau_{p_2}\le\alpha G,\qquad 20(p_c-p_2)\le\delta=0.00787,\qquad
+ |\widehat\tau_p(k)|\le A(1-\widehat D(k))^{-1}\quad(p_2\le p<p_c),
+\]
+as well as boundedness of the standard percolation bootstrap function $f_3$.
+Write $I_n=G^{*n}$ and $\tau=\tau_{p_c}$. The two constants entering the
+classical percolation lace diagrams are
+\[
+ B=\sup_x\{\tau^{*3}(x)-{\bf1}_{\{x=0\}}\},\qquad
+ T=20p_c\sup_x(D*\tau^{*3})(x).
+\]
+Russo's formula at a pivotal edge and the BK inequality give
+$\partial_p\tau_p\le20D*\tau_p^{*2}$. Hence
+$\partial_p\tau_p^{*3}\le60D*\tau_p^{*4}$. This may first be proved
+in finite volume for the individual connection function and then
+integrated and passed to the lattice by monotone convergence.
+Fourier inversion bounds $\sup_x D*\tau_p^{*4}(x)$ by $A^4I_4(0)$
+and $\sup_xD^{*2}*\tau_p^{*4}(x)$ by
+$A^4[I_4(0)-2I_3(0)+I_2(0)]$. The second estimate retains
+$\widehat D(k)^2$ under the integral. Integrating and passing to $p_c$
+gives
+\begin{align*}
+ B&\le\max\{\alpha^3I_3(0)-1,\alpha^3I_3(e_1)\}
+       +3\delta A^4I_4(0)<0.38464,\\
+ T&\le(20p_2+\delta)
+ \{\alpha^3I_3(e_1)+3\delta A^4[I_4(0)-2I_3(0)+I_2(0)]\}<0.29280.
+\end{align*}
+For the spatial supremum, $I_3(x)\le I_3(e_1)$ for all $x\ne0$:
+the continuous-time simple-walk kernel is a product of the independent
+coordinate transition probabilities, each even and decreasing on the
+nonnegative integers, and $I_3$ is its integral with positive weight.
+Thus $D*I_3(x)\le I_3(e_1)$ if $|x|_1\ne1$. At a neighbour use
+$D*I_3=I_3-I_2$. The certified inputs are
+$1.50817<I_3(0)<1.50818$, $I_3(e_1)<0.30257$,
+$I_4(0)<2.20269$, and $I_2(0)<1.20561$.
+Consequently $T(1+2B)<0.519$, as required by Fitzner and van der
+Hofstad, \emph{Mean-field behavior for nearest-neighbor percolation in
+$d>10$}, Section~7, equations (7.1)--(7.2).
+Even $2T(1+B)<0.811$: in the unrefined Hara estimates (3.14)--(3.15),
+each ordinary open triangle costs $T$, each small triangle costs at
+most $1+B$, and the number of diagrams is at most $2^N$.
+Extracting the bounded number of weighted factors costs a constant
+times a power of $N$ and preserves geometric summability. The
+unweighted square is finite by the infrared bound since $d=10>8$.
+
+\paragraph{The numerical condition in the marked classical diagrams.}
+The small parameter in Hara's Lemmas 1.7--1.8 can be checked at the level of the unmarked ladder blocks. In the notation of \cite{BCHSS}, the estimate (4.45) reads
+\[
+ \sup_{s,t}\sum_{u,v,x,y}B_1(s,t,u,v)B_2(u,v,x,y)\le 2T T',
+ \qquad T'=\sup_x\tau^{*3}(x)\le1+B.
+\]
+Their proof bounds each of the two diagram types contributing to $B_2$ by $T T'$; their reversed chain following (4.57) satisfies the same estimate. These are uniform estimates in the unsummed boundary sites. They continue to hold on $\mathbb Z^{10}$ by the same positive sums, since the convolution bounds used there are finite. Consequently every run of intact blocks that is peeled from either end in Hara's Sections 3.4 and 3.5 costs a factor $(T T')^r$ for a fixed choice of its $r$ types, or $(2T T')^r$ after summing these choices. The middle run between the weighted factors in Fig.~4(e),(f) is likewise peeled after fixing its boundary offsets. Hara's (3.14)--(3.15) leave at most two exceptional loops, and his case analysis in Section 3.5 leaves at most three, the additional square there being finite for $d>8$. Summing the polynomial number of placements of these marks is legitimate when $2T T'<1$. This supplies the smallness needed in these two diagrammatic arguments.
+\par
+For Lemma 1.9, choose $\beta=2$ and $\gamma=3/2,5/2,7/2$ successively. All three choices are non-odd, have fractional-part sum $1/2<1$, satisfy $\gamma<10-6$ and $\beta+\gamma<10-4$, and obey the running integer-moment upper bounds. This proves the moment $11/2$ and then the pointwise exponent $11/2$ using (1.54). In applying Corollary 1.6, positivity of $K_1=\sum|x|^2J(x)$ follows by Taylor expansion of the symmetric Fourier transform at the origin and the proved lower bound on $1-\widehat J(k)$. Away from zero, a zero of $1-\widehat J$ would force $\widehat g\ne0$ there from the identity $\widehat J=20p_c\widehat D\widehat g$. This contradicts the locally bounded infrared majorant and $(1-\widehat J)\widehat\tau=\widehat g$ almost everywhere. Its sign is positive on the punctured torus since the punctured torus is connected and $1-\widehat J=1$ where $\widehat D=0$.
+
+
+For clarity, the initial absolute second moment for the classical
+coefficients can be obtained directly. In Hara's notation the
+$(0,0,X)$ and $(1,0,X)$ slots of $f_3$, with $X=\{x:|x|_2>1\}$,
+bound $\bar G^{(2)}$ and $\bar W^{(2,0)}$. The finitely many
+missing shifts in $W$ are covered by FKG:
+$\tau(y)\le p_c^{-|v|_1}\tau(y+v)$ for a fixed shift $v$.
+Finiteness of $\bar H^{(2)}$ in Hara's (1.17) follows by bounding
+$|x|_2^2\tau(x)$ by its supremum, summing first in $y,z$, then in
+$x$, and bounding the resulting triple convolution by its supremum.
+What remains is bounded by $\sup_v\tau^{*4}(v)$. Thus
+$\bar H^{(2)}\le C\|\tau^{*3}\|_\infty\|\tau^{*4}\|_\infty<\infty$.
+Hara's diagrammatic proof of Lemma~1.8(ii), Section~3.4 with weights
+$(\beta,\gamma)=(2,0)$, now gives
+$\sum_x |x|_2^2|\Pi(x)|<\infty$. In that proof only a bounded number
+of factors are weighted and $2T(1+B)<1$ sums the unweighted factors.
+
+We give the dimensional step explicitly. Hara's
+\emph{Decay of correlations in nearest-neighbor self-avoiding walk,
+percolation, lattice trees and animals} (2008), Lemmas 1.8--1.9 and
+(1.62), yield, with $r(x)=1+|x|_2$,
+\[
+ \sum_x r(x)^{11/2}|\Pi(x)|<\infty,\qquad
+ \tau(x)\le C r(x)^{-11/2}.
+\]
+Indeed the iteration with $\varepsilon=1/2$ takes the successive values
+$2,7/2,9/2,11/2$. The hypotheses on weighted diagrams in Lemma 1.9
+hold because its triangle weights are strictly below $d-6$ and the
+two bubble weights sum to strictly less than $d-4$. Hara's
+Lemma~1.7, equation (1.46), now gives $|\Pi(x)|\le Cr(x)^{-11}$.
+In particular $\sum_x r(x)^{12}|\Pi(x)|^2<\infty$.
+
+In the classical critical lace equation write
+$g=\delta_0+\Pi$, $J=20p_cD*g$, and $\widehat\tau=\widehat g/(1-\widehat J)$.
+All derivatives through order five of $\widehat g,\widehat J$ are
+bounded. Their pure sixth derivatives belong to $L^2$ by Plancherel.
+We have $1-\widehat J(k)\ge c|k|^2$ and
+$|\nabla\widehat J(k)|\le C|k|$ on the torus with its centred
+coordinates. Indeed the subcritical zero-mode identity gives
+$20p\widehat g_p(0)=20p\chi(p)/(1+20p\chi(p))\to1$.
+The geometric bounds permit passage to the critical classical
+coefficients as in Hara's Appendix~A. This gives
+$\widehat J(0)=1$ and $\widehat g(0)=(20p_c)^{-1}>0$.
+Near zero the infrared bound and the quotient identity give the
+lower bound. The denominator has no other zero since at a zero
+$20p_c\widehat D(k)\widehat g(k)=1$, while the infrared bound is
+locally bounded away from zero wave number. Its sign is positive
+by continuity and by $\widehat\tau\ge0$, the latter following
+from positive definiteness of percolation connectivity. The gradient
+estimate follows by symmetry and the finite second moment.
+
+In the order-six derivative in a fixed coordinate of the quotient,
+the terms involving only derivatives of $g,J$ of orders at most five
+are bounded by $C|k|^{-8}$. Indeed a factor with $j$ derivatives
+of $\widehat J$ is $O(|k|^{2-j})$ for $1\le j\le5$ and each
+additional denominator costs $O(|k|^{-2})$. The remaining terms
+are bounded by
+\[
+ C |k|^{-4}
+ \big(|\partial_i^6\widehat g(k)|+|\partial_i^6\widehat J(k)|\big).
+\]
+These local weak-derivative identities follow by smooth approximation
+away from the origin. Both displayed types of terms are integrable
+in $d=10$, the latter by Cauchy--Schwarz. Cutting off on $|k|\le\eta$
+and applying the product rule introduces an $L^1$ error bounded by
+$C\eta^2$ from derivatives of order less than six:
+$|\partial_i^j\widehat\tau(k)|\le C|k|^{-2-j}$ for $0\le j\le5$.
+Thus $\partial_i^6\widehat\tau\in L^1$ globally. Fourier inversion gives
+$|x_i|^6\tau(x)\le C$ and consequently $\tau(x)\le C r(x)^{-6}$.
+
+Hara's Lemma 1.7 applied again gives $|\Pi(x)|\le Cr(x)^{-12}$.
+The same bound holds for $J$ and for $g$. These are precisely the
+pointwise estimates in Hara's (1.35) and (1.40) at $d=10$.
+The other hypotheses of Corollary~1.6 follow from criticality,
+the elliptic inequality above, lattice symmetry, and the already
+proved absolute second moment. This proves
+$\tau_{p_c}(x)\sim c|x|_2^{-8}$ with $c>0$.
+ The exponent $8$ also exceeds the $3d/4$ pointwise criterion of \cite{onesided} and gives a second deduction of the forest result.
+
+\appendix
+
+\section{Elementary diagram estimates in the dimension-ten continuation}
+This section gives the bounds used for the elementary diagrams in place of
+cells 3--13, 21--25 of the accompanying Fitzner--van der Hofstad Mathematica
+notebook. Equation and table numbers headed by FH refer to the full version
+of R. Fitzner and R. van der Hofstad, \emph{Mean-field behavior for
+nearest-neighbor percolation in $d>10$}, arXiv:1506.07977. We write
+$D=2d=20$, $J$ for the nearest-neighbour probability kernel,
+$j=\widehat J$, and $g=(1-j)^{-1}$. Put $L=\rho\Gamma_2$ at a
+bootstrap point and $L=\rho=18/19$ in bounds on the initial spatial
+Green's function. $V_{n,l}=J^{*l}*\tau^{*n}$ and
+$W_{n,l}=J^{*l}*\tau^{*n}*(|\cdot|^2\tau)$.
+Every diagram evaluated below before a Fourier bound is used is a
+nonnegative spatial function. The interval bounds on each $V_{n,l}$
+at one point, off the origin, or on the whole lattice can therefore be
+substituted before bounding any absolute Fourier integrals.
+
+\paragraph{Individual connections and loops.}
+Write $s_n(x)$ for the number of bond-avoiding walks of length $n$
+from the origin to $x$. For connections subject to a deleted vertex,
+use the same counts with that vertex deleted. For each fixed $x\ne0$
+and lower length cutoff $m$,
+\[
+ \tau_m(x)\le\sum_{n=m}^{N-1}s_n(x)p^n+(Dp)^N V_{1,N}(x).
+\]
+Indeed either a witnessing path has length below $N$, or one can exhibit
+a prefix of length $N$ followed by a disjoint connection to $x$. A fixed
+prefix has probability $p^N$ and its multiplicity is at most the number
+of unrestricted walks. This also applies with a prescribed first edge.
+Using bond-avoiding walks even for a single line covers the possible occurrence of nontrivial closed trails within a long connection. Physical connectivity in a configuration with a deleted edge is still bounded by the same expression: a connection to the other endpoint then has a simple witness of length at least three. The putative equality with the event of a length-three-or-more trail in the unrestricted configuration is not required.
+For the nearest-neighbour endpoint $e_1$, an odd prefix $N=11$ has
+tail kernel $V_{1,11}(e_1)=V_{1,12}(0)$. The initial integral on the
+right is bounded by $\rho I_{1,12}(0)$, and at other parameters by
+$L I_{1,12}(0)$, where $I_{r,l}(x)$ denotes the inverse Fourier
+transform of $j^l g^r$. For $x=e_1+e_2$ use
+$V_{1,12}(e_1+e_2)\le d V_{1,14}(0)/(d-1)$, by averaging over the
+two-step displacements with two distinct axes. For $x=2e_1$ the
+even Fourier majorant $L I_{1,12}(0)$ suffices.
+The exact counts at lengths $2,4,6$ avoiding $e_1$ are, respectively,
+$(1,66,7775)$ for $e_1+e_2$ and $(0,18,2682)$ for $2e_1$.
+At length six the number discarded is $3525$ in the first case and
+$3618$ in the second. This in particular justifies subtracting
+$36(d-2)^2=2304$ in each case. They can be checked by recursively
+extending a walk by each of its $20$ neighbours and rejecting a prefix
+as soon as it reuses an unoriented bond or hits $e_1$. For the supremum over
+$x\ne0$, the exact tables through length ten give the largest counts at
+$e_1$ at every odd length and at $e_1+e_2$ at every even length.
+The returning loop with one oriented first edge contributes at most
+$Dp\tau_3(e_1)$.
+
+\paragraph{Finite expansions for disjoint and independent legs.}
+Consider a chain of $k$ repulsive connections with lower lengths
+$m_1,\ldots,m_k$, $m=\sum m_i$, and with all internal join points
+summed. Let $b_n(x)$ count bond-avoiding walks ending at $x$. For any
+$N>m$, the value of the chain at $x$ is bounded above by
+\begin{align}
+ \sum_{n=m}^{N-1}{n-m+k-1\choose k-1}p^n b_n(x)
+ +(Dp)^N\sum_{a=1}^k {N-m+k-a-1\choose k-a}V_{a,N}(x).
+ \label{eq:msf-audited-peel}
+\end{align}
+To see the tail multiplicities, first allocate $m_i$ steps from
+each leg. Test the remaining steps successively along the $k$ legs,
+stopping when $N-m$ extra steps have been exposed. If $a$ legs
+still carry a connection, the first $k-a$ extra lengths have total
+strictly less than $N-m$. The number of such lists is exactly the
+binomial coefficient in the second term. A fixed list and fixed
+exposed walks leave at most a convolution of $a$ unrestricted
+two-point functions, by disjointness and BK. This proof also works
+for legs on independent configurations, in which case the short
+count at $n$ must instead be bounded by summing over $r_i\ge m_i$
+with total $n$ the number of walks non-backtracking \emph{within}
+each of the $k$ pieces. Joins can backtrack. If $A=DJ$ denotes adjacency,
+the appropriate count for fixed lengths is
+$[P_{r_1}(A)\cdots P_{r_k}(A)](0,x)$, where
+$P_0=1$, $P_1=A$, $P_2=A^2-D$ and
+$P_r=A P_{r-1}-(D-1)P_{r-2}$ for $r\ge3$.
+The claimed recursion follows by deleting the last backtrack.
+The binomial factor in the first summand of \eqref{eq:msf-audited-peel}
+is then replaced by this explicit summation.
+For the repulsive diagrams take $N=12$ at $x=0$ and $N=11$ at $x\ne0$,
+with all short counts through ten. Parity kills the length-eleven count at
+the origin. For the nonrepulsive diagrams the verifier takes the minimum
+over matched cutoffs $6,8,10,12$ for the short counts, with the matching
+$N$ two higher at the origin and one higher off the origin. For a
+supremum, maximize the short contribution over all endpoint orbits with
+$|x|_1$ at most the cutoff. Endpoints outside have no short contribution.
+An additional upper bound without an explicit short sum is
+$(Dp)^mV_{k,m}(x)$, by exhibiting just $m_i$ steps from each leg.
+These formulas define the upper bounds $B_m^{\rm o},T_m^{\rm o},
+S_m^{\rm o}$ for open repulsive chains (two, three and four legs
+respectively), and $B_m,T_m,S_m$ for their closed versions.
+
+\paragraph{Closed bubbles carrying a squared displacement.}
+The basic bound after exposing $l$ steps of one leg is
+$(Dp)^l W_{1,l}(0)$. For $t=3,4,5$ add the shorter paths successively.
+The addition at $t$ has the upper bound
+\[
+ \sum_{x\ne0}p^t s_t(x)|x|^2
+ \left[\sum_{u=1}^{10}p^u s_u(x)+(Dp)^{N_x}V_{1,N_x}(x)\right],
+ \quad N_x=11\ (|x|_1\text{ odd}),\quad
+ N_x=12\ (|x|_1\text{ even}).
+\]
+In evaluating this finite sum by endpoint orbits multiply each
+individual endpoint value by its full orbit size.
+At $t=2$, the addition can be bounded using the unrestricted
+individual propagators from above:
+\[
+ 4Dp^2\tau_4(2e_1)+2D(D-2)p^4+2D(D-2)p^2\tau_4(e_1+e_2).
+\]
+For a one-axis path the unique two-step return would traverse the
+same bonds and hence is disallowed. With two different axes there is
+exactly one disjoint two-step return, on the other two sides of the
+square. All remaining admissible connections in both cases have length
+at least four. These estimates use BK with the fixed two-step path and
+drop the requirement of avoiding its midpoint from the long connection.
+At $t=1$ the addition is $Dp\tau_3(e_1)$; the zero increment is
+killed by the weight. This argument applies to the repulsive closed
+bubbles used here. For completely independent legs these exclusions of a two-step return would require a different count.
+For the numerical factor $1/2$ in FH (4.20)--(4.23), consider
+a fixed $x\ne0$ with two disjoint paths of the specified common
+minimum length. The two paths start in distinct bond directions.
+Each direction can be designated the first arm, so that twice the
+indicator of the double event is at most the sum over first
+directions of the indicator that some ordered witness starts there.
+It is enough to retain the first edge of the first arm. Each
+explored first path is counted exactly once in that directional
+sum, and the other arm in the resulting upper bound can be any
+allowed return. All finite-prefix estimates above retain this
+direction automatically. The nonnegative weight $|x|^2$ is common
+to the interchangeable witnesses. For minimum two on both arms one
+may relax the second arm after making this ordered count. This
+argument covers the half factors of the unweighted and weighted
+order-zero bounds, also when internal vertices coincide.
+
+For the initial vector $P^\iota$ one can use direct bounds from
+FH Table 7 and (6.36)--(6.37). With $u=\tau_3(e_1)$ the three
+entries are bounded, respectively, by
+\[
+ D^{-1}+u(1+B_2/2),\qquad uP^S_1+B^{\rm o}_3,\qquad
+ uP^S_2+u+B^{\rm o}_3+(u+B^{\rm o}_2)B_2/2.
+\]
+This bounds each open sum over intermediate endpoints by a repulsive
+bubble, including the sum with an exactly one-step terminal link.
+
+\paragraph{Double-open weighted blocks.}
+In FH (6.22) fix the input displacement $v$ and the output displacement
+$w$, sum over $x$, and write the endpoints as $(0,v,x,x+w)$. The
+weights in the three blocks of FH (B.6)--(B.8) are, respectively,
+$|x|^2,|x|^2,|v-x-w|^2$. The argument of the resulting convolution is
+$z=v-w$. This is also obtained by translation in the second term of
+FH (6.22). In particular, for the third weighted block both output
+points move with $x$. The printed argument $(0,v,x+y,y)$ in the norm
+definition in FH Section 5.1 cannot be used in isolation.
+Let $c_{10}$ bound $W_{1,0}$ off the origin, let $c_{11}$ bound
+$W_{1,1}$ there, and put $V=\tau*\tau$, $W=(|\cdot|^2\tau)*\tau$.
+The corresponding initial values replace these two constants at $p_2$.
+
+After removing repulsion each of the two unoccupied sides of the
+double-open block is bounded by $\tau(x)\tau(z-x)$ when there is
+no marked edge. With the marked edge the bound is
+$p\tau(x-e_\iota)\tau(z-x)$, summed over $\iota$. To see these
+bounds directly use FH (6.9)--(6.14) or Tables 8--9 and (B.1)--(B.5).
+When the missing side has length exactly one, its $p$ cancels the
+$p^{-1}$ in (B.2) or (B.4). In particular the last case (B.5) gives
+the marked-edge expression exactly. Where a formula formally separates
+$x=e_\iota$ from a nontrivial loop at this point, adding the bound
+$(Dp)^2\tau_3(e_1)$ to $H^{(2)}_{0,1}$ also covers that loop. The
+corresponding possible term for $H^{(3)}_{0,1}$ is at most this
+quantity times $\sup_y |y|^2\tau(y)$.
+
+It follows that $H^{(1)}$ is bounded by $\sup_zW(z)$. At the origin
+$W(0)\le Dp\,W_{1,1}(0)=Dp\,W(e_1)$, by the elementary
+first-step inequality applied to the unweighted propagator. Thus
+$\max(1,Dp)c_{10}$ suffices. For $H^{(3)}$ the bound is
+$Dp W_{1,1}(z)$, hence $Dp\max(c_{10},c_{11})$; when $|z|_1=1$
+use $Dp c_{11}$. For $H^{(2)}$ the bound is $Dp X(z)$, where
+\[
+ X=(|\cdot|^2(J*\tau))*\tau
+   =J*W+\sum_{|e|=1}J(e)(e\cdot z)V(z-e).
+\]
+Indeed $\sum_u u\tau(u)\tau(s-u)=sV(s)/2$ by reflection about
+$s/2$, so expansion of $|u+e|^2$ gives the identity. This proves
+$X(0)\le c_{10}$ and $X(e_1)\le c_{11}+V(0)/D$.
+The inequality $|s|^2 V(s)\le4 W(s)$ follows from
+$|u+(s-u)|^2\le2|u|^2+2|s-u|^2$. If $|z|_1\ge2$ then
+\[
+ \sum_{i:z_i\ne0}\frac{|z_i|}
+  {|z-\operatorname{sgn}(z_i)e_i|^2}
+ \le \frac{|z|_1}{|z|_1-1}\le2.
+\]
+Dropping the negative parts in the formula for $X(z)$ proves
+$X(z)\le c_{11}+8c_{10}/D$ in this case. Either $(a,b)=(0,1)$ or
+$(1,0)$ forces $|z|_1=1$. For $(a,b)=(0,0)$ a better estimate
+applies: in the first block the double connection has at least one
+leg of length at least two, and in both marked blocks FH (6.9)
+contains a specified first edge followed by at least one other edge
+on the same side of the disjoint return. All are bounded by the
+closed repulsive weighted bubble with two steps on one leg.
+This last claim includes summation of the marked first edge because
+each enumerated path has a unique first edge.
+
+\paragraph{The supplementary $C^{(3)}$ and $h$ bounds.}
+Let $T^*_{110}$ bound uniformly the convolution
+$\tau_1*\tau_1*\tau$ and $B^*_{10}$ bound $\tau_1*\tau$, using the
+independent-leg version of \eqref{eq:msf-audited-peel}. Then the same
+upper bound for every entry of $C^{(3)}$ is
+\[
+ \left(\sup_x |x|^2\tau(x)\right)
+ \max(S_3,S_3^{\rm o})T^*_{110}
+ + U_1\max(T_2,T_2^{\rm o})B^*_{10},
+\]
+where $U_1$ bounds the closed repulsive weighted bubble. The first
+product follows from FH (C.56)--(C.59); the second follows from
+(C.60)--(C.61) and
+$\sum_{x\ne0}|x|^2\mathbb P(0\Leftrightarrow x)\le U_1$.
+The two convolutions can also be bounded by directly stripping their
+single steps before applying the Fourier bound. At the origin when one
+power of $j$ occurs, its positive part is at most
+$(j+|j|)/2$ inside the Green-function majorant. The final evaluation
+takes the smaller of independent positive upper bounds.
+
+For the auxiliary vectors $h^\iota,h^{\iota,II}$ evaluate the
+published bounds (C.62)--(C.65) directly. In (C.63) use
+$(H^{(1)}A^\iota)_{0b}$ with this order of multiplication. Bound the
+first and second bubble sums of (C.64) by $B^{\rm o}_3$ and
+$B^{\rm o}_2$, respectively. The first includes a fixed-length final
+bond and a path of length at least two. The second includes a side
+of length at least two. The endpoint $e_\iota$ is nonzero in both
+cases. Formula (C.65) then reads
+$h^\iota_b\le pH^{(3)}_{1b}+\mathrm{(C.63)}_b+\mathrm{(C.64)}_b$,
+and (C.62) gives
+$h^{\iota,II}\le h^\iota+2h^\iota A^\iota
+ +2P^\iota A^\iota H^{(2)}$ entrywise.
+For the other matrix products FH (5.4), (5.5), and (C.55) use exactly
+the stated repulsive or nonrepulsive matrices. In particular the second
+factor of the product in (5.5) is $A^*$.
+
+
+\paragraph{The displacement held fixed in the matrix product.}
+Here is the summation step that permits the weighted double-open block to be used at any order. Take nonnegative two-endpoint functions $P$ and $E$ and a translation-covariant four-endpoint kernel $H$. Write
+\[
+ M_H=\sup_{v,y}\sum_t H(0,v,t,t+y).
+\]
+Then
+\[
+ \sum_{u,w,t,z,x}P(u,w)H(u,w,t,z)E(t-x,z-x)
+ \le \|P\|_1 M_H\|E\|_1.
+\]
+Indeed, for $y=z-t$ the sum over $x$ equals $\sum_e E(e,e+y)$. At fixed $u,w,y$, the remaining sum over $t$ is bounded by $M_H$ after translation by $u$. Now sum over $y$ and over $u,w$. If a block is traversed in reverse, interchange its incoming and outgoing pairs before applying the identity. This argument applies to any nonnegative preceding and succeeding subdiagrams, including the partial diagrams at arbitrary order in FH (6.48)--(6.53). In particular the weight $|w-z|^2$ in their (6.22) is evaluated with the displacement $z-t$ fixed.
+
+
+\section{The primitive matrix estimates used in the continuation}
+We give the replacements for the Bounds on $A$, $A^\iota$, their starred
+and double-open variants, and the two double-triangle blocks. Our labels
+refer to the extended Fitzner--van der Hofstad percolation paper,
+arXiv:1506.07977. Write $J$ for the simple random walk probability kernel,
+$D=2d$, $t=Dp$, and $V_{n,l}=J^{*l}*\tau_p^{*n}$. In the verifier each
+occurrence of a nonnegative $V_{n,l}(x)$ with $n\le3$ can be estimated by
+the minimum of the direct infrared bound and its value at $p_2$ plus the
+integrated Russo bound of the preceding sections. This applies at a fixed
+neighbour, at the origin and to suprema over nonzero displacements. All
+factors $1/p$ in an upper bound are evaluated at a lower bound on $p$;
+positive powers use an upper bound.
+
+\paragraph{Ordinary open triangles, Tables 8 and 9.}
+Put $Q=2d$. Write $U^{s}_{k,m}$ for the positive trail bound with
+$k$ variable-length legs and total minimum length $m$, at an endpoint of
+type $s=0,N,O$ (the origin, a specified nearest neighbour, or an
+arbitrary nonzero point). All compulsory one-edge steps are included
+in $m$. Their positions in a trail are uniquely determined once the $k$
+variable lengths are known. Thus the same length-composition
+multiplicities as in the finite chain expansion apply. For the fixed
+nearest neighbour $e$ the verifier takes the smaller of
+$(Qp)^mV_{k,m}(e)$ and
+\[
+ \sum_{j=m}^{10}{j-m+k-1\choose k-1}p^j b_j(e)
+ +(Qp)^{11}\sum_{i=1}^k
+       {11-m+k-i-1\choose k-i}V_{i,11}(e).
+\]
+Here $b_j$ counts bond-avoiding walks. To apply the expansion, first
+strip all exact edges and the required minimum of every other leg from
+their respective legs, and then allocate the remaining variable lengths.
+For fully exposed short paths the concatenate is a single trail; its
+mark positions require no additional choice. For the remainder the
+unexposed legs are bounded by unrestricted two-point functions.
+
+For both matrices the row types are $(0,N,O)$ because the initial
+gap has length zero, one, or at least two. The column determines
+$k$: it is $2,2,3$ for the three columns. The minimum lengths $m$ are
+\[
+ A:\quad\begin{pmatrix} *&3&4\\2&2&3\\1&2&3\end{pmatrix},
+ \qquad
+ A^\iota:\quad\begin{pmatrix}3&3&4\\2&2&3\\2&2&3\end{pmatrix}.
+\]
+The remaining $A_{00}$ is at most half the closed two-leg bound of
+minimum length two, by (4.20)--(4.21). These counts follow directly
+by traversing the chain in the definition column of each table.
+For $A^\iota_{01}$, when the initial exact bond ends at $x$, its
+additional suffix has length zero in the first term of Table 9.
+The second term has a positive suffix. The sum of these two cases
+therefore uses only one set of length compositions, with two compulsory
+unit edges, suffix minimum zero, and last return leg of length at least
+one. The first term actually requires the last return leg to have
+length at least two. For the $b=0$ starred entries Table 2 permits the
+same repulsive bound. These estimates avoid appending an extra closing
+edge to a trail whose endpoint is a nearest neighbour.
+
+\paragraph{The supplementary right blocks, Table 10.}
+Write $F_2=U^N_{2,2}$, $F_3=U^N_{3,3}$, $T_4=U^0_{3,4}$,
+$O_2=U^O_{2,2}$, $O_3=U^O_{3,3}$ and $S_4=U^O_{4,4}$.
+Table 2 specifies that the small triangle is nontrivial; in particular
+$w\ne u$. The columns $b=0,1$ of $B^{(2)}$ vanish. In the only
+nonzero column the following bounds separately list the contributions
+from $d(u,w)=1$ and $d(u,w)\ge2$:
+\[
+\begin{array}{c|cc}
+ a & d(u,w)=1 & d(u,w)\ge2 \\ \hline
+ 0 & Qp F_2F_3 & T_4 O_3\\
+ 1 & F_2F_3 & T_4 O_3/(Qp)\\
+ 2 & F_2 O_3 & O_2 S_4 .
+\end{array}
+\]
+For the first column, fix $w,u$ at neighbouring sites. Summing the
+inner triangle over $y$ costs at most $p F_2$. When the exact leg
+is the fixed edge $uw$, remove it and retain the two remaining
+positive-length arms from $w$ to $u$, with join $y$ summed.
+The same bound holds for the literal printed arrangement
+$\mathcal T_{1,1,\underline1}(u-y,w-y,0)$ in rows $a=0,2$.
+In that arrangement $y\sim w$. Remove the final exact edge,
+average $u$ over all $Q$ neighbours of $w$ by rotational symmetry,
+then allow its join position to range over all sites. This gives
+$Q^{-1}p\sum_{y\sim w}F_2=pF_2$.
+Removing an exact edge and retaining repulsion of the other legs
+is justified by disjoint occurrence and independence of its bond
+state, or by requiring the remaining legs to avoid that edge and then
+dropping the avoidance. The outer chain at $a=0$ has three free
+legs and total minimum three; its endpoint $e_\iota$ is summed,
+so it costs $QF_3$. At $a=1,2$ the factor $p^{-1}$ in Table 10
+cancels the factor $p$; the outer chain has the same three free
+legs and minimum three, with endpoint $v$ of type $N,O$ respectively.
+
+In the second column put $z=w-u\ne0$. For $a=0$, summing the
+square for fixed $z$ costs at most $O_3$: its three free lengths
+have minima $1,0,1$ and the fourth leg is an exact unit edge.
+The remaining closed triangle sums to at most $T_4$.
+For $a=1$, $v$ is a prescribed neighbour of the origin and the
+full expression, summed over $z$ and the other joins, is identical
+for all choices of $v$ by rotation. Sum over all $v\sim0$ and
+divide by $Q$. For fixed $z$ the pentagon now has two compulsory
+unit edges and three free lengths with minima $1,0,0$. All their
+join positions, including $v$, are summed. It costs $O_3$, and
+the explicitly printed $p^{-1}$ remains. The closed triangle costs
+$T_4$. Finally for $a=2$ the inner bubble summed over $y$ costs
+$O_2$, since $z\ne0$. The pentagon in the last row is
+$\mathcal P_{\underline1,0,1,2,0}(e_\iota,x,u,w,v)$.
+Its four free lengths have minima $0,1,2,0$, besides the prescribed
+first unit step. Its endpoint $v$ is nonzero, so $S_4$ bounds it.
+A lower interval endpoint is used in the displayed reciprocal of $p$.
+
+\paragraph{Positive final gaps.}
+For $A^*$ use Table 8, dropping repulsion. Its first row in columns 1 and
+2 is bounded by $t^3V_{2,3}(0)$ and $t^4V_{3,4}(0)$, respectively. For
+$A^{\iota,*}$ the first row entries in those columns are bounded by
+\[
+ t^4\big[V_{1,4}(0)+V_{2,4}(0)\big],\qquad t^4 V_{3,4}(0).
+\]
+Indeed the first addend in the $b=1$ case of Table 9 has two prescribed
+single bonds and a line of length at least two. The second has two single
+bonds and two lines of length at least one. When $b=2$ there is one single
+bond and three remaining lines with total minimum length three. For
+$a=1,2$, both $A^*$ and $A^{\iota,*}$ are bounded in the same two columns
+by $t^2 V_{2,2}(v)$ and $t^3 V_{3,3}(v)$, using a fixed neighbour when
+$a=1$ and the supremum over $v\ne0$ otherwise. These estimates follow by
+summing the nonnegative convolution after removing all further exclusions.
+The first $r$ steps of a line of minimum length $r$ contribute at most
+$t^r J^{*r}$ followed by $\tau_p$.
+
+In the double-open variants formulas (B.1)--(B.5) give the starred or
+unstarred unbarred entry in column zero, a reduction by $Dp$ in column
+one with $a=0$ (by rotational symmetry), and at most the corresponding
+unbarred entry divided by $p$ for $a=1,2$. For $a=1,2$ in both positive
+columns the upper bound $t\sup_z V_{2,1}(z)$ holds by removing the
+terminal bond and keeping the initial specified bond. For $a=0,b=2$
+both (B.3) blocks are bounded by $t^2\sup_{z\ne0}V_{2,2}(z)$.
+For the auxiliary vectors (C.62)--(C.65) it is safe to take the
+elementwise largest of $A^\iota$, $A^{\iota,*}$, $\bar A^\iota$ and
+$\bar A^{\iota,*}$ wherever the printed bound asks for $A^\iota$.
+We use this larger bound in every such vector.
+
+\subsection{The exceptional left double block}
+We give independent bounds for all nine entries of $\bar B^{(2)}$ from
+Tables 11 and 12 of the full Fitzner--van der Hofstad percolation paper
+(arXiv:1506.07977). This block enters both (5.5) and (C.55).
+Write $s=2dp$, $J$ for the nearest-neighbour step probability, and
+$V_{k,l}=\tau^{*k}*J^{*l}$. Let $F_{k,m}^{0}, F_{k,m}^{e},
+F_{k,m}^{*}$ bound a repulsive chain with $k$ variable-length
+connections, with endpoint at zero, a prescribed neighbour, or any
+nonzero site, respectively. Its minimum total length $m$ includes
+every edge of prescribed length one. Each specified edge's direction
+is summed unless already named in the endpoint. These bounds are
+exactly the finite bond-avoiding expansions described above:
+the short term at length $n$ has coefficient
+$\binom{n-m+k-1}{k-1}$ since only the $k$ variable lengths receive
+increments. For $F_{k,m}^e$, the sum through ten uses the exact
+walk counts to $e_1$, the $N=11$ tail uses the unrestricted
+$V_{j,11}(e_1)$, and the alternative upper bound is
+$s^m V_{k,m}(e_1)$. We abbreviate $Q_0=F_{2,2}^0/2$,
+$E=F_{2,2}^{e}$, $T=F_{3,4}^{0}$,
+and $V_{k,l}^{\max}=\sup_z V_{k,l}(z)$.
+The resulting upper bounds, with row and column order $0,1,2$, are
+\begin{align*}
+ \bar B^{(2)}_{0,b}&=0,\qquad 0\le b\le 2,\\
+ \bar B^{(2)}_{1,0}&\le Q_0 F_{2,3}^*,&
+ \bar B^{(2)}_{1,1}&\le Q_0F_{2,3}^*/s,&
+ \bar B^{(2)}_{1,2}&\le Q_0s^2 V_{2,2}^{\max},\\
+ \bar B^{(2)}_{2,0}&\le Q_0 F_{3,4}^*+ET+T F_{3,3}^*,\\
+ \bar B^{(2)}_{2,1}&\le
+ (Q_0 F_{3,4}^*+T F_{3,3}^*)/s+E F_{3,3}^e,\\
+ \bar B^{(2)}_{2,2}&\le
+ Q_0s^3V_{3,3}^{\max}+E\max(F_{3,3}^0,F_{3,3}^*)
+             +T s^2V_{3,2}^{\max}.
+\end{align*}
+A reciprocal $1/s$ takes its upper end when using parameter intervals.
+As required by the norm in Section 5.1, fix $v$ and sum $x,y$ and
+the orientation $\iota$, together with the internal variables.
+The first row is identically zero by the statement following Table 12.
+Table 2 stipulates $w\ne u,y$ in this block. Therefore the mass of a
+factor $\mathbb P(y\Leftrightarrow w)$ as a function of $y-w$ is
+bounded by $Q_0$. This exclusion also makes the other outer-chain
+endpoints $u-w$ and $y-w$ nonzero.
+
+Here are the reductions row by row. In Table 12, fix $t=w-y$ and sum
+the remaining chain in the first entry. Its increments have lengths
+$(\underline 1,0,1,\underline 1)$, where an underline marks an
+exact step. Thus it ends at $t\ne0$ and has $k=2,m=3$. In the
+second entry the increments are
+$(\underline 1,0,\underline 1,0,\underline 1)$, with the
+middle step equal to the fixed $v$. The prefactor is $1/p$.
+After summing $t$ against its radial double connection the bound
+is symmetric in all possible directions of $v$. Average over
+its $2d$ directions and sum the now-free step. This gives
+$Q_0F_{2,3}^*/s$. Dropping restrictions on the two bubbles in
+the third entry gives exactly the majorant
+\[
+ \sum_w (sJ*\tau)(v-w)\,(\tau*sJ)(w-t)
+     =s^2 V_{2,2}(v-t).
+\]
+The supremum in $v-t$ is necessary, including zero. This explains
+why taking the product of two individual supremum point
+probabilities in that entry would give insufficient control.
+
+For Table 11, preserve the order of the three cases printed within
+each $(a,b)$ block. In $(2,0)$, the first outer chain ends at $y-w$
+and has increments $(\underline1,1,0,2)$, giving
+$Q_0F_{3,4}^*$. In the second case $r=u-w$ is a neighbour; the
+inner triangle, whose final step from $u-w$ to zero is prescribed,
+has sum over $y-w$ at most $p E$ by dropping the disjointness from
+that last step. Its $p$ cancels the displayed $1/p$. Sum the outer
+pentagon over $x,u,w,\iota$. It runs from $0$ to $0$ and has
+increments $(0,1,\underline1,\underline1,1)$, hence costs $T$.
+In the third case, first bound the outer chain uniformly at $u-w$;
+it has increments $(\underline1,1,0,1)$ and costs $F_{3,3}^*$.
+The remaining triangle is closed with minimum lengths $(1,1,2)$,
+and costs $T$.
+
+For $(2,1)$, in the first and third cases the outer chain has two
+exact steps, including the one with displacement $-v$. Compared with
+the $(2,0)$ calculation it has the same number of free lengths and
+the same minimum total length. Average the fixed $v$ over all its
+directions before taking the uniform bound on the outer chain.
+This is permissible after summing the other displacements, since
+the full expression is invariant under simultaneous lattice rotations.
+Together with the displayed $1/p$, this yields $1/s$ on those two
+terms. In the middle case the inner triangle still costs $pE$.
+The remaining outer chain has increments
+$(0,1,\underline1,\underline1,0)$ and ends at the prescribed
+neighbour $v$, hence costs $F_{3,3}^e$ with no further division.
+
+For $(2,2)$ the first case has two separate bubbles. With $t=y-w$
+fixed, discarding their repulsion and stripping two steps from the
+$x$--$y$ leg gives
+\[
+ \sum_w(sJ*\tau)(v-w)\,(s^2J^{*2}*\tau^{*2})(w+t)
+     =s^3 V_{3,3}(v+t).
+\]
+Multiplication by the nonzero double-connection mass gives the
+first term. The middle case uses the same $pE$ as above but now the
+outer endpoint need not be a neighbour; use the maximum of the
+closed and open chain bounds. In the last case fix $r=u-w$. The
+two bubbles now give $s^2V_{3,2}(v+r)$ by stripping one step from
+the $x$--$u$ leg. Summing the remaining closed triangle over
+$r,y-w$ gives $T$. All these steps use inequalities between
+nonnegative spatial functions.
+
+
+For $1\le n\le3$ one may bound these unweighted convolutions by
+their subcritical initial values and a first derivative:
+\[
+  V_{n,l,p}(x)\le\alpha^n(J^{*l}*G^{*n})(x)
+       +D(p-p_2)n L^{n+1} Q_x(n+1,l+1).
+\]
+This follows from the initial pointwise comparison, Russo's
+inequality, and Fourier inversion. For the initial kernel the supremum
+over even sites occurs at $0$, and over odd sites at $e_1$.
+Indeed each $k$-step walk count decreases when two units of the
+$\ell^1$ endpoint displacement are added: reverse the operation by
+reflecting the tail of a walk after it first reaches an intermediate
+coordinate plane, or a diagonal plane $z_i+z_j=1$ if both selected
+coordinates equal one. This gives an injection into walks with the
+smaller displacement. Sum the nonnegative power series in $J$.
+For the supremum over nonzero even sites the two endpoint shapes
+$2e_1$ and $e_1+e_2$ suffice by the same argument.
+
+
+\subsection{First coefficients and the matrix sums}
+We use Lemmas 4.2--4.3 of Fitzner--van der Hofstad for order zero, using half the ordered-pair sums for double connections as in (4.20)--(4.21). In Lemma 5.3 we use the lower bound zero for each nonnegative coefficient. The bounds (5.27)--(5.33) are evaluated within the current parameter row. In (5.30) the two signed terms with a common factor are combined to give $2[1-(1-2u-w)(1-u-\theta_2)]$ before inserting upper bounds on that factor. Here $u=\tau_{3,p}(e_1)$ and $w=\tau_{2,p}^{e_1}(e_1+e_2)$, with the superscript denoting deletion of the vertex specified in that formula. In (5.31) use both contributions to $2\theta_2$.
+
+For order one use (5.10)--(5.21). The $(0,0)$ subtraction from the unweighted product in (5.12) is made by expanding $P^S=u+P^S_*$ and $P^E=u+P^E_*$, $u=(1,0,0)$, and retaining the three terms with a nontrivial endpoint. In the replacement term $\sum_{\iota,x}\mathcal T_{\underline 1,1,2}(e_\iota,x,0)$ one edge has prescribed length, leaving two free path lengths with total minimum four, so the order-four closed bubble bound applies. In the extra term of (5.13) the terminal edge is prescribed and costs $p$, while the initial edge and the free path form an open walk to $e_2$ of length at least three with a prescribed first step time. Summing its direction is included in counting these walks. For $D$ the normalized step distribution, $Q=2d$, $g$ the row constant and $a_t(e)$ the number of bond-avoiding walks to a unit vector, the remaining bound is
+\[
+ \sum_{t=3}^{10}a_t(e)p^t+(Qp)^{11}gK_{1,11}(e).
+\]
+These expressions apply directly to the generalized-disjoint diagrams, by sequential extraction of the short bonds as in (4.18)--(4.19).
+
+For the two open sums in the second line of (5.10) use respectively
+\[
+ U_m=\sum_{t=m}^{10}(t-m+1)a_t(e)p^t+
+ (Qp)^{11}\big[(11-m)gK_{1,11}(e)+g^2K_{2,11}(e)\big],\qquad m=2,3.
+\]
+The first sum of diagrams has two free paths. The second sum has two free paths and one terminal bond of prescribed length, whose orientation is summed; splitting total length $t$ between the free paths gives precisely $t-m+1$ choices. The two tail terms are (4.19) with the fixed bond included among the eleven steps. In (5.10) use $\mathcal H_j(x)\le \mathsf W^{\rm open}_j$ for $x\ne0$ by (C.12), and use the corresponding closed repulsive weighted bound at zero. The weighted double connection $\mathcal H_1^D$ is bounded by half the ordered repulsive weighted bubble. For the three last contributions to (5.10) use Minkowski in the underlying nontrivial-endpoint class: if the individual squared displacements have integrals bounded by $m_j$, their sum has squared norm with integral at most $(\sum_j\sqrt{m_j})^2$. The same reasoning applies to (5.20) before centering, and converts the shifted second moment $s$ and mass $a$ to the origin bound $(\sqrt s+\sqrt a)^2$. Equations (5.16)--(5.18) also follow with the full positive weighted $\Xi^{(1)}$ majorant for its remainder.
+
+For every $N\ge2$ the program directly sums the positive right sides of Propositions 5.5--5.6 through $N=49$, for each parity separately. In (5.35)--(5.36) the inner sum is
+\[
+  \sum_{j=0}^{N-2}P^S B^j C_{1+(j\bmod2)}\bar B^{N-2-j}P^E.
+\]
+ In (5.38),(5.40) the shifted sum starts at $j=1$; the stated (5.41) also includes $j=0$. In the notation of these propositions the right weighted endpoint uses $H^{(3)}$ at even orders and $H^{(2)}$ at odd orders. To enclose the remaining series, for $M=B,\bar B$ the program constructs $h=\sum_{i=0}^{19}(4M)^i\mathbf1$, then checks $Mh\le h/4$ and $\max h/\min h<10^4$. Hence $\|M^j\|_\infty\le10^4 4^{-j}$. Direct row-norm bounds $100$ on the other matrices and vector bounds $100$ on both endpoints give $10^{16}(N+2)^2 4^{-(N-2)}$ for each order. Twice the first omitted majorant bounds the rest. The origin moment for $\Xi^{(N),\iota}$ is obtained by including the additional unit displacement in this calculation.
+
+We use the unaveraged zero-momentum estimates (D.4)--(D.5),(D.13)--(D.14) of the general method, with a direct positivity check on the numerator and the full Fourier denominator. The checker computes the three weighted remainders directly from (D.6)--(D.7). Write $a=\mu$, $v=1-a^2$, $u=1-a$, $r=p/a$, $X=\beta_\Xi^{\rm abs}$, $I=\beta_{\Xi^\iota}^{\rm abs}$, and write $X',I_e,I_0$ for the corresponding second moments of $\Xi$, and of $\Xi^\iota$ about $e_\iota$ and the origin. Let $E=I_e+aI_0$ and $q=QpI/u$. Use the coefficient comparison in Assumptions 4.1--4.2 of the general method and the direction sums in its Appendix D, equations (D.15)--(D.19). After replacing each directed $\Psi$ and $\Pi$ by its undirected or singly directed positive majorant, the first displacement and each ordinary block have zero mean after the direction averages. Costs add across these independent blocks. The final block of $F_n$ has one further direction $e_b$ uniform independently of the other displacements. Thus, for $y=x-e_a$, the average over $b$ of $|y-e_b|^2$ is $|y|^2+1$. The geometric-series contributions to the weighted $R_\Phi$ and $R_F$ majorants are respectively
+\begin{align*}
+S_\Phi={}&\frac{Qar}{u}X'I\frac q{1-q}
+ +\frac{Qa}{v}(1+r X)E\left[\frac q{(1-q)^2}+\frac q{1-q}\right],\\
+S_F={}&\frac{Qar}{u}X'\frac {q^2}{1-q}
+ +\frac{Q^2 a p}{uv}(1+rX)\left[E\frac q{(1-q)^2}+(E+I)\frac q{1-q}\right].
+\end{align*}
+Indeed $\Phi_n$ has $n+1$ ordinary blocks for $n\ge1$, and $F_n$ has $n-1$ ordinary blocks and one final block with the additional displacement for $n\ge2$. Their masses and weighted costs give exactly these geometric sums. The explicit remaining linear terms in (D.6),(D.7) are bounded using their indicated signs and shifts, with the second line of (D.6) retaining the factor $a$ on the $\Psi_{R,II}$ term.
+
+For the last product in (D.6) a separate parity check is warranted. Let $h$ range over odd and even, $k$ denote the opposite parity, and put $X_h,X'_h,I_h,I_{e,h},I_{0,h}$ for the corresponding positive sums. The first and last shifts of the product carry negative signs and contribute pairs of equal parity. The two middle shifts carry positive signs and contribute pairs of opposite parity to the lower bound. Thus the cost from the negative terms in its Fourier difference is at most
+\[
+\frac{Q^2 a p r}{v^2}\sum_h\Big\{
+ X'_h[(1+a^2)I_h+2aI_k]+X_h[I_{e,h}+I_h+a^2I_{0,h}
+ +a(I_{e,k}+I_{0,k}+I_k)]\Big\}.
+\]
+The cross term vanishes since the $\Psi$-majorant $r\Xi_h$ has zero first moment. For its full absolute moment, use all parities; the braces summed over $h$ become $(1+a)^2X'I+(1+a)X(E+I)$. Applying these positive estimates and $1-\cos(k\cdot x)\ge0$ avoids the parity omission in the printed (D.32). Every expression here is nondecreasing in the separately bounded positive variables $a,p,r$, reading $u^{-1},v^{-1}$ as increasing functions of $a$ and checking $q<1$. Use $-S$ with the upper bound on the negative cost $S$ for a Fourier lower bound.
+
+
+\section{Validated evaluation of the finite inequalities}
+The interval calculation uses the exact walk counts and computer-evaluable equations
+specified below.  Every nonintegral scalar in the reported inclusion tests is
+enclosed by an Arb ball.  Matrix operations employ interval arithmetic.
+\subsection{Green integrals}
+For the nearest-neighbour walk kernel $D$ in $d=10$, put
+\[
+ I_{n,l}(x)=\int_{[-\pi,\pi]^{10}}e^{-ik\cdot x}\widehat D(k)^l
+ (1-\widehat D(k))^{-n}\frac{dk}{(2\pi)^{10}}.
+\]
+Writing $H_x(t)=(e^{-t(1-D)})(0,x)$, the Laplace transform and separation
+of the individual coordinates give
+\[
+ I_{n,0}(x)=\int_0^\infty\frac{t^{n-1}}{(n-1)!}\prod_{i=1}^{10}
+ e^{-t/10}\mathsf I_{|x_i|}(t/10)\,dt,\qquad 1\le n\le4.
+\]
+Here $\mathsf I_a$ is the modified Bessel function.  The script
+\texttt{srw\_arb\_cert.py} evaluates all these integrals for all endpoint
+orbits of $\|x\|_1\le10$.  It uses $q=48$ nodes of Gauss--Legendre
+quadrature on $[0,1]$ and $[a,2a]$ for $a=1,2,\dots,2^{99}$, where
+$a$ runs over powers of two.  The following bounds also certify the
+quadrature truncation, independently of the evaluation of its nodes and weights.
+
+On a subinterval of length $h$, the quadrature error is at most
+\[
+ \frac{h^{2q+1}\sup|f^{(2q)}|}{(2q)!}
+ B_q,\qquad B_q=\frac1{(2q+1){2q\choose q}^{2}},
+ \qquad f(z)=\frac{z^{n-1}H_x(z)}{(n-1)!}.
+\]
+For $u\in[a,2a]$, $|z-u|=a/2$, one has
+$|H_x(z)|\le H_0(a/2)\le(\pi d/(4a))^5$, by the Fourier representation
+and $1-\cos\theta\ge2\theta^2/\pi^2$.  Cauchy's estimate bounds the sum
+of all these panels' errors by
+\[
+ \frac{B_q2^{2q}(5/2)^{n-1}(\pi d/4)^5}{(n-1)!(1-2^{n-5})}.
+\]
+On $[0,1]$, Cauchy's estimate on circles of radius one gives error at
+most $B_q2^{n-1}e^2/(n-1)!$. The omitted tail beyond $T=2^{100}$ is at
+most $(\pi d/8)^5 T^{n-5}/((n-1)!(5-n))$. The sum of the three bounds
+is below $3.1\cdot 10^{-24}$ for every $n$.  The node, weight,
+integrand and partial-sum enclosures use 180-bit Arb midpoint precision.
+Multiplying by $\widehat D=1-(1-\widehat D)$ gives
+$I_{n,l+1}=I_{n,l}-I_{n-1,l}$, with $I_{0,l}=D^{*l}$ obtained by exact
+integer path counting.
+
+\subsection{Short self-avoiding and bond-avoiding paths}
+The program \texttt{verify\_walk\_counts.cc} enumerates all bond-avoiding
+nearest-neighbour paths of lengths one through ten, checking vertex repetition
+separately for self-avoidance. It keeps one representative for each orbit
+under signed coordinate permutations by requiring new axes to appear in their
+order of first use, with a positive first step. On introducing the
+$(k+1)$st axis, its multiplicity is $2(10-k)$. The weight is accumulated
+by endpoint orbit and divided by that orbit's exact size. The sum in
+each row thus counts walks to one specified endpoint. These integers
+supply every short-path count in the certified calculation. In the
+distributed notebook, the nine-step bond-avoiding count to
+$(1,1,1,1,1,1,1,1,1,0)$ is missing. The correct entry is $9!$.
+
+\subsection{Strict comparisons}
+The scalar and weighted finite inequalities are checked with outward enclosures
+at rational decimal inputs. A successful strict comparison means that the
+computed upper endpoint is smaller than the prescribed lower endpoint. For
+the optional eigenvalue diagnostics, floating-point eigenvalues select
+test intervals only. Opposite rigorous signs of the characteristic polynomial
+at the endpoints of three isolated real intervals certify the full cubic
+spectrum. The high-order diagram sums used in the tested inequalities use
+positive matrix powers and their explicitly bounded geometric remainders.
+
+
+\begin{thebibliography}{9}
+\bibitem{BH} A. Blanc-Renaudie and T. Hutchcroft. \emph{Super-Brownian limits and the $k$-point function for high-dimensional percolation}. \href{https://arxiv.org/abs/2607.22387}{arXiv:2607.22387} (2026).
+\bibitem{FH} R. Fitzner and R. van der Hofstad. \emph{Mean-field behavior for nearest-neighbor percolation in $d>10$}. Electron. J. Probab. 22 (2017), paper 43. \href{https://arxiv.org/abs/1506.07977}{arXiv:1506.07977}.
+\bibitem{FHg} R. Fitzner and R. van der Hofstad. \emph{Generalized approach to the non-backtracking lace expansion}. Probab. Theory Related Fields 169 (2017), 1041--1119. \href{https://arxiv.org/abs/1506.07969}{arXiv:1506.07969}.
+\bibitem{BCHSS} C. Borgs, J. T. Chayes, R. van der Hofstad, G. Slade and J. Spencer. \emph{Random subgraphs of finite graphs II. The lace expansion and the triangle condition}. Ann. Probab. 33 (2005), 1886--1944. \href{https://arxiv.org/abs/math/0401070}{arXiv:math/0401070}.
+\bibitem{Hara} T. Hara. \emph{Decay of correlations in nearest-neighbor self-avoiding walk, percolation, lattice trees and animals}. Ann. Probab. 36 (2008), 530--593. \href{https://arxiv.org/abs/math-ph/0504021}{arXiv:math-ph/0504021}.
+\bibitem{LPS} R. Lyons, Y. Peres and O. Schramm. \emph{Minimal spanning forests}. Ann. Probab. 34 (2006), 1665--1692.
+\bibitem{NS} C. M. Newman and D. L. Stein. \emph{Ground-state structure in a highly disordered spin-glass model}. J. Stat. Phys. 82 (1996), 1113--1132.
+\bibitem{start} \emph{A subcritical two-point bound on the ordinary lattices $\mathbb Z^9$ and $\mathbb Z^{10}$}. Accompanying project note, 5 December 2026.
+\bibitem{onesided} \emph{One-sided critical percolation bounds sufficient for disconnection of the lattice minimal spanning forest}. Accompanying project note, 5 December 2026.
+\end{thebibliography}
+
+
+\end{document}

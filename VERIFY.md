@@ -24,7 +24,9 @@ openssl ts -verify \
   -untrusted timestamps/freetsa-tsa.crt
 ```
 
-Expected output: `Verification: OK`. Repeat with `main.tex`.
+Expected output: `Verification: OK`. Repeat for `main.tex`,
+`ten-main.pdf`, and `ten-main.tex`, substituting `dimension-ten/` under
+`paper/` as the signed file.
 
 The query file records the digest that was sent to the TSA; the token is the
 TSA's signed answer. `openssl ts -reply -in timestamps/main.pdf.tsr -text`

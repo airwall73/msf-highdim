@@ -1,53 +1,69 @@
 # Priority and timestamp record
 
-**Manuscript.** *The minimal spanning forest is disconnected in high dimensions.*
-Tianyi Bai, Chenlin Gu, Yuval Peres.
+This file records every public release of this repository and the cryptographic
+evidence that each one existed at the time stated. It is part of the released
+tree, so the hashes below can be recomputed by anyone with a clone.
 
-**Version.** `0.1.0`
+Two manuscripts are released here:
 
-**Public release.** 2026-12-05, 10:45 UTC (18:45 Asia/Shanghai).
+- **A** — *The minimal spanning forest is disconnected in high dimensions.*
+  Tianyi Bai, Chenlin Gu, Yuval Peres. Directory `paper/`.
+- **B** — *Critical percolation and disconnection of the minimal spanning forest
+  on $\mathbb{Z}^{10}$.* Directory `dimension-ten/`. Computer-assisted; its
+  supporting code and companion notes are not yet in this repository, see
+  `dimension-ten/README.md`.
 
-This file records the exact state of the public release and the cryptographic
-evidence that it existed at the time stated. It is part of the released tree, so
-the hashes below can be recomputed by anyone with a clone.
+## Version 0.2.0 — 2026-12-05, 12:14 UTC
 
-## Released artifacts
+Adds manuscript **B**. Manuscript **A** is unchanged from 0.1.0.
+
+| File | Size (bytes) | SHA-256 |
+| --- | ---: | --- |
+| `dimension-ten/main.pdf` | 456339 | `ed7e15f6e0ac7509cc694ca8ef117f131c22e8cb8667d47801ae84cfa9ca1ee7` |
+| `dimension-ten/main.tex` | 83485 | `2f96ac728d50f61a915b892289293044f360971755ad765d743d3ba152a90558` |
+
+`dimension-ten/main.pdf` is 22 pages, built with `pdflatex` (three passes).
+
+| Artifact | Token | Serial | GenTime |
+| --- | --- | --- | --- |
+| `dimension-ten/main.pdf` | `timestamps/ten-main.pdf.tsr` | `0x0B14A1D9` | 2026-12-05 12:14:47 UTC |
+| `dimension-ten/main.tex` | `timestamps/ten-main.tex.tsr` | `0x0B14A1E5` | 2026-12-05 12:14:49 UTC |
+
+## Version 0.1.0 — 2026-12-05, 10:45 UTC
+
+Initial release of manuscript **A**.
 
 | File | Size (bytes) | SHA-256 |
 | --- | ---: | --- |
 | `paper/main.pdf` | 777371 | `1f2c13bfa46acb537d2f36c29a55887bb2d48c9fc90e99d8d007fb0c3fa2af9a` |
-| `paper/main.tex` | see commit | `abf6237b174fcb61bdb9e3b05d929c572c24b549ab031e0655b4d340e8697555` |
+| `paper/main.tex` | 133341 | `abf6237b174fcb61bdb9e3b05d929c572c24b549ab031e0655b4d340e8697555` |
 
-The PDF was built from `paper/main.tex` with `pdflatex` (three passes), 33 pages.
+`paper/main.pdf` is 33 pages, built with `pdflatex` (three passes).
+
+| Artifact | Token | Serial | GenTime |
+| --- | --- | --- | --- |
+| `paper/main.pdf` | `timestamps/main.pdf.tsr` | `0x0B142386` | 2026-12-05 10:45:48 UTC |
+| `paper/main.tex` | `timestamps/main.tex.tsr` | `0x0B14238D` | 2026-12-05 10:45:49 UTC |
 
 ## RFC 3161 timestamp tokens
 
-Two independent tokens were requested from the Free TSA
-(<https://freetsa.org>), one per artifact. Both verify against the stored
-certificate chain (`timestamps/freetsa-cacert.pem`,
-`timestamps/freetsa-tsa.crt`).
-
-| Artifact | Token | Policy OID | Serial | GenTime |
-| --- | --- | --- | --- | --- |
-| `paper/main.pdf` | `timestamps/main.pdf.tsr` | `tsa_policy1` | `0x0B142386` | 2026-12-05 10:45:48 UTC |
-| `paper/main.tex` | `timestamps/main.tex.tsr` | `tsa_policy1` | `0x0B14238D` | 2026-12-05 10:45:49 UTC |
-
-Each token binds the SHA-256 digest of the corresponding file to the stated
-time. The digest is inside the signed structure, so neither the file contents
-nor the time can be altered after the fact without invalidating the token.
+All tokens were issued by the Free TSA (<https://freetsa.org>) and verify
+against the stored chain (`timestamps/freetsa-cacert.pem`,
+`timestamps/freetsa-tsa.crt`). Each token binds the SHA-256 digest of the
+corresponding file to the stated time. The digest sits inside the signed
+structure, so neither the file contents nor the time can be altered afterwards
+without invalidating the token.
 
 ## Git history
 
-The release is tagged `claim-v0.1.0`. See `VERIFY.md` for the signature check.
-Any later correction appears as a new commit and a new tag; this version is
-never rewritten or deleted.
+Both releases are tagged: `claim-v0.1.0` and `v0.2.0`. See `VERIFY.md` for the
+signature check. A later correction appears as a new commit and a new tag; no
+released version is rewritten or deleted.
 
 ## Independent archive
 
-The repository was archived by Software Heritage on 2026-12-05 at 10:50:29 UTC,
-one visit, status `full`. The archive is independent of GitHub and of the
-authors: it retains the tree, the revision, and the signed tag even if the
-GitHub repository is deleted or rewritten.
+Version 0.1.0 was archived by Software Heritage on 2026-12-05 at 10:50:29 UTC,
+one visit, status `full`.
 
 | Object | SWHID |
 | --- | --- |
@@ -60,7 +76,9 @@ GitHub repository is deleted or rewritten.
 Browse: <https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https://github.com/airwall73/msf-highdim>
 
 The signed tag is an annotated tag object, so Software Heritage files it under
-`refs/tags/claim-v0.1.0` as a *release* rather than under *branches*.
+`refs/tags/claim-v0.1.0` as a *release* rather than under *branches*. A save
+request for version 0.2.0 has to be submitted after that version is pushed;
+until it is, the archive above covers only 0.1.0.
 
 ## What this establishes, and what it does not
 
@@ -71,4 +89,4 @@ name on the release, the arXiv listing (once available), and the email contact
 on the manuscript are the evidence.
 
 Readers who need a citable, version-pinned identifier should wait for the arXiv
-listing or the Zenodo DOI, both of which will be recorded here when issued.
+listing or a DOI, both of which will be recorded here when issued.
