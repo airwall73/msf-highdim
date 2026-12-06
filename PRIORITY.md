@@ -170,12 +170,19 @@ lake env lean MainAxioms.lean
 
 ### Independent archive
 
-The Software Heritage save request for this release is **pending**. As with version
-0.2.0, the anonymous API refuses it (`ValidationError` on both fields, and the path
-form returns an empty body); the working route is the web form at
-<https://archive.softwareheritage.org/save/>, entered by hand. When the visit exists,
-its `swh:1:dir` / `swh:1:rel` / `swh:1:snp` identifiers go here in a follow-up
-commit, exactly as they did for `claim-v0.1.0`.
+Software Heritage archived this release on 2026-12-06 at 15:50:59 UTC (visit 2, status
+`full`), independent of GitHub and of the authors:
+
+| Object | SWHID |
+| --- | --- |
+| origin | `swh:1:ori:9e69ba06b1298f0f548577b2afa52e0f5fd41130` |
+| snapshot | `swh:1:snp:39f19ef1b3cc88b021782d9f1d8bab7c9036cad1` |
+| release `verify-v0.2.0` | `swh:1:rel:947419b3bb09b5f16548baa221fde575f7d58b9c` |
+| revision | `swh:1:rev:b20894142a393e3268c33e5b344d1ac1763df65f` |
+| directory (released tree) | `swh:1:dir:0ea2bed2776747755fbdf7b41eb79a62bc14c9d0` |
+
+The signed tag is an annotated tag object, so Software Heritage files it under
+`refs/tags/verify-v0.2.0` as a *release* rather than under *branches*.
 
 Build and check, from a clone:
 
