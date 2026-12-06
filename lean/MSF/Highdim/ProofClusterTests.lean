@@ -114,7 +114,7 @@ private theorem measurable_inspected (o : D) (n : ℕ) (e : IncidentBond R D) :
     (measurable_visited o n)).setOf
 
 /-- The event of reaching either endpoint by visit `n + 1` is determined
-before the label on the bond can enter a comparison (lines 1667–1670). -/
+before the label on the bond can enter a comparison (lines 2188–2191). -/
 private theorem inspected_stable {ω η : WeakExitWgt R D} (o : D) (n : ℕ) (e : IncidentBond R D)
     (h : EqOn ω η {f | f.val ∈ ({e.val} : Set (SpreadBond d R))ᶜ})
     (hω : ω ∈ inspected o n e) : η ∈ inspected o n e := by
@@ -211,7 +211,7 @@ private theorem arrival_le_nearby (o : D) (b : ℝ) (z : Site d) :
     parent_mem_preContact he hHeavy⟩
 
 /-- The dyadic sum over arrival bins, using the first moment of Proposition 22
-at lines 1657–1659 and the parent bound above the last bin at lines 1660–1664. -/
+at lines 2178–2180 and the parent bound above the last bin at lines 2181–2185. -/
 private theorem high_arrivals (mf : MeanField d R) {h : ℝ} (hh : 0 < h)
     (hTop : (spreadPc d R : ℝ) + 2 * h < 1)
     (moment : ∃ M : ℝ, 0 < M ∧ ∀ (D : Finset (Site d)) (o : D) (b : ℝ),
@@ -372,7 +372,7 @@ private theorem heavy_count_integrable (o : D) (m : ℕ) (q : ℝ) :
     integrable_filter_card D (prefixHeavy (R := R) o m q) (fun z _ => measurable_prefixHeavy o m q z)
 
 /-- The finite prefix only pays for fresh interior labels in the tested band
-and for arrivals above that band (lines 1666–1675). -/
+and for arrivals above that band (lines 2187–2196). -/
 private theorem prefix_count_le (o : D) (m : ℕ) (hm : 1 ≤ m) {v u : ℝ}
     (hv : 0 ≤ v) (hvPc : v ≤ (spreadPc d R : ℝ) / 2) (hu : 0 < u)
     (hTop : (spreadPc d R : ℝ) + u ≤ 1) :
@@ -786,8 +786,8 @@ private theorem diameter_probability_le (o : D) (m : ℕ) (q s : ℝ) (hs : 0 < 
         integral_const, probReal_univ, smul_eq_mul, one_mul]
       rfl
 
-/-- The count and one-arm tail in lines 1644–1647. The arrival sum uses
-the first moment from Proposition 22 at lines 1657–1659. -/
+/-- The count and one-arm tail in lines 2165–2168. The arrival sum uses
+the first moment from Proposition 22 at lines 2178–2180. -/
 theorem clusterTests_count_of_inputs (inputs : paperLemPercolationInputs)
     (moments : paperPropExactMoment) (d R : ℕ) (mf : MeanField d R) :
     ∃ c : ℝ, 0 < c ∧ ∃ C : ℝ, 0 < C ∧
@@ -903,7 +903,7 @@ private theorem squared_law_probability {ι : Type*} (ν : ι → Measure unitIn
 
 /-- On a fixed record cylinder, only the queried coordinates contribute to
 the likelihood. Its unnormalized second moment is the cylinder mass under
-the product of the normalized squared marginal densities (lines 1701–1710). -/
+the product of the normalized squared marginal densities (lines 2222–2231). -/
 private theorem cylinder_likelihood {ι : Type*} (ν₀ ν : ι → Measure unitInterval)
     [∀ i, IsProbabilityMeasure (ν₀ i)] [∀ i, IsProbabilityMeasure (ν i)]
     (r : ι → unitInterval → ℝ≥0∞) (hr : ∀ i, Measurable (r i))
@@ -1411,7 +1411,7 @@ private theorem interior_winner_transfer {ω η : WeakExitWgt R D} {o : D}
         rw [hePrev, hg, hPrevSeen]
   exact ⟨hSeen, interior_next_transfer f hf hInj hOrder hInside he heD hSeen⟩
 
-/-- Lines 1693–1699 use the same increasing map on comparisons and then
+/-- Lines 2214–2220 use the same increasing map on comparisons and then
 raise the exit labels back to their original values. Every interior winner
 up to exit survives this operation. -/
 private theorem diameter_transfer {ω η : WeakExitWgt R D} (o : D) (m : ℕ) {s : ℝ}
@@ -1515,7 +1515,7 @@ private theorem tilt_probability_le (mf : MeanField d R) (o : D) (m : ℕ) (hm :
     exact diameter_transfer o m f hf hω hLower hInside (levelMap_at hp hp₁)
   exact hCompare.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hTilt) (Real.sqrt_nonneg _))
 
-/-- The tilt estimate in lines 1649–1652. The mean-field assumptions are
+/-- The tilt estimate in lines 2170–2173. The mean-field assumptions are
 used here for the almost-sure absence of ties under the weak-exit law. -/
 theorem clusterTests_tilt (d R : ℕ) (mf : MeanField d R) :
     ∀ lo hi : ℝ, 0 < lo → lo ≤ hi → hi < 1 →
@@ -1555,7 +1555,7 @@ theorem clusterTests_tilt (d R : ℕ) (mf : MeanField d R) :
 end Tilt
 
 /-- Result 24 uses Result 7 and the first moment from Proposition 22
-at lines 1657–1659. Proposition 22 includes the local tests at its cutoff. -/
+at lines 2178–2180. Proposition 22 includes the local tests at its cutoff. -/
 theorem clusterTests_of_inputs :
     paperLemPercolationInputs → paperPropExactMoment → paperLemClusterTests := by
   intro inputs moments d R mf

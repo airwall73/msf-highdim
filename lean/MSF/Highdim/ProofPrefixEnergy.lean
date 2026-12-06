@@ -34,7 +34,7 @@ attribute [local instance] weakExitLaw_isProbabilityMeasure
 
 variable {d R : ℕ} {D : Finset (Site d)}
 
-/- Retained prefixes and the pre-contact moment, paper lines 1497–1500. -/
+/- Retained prefixes and the pre-contact moment, paper lines 2018–2021. -/
 
 private theorem rad_triangle_nat (x y z : Site d) :
     rad (x - z) ≤ rad (x - y) + rad (y - z) := by
@@ -194,7 +194,7 @@ private theorem postContact_size_tail {h₀ t a H : ℝ} (hh₀ : 0 < h₀) (ht 
     _ ≤ _ := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hn₁ hExponent)
       (by positivity)
 
-/- Local density and the grid cover, paper lines 1502–1516. -/
+/- Local density and the grid cover, paper lines 2023–2037. -/
 
 private theorem mem_box_iff_coordinates (x y : Site d) (r : ℕ) :
     y ∈ box x r ↔ ∀ j, -(r : ℤ) ≤ y j - x j ∧ y j - x j ≤ (r : ℤ) := by
@@ -493,7 +493,7 @@ private theorem log_scale {H : ℝ} (hH : 0 < H) (p : ℕ) {n : ℕ} (hn : 1 ≤
     congr 1
     ring
 
-/- Local flags under the weak-exit law, paper lines 1530–1554. -/
+/- Local flags under the weak-exit law, paper lines 2051–2075. -/
 
 private theorem measurable_targetCount {Ω : Type*} [MeasurableSpace Ω]
     (labels : Ω → WeakExitWgt R D) (h : ℝ) (x : Site d) (r L : ℕ)
@@ -741,7 +741,7 @@ private theorem flagged_centers_card {Ω : Type*} (flag : Site d → Set Ω) {r 
     _ = (I.card : ℝ) * (3 * (r : ℝ)) ^ d := by rw [Finset.sum_const, nsmul_eq_mul]
     _ ≤ _ := mul_le_mul_of_nonneg_right hI (by positivity)
 
-/- Summing dyadic annuli, paper lines 1518–1528 and 1556–1564. -/
+/- Summing dyadic annuli, paper lines 2039–2049 and 2077–2085. -/
 
 private def dyadicRadius (j : ℕ) : ℕ := 2 ^ (j + 1)
 

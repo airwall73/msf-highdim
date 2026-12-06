@@ -621,9 +621,9 @@ private theorem invasionLower_large (completedLaw : paperLemCompletedLaw)
     _ ≤ (a * L) * μ.real H := mul_le_mul_of_nonneg_left hHistoryMass (by positivity)
     _ ≤ _ := hLower
 
-/-- The invasion lower bound (paper lines 2474–2507). The completion parameters
-come from Result 28 (lines 1982–1987, invoked at line 2030). Result 27
-(lines 1963–1969) supplies the conditional law used at lines 2489–2495. -/
+/-- The invasion lower bound (paper lines 2995–3028). The completion parameters
+come from Result 28 (lines 2504–2509, invoked at line 2552). Result 27
+(lines 2485–2491) supplies the conditional law used at lines 3010–3016. -/
 theorem invasionLower_of_inputs :
     paperLemPercolationInputs → paperLemCompletedPrefix → paperLemOneSoftSet →
     paperLemCompeting → paperLemCompletedLaw → paperLemCompletedLocation → paperPropInvasionLower := by

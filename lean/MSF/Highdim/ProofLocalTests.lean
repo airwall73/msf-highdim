@@ -257,7 +257,7 @@ private theorem div_sq_le_of_le_mul {a m s b : ℝ} (ha : 0 ≤ a) (hm : 0 < m) 
   rw [mul_assoc, mul_left_comm (b ^ 2), ← mul_pow]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hm.le h 2) ha
 
-/-- The induction on the arm radius implements the absorption in lines 1300–1305. -/
+/-- The induction on the arm radius implements the absorption in lines 1819–1824. -/
 private theorem near_arm (inputs : paperLemPercolationInputs) (mf : MeanField d R)
     (hpc : (spreadPc d R : ℝ) < 1) :
     ∃ ε : ℝ, 0 < ε ∧ ∃ C : ℝ, 0 < C ∧
@@ -432,7 +432,7 @@ private theorem terminalFlux_sprinkling {Q : Finset (Site d)} {z : Site d} (hz :
     _ = _ := by simp only [← Finset.sum_mul, β, τ, mul_assoc]
 
 /-- The critical pioneer estimate remains bounded in the cube at the
-near-critical scale, as in lines 1313–1321. -/
+near-critical scale, as in lines 1832–1840. -/
 private theorem terminal_flux_bound (inputs : paperLemPercolationInputs) (mf : MeanField d R)
     (hpos : 0 < (spreadPc d R : ℝ)) (hpc : (spreadPc d R : ℝ) < 1) :
     ∃ ε : ℝ, 0 < ε ∧ ∃ E : ℝ, 0 < E ∧

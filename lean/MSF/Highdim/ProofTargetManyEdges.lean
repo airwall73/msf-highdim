@@ -1,7 +1,7 @@
 import MSF.Highdim.ProofClusterTests
 import MSF.Highdim.ProofWeakEscape
 
-/-! The many-edges estimate for the exposed target, manuscript lines 1155–1183. -/
+/-! The many-edges estimate for the exposed target, manuscript lines 1673–1701. -/
 
 noncomputable section
 

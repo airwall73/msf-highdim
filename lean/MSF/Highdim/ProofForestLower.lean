@@ -387,7 +387,7 @@ private theorem forestCubes_disjoint (o₁ o₂ : Site d) (hr : 0 < rad (o₁ - 
   omega
 
 /-- The two completed histories have joint probability at least `cHist ^ 2`
-by Results 28 and 29 and the independent cube labels (paper lines 2412–2421). -/
+by Results 28 and 29 and the independent cube labels (paper lines 2933–2942). -/
 theorem forestLower_two_histories (location : paperLemCompletedLocation)
     (prefixBound : paperLemCompletedPrefix) (d R : ℕ) (mf : MeanField d R) :
     ∃ lambdaP : ℕ, 1 ≤ lambdaP ∧ ∃ ε energyBound cHist : ℝ,
@@ -474,8 +474,8 @@ def CriticalFiniteness : Prop :=
   ∀ d R : ℕ, MeanField d R →
     ∀ᵐ ω ∂spreadLaw d R, ∀ z : Site d, (spreadCluster ω (spreadPc d R : ℝ) z).Finite
 
-/-- The one-arm estimate at `δ = 0` (paper lines 546–552) gives the finiteness used
-at lines 2455–2456 and 2460–2464. -/
+/-- The one-arm estimate at `δ = 0` (paper lines 450–456) gives the finiteness used
+at lines 2976–2977 and 2981–2985. -/
 theorem criticalFiniteness_of_percolationInputs (inputs : paperLemPercolationInputs) :
     CriticalFiniteness := by
   intro d R mf
@@ -2568,8 +2568,8 @@ private theorem forestLower_large (completedLaw : paperLemCompletedLaw)
     _ ≤ (a * L) * μ.real (H₁ ∩ H₂) := mul_le_mul_of_nonneg_left hHistoryMass (by positivity)
     _ ≤ _ := hLower
 
-/-- The forest lower bound (paper lines 2405–2472). Result 7 at `δ = 0`
-supplies critical finiteness for lines 2455–2456 and 2460–2464. -/
+/-- The forest lower bound (paper lines 2926–2993). Result 7 at `δ = 0`
+supplies critical finiteness for lines 2976–2977 and 2981–2985. -/
 theorem forestLower_of_inputs :
     paperLemPercolationInputs → paperLemCompletedLaw → paperLemCompletedLocation →
     paperLemCompletedPrefix → paperLemTwoSoftSets → paperLemOneSoftSet →

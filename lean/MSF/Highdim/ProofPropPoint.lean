@@ -65,7 +65,7 @@ private theorem oneR_kernel_le (hd : (2 : ℝ) ≤ d) (R : ℕ) (x : Site d) :
       simp only [Finset.sum_const, nsmul_eq_mul, card_finiteBox, Nat.cast_pow, Nat.cast_add,
         Nat.cast_mul, Nat.cast_one, Nat.cast_ofNat, mul_assoc]
 
-/-- The radial sum for the convolution estimate in lines 373–378. -/
+/-- The radial sum for the convolution estimate in lines 395–398. -/
 private theorem radial_kernel_sum (hd : 6 < d) {r : ℕ} (hr : 0 < r) (S : Finset (Site d)) :
     (∑ z ∈ S, (shellRadius z : ℝ) ^ (2 - (d : ℝ)) *
         (max (r : ℝ) (shellRadius z : ℝ)) ^ (2 - (d : ℝ))) ≤
@@ -192,7 +192,7 @@ private theorem kernel_two_conv_finite (hd : 6 < d) :
         (mul_le_mul_of_nonneg_left hSecond (by positivity))
     _ = _ := by simp only [r, shellRadius, Nat.cast_add, Nat.cast_one, k, add_comm (1 : ℝ)]; ring
 
-/-- The truncated convolution required by result 26, lines 1842–1849. -/
+/-- The truncated convolution required by result 26, lines 2363–2370. -/
 private theorem truncated_kernel_bound (mf : MeanField d R) :
     ∃ C : ℝ, 0 < C ∧ ∀ ℓ : ℕ, 2 * R + 2 ≤ ℓ → ∀ x : Site d,
       conv (K_ℓ ℓ) (conv (oneR R) (k 2)) x ≤ C * (ℓ : ℝ) ^ (2 : ℕ) * k 2 x := by
@@ -300,7 +300,7 @@ private theorem spreadPc_lt_one_of_meanField (mf : MeanField d R) : (spreadPc d 
   exact hTooSmall.not_ge (hFull ▸ (hMF z).2 |>.trans
     (mul_le_mul_of_nonneg_left hInv (hc.le.trans hcC)))
 
-/-- Choose the cutoffs of lines 729–738 after fixing the constants for absorption. -/
+/-- Choose the cutoffs of lines 1247–1256 after fixing the constants for absorption. -/
 private theorem exists_point_cutoffs (mf : MeanField d R) (moment : paperPropExactMoment)
     {c_cube A : ℝ} (hc : 0 < c_cube) (hA : 0 < A) :
     ∃ armMax : ℝ, Nonempty (Cutoffs d R armMax c_cube A) := by
@@ -338,7 +338,7 @@ private theorem exists_dyadic_below {bStar t : ℝ} (ht : 0 < t) :
     rw [mul_comm]
     exact (div_lt_iff₀ ht).mp hn)⟩
 
-/-- Taking the dyadic arrival bounds down to zero, lines 1817–1823. -/
+/-- Taking the dyadic arrival bounds down to zero, lines 2338–2344. -/
 private theorem arrival_zero_le {armMax c_cube A C : ℝ} (cut : Cutoffs d R armMax c_cube A)
     (hC : 0 ≤ C) (exploration : dyadicExplorationBounds d R c_cube C) (o : D) (z : Site d) :
     a_b R o 0 z ≤ a_b R o cut.b_star z + C * conv (oneR R) (F_D R o cut.b_star) z := by
@@ -377,7 +377,7 @@ private theorem arrival_zero_le {armMax c_cube A C : ℝ} (cut : Cutoffs d R arm
       (measureReal_nonneg.trans (hBound n))).mpr (hBound n))
 
 /-- At the fixed cutoff, a parent within range of the site must already have
-reached the corresponding radius, lines 1824–1826 and 1916–1918. -/
+reached the corresponding radius, lines 2345–2347 and 2437–2439. -/
 private theorem fixed_level_tail (mf : MeanField d R) (moment : paperPropExactMoment)
     (radius : paperPropPrefixRadius) {armMax c_cube A : ℝ} (cut : Cutoffs d R armMax c_cube A) :
     ∃ M : ℝ, 0 < M ∧ ∀ (D : Finset (Site d)) (o : D) (z : Site d),
@@ -605,7 +605,7 @@ private theorem weakExit_map_eval (e : IncidentBond R D) :
   Measure.infinitePi_map_eval weakMarginal e
 
 /-- The pre-contact event with the exit bond set to one is independent of the
-label at that bond, as used at lines 1904–1914. -/
+label at that bond, as used at lines 2425–2435. -/
 private theorem reset_prefix_inter (o : D) (b : ℝ) (u : Site d) (e : IncidentBond R D)
     {B : Set unitInterval} (hB : MeasurableSet B) :
     let H := {ω : WeakExitWgt R D | u ∈ V_b (Function.update ω e 1) o b}
@@ -663,7 +663,7 @@ private theorem exit_labels_above_pc (hpc : (spreadPc d R : ℝ) < 1) :
     linarith only [hGap]
   · exact ae_of_all _ fun _ hx => (he hx).elim
 
-/-- The exit-bin estimate of lines 1904–1915. The cutoff keeps the upper
+/-- The exit-bin estimate of lines 2425–2436. The cutoff keeps the upper
 tail of the exit label's marginal at least one half. -/
 private theorem exit_bin_le (o : D) {u w : Site d} (hu : u ∈ D) (hw : w ∉ D)
     (hAdj : spreadAdj R u w) {b : ℝ} (hb : 0 < b) (hTop : (spreadPc d R : ℝ) + 2 * b < 1) :
@@ -753,7 +753,7 @@ private theorem exists_dyadic_bin {bStar t : ℝ} (ht : 0 < t) (hTop : t ≤ bSt
   · rw [dyadicLevel_double]
     exact le_of_not_gt (Nat.find_min hEx (by omega : n < Nat.find hEx))
 
-/-- Sum the exit bins over levels and over the possible parents (lines 1916–1926). -/
+/-- Sum the exit bins over levels and over the possible parents (lines 2437–2447). -/
 private theorem first_exit_le (mf : MeanField d R) {armMax c_cube A M C : ℝ}
     (cut : Cutoffs d R armMax c_cube A) (hM : 0 < M) (hC : 0 < C)
     (tail : ∀ (D : Finset (Site d)) (o : D) (z : Site d),
@@ -876,7 +876,7 @@ private theorem first_exit_le (mf : MeanField d R) {armMax c_cube A M C : ℝ}
     _ = _ := by ring
 
 /-- Proposition 4 with the cube estimate of result 8. Results 9 and 26 both
-need the witness from manuscript lines 605–611, used in lines 805–807. -/
+need the witness from manuscript lines 511–517, used in lines 1323–1325. -/
 theorem propPoint_of_inputs :
     paperPropExactMoment → paperLemExploration → paperPropPrefixRadius → paperLemDyadicDensity →
     paperLemLocal → paperPropPoint := by

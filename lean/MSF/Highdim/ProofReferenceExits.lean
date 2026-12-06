@@ -1,6 +1,6 @@
 import MSF.Highdim.ProofSoftFarHit
 
-/-! The first exit of a reference connection (result 12, manuscript lines 1016–1056). -/
+/-! The first exit of a reference connection (result 12, manuscript lines 1534–1574). -/
 
 noncomputable section
 

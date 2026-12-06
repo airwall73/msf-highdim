@@ -2,7 +2,7 @@ import MSF.Highdim.ProofTwoSoftSets
 import MSF.Highdim.ProofLocal
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
-/-! The marked connection to a finite set (result 11, manuscript lines 870–996). -/
+/-! The marked connection to a finite set (result 11, manuscript lines 1388–1514). -/
 
 noncomputable section
 
@@ -48,7 +48,7 @@ private theorem potential_nonneg {U : Finset (Site d)} {m : U → ℝ}
     (hm : ∀ u, 0 ≤ m u) (x : Site d) : 0 ≤ potential m x :=
   Finset.sum_nonneg fun u _ => mul_nonneg (kernel_pos _).le (hm u)
 
-/-- The admissible masses attain the capacity (lines 849–853 and 887–891). -/
+/-- The admissible masses attain the capacity (lines 1367–1371 and 1405–1409). -/
 private theorem equilibrium (U : Finset (Site d)) :
     ∃ m : U → ℝ, (∀ u, 0 ≤ m u) ∧ (∀ x, potential m x ≤ 1) ∧
       (∑ u : U, m u) = Cap U := by
@@ -127,7 +127,7 @@ private theorem openBond_real (e : SpreadBond d R) :
   rw [openBond_rectangle, spreadLaw, rectangle_real _ _ _ (fun _ _ => measurableSet_Iic)]
   simp [Measure.real, unitInterval.volume_Iic, (spreadPc d R).property.1]
 
-/-- Last departure from an exterior cluster in a finite window (lines 908–915). -/
+/-- Last departure from an exterior cluster in a finite window (lines 1426–1433). -/
 private theorem slice_connection_le {W U C : Finset (Site d)} {z y : Site d}
     (hz : z ∈ W \ U) (hC : C ⊆ W \ U) (hy : y ∈ U) :
     let K := clusterEvent R (W \ U) C z
@@ -264,7 +264,7 @@ private theorem kernel_sum_radius (hd : 1 ≤ d) (S : Finset (Site d)) {n : ℕ}
         (Nat.cast_le.mpr (Finset.mem_Ioc.mp hi).2) (shellCount_nonneg d)
     _ = _ := by simp only [Finset.sum_const, Nat.card_Ioc, Nat.sub_zero, nsmul_eq_mul]; ring
 
-/-- A sum of the kernel over any prescribed number of sites (lines 939–940). -/
+/-- A sum of the kernel over any prescribed number of sites (lines 1457–1458). -/
 private theorem kernel_sum_card (hd : 6 < d) (S : Finset (Site d)) :
     (∑ x ∈ S, k 2 x) ≤ (shellCount d + 1) * (S.card : ℝ) ^ (2 / (d : ℝ)) := by
   by_cases hS : S.Nonempty
@@ -370,7 +370,7 @@ private theorem integral_level (b : ℝ) (hb : 0 ≤ b) (hb₁ : b ≤ 1) :
 private def potentialSquareConstant (d : ℕ) : ℝ :=
   2 * (shellCount d + 1) ^ squareExponent d / (2 - squareExponent d)
 
-/-- The layer-cake bound for the squared potential (lines 938–955). -/
+/-- The layer-cake bound for the squared potential (lines 1456–1473). -/
 private theorem potential_square_sum (hd : 6 < d) {U : Finset (Site d)} {m : U → ℝ}
     (hm : ∀ u, 0 ≤ m u) (hP : ∀ w, potential m w ≤ 1)
     {Γ : ℝ} (hΓ : 0 < Γ) (hmass : (∑ u : U, m u) = Γ) (S : Finset (Site d)) :
@@ -420,7 +420,7 @@ private theorem kernel_half (hd : (2 : ℝ) ≤ d) {x y : Site d} (h : radius x 
     k 2 y ≤ separationFactor d * k 2 x :=
   kernel_scale hd (by positivity) zero_lt_two h
 
-/-- The distance comparisons in lines 922–925. -/
+/-- The distance comparisons in lines 1440–1443. -/
 private theorem kernel_shift (hd : (2 : ℝ) ≤ d) {U : Finset (Site d)} {z : Site d}
     (hz : 2 * U.sup rad ≤ rad z) (u : U) :
     (2 : ℝ) ^ (2 - (d : ℝ)) * k 2 z ≤ k 2 (z - u.val) ∧
@@ -449,7 +449,7 @@ private theorem potential_shift_le (hd : (2 : ℝ) ≤ d) {U : Finset (Site d)} 
 private def convolutionRemainder (d : ℕ) (Γ : ℝ) : ℝ :=
   shellCount d * (separationFactor d ^ 2 * Γ) ^ 2
 
-/-- Separate the convolution at half the distance to the source (lines 957–966). -/
+/-- Separate the convolution at half the distance to the source (lines 1475–1484). -/
 private theorem potential_convolution (hd : 6 < d) {U : Finset (Site d)} {m : U → ℝ}
     (hm : ∀ u, 0 ≤ m u) (hP : ∀ w, potential m w ≤ 1)
     {Γ : ℝ} (hΓ : 0 < Γ) (hmass : (∑ u : U, m u) = Γ) {z : Site d}
@@ -524,7 +524,7 @@ private theorem potential_convolution (hd : 6 < d) {U : Finset (Site d)} {m : U 
   exact (add_le_add hN hF).trans_eq (add_comm _ _)
 
 /-- After division by the distant kernel, the contribution from the near part
-of the convolution tends to zero (line 963). -/
+of the convolution tends to zero (line 1481). -/
 private theorem normalized_remainder_tendsto (hd : 6 < d) (Γ : ℝ) :
     Tendsto (fun n : ℕ => convolutionRemainder d Γ * (1 + (n : ℝ)) ^ (4 - (d : ℝ))) atTop (𝓝 0) := by
   have hd' : (6 : ℝ) < d := by exact_mod_cast hd
@@ -613,7 +613,7 @@ private theorem weightedCount_square_integrable {U : Finset (Site d)} (m : U →
       (integrable_const (m u * m v)).indicator
         ((measurable_connectionEvent ..).inter (measurable_connectionEvent ..))
 
-/-- The second moment before conditioning, using the three-branch BK bound (lines 929–935). -/
+/-- The second moment before conditioning, using the three-branch BK bound (lines 1447–1453). -/
 private theorem weightedCount_square_bound (hd : 6 < d) {U : Finset (Site d)} {m : U → ℝ}
     (hm : ∀ u, 0 ≤ m u) {C : ℝ} (hC : 0 < C)
     (hHigh : ∀ x y : Site d, connectionProb R univ x y ≤ C * k 2 (x - y))
@@ -692,7 +692,7 @@ private theorem mean_square_le {Ω : Type*} [MeasurableSpace Ω] {ν : Measure �
   nlinarith only [h]
 
 /-- Finite-window conditioning preserves the mean and decreases the second moment
-(lines 918–929). -/
+(lines 1436–1447). -/
 private theorem slice_moments {W U : Finset (Site d)} (m : U → ℝ) (z : Site d) :
     let A := W \ U
     (∑ C : A.powerset, clusterMass R A z C * sliceMean R m W z C.val) =
@@ -801,7 +801,7 @@ private theorem second_moment_window (hd : 6 < d) {U : Finset (Site d)} {m : U �
           (add_le_add (le_refl _) hRem)) (by positivity)
     _ = _ := by ring
 
-/-- Given a cluster, the boundary mark events use independent labels (line 971). -/
+/-- Given a cluster, the boundary mark events use independent labels (line 1489). -/
 private theorem marked_cluster_sum_le {W U : Finset (Site d)} {z : Site d}
     (hz : z ∈ W \ U) (b : unitInterval) :
     let A := W \ U
@@ -845,7 +845,7 @@ private theorem marked_cluster_sum_le {W U : Finset (Site d)} {z : Site d}
       exact Finset.sum_congr rfl fun C _ => (hCell C).symm
     _ ≤ _ := measureReal_mono hCover
 
-/-- Bernoulli's inequality gives the rational mark bound of lines 972–977. -/
+/-- Bernoulli's inequality gives the rational mark bound of lines 1490–1495. -/
 private theorem mark_count_lower {b : ℝ} (hb : 0 ≤ b) (hb₁ : b ≤ 1) (n : ℕ) :
     b * (n : ℝ) / (1 + b * (n : ℝ)) ≤ 1 - (1 - b) ^ n := by
   have hInv : 1 - b ≤ (1 + b)⁻¹ := by
@@ -882,7 +882,7 @@ private theorem mark_slice_lower {b L Z : ℝ} (hb : 0 ≤ b) (hb₁ : b ≤ 1)
       (div_le_div_iff₀ (by positivity) (by positivity)).mpr (by nlinarith only [hNum_le])
     _ ≤ _ := mark_count_lower hb hb₁ n
 
-/-- The two weighted factors in the Cauchy–Schwarz step (lines 978–983). -/
+/-- The two weighted factors in the Cauchy–Schwarz step (lines 1496–1501). -/
 private theorem moment_cauchy_schwarz {ι : Type*} [Fintype ι] {b : ℝ} (hb : 0 ≤ b)
     (p Z : ι → ℝ) (hp : ∀ i, 0 ≤ p i) (hZ : ∀ i, 0 ≤ Z i) :
     (∑ i, p i * Z i) ^ 2 ≤
@@ -904,7 +904,7 @@ private theorem moment_cauchy_schwarz {ι : Type*} [Fintype ι] {b : ℝ} (hb : 
       by rw [div_self (hPos i).ne', mul_one]
     _ = _ := by ring
 
-/-- The marked probability controls the moment ratio in a finite window (lines 969–987). -/
+/-- The marked probability controls the moment ratio in a finite window (lines 1487–1505). -/
 private theorem moments_to_marked {U W : Finset (Site d)} {m : U → ℝ}
     (hm : ∀ u, 0 ≤ m u) (hP : ∀ w, potential m w ≤ 1) {C₀ : ℝ} (h₀ : 0 ≤ C₀)
     (hHigh : ∀ x y : Site d, connectionProb R univ x y ≤ C₀ * k 2 (x - y))

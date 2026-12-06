@@ -14,8 +14,8 @@ open scoped BigOperators Classical
 
 variable {d R : ℕ} {D : Finset (Site d)}
 
-/-! Lines 540–541 fix the range and assume (MF) in dimension greater than six
-throughout the proof. The level cutoffs are fixed at lines 729–738. -/
+/-! Line 446 fixes the range and assumes (MF) in dimension greater than six
+throughout the proof. The level cutoffs are fixed at lines 1247–1256. -/
 
 private def pathInSet (A : Set (Site d)) (edge : Site d → Site d → Prop)
     (x y : Site d) : Prop :=
@@ -45,7 +45,7 @@ private def localTestBounds (d R : ℕ) (h₀ c_arm : ℝ) : Prop :=
       4 * r ≤ localTestRadius c_arm h → ∀ z ∈ box x r, z ∈ D →
         (weakExitLaw R D).real {ω | localTargetTest ω h x (localTestRadius c_arm h) z} ≤ C * h)
 
-/-- `lem:local-tests` (paper lines 1279–1287).
+/-- `lem:local-tests` (paper lines 1798–1806).
 
 ```latex
 There exist $0<h_0\le b_{\max}$ and $c_{\rm arm},C>0$ such that the
@@ -57,8 +57,8 @@ Second, put $L_h=\lfloor c_{\rm arm}h^{-1/2}\rfloor$. If $1\le r\le L_h/4$, then
 $\PP(A_z(h,L_h))\le Ch$ uniformly in $D,x$ and $z\in B(x,r)\cap D$.
 ```
 
-Inferred radius convention. Lines 1303–1305 take the maximum over integer
-arm radii. Lines 1271–1277 give the local test under the weak-exit law.
+Inferred radius convention. Lines 1822–1824 take the maximum over integer
+arm radii. Lines 1790–1796 give the local test under the weak-exit law.
 -/
 def paperLemLocalTests : Prop :=
   ∀ d R : ℕ, MeanField d R →
@@ -79,7 +79,7 @@ private def targetDensityBounds (d R : ℕ) (h₀ c_arm : ℝ) : Prop :=
         (weakExitLaw R D).real {ω | threshold < (localTargetTestCount ω h x r L : ℝ)} ≤ tail ∧
         (weakExitLaw R D).real {ω | threshold < ((C_b ω h ∩ box x r).ncard : ℝ)} ≤ tail
 
-/-- `lem:target-density` (paper lines 1326–1337).
+/-- `lem:target-density` (paper lines 1845–1856).
 
 ```latex
 Use $h,L_h,r$ as in Lemma~\ref{lem:local-tests} and set
@@ -95,8 +95,8 @@ The constant is uniform in $D$ and $x$.
 ```
 
 Inferred choice of cutoffs. The bounds use the same witnesses as lem:local-tests.
-Lines 1292–1293 choose them for lem:local, whose two-point bound is used at
-lines 1341–1343.
+Lines 1811–1812 choose them for lem:local, whose two-point bound is used at
+lines 1860–1862.
 -/
 def paperLemTargetDensity : Prop :=
   ∀ d R : ℕ, MeanField d R →
@@ -128,7 +128,7 @@ private theorem V_b_subset_domain (ω : WeakExitWgt R D) (o : D) (b : ℝ) :
   by_contra hOutside
   exact hBefore n le_rfl z hz (Or.inl hOutside)
 
-/-- Lines 648–655 define the target by paths with “all labels at most $p_c+b$”
+/-- Lines 1166–1173 define the target by paths with “all labels at most $p_c+b$”
 and count sites “visited strictly before the invasion first meets $S_b(D)$”.
 Increasing the level enlarges the target and shortens this prefix. -/
 theorem X_b_antitone (ω : WeakExitWgt R D) (o : D) : Antitone (X_b ω o) := by
@@ -247,7 +247,7 @@ private theorem preContactMoment_antitone (o : D) (j : ℕ) :
   exact integral_mono_of_nonneg (ae_of_all _ fun _ => by positivity) hIntegrable
     (ae_of_all _ fun ω => pow_le_pow_left₀ (Nat.cast_nonneg _) (Nat.cast_le.mpr (X_b_antitone ω o hab)) j)
 
-/-- Extend the moment bound of lines 1568–1574 from $0<b\le\bar h$ to
+/-- Extend the moment bound of lines 2089–2095 from $0<b\le\bar h$ to
 $0<b\le h_0$. For $b>\bar h$ use the moment at $\bar h$ and rescale $b^{-2j}$. -/
 theorem preContactMoment_extend_cutoff (o : D) (j : ℕ) {hBar h₀ C b : ℝ}
     (hBarPos : 0 < hBar) (hC : 0 ≤ C)
@@ -293,7 +293,7 @@ private def capacityVolumeBounds (d R : ℕ) (h₀ : ℝ) : Prop :=
     isVolumeExponent d R h₀ (2 / A)) ∧
   isVolumeExponent d R h₀ (2 / (((d : ℝ) - 2) / (d : ℝ)))
 
-/-- `lem:capacity-volume` (paper lines 1398–1406).
+/-- `lem:capacity-volume` (paper lines 1917–1925).
 
 ```latex
 Let $A>0$. Suppose that for each $H>0$ there are $c_H,C_H>0$ such that
@@ -305,9 +305,9 @@ uniformly in $n,D$ and $o$. Then $2/A$ is a volume exponent.
 In particular $t_0=2/\beta$ is a volume exponent.
 ```
 
-Lines 1392–1396 define the moment bounds at the cutoff of lem:local-tests
+Lines 1911–1915 define the moment bounds at the cutoff of lem:local-tests
 and specify beta. The cutoff certificate can be assembled from the positive
-arm constant and the local tests in scope. Lines 1418–1420 give the initial
+arm constant and the local tests in scope. Lines 1937–1939 give the initial
 exponent from the deterministic capacity bound.
 -/
 def paperLemCapacityVolume : Prop :=
@@ -332,7 +332,7 @@ private abbrev labelsInBox (R : ℕ) (B : Set (Site d)) : MeasurableSpace (Sprea
     (fun (ω : SpreadWgt d R) (e : {e : SpreadBond d R // ∀ z ∈ e.val, z ∈ B}) => ω e.val)
     inferInstance
 
-/-- `lem:flagged-cubes` (paper lines 1429–1445).
+/-- `lem:flagged-cubes` (paper lines 1948–1966).
 
 ```latex
 For an integer $r\ge1$ partition $\mathbb Z^d$ into the cubes
@@ -352,8 +352,8 @@ $r\ge r_0$, $r^\xi\le\sqrt n$ and every site $o$,
 \]
 ```
 
-Inferred flag law. Lines 1448–1451 use independence of the labels in
-disjoint boxes, and lines 1535–1546 apply the estimate to weak-exit labels.
+Inferred flag law. Lines 1969–1972 use independence of the labels in
+disjoint boxes, and lines 2056–2067 apply the estimate to weak-exit labels.
 Local dependence is measurability in the indicated bond coordinates.
 -/
 def paperLemFlaggedCubes : Prop :=
@@ -378,7 +378,7 @@ private def postContactSites (ω : WeakExitWgt R D) (o : D) (n : ℕ) (h : ℝ) 
     Finset (Site d) :=
   (weakPrefixSites ω o n).filter (fun z => z ∈ C_b ω h)
 
-/-- `lem:prefix-energy` (paper lines 1484–1494).
+/-- `lem:prefix-energy` (paper lines 2005–2015).
 
 ```latex
 Let $t>0$ be a volume exponent and take $0<a<1/t$. Set
@@ -392,12 +392,12 @@ $\mathcal R_n$ occurs and one of the estimates
 fails is at most $C_Hn^{-H}$. The constant $C$ is independent of $H$.
 ```
 
-Lines 731–733 fix the window. “The near-critical arm estimate of
+Lines 1249–1251 fix the window. “The near-critical arm estimate of
 Lemma~\ref{lem:local-tests} fixes a possibly smaller $h_0\le b_{\max}$.”
-Lines 1508–1509 use the corresponding radius and density estimate.
+Lines 2029–2030 use the corresponding radius and density estimate.
 “For $r\le L_h/4$, use \eqref{eq:basin-local} at $s=C'_H\log(2n)$,
-where $L_h=\lfloor c_{\rm arm} h^{-1/2}\rfloor$.” Lines 1509–1515 use that
-estimate in the covering argument. Lines 1531–1546 use the same $c_{\rm arm}$
+where $L_h=\lfloor c_{\rm arm} h^{-1/2}\rfloor$.” Lines 2030–2036 use that
+estimate in the covering argument. Lines 2052–2067 use the same $c_{\rm arm}$
 for the flags. “Apply \eqref{eq:test-count} with $L_{h_r}=\ell_r$, inner
 radius $2r$ and $s=r^{1/4}$”.
 -/
@@ -418,7 +418,7 @@ def paperLemPrefixEnergy : Prop :=
                   < energy 2 U')}
               ≤ C_H * (n : ℝ) ^ (-H)
 
-/-- `prop:exact-moment` (paper lines 1568–1575).
+/-- `prop:exact-moment` (paper lines 2089–2096).
 
 ```latex
 The number $2$ is a volume exponent. More precisely,
@@ -429,11 +429,11 @@ The number $2$ is a volume exponent. More precisely,
 \end{equation}
 ```
 
-Lines 1392–1396 define the exponent on that window. “The choice $h_0\le b_{\max}$ in
+Lines 1911–1915 define the exponent on that window. “The choice $h_0\le b_{\max}$ in
 Lemma~\ref{lem:local-tests} ensures that \eqref{eq:transfer} holds throughout this interval.”
 “Fix a volume exponent $t$ and $0<a<1/t$. On $\mathcal R_n$, let
-$U_n'=U_n\cap C_h(D)$ as in Lemma~\ref{lem:prefix-energy}.” (Lines 1577–1579.)
-Lines 1586–1592 return to the same window. “Lemma~\ref{lem:capacity-volume}
+$U_n'=U_n\cap C_h(D)$ as in Lemma~\ref{lem:prefix-energy}.” (Lines 2098–2100.)
+Lines 2107–2113 return to the same window. “Lemma~\ref{lem:capacity-volume}
 with $A=1$ gives the volume exponent $2$.”
 
 `preContactMoment_extend_cutoff` gives the rescaled bound at a larger cutoff.
@@ -455,7 +455,7 @@ private def linearPrefixEnergyBounds (d R : ℕ) (h₀ : ℝ) : Prop :=
           ((U'.card : ℝ) < (n : ℝ) / 2 ∨ C * (n : ℝ) < energy 2 U')}
           ≤ C_H * (n : ℝ) ^ (-H)
 
-/-- `cor:prefix-energy` (paper lines 1612–1621).
+/-- `cor:prefix-energy` (paper lines 2133–2142).
 
 ```latex
 For $2/(d-2)<a<1/2$, put $h=h_0n^{-a}$ and form $C_h(D)$ using the
@@ -468,7 +468,7 @@ $\mathcal R_n$ occurs and one of the estimates
 fails is at most $C_Hn^{-H}$. The constant $C$ is independent of $H$.
 ```
 
-Lines 1624–1625 apply prop:exact-moment and lem:prefix-energy at the
+Lines 2145–2146 apply prop:exact-moment and lem:prefix-energy at the
 cutoff shared by lem:local-tests and lem:target-density.
 -/
 def paperCorPrefixEnergy : Prop :=
@@ -496,7 +496,7 @@ private def testedClusterDiameter (ω : WeakExitWgt R D) (o : D) (m : ℕ) (q s 
   let step := fun u v => ((u, v) ∈ E ∨ (v, u) ∈ E) ∧ spreadOpened (weakExitExtend ω) q u v
   ∃ x y, s ≤ (rad (x - y) : ℝ) ∧ Relation.ReflTransGen step x y
 
-/-- `lem:cluster-tests` (paper lines 1643–1653).
+/-- `lem:cluster-tests` (paper lines 2164–2174).
 
 ```latex
 For $m\ge1$, $0\le v\le p_c/2$ and $s\ge2$,
@@ -511,7 +511,7 @@ For $q<p$ in a fixed compact subinterval of $(0,1)$,
 ```
 
 Inferred interval quantifiers. The tilt constant is uniform on the fixed
-compact interval by the denominator in lines 1701–1710. Lines 1637–1641
+compact interval by the denominator in lines 2222–2231. Lines 2158–2162
 count the seed and use the available interior prefix.
 -/
 def paperLemClusterTests : Prop :=
@@ -534,7 +534,7 @@ def paperLemClusterTests : Prop :=
 private def preContactRadius (ω : WeakExitWgt R D) (o : D) (b : ℝ) : ℕ :=
   (D.filter fun z => z ∈ V_b ω o b).sup (fun z => rad (z - o.val))
 
-/-- `prop:prefix-radius` (paper lines 1713–1720).
+/-- `prop:prefix-radius` (paper lines 2234–2241).
 
 ```latex
 Let $\rho_b(D)=\max_{z\in V_b(D)}|z-o|$, with value zero for an empty
@@ -546,7 +546,7 @@ prefix. For every $H>0$, $0<b\le b_*$ and $r\ge0$,
 ```
 
 The proof in the manuscript invokes Proposition 22 (prop:exact-moment) three times:
-lines 1758-1759 and 1768-1769 for the radius, and lines 1779-1780 for the distant
+lines 2279–2280 and 2289–2290 for the radius, and lines 2300–2301 for the distant
 mass. The statement therefore takes result 22 as an explicit hypothesis.
 -/
 def paperPropPrefixRadius : Prop :=
@@ -570,7 +570,7 @@ private def dyadicExplorationBounds (d R : ℕ) (c_cube C : ℝ) : Prop :=
         ∀ y : Site d, f_b R o b y ≤
           C * conv (K_ℓ ℓ) (rootMass o.val + a_b R o b) y + C * conv (φ_ℓ ℓ) (f_b R o b) y)
 
-/-- `lem:dyadic-density` (paper lines 1801–1806).
+/-- `lem:dyadic-density` (paper lines 2322–2327).
 
 ```latex
 Uniformly over finite $D$, seeds $o\in D$ and sites $x$,
@@ -579,23 +579,23 @@ Uniformly over finite $D$, seeds $o\in D$ and sites $x$,
 \end{equation}
 ```
 
-Lines 733–737 fix the dyadic cutoff. “For the dyadic sum choose $0<b_*\le h_0$
+Lines 1251–1255 fix the dyadic cutoff. “For the dyadic sum choose $0<b_*\le h_0$
 sufficiently small that the cube radii in Section~\ref{sec:sharp-exit}
 are admissible and the convolution term there can be absorbed.”
-Lines 1839–1841 use the cube bound of Lemma~\ref{lem:local} through
+Lines 2360–2362 use the cube bound of Lemma~\ref{lem:local} through
 \eqref{eq:face}. “The constant lower cutoff $2R+2$ also satisfies this restriction”.
 
 The coefficient in `Cutoffs.absorption_small` uses the two exploration bounds
 from Lemma~\ref{lem:exploration} and the truncated convolution estimate at
-lines 1842–1849. In lines 1857–1868, “The constants in the coefficient of
+lines 2363–2370. In lines 2378–2389, “The constants in the coefficient of
 $A_D k_2(x-o)$ come only from \eqref{eq:bins-final}, \eqref{eq:face} and
 \eqref{eq:truncated-kernel}.” The squared radius in the coefficient comes from
 bounding $\ell_j^2$ by $(2R+2)^2+\alpha^2 b_j^{-1}(1+|j-j_0|)^{-2}$ and
 using $\sum_j b_j=b_*$. The strict smallness leaves room for the $\alpha^2$ term.
 
 The proof in the manuscript also invokes Proposition~\ref{prop:prefix-radius}
-result 25: the face sum needs the uniform bound of line 1718, and the fixed-level
-source needs `(k_2 * a_b)(x) <= C k_2(x-o)` from lines 1824-1829, both of which are
+result 25: the face sum needs the uniform bound of line 2239, and the fixed-level
+source needs `(k_2 * a_b)(x) <= C k_2(x-o)` from lines 2345–2350, both of which are
 consequences of that proposition. The statement therefore takes result 25 as an
 explicit hypothesis.
 -/
@@ -670,7 +670,7 @@ private def completionThreshold (ω : SpreadWgt d R) (o : Site d) (n : ℕ)
       prefixFrontier e (ordinaryPrimSites ω {o} j) ∧ (l : ℝ) = (ordinaryWinner ω o j).2}
   else 0
 
-/-- `lem:completed-law` (paper lines 1963–1969).
+/-- `lem:completed-law` (paper lines 2485–2491).
 
 ```latex
 Given a successful record, the labels on edges $e$ from $P$ to $P^c$
@@ -680,12 +680,12 @@ Edges with both endpoints in $P^c$ have independent ordinary uniform
 labels, independently of the labels on the frontier.
 ```
 
-Inferred conditional-law formulation. Lines 1971–1978 make the restrictions
+Inferred conditional-law formulation. Lines 2493–2500 make the restrictions
 factor over bonds given the successful record. The product is tested on
 finite rectangles and integrated over events measurable in that record.
 
 The completion radius `ℓ` in `main.tex:1949` is read as a nonnegative real.
-By the lattice cube definition at line 541, the stopping rule uses `⌊ℓ⌋₊`.
+By the lattice cube definition at line 446, the stopping rule uses `⌊ℓ⌋₊`.
 -/
 def paperLemCompletedLaw : Prop :=
   ∀ d R : ℕ, MeanField d R → ∀ (o : Site d) (ℓ : ℝ), 0 ≤ ℓ →
@@ -713,7 +713,7 @@ private def completionLocationBounds (d R lambda_P : ℕ) (ε : ℝ) : Prop :=
     let m := completionSize ε ℓ
     (3 / 4 : ℝ) ≤ (spreadLaw d R).real {ω | ∃ n, completedInHalfCube ω o ℓ m lambda_P n}
 
-/-- `lem:completed-location` (paper lines 1982–1987).
+/-- `lem:completed-location` (paper lines 2504–2509).
 
 ```latex
 There are an integer $\lambda_P$ and a constant $\varepsilon>0$ such that, for
@@ -722,12 +722,12 @@ the procedure succeeds with $P\subseteq B(o,\ell/2)$ with probability
 at least $3/4$. On this event $m\le |P|\le \lambda_P m$.
 ```
 
-Inferred uniform radius threshold. Lines 2021–2026 fix the constants
-before taking the radius large. Lines 1949–1954 specify the stopping rule
+Inferred uniform radius threshold. Lines 2543–2548 fix the constants
+before taking the radius large. Lines 2471–2476 specify the stopping rule
 and counting of the seed.
 
-The radius `ℓ` in `main.tex:1949` and line 1984 is read as real. The cubes
-use `⌊ℓ⌋₊` and `⌊ℓ / 2⌋₊` by line 541. The size `m = ⌊εℓ⁴⌋` uses the
+The radius `ℓ` in `main.tex:1949` and line 2506 is read as real. The cubes
+use `⌊ℓ⌋₊` and `⌊ℓ / 2⌋₊` by line 446. The size `m = ⌊εℓ⁴⌋` uses the
 real radius before flooring.
 -/
 def paperLemCompletedLocation : Prop :=
@@ -737,7 +737,7 @@ def paperLemCompletedLocation : Prop :=
 private def firstOrdinarySites (ω : SpreadWgt d R) (o : Site d) (count : ℕ) : Finset (Site d) :=
   if count = 0 then ∅ else ordinaryPrimSites ω {o} (count - 1)
 
-/-- `lem:completed-prefix` (paper lines 2029–2044).
+/-- `lem:completed-prefix` (paper lines 2551–2566).
 
 ```latex
 Use $\lambda_P,\varepsilon$ and $m$ from Lemma~\ref{lem:completed-location}.
@@ -756,8 +756,8 @@ Lemma~\ref{lem:completed-law} satisfies $s_e\le p_c+\beta_\eta/\sqrt m$.
 \end{enumerate}
 ```
 
-Inferred constant scope. Line 2059 fixes the energy constant independently
-of eta, and lines 2064–2074 choose beta_eta and then take the radius large.
+Inferred constant scope. Line 2581 fixes the energy constant independently
+of eta, and lines 2586–2596 choose beta_eta and then take the radius large.
 
 The radius `ℓ` from `main.tex:1949` is real, as in lem:completed-location.
 The cube radii are floored, and the deletion count `⌊η m⌋` uses
@@ -795,7 +795,7 @@ private def sharedMarkedContactWeight (ω : SpreadWgt d R) (W : Set (Site d))
   let clusters := Set.range (fun x : W => exteriorCriticalCluster ω W x.val)
   ∑' K : clusters, markedContactWeight R G₁ K.val b * markedContactWeight R G₂ K.val b
 
-/-- `lem:two-soft-sets` (paper lines 2079–2098).
+/-- `lem:two-soft-sets` (paper lines 2601–2620).
 
 ```latex
 Assume \eqref{eq:MF} in $d>6$.
@@ -818,8 +818,8 @@ If $b=r^{-2}$, then for all sufficiently large $r$,
 One may replace $b$ in the square brackets by any fixed positive constant times $b$, with a change of $c$.
 ```
 
-The lower bound at line 2138 is uniform in the size comparisons and in
-`η ≤ η₀`. Lines 2167–2183 use the size comparisons to choose the radius
+The lower bound at line 2660 is uniform in the size comparisons and in
+`η ≤ η₀`. Lines 2689–2705 use the size comparisons to choose the radius
 threshold and allow the lower-bound constant to depend on the marking
 multiplier, which is one in eq:two-soft-sets.
 -/
@@ -840,7 +840,7 @@ def paperLemTwoSoftSets : Prop :=
                 c * b ^ (2 : ℕ) * m ^ (2 : ℕ) * r ^ (2 - (d : ℝ)) ≤
                   ∫ ω, sharedMarkedContactWeight ω W G₁ G₂ (multiplier * b) ∂spreadLaw d R
 
-/-- `lem:one-soft-set` (paper lines 2186–2203).
+/-- `lem:one-soft-set` (paper lines 2708–2725).
 
 ```latex
 Assume \eqref{eq:MF} in $d>6$ and fix $\lambda_*\ge1$ and $0<c_m\le C_m<\infty$.
@@ -860,8 +860,8 @@ sufficiently large $r$, the choice $b=r^{-2}$ gives
 \end{equation}
 ```
 
-The lower bound at line 2219 is uniform in the size comparisons and in
-`η ≤ η₀`. Lines 2225–2230 use the size comparisons to choose a radius
+The lower bound at line 2741 is uniform in the size comparisons and in
+`η ≤ η₀`. Lines 2747–2752 use the size comparisons to choose a radius
 threshold that controls clusters with more than `r²` incident bonds.
 -/
 def paperLemOneSoftSet : Prop :=
@@ -904,7 +904,7 @@ private def capturedByRim (ω : SpreadWgt d R) (P K : Finset (Site d)) (rim : Se
   ∃ n, (ordinaryPrimSites ω P n ∩ K).Nonempty ∧
     ∀ j < n, Disjoint (ordinaryPrimSites ω P j : Set (Site d)) rim
 
-/-- `lem:competing` (paper lines 2263–2276).
+/-- `lem:competing` (paper lines 2784–2797).
 
 ```latex
 In the capture setting there are $\ell_0$ and $C$, depending only on
@@ -920,10 +920,10 @@ if, instead of designating the edges, one conditions only on the
 existence of a $q$-open frontier edge from each prefix into $\mathcal K$.
 ```
 
-Inferred conditional-law formulation. Lines 2243–2257 specify the prefixes,
+Inferred conditional-law formulation. Lines 2764–2778 specify the prefixes,
 remaining label law, cluster event and level. The inequality multiplies
-the bound by the probability of the conditioning event. Lines 2258–2261
-allow capture at the first rim visit, and lines 2330–2335 give the variants.
+the bound by the probability of the conditioning event. Lines 2779–2782
+allow capture at the first rim visit, and lines 2851–2856 give the variants.
 -/
 def paperLemCompeting : Prop :=
   ∀ d R : ℕ, MeanField d R →
@@ -957,7 +957,7 @@ private def freeForestEdge (ω : SpreadWgt d R) (x y : Site d) : Prop :=
   spreadAdj R x y ∧ ¬ Relation.ReflTransGen
     (fun u v => spreadOpened ω (spreadWeight ω x y) u v ∧ ¬ WP2.sameBond x y u v) x y
 
-/-- `prop:forest-lower` (paper lines 2405–2409).
+/-- `prop:forest-lower` (paper lines 2926–2930).
 
 ```latex
 Assume \eqref{eq:MF} in $d>6$. Then there is $c>0$ such that
@@ -969,7 +969,7 @@ def paperPropForestLower : Prop :=
     ∃ c : ℝ, 0 < c ∧ ∀ x : Site d,
       c * k 6 x ≤ (spreadLaw d R).real {ω | Relation.ReflTransGen (freeForestEdge ω) 0 x}
 
-/-- `prop:invasion-lower` (paper lines 2474–2478).
+/-- `prop:invasion-lower` (paper lines 2995–2999).
 
 ```latex
 Assume \eqref{eq:MF} in $d>6$. Then there is $c>0$ such that

@@ -6,7 +6,7 @@ import MSF.Highdim.ProofOneSoftSet
 import MSF.Highdim.ProofPrefixTransfer
 import MSF.Highdim.ProofTargetFewEdges
 
-/-! Expected volumes of an invasion and its forest tree (paper lines 137–151). -/
+/-! Expected volumes of an invasion and its forest tree (paper lines 152–164). -/
 
 noncomputable section
 

@@ -105,7 +105,7 @@ private theorem oneR_support {d R : ℕ} (z : Site d) (hz : z ∉ finiteBox 0 R)
       (G := spreadGraph d R) hAdj)))
   simp [oneR, h]
 
-/-- The bin bound telescopes from the fixed level to every dyadic level (lines 1809–1823). -/
+/-- The bin bound telescopes from the fixed level to every dyadic level (lines 2330–2344). -/
 private theorem dyadicArrival_le {d R : ℕ} {armMax c_cube absorbCoeff C : ℝ}
     (cut : Cutoffs d R armMax c_cube absorbCoeff) (hC : 0 ≤ C)
     (exploration : dyadicExplorationBounds d R c_cube C) {D : Finset (Site d)}
@@ -245,7 +245,7 @@ private theorem kernel_product_le {d : ℕ} (hd : (2 : ℝ) ≤ d) (x z o : Site
     (by positivity : 0 ≤ 1 + (rad (z - o) : ℝ))] using
     (Real.rpow_le_rpow_of_nonpos (by positivity) hBase (sub_nonpos.mpr hd))
 
-/-- The fixed-level convolution in lines 1824–1829, from the radius probability. -/
+/-- The fixed-level convolution in lines 2345–2350, from the radius probability. -/
 private theorem fixedLevelArrival_convolution_le {d R : ℕ} (mf : MeanField d R)
     {armMax c_cube absorbCoeff : ℝ} (cut : Cutoffs d R armMax c_cube absorbCoeff)
     (moment : paperPropExactMoment) (radius : paperPropPrefixRadius) :
@@ -559,7 +559,7 @@ private theorem kernel_two_eq_inv_pow {d : ℕ} (hd : 2 ≤ d) (z : Site d) :
 
 set_option maxHeartbeats 1200000 in
 /-- At large distances the manuscript's radii give both the small weighted
-square sum and the decay of the weighted face averages (lines 1832–1889). -/
+square sum and the decay of the weighted face averages (lines 2353–2410). -/
 private theorem dyadicRadii_and_faces {d R : ℕ} (mf : MeanField d R)
     {armMax c_cube C C_trunc : ℝ} (hc : 0 < c_cube) (hC : 0 < C) (hTrunc : 0 < C_trunc)
     (cut : Cutoffs d R armMax c_cube (C ^ (2 : ℕ) * C_trunc * (2 * (R : ℝ) + 2) ^ (2 : ℕ)))

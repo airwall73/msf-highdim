@@ -45,11 +45,12 @@ result *numbering* did change, but only for the first block: results 4–8 were 
 and results 9–34 keep their old numbers. The table below is numbered against the current
 revision, and the dependency columns have been renumbered to match.
 
-**Known documentation debt.** The 268 line citations of the form `Paper lines N–M` in the
-docstrings of 25 modules under `MSF/Highdim/` still point at the 2026-12-05 revision. They
-are comments only — no declaration's meaning depends on them — but they are stale and
-should be remapped in a separate pass, because the sections were moved rather than locally
-edited and a mechanical offset would be wrong.
+**Line citations are current.** The 269 citations of the form `Paper lines N–M` in the
+docstrings of 25 modules under `MSF/Highdim/` were remapped to the 2026-12-06 revision. They
+are comments only — no declaration's meaning depends on them — but they were remapped
+rather than offset, because sections 2 and 3 were exchanged and the two introduction proofs
+moved to the end, so no single shift would have been correct. Every cited endpoint was
+checked to land on live text; none points at a blank or commented-out line.
 
 ## Results
 

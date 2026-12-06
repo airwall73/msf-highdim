@@ -1,7 +1,7 @@
 import MSF.Highdim.ProofReferenceExits
 import MSF.Highdim.ProofClusterTests
 import MSF.Highdim.Vocabulary
-/-! Differential and fixed-set escape bounds (result 13, manuscript lines 1081–1142). -/
+/-! Differential and fixed-set escape bounds (result 13, manuscript lines 1599–1660). -/
 
 noncomputable section
 
@@ -93,7 +93,7 @@ private theorem sum_signedWeight (p : ι → ℝ) {A : Set (ι → Bool)} (hA : 
   · have hup : Function.update σ i true = σ := by rw [← hs, Function.update_eq_self]
     simp [pos, neg, hbit, hs, closedPivotal, hup]
 
-/-- Russo's formula with a separate derivative for each bond parameter (lines 1098–1108). -/
+/-- Russo's formula with a separate derivative for each bond parameter (lines 1616–1626). -/
 private theorem hasDerivAt_configProb {p : ℝ → ι → ℝ} {r : ι → ℝ} {s : ℝ}
     {A : Set (ι → Bool)} (hA : IsUpperSet A)
     (hp : ∀ i, HasDerivAt (fun t => p t i) (r i) s) :
@@ -420,7 +420,7 @@ private def cutIndex (hWD : W ⊆ D) (e : edgesBetween R (W : Set (Site d)) (W :
 private theorem cutIndex_injective (hWD : W ⊆ D) : Function.Injective (cutIndex (R := R) hWD) :=
   fun _ _ h => orientedBond_injective disjoint_compl_right (congrArg Subtype.val h)
 
-/-- An inside reference path makes its exit bond pivotal on the slice (lines 1111–1120). -/
+/-- An inside reference path makes its exit bond pivotal on the slice (lines 1629–1638). -/
 private theorem reference_inside_pivotal (b s : ℝ) (hs : 0 ≤ s) (hUW : U ⊆ W) (hWD : W ⊆ D)
     (e : edgesBetween R (W : Set (Site d)) (W : Set (Site d))ᶜ) {ω : SpreadWgt d R}
     (hω : ω ∈ unreachedSlice D (escapeEdge D U b s) W)
@@ -481,7 +481,7 @@ private theorem unreachedSlice_disjoint {Ω : Type*} {edge : Ω → Site d → S
   ext x
   exact not_iff_not.mp ((hW x).trans (hV x).symm)
 
-/-- Average the exit flux over the unreached sets in a failed configuration (lines 1120–1122). -/
+/-- Average the exit flux over the unreached sets in a failed configuration (lines 1638–1640). -/
 private theorem flux_le_pivotal_sum {b s a : ℝ} (hb : 0 < b) (hbPc : b ≤ (spreadPc d R : ℝ))
     (hpc : (spreadPc d R : ℝ) < 1) (hs : 0 ≤ s) (hUD : U ⊆ D)
     (hFlux : ∀ W : Finset (Site d), U ⊆ W → W ⊆ D →
@@ -590,7 +590,7 @@ private theorem deleted_partition {Ω : Type*} {edge : Ω → Site d → Site d 
   ext ω
   exact iff_true_intro fun ⟨x, hx, h⟩ => outside_seed_of_deleted_reach hUD h hx
 
-/-- Take the last departure from `U` on a stopped path (lines 1127–1129). -/
+/-- Take the last departure from `U` on a stopped path (lines 1645–1647). -/
 private theorem reaches_from_seed_iff {edge : Site d → Site d → Prop} (hUD : U ⊆ D) :
     (∃ u ∈ U, reachesExterior D edge u) ↔
       ∃ u ∈ U, ∃ v, edge u v ∧ reachesExterior D (deletedEdge U edge) v := by
@@ -704,7 +704,7 @@ private theorem endpointBonds_card (hUW : U ⊆ W) :
   exact Subtype.ext (congrArg (fun e : edgesBetween R (U : Set (Site d)) (W : Set (Site d))ᶜ => e.val)
     (orientedBond_injective hDis h))
 
-/-- The labels on the candidate edges are independent of the deleted target (lines 1124–1131). -/
+/-- The labels on the candidate edges are independent of the deleted target (lines 1642–1649). -/
 private theorem endpoint_slice_failure (b : ℝ) (hUD : U ⊆ D) (hUW : U ⊆ W)
     (q : unitInterval) (hq : (q : ℝ) = 3 * b / 2) :
     (spreadLaw d R).real (deletedUniformSlice D U b W ∩

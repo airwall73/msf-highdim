@@ -141,7 +141,7 @@ private theorem ordinaryWinner_le_of_preContactMass_lt {ω : SpreadWgt d R} {o :
     ((ordinaryPrimNext_minimizes he).2 (u, v) hEligible).trans hOpen
 
 /-- A final frontier bond at a late vertex could only have been compared once that
-vertex had been visited (lines 2069–2071). -/
+vertex had been visited (lines 2591–2593). -/
 private theorem lateFrontier_threshold_le {ω : SpreadWgt d R} {o : Site d} {t n : ℕ} {b : ℝ}
     (hb : 0 ≤ b) (hLabel : ∀ j < n, t ≤ j + 1 →
       (ordinaryWinner ω o j).2 ≤ (spreadPc d R : ℝ) + b)

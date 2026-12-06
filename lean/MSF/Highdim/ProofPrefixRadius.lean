@@ -113,7 +113,7 @@ private theorem visited_radius_le (ω : WeakExitWgt R D) (o : D) (n : ℕ)
         exact hDist.trans (by have := rad_le_of_spreadAdj h.2.2.2; have := ih h.2.1; omega)
       · exact (ih hz).trans (Nat.le_add_right _ _)
 
-/-- The terminal-scale deterministic estimate at line 1768. -/
+/-- The terminal-scale deterministic estimate at line 2289. -/
 private theorem radius_le_mul_mass (ω : WeakExitWgt R D) (o : D) (b : ℝ) :
     preContactRadius ω o b ≤ R * X_b ω o b := by
   apply Finset.sup_le
@@ -162,7 +162,7 @@ private theorem first_contact_boundary {ω : WeakExitWgt R D} {o : D} {h : ℝ}
     exact ⟨by linarith only [rad_triangle z x o.val, hDist, radius_le_of_mem_prefix hxPrefix],
       fun u hu v hv hOpen => hHeavy.not_ge ((hMin.2 u v hu hv hOpen.1).trans hOpen.2)⟩
 
-/-- The geometric inclusion behind the radius split, lines 1729–1746. -/
+/-- The geometric inclusion behind the radius split, lines 2250–2267. -/
 private theorem diameter_of_radius_gap {ω : WeakExitWgt R D} {o : D} {b h r : ℝ} {m : ℕ}
     (hr : 0 < r) (hrR : 4 * (R : ℝ) ≤ r) (hFar : r ≤ (preContactRadius ω o b : ℝ))
     (hNear : (preContactRadius ω o h : ℝ) < r / 4) (hMass : X_b ω o b ≤ m) :
@@ -266,7 +266,7 @@ private theorem integrable_mass_pow (o : D) (b : ℝ) (j : ℕ) :
   simpa only [X_b, Set.ncard_coe_finset] using
     Set.ncard_le_ncard (V_b_subset_domain ω o b) D.finite_toSet
 
-/-- Markov's inequality on the volume rescaled by `b²`, at lines 1758–1759 and 1768–1769. -/
+/-- Markov's inequality on the volume rescaled by `b²`, at lines 2279–2280 and 2289–2290. -/
 private theorem scaled_mass_tail (o : D) {b a M : ℝ} (hb : 0 < b) (ha : 0 < a)
     (j : ℕ) (hMoment : preContactMoment R o b j ≤ M * b ^ (-(j : ℝ) * 2)) :
     (weakExitLaw R D).real {ω | a ≤ b ^ (2 : ℕ) * (X_b ω o b : ℝ)} ≤ M / a ^ j := by
@@ -412,7 +412,7 @@ private theorem cutoff_level_le_one {armMax c_cube absorbCoeff : ℝ}
   have hPc : 0 ≤ (spreadPc d R : ℝ) := (spreadPc d R).property.1
   linarith only [hbMax, hPc, cut.b_max_bounds.2.2]
 
-/-- The subcritical diameter bound and tilt at `p_c + 64b`, lines 1749–1756. -/
+/-- The subcritical diameter bound and tilt at `p_c + 64b`, lines 2270–2277. -/
 private theorem tested_diameter_tail (tests : paperLemClusterTests) (mf : MeanField d R)
     {armMax c_cube absorbCoeff : ℝ} (cut : Cutoffs d R armMax c_cube absorbCoeff) (k : ℕ) :
     ∃ U : ℝ, 1 ≤ U ∧ 4 * (R : ℝ) ≤ U ∧ 4 ≤ U ∧
@@ -499,7 +499,7 @@ private theorem tested_diameter_tail (tests : paperLemClusterTests) (mf : MeanFi
       mul_le_mul_of_nonneg_left hDecay (Real.sqrt_nonneg _)
     _ = _ := by rw [mul_div_assoc]
 
-/-- Iterate `(b,r) ↦ (64b,r/4)` until the terminal scale, as in lines 1760–1770. -/
+/-- Iterate `(b,r) ↦ (64b,r/4)` until the terminal scale, as in lines 2281–2291. -/
 private theorem radius_tail (tests : paperLemClusterTests) (mf : MeanField d R)
     {armMax c_cube absorbCoeff : ℝ} (cut : Cutoffs d R armMax c_cube absorbCoeff)
     (moments : isVolumeExponent d R cut.b_star 2) {H : ℝ} (hH : 0 < H) :

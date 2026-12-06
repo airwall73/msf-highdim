@@ -57,7 +57,7 @@ private theorem at_succ_iff {ω : WeakExitWgt R D} {o : D} {n : ℕ} {z : Site d
   | some e => rcases e with ⟨u, v⟩; simp [weakPrimAt, h, eq_comm]
 
 /-- A fixed visited set determines which labels can affect the history through
-the next comparison (lines 763–768). -/
+the next comparison (lines 1281–1286). -/
 private theorem history_congr {ω η : WeakExitWgt R D} (o : D) (n : ℕ)
     (h : ∀ u ∈ weakPrimVisited ω o n, ∀ v, spreadAdj R u v →
       spreadWeight (weakExitExtend ω) u v = spreadWeight (weakExitExtend η) u v) :
@@ -130,7 +130,7 @@ private theorem entersAt_prior_subset {ω : WeakExitWgt R D} {o : D} {q : ℝ} {
 
 /-- Follow the attachment edges back to the first entrance along this path.
 Every edge of the remaining path lies in the region unvisited at that entrance
-(lines 760–773 and 803–810). -/
+(lines 1278–1291 and 1321–1328). -/
 private theorem visit_has_entrance (ω : WeakExitWgt R D) (o : D) (q : ℝ)
     (A : Set (Site d)) (n : ℕ) (y : Site d) (hy : y ∈ A) (hAt : weakPrimAt ω o n = some y) :
     ∃ i ≤ n, ∃ z, entersAt ω o q A z i ∧
@@ -361,7 +361,7 @@ private theorem critical_twoPoint_le (mf : MeanField d R) :
     _ = t_c R (y - z) := hL
     _ ≤ _ := (hMF _).2
 
-/-- Interior visits, display `eq:g` (lines 759–778). -/
+/-- Interior visits, display `eq:g` (lines 1277–1296). -/
 theorem exploration_visit_bound (mf : MeanField d R) :
     ∃ C : ℝ, 0 < C ∧ ∀ (D : Finset (Site d)) (o : D) (y : Site d),
       weakVisitProb R o y ≤ C * conv (k 2) (rootMass o.val + a_b R o 0) y := by
@@ -419,7 +419,7 @@ private theorem measurable_arrival (o : D) (b : ℝ) (z : Site d) :
     measurable_const.and (((measurable_winner o n).eq_const (some (u, z))).and
       (measurable_const.lt (measurable_weakWeight u z)))))).setOf
 
-/-- The event (A_e) of lines 780–787, with the first endpoint visited
+/-- The event (A_e) of lines 1298–1305, with the first endpoint visited
 strictly before contact. -/
 private def parentFirst (o : D) (b : ℝ) (u z : Site d) : Set (WeakExitWgt R D) :=
   {ω | ∃ n, weakPrimAt ω o n = some u ∧ z ∉ weakPrimVisited ω o n ∧
@@ -473,7 +473,7 @@ private theorem parentFirst_reset {ω : WeakExitWgt R D} (o : D) {b : ℝ} {u z 
   exact ⟨parentFirst_stable hWeight hSet,
     parentFirst_stable (fun x y h => (hWeight x y h).symm) hSet.symm⟩
 
-/-- The one-bond estimate of lines 780–796. -/
+/-- The one-bond estimate of lines 1298–1314. -/
 private theorem interior_bin_le (o : D) {u z : Site d} (hu : u ∈ D) (hz : z ∈ D)
     (ha : spreadAdj R u z) {b : ℝ} (hb : 0 < b) (hTop : (spreadPc d R : ℝ) + 2 * b < 1) :
     (weakExitLaw R D).real {ω | ∃ n, weakPrimEdge ω o n = some (u, z) ∧
@@ -553,7 +553,7 @@ private theorem oneR_apply_sub (u z : Site d) :
   rw [add_zero, show u + (z - u) = z by abel] at ha
   simp only [oneR, ha.symm]
 
-/-- The arrival-bin inequality, display `eq:bins-final` (lines 780–798). -/
+/-- The arrival-bin inequality, display `eq:bins-final` (lines 1298–1316). -/
 theorem exploration_bin_bound (mf : MeanField d R) :
     ∃ C : ℝ, 0 < C ∧ ∀ (D : Finset (Site d)) (o : D) (b : ℝ),
       0 < b → (spreadPc d R : ℝ) + 2 * b < 1 → ∀ z : Site d,
@@ -603,7 +603,7 @@ private theorem contact_of_open_step {ω : WeakExitWgt R D} {b : ℝ} {u v : Sit
   · exact Or.inr ⟨hu, y, hy, hp.head ⟨hu, he⟩⟩
 
 /-- A fixed contact set is determined by labels on bonds with an endpoint
-in that set (line 802). -/
+in that set (line 1320). -/
 private theorem contact_congr {ω η : WeakExitWgt R D} (b : ℝ)
     (h : ∀ u ∈ D, ∀ v ∈ S_b ω b, spreadAdj R u v →
       spreadWeight (weakExitExtend ω) u v = spreadWeight (weakExitExtend η) u v) :
@@ -675,7 +675,7 @@ private theorem face_kernel_le (hd : 1 ≤ d) {ℓ r : ℕ} (hℓ : 2 * R + 2 �
       rw [Real.div_rpow (Nat.cast_nonneg _) (by norm_num), div_eq_mul_inv,
         ← Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2), neg_sub, mul_comm]
 
-/-- The estimate at one radius before averaging, as displayed in lines 812–815. -/
+/-- The estimate at one radius before averaging, as displayed in lines 1330–1333. -/
 private theorem face_at_radius (hd : 1 ≤ d) (o : D) (b : ℝ) (y : Site d) {ℓ r : ℕ}
     (hℓ : 2 * R + 2 ≤ ℓ) (hr : ℓ ≤ r) (hr' : r ≤ 2 * ℓ) {C : ℝ} (hC : 0 < C)
     (hLocal : ∀ A ⊆ box y r, ∀ z ∈ A, y ∈ A →
@@ -823,7 +823,7 @@ private theorem inner_layers_sum (o : D) (b : ℝ) (y : Site d) (ℓ : ℕ) :
       exact in_centered_box h.2.1 (by omega)
     simp [hz, hEmpty]
 
-/-- The face inequality, display `eq:face` (lines 800–818). -/
+/-- The face inequality, display `eq:face` (lines 1318–1336). -/
 theorem exploration_face_bound (hd : 1 ≤ d) {c_cube : ℝ} (hc : 0 < c_cube)
     (cube : cubeTwoPointBounds d R c_cube) :
     ∃ C : ℝ, 0 < C ∧ ∀ (D : Finset (Site d)) (o : D) (b : ℝ), 0 < b →

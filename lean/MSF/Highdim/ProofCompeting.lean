@@ -74,7 +74,7 @@ private theorem rim_distance {P : Finset (Site d)} {Q : Set (Site d)} {b : ℝ}
   linarith only [hP.2.2 u hu v hv, h₁, h₂, huy', hzv']
 
 /-- An open entrance supplies a candidate at every step before the target is hit.
-The closed rim contacts confine those steps to a finite region. Lines 2320–2328. -/
+The closed rim contacts confine those steps to a finite region. Lines 2841–2849. -/
 private theorem capture_of_region {ω : SpreadWgt d R} {q : ℝ}
     {P K B : Finset (Site d)} {T rim : Set (Site d)}
     (hP : (P : Set (Site d)) ⊆ T) (hB : T ⊆ B) (hRim : Disjoint T rim)
@@ -200,7 +200,7 @@ private theorem exp_neg_twice_le {t : ℝ} (ht : 0 ≤ t) (h : t ≤ 1 / 2) :
 
 /-- Expose the finitely many rim tests, then close the incident marked edges.
 The weights of the resulting partition sum to one, and the mean of its
-cardinality is the sum of the individual test probabilities. Lines 2300–2317. -/
+cardinality is the sum of the individual test probabilities. Lines 2821–2838. -/
 private theorem closed_contacts_bound {ι : Type*} [Fintype ι] (bond : ι → SpreadBond d R)
     {E : Set (SpreadBond d R)} (hBond : ∀ i, bond i ∉ E)
     (test : ι → Set (SpreadWgt d R)) (hTest : ∀ i, MeasurableSet[labelInfo E] (test i))
@@ -443,7 +443,7 @@ private theorem safeLabels_info {ι : Type*} [Fintype ι] (P : ι → Finset (Si
 
 /-- The prescribed cluster and both versions of the entrance event use
 coordinates incident to the target. The sufficient rim-closure event uses
-only its complementary coordinates. Lines 2280–2287 and 2330–2335. -/
+only its complementary coordinates. Lines 2801–2808 and 2851–2856. -/
 private theorem capture_conditioned {ι : Type*} [Fintype ι]
     (P : ι → Finset (Site d)) (Q : ι → Set (Site d)) (B : ι → Finset (Site d))
     (hBoxes : ∀ i j, i ≠ j → Disjoint (Q i) (Q j))
@@ -539,7 +539,7 @@ private theorem safeLabels_bound {ι : Type*} [Fintype ι] (P : ι → Finset (S
       show e ∈ E from fun v hv => (he v hv).1) _ (hitEvent_labelInfo _ _ _ _)
 
 /-- Choose an integer arm radius proportional to the cube radius and inside the
-near-critical window for every admissible level. Lines 2289–2297 and 2310–2312. -/
+near-critical window for every admissible level. Lines 2810–2818 and 2831–2833. -/
 private theorem capture_scales {ε A δ pc : ℝ} (hε : 0 < ε) (hA : 0 < A) (hδ : 0 < δ)
     (hpc : pc < 1) (R : ℕ) :
     ∃ a : ℝ, 0 < a ∧ ∃ ℓ₀ : ℕ, 1 ≤ ℓ₀ ∧ ∀ ℓ : ℕ, ℓ₀ ≤ ℓ →
@@ -675,14 +675,14 @@ private theorem competing_with_arm
       .iInter fun i => .biUnion (Set.to_countable _) fun e he => hLabel e he.2
     exact hLower _ (hEq.symm ▸ hMeas) (fun _ hω => hω)
 
-/-- The critical one-arm upper bound, in the distance convention of line 1283.
-This is the critical case of the literature estimate used at lines 567–574. -/
+/-- The critical one-arm upper bound, in the distance convention of line 1802.
+This is the critical case of the literature estimate used at lines 471–478. -/
 def CriticalArmUpper (d R : ℕ) : Prop :=
   ∃ B : ℝ, 0 < B ∧ ∀ m : ℕ, 1 ≤ m → ∀ z : Site d,
     (spreadLaw d R).real {ω | ∃ y ∈ spreadCluster ω (spreadPc d R : ℝ) z, m ≤ rad (y - z)} ≤
       B / (m : ℝ) ^ 2
 
-/-- The arm recurrence of lines 1294–1305 uses the critical arm upper bound
+/-- The arm recurrence of lines 1813–1824 uses the critical arm upper bound
 and the mean-field two-point bound. Its last-exit estimate is proved in
 `ProofLocalTests`. -/
 private theorem near_arm_of_critical (mf : MeanField d R) (critical : CriticalArmUpper d R) :
@@ -791,7 +791,7 @@ theorem competing_of_critical_arm
   competing_with_arm fun d R mf => near_arm_of_critical mf (critical d R mf)
 
 /-- Result 32 from the percolation estimates of result 7. The near-critical arm
-bound is used in the rim tests, as in lines 2289–2297. -/
+bound is used in the rim tests, as in lines 2810–2818. -/
 theorem competing_of_percolationInputs (inputs : paperLemPercolationInputs) : paperLemCompeting :=
   competing_with_arm fun _ _ mf => near_arm inputs mf (spreadPc_lt_one_of_meanField mf)
 

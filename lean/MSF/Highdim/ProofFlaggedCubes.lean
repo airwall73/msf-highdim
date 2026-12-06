@@ -69,7 +69,7 @@ private theorem rad_le_of_adj {x y : Site d} (h : (spreadGraph d R).Adj x y) :
   exact (Finset.single_le_sum (f := fun i => (x i - y i).natAbs)
     (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)).trans h.2
 
-/- A walk through the connected set, as in manuscript lines 1454–1455. -/
+/- A walk through the connected set, as in manuscript lines 1975–1976. -/
 
 private theorem exists_short_walk (U : Finset (Site d)) {o : Site d} (ho : o ∈ U)
     (hConnected : ∀ z ∈ U, pathInSet (U : Set (Site d)) (spreadAdj R) o z) :
@@ -214,7 +214,7 @@ private theorem exists_cover (U : Finset (Site d)) {o : Site d} (ho : o ∈ U)
   rw [hLoc j hj.le]
   exact rad_gridIndex_le hr (hBox.trans (Nat.le_mul_of_pos_left _ hr))
 
-/- Same-colour flags use disjoint bond coordinates, as in manuscript lines 1448–1451. -/
+/- Same-colour flags use disjoint bond coordinates, as in manuscript lines 1969–1972. -/
 
 private def colorModulus (C : ℝ) (d r : ℕ) : ℕ := ⌈3 * C * (r : ℝ) ^ (d - 1)⌉₊ + 1
 
@@ -340,7 +340,7 @@ private theorem flag_inter_probability (marginal : SpreadBond d R → Probabilit
     · exact fun j hj l hl hjl => hDisjoint (Finset.mem_insert_of_mem hj)
         (Finset.mem_insert_of_mem hl) hjl
 
-/- Binomial counting for the union bound at manuscript lines 1463–1469. -/
+/- Binomial counting for the union bound at manuscript lines 1984–1990. -/
 
 private theorem choose_le_exp_mul_pow {M k L : ℕ} (hM : M ≤ k * L) :
     (M.choose k : ℝ) ≤ (Real.exp 1 * (L : ℝ)) ^ k := by

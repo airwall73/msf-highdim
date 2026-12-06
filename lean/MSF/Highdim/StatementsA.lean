@@ -13,7 +13,7 @@ open scoped BigOperators Classical
 
 variable {d R : ℕ} {D : Finset (Site d)}
 
-/-- Full-lattice Prim step, using a minimum eligible label as in lines 66–72.
+/-- Full-lattice Prim step, using a minimum eligible label as in lines 93–108.
 On exhaustion the edge is set to the seed paired with itself. -/
 private def fullPrimNext (ω : SpreadWgt d R) (seen : Finset (Site d)) (o : Site d) :
     Site d × Site d :=
@@ -33,7 +33,7 @@ private def invasionSites (ω : SpreadWgt d R) (o : Site d) : Set (Site d) :=
   {x | ∃ n, x ∈ fullPrimVisited ω o n}
 
 /-- The path around a finite cycle is compared with the tested bond's label
-after that bond is removed, as in the free forest at lines 58–62. -/
+after that bond is removed, as in the free forest at lines 97–100. -/
 private def forestAdj (ω : SpreadWgt d R) (x y : Site d) : Prop :=
   spreadAdj R x y ∧ ¬ Relation.ReflTransGen
     (fun u v => spreadOpened ω (spreadWeight ω x y) u v ∧ ¬ WP2.sameBond x y u v) x y
@@ -54,7 +54,7 @@ private def mainConclusion (d R : ℕ) : Prop :=
     (c * k 6 x ≤ forestProb d R x ∧ forestProb d R x ≤ C * k 6 x)) ∧
   infinitelyManyTrees d R
 
-/-- `thm:main` (paper lines 89–104).
+/-- `thm:main` (paper lines 122–135).
 
 ```latex
 \begin{enumerate}
@@ -73,15 +73,15 @@ In both cases, uniformly in $x\in\mathbb Z^d$,
 The comparison constants may depend on $d$ and $R$.
 ```
 
-Inferred quantitative form. Lines 124–126 invoke both two-sided estimates of
-eq:main, with constants uniform in the site. Lines 529–533 use witnesses
+Inferred quantitative form. Line 3049 invokes both two-sided estimates of
+eq:main, with constants uniform in the site. Lines 671–675 use witnesses
 in arbitrarily many distinct components on a single event of probability one.
 -/
 def paperThmMain : Prop :=
   (∀ d : ℕ, 11 ≤ d → mainConclusion d 1) ∧
   (∀ d : ℕ, 7 ≤ d → ∃ R₀ : ℕ, ∀ R : ℕ, 1 ≤ R → R₀ ≤ R → mainConclusion d R)
 
-/-- `thm:criterion` (paper lines 106–114).
+/-- `thm:criterion` (paper lines 145–149).
 
 ```latex
 Fix $d>6$ and any finite integer interaction range $R\ge1$. Suppose that, for
@@ -93,14 +93,14 @@ Then \eqref{eq:main} holds on $G_d(R)$ and its minimal spanning forest
 has infinitely many components almost surely.
 ```
 
-Inferred quantitative form. Lines 130–134 combine the upper and matching
-lower bounds. The upper-bound proof at lines 529–533 gives the probability-one
+Inferred quantitative form. Lines 3034–3038 combine the upper and matching
+lower bounds. The upper-bound proof at lines 671–675 gives the probability-one
 event with arbitrarily many distinct components.
 -/
 def paperThmCriterion : Prop :=
   ∀ d R : ℕ, MeanField d R → mainConclusion d R
 
-/-- `cor:volume` (paper lines 137–144).
+/-- `cor:volume` (paper lines 152–158).
 
 ```latex
 Under the hypotheses of Theorem~\ref{thm:criterion}, let $T(0)$ be the
@@ -111,7 +111,7 @@ forest tree containing the origin. For $r\ge1$,
 \]
 ```
 
-Inferred quantitative form. Lines 146–150 sum the two-point bounds through
+Inferred quantitative form. Lines 160–163 sum the two-point bounds through
 the shell at the floor of the real radius. The volume comparisons use two
 positive constants uniform in that radius.
 -/
@@ -128,7 +128,7 @@ def paperCorVolume : Prop :=
 private def weakVisitProb (R : ℕ) (o : D) (z : Site d) : ℝ :=
   (weakExitLaw R D).real {ω | z ∈ D ∧ ∃ n, weakPrimAt ω o n = some z}
 
-/-- `prop:point` (paper lines 428–435).
+/-- `prop:point` (paper lines 569–576).
 
 ```latex
 Assume \eqref{eq:MF} in $d>6$.
@@ -162,7 +162,7 @@ private def unusedThreshold (ω : SpreadWgt d R) (e : SpreadBond d R) : unitInte
     let seen : Set (Site d) := (fullPrimVisited ω 0 n : Set (Site d))
     bondBetween e seen seenᶜ ∧ (l : ℝ) = (winningHistory ω n).2}
 
-/-- `lem:unused-labels` (paper lines 437–445).
+/-- `lem:unused-labels` (paper lines 579–585).
 
 ```latex
 Suppose that every critical cluster is almost surely finite. Let $T=I(0)$ and condition on the
@@ -174,11 +174,11 @@ labels selected while $e$ was eligible. Almost surely $s_e\ge p_c$
 for every such edge.
 ```
 
-Inferred conditional-law formulation. Lines 452–457 identify the joint law
+Inferred conditional-law formulation. Lines 593–598 identify the joint law
 for every finite family of unused edges. Here it is tested on rectangles
 and integrated over events measurable in the winning history. The affine
-uniform law gives the point mass at one described at line 455. Lines
-457–462 give the lower threshold bound simultaneously on all boundary bonds.
+uniform law gives the point mass at one described at line 596. Lines
+598–603 give the lower threshold bound simultaneously on all boundary bonds.
 -/
 def paperLemUnusedLabels : Prop :=
   ∀ d R : ℕ, 1 ≤ d → 1 ≤ R →
@@ -194,7 +194,7 @@ def paperLemUnusedLabels : Prop :=
         (∫ ω in H, ∏ e ∈ es, ((volume : Measure unitInterval).map
           (Icc.convexComb (unusedThreshold ω e) 1)).real (B e) ∂spreadLaw d R))
 
-/-- `prop:upper` (paper lines 465–471).
+/-- `prop:upper` (paper lines 607–613).
 
 ```latex
 Assume \eqref{eq:MF} in $d>6$. Then, uniformly in $x\in\mathbb Z^d$,
@@ -204,7 +204,7 @@ Assume \eqref{eq:MF} in $d>6$. Then, uniformly in $x\in\mathbb Z^d$,
 The minimal spanning forest has infinitely many components almost surely.
 ```
 
-Inferred quantitative form. Lines 529–533 prove that for each natural
+Inferred quantitative form. Lines 671–675 prove that for each natural
 number m there are m pairwise disconnected sites almost surely, then
 intersect those events over m.
 -/
@@ -214,8 +214,8 @@ def paperPropUpper : Prop :=
       invasionProb d R x ≤ C * k 4 x ∧ forestProb d R x ≤ C * k 6 x) ∧
     infinitelyManyTrees d R
 
-/-! Lines 540–541 fix the range and assume (MF) in dimension greater than six
-throughout the proof. The later level bounds use the cutoff from lines 729–731. -/
+/-! Line 446 fixes the range and assumes (MF) in dimension greater than six
+throughout the proof. The later level bounds use the cutoff from lines 1247–1249. -/
 
 private def connectedIn (A : Set (Site d)) (openEdge : Site d → Site d → Prop)
     (z y : Site d) : Prop :=
@@ -232,7 +232,7 @@ The edge set is finite whenever the first set is finite. -/
 private def edgesBetween (R : ℕ) (A B : Set (Site d)) : Set (Site d × Site d) :=
   {e | e.1 ∈ A ∧ e.2 ∈ B ∧ spreadAdj R e.1 e.2}
 
-/-- `lem:percolation-inputs` (paper lines 546–564).
+/-- `lem:percolation-inputs` (paper lines 450–468).
 
 ```latex
 Assume \eqref{eq:MF} in $d>6$. The following three estimates hold.
@@ -255,8 +255,8 @@ bounded uniformly in $A,z$. More precisely,
 ```
 
 Inferred radius convention. The cube at a real radius uses its lattice
-points through the floor of the radius, as in the shell sum at line 150.
-The one-arm proof at lines 570–572 uses the inner layers of this cube.
+points through the floor of the radius, as in the shell sum at line 163.
+The one-arm proof at lines 474–476 uses the inner layers of this cube.
 -/
 def paperLemPercolationInputs : Prop :=
   ∀ d R : ℕ, MeanField d R →
@@ -283,7 +283,7 @@ private def cubeTwoPointBounds (d R : ℕ) (c_cube : ℝ) : Prop :=
         let t := twoPointIn R A ((spreadPc d R : ℝ) + h) z y
         t ≤ C * k 2 (y - z) ∧ (⌊ℓ⌋₊ < rad (z - x) + R → t ≤ C * k 1 (y - z))
 
-/-- `lem:local` (paper lines 605–611).
+/-- `lem:local` (paper lines 511–517).
 
 ```latex
 There is a constant $c_{\rm cube}>0$ with the following property.
@@ -294,7 +294,7 @@ $C_R k_1(y-z)$. These upper bounds also hold in every subset of $B$.
 ```
 
 Inferred radius convention. A real radius gives the lattice cube at its
-floor, as in line 150. Lines 634–637 use the containing half-space at
+floor, as in line 163. Lines 540–543 use the containing half-space at
 a face and restrict the same bounds to subsets of the cube.
 -/
 def paperLemLocal : Prop :=
@@ -302,7 +302,7 @@ def paperLemLocal : Prop :=
 
 private def rootMass (o : Site d) (z : Site d) : ℝ := if z = o then 1 else 0
 
-/-- `lem:exploration` (paper lines 748–757).
+/-- `lem:exploration` (paper lines 1266–1275).
 
 ```latex
 For $0<b\le b_{\max}$ we have the following pointwise bounds,
@@ -316,8 +316,8 @@ The constants are uniform in $D$ and $o$.
 ```
 
 Inferred parameter scope. The cube constant satisfies lem:local, used at
-lines 805–807, and b_max is the cutoff fixed at lines 729–731. The
-interior-visit function is extended by zero using its domain at line 425.
+lines 1323–1325, and b_max is the cutoff fixed at lines 1247–1249. The
+interior-visit function is extended by zero using its domain at line 566.
 -/
 def paperLemExploration : Prop :=
   ∀ d R : ℕ, MeanField d R → ∀ c_cube : ℝ, 0 < c_cube → cubeTwoPointBounds d R c_cube →
@@ -333,7 +333,7 @@ def paperLemExploration : Prop :=
             C * conv (K_ℓ ℓ) (rootMass o.val + a_b R o b) y +
             C * conv (φ_ℓ ℓ) (f_b R o b) y)
 
-/-- `lem:count-cap` (paper lines 855–860).
+/-- `lem:count-cap` (paper lines 1373–1378).
 
 ```latex
 Every nonempty finite set $U$ satisfies
@@ -342,7 +342,7 @@ Every nonempty finite set $U$ satisfies
 \end{equation}
 ```
 
-Inferred scope. The ambient (MF) setting is inherited from lines 540–541.
+Inferred scope. The ambient (MF) setting is inherited from line 446.
 -/
 def paperLemCountCap : Prop :=
   ∀ d R : ℕ, MeanField d R → ∀ U : Finset (Site d), ∀ hU : U.Nonempty,
@@ -358,7 +358,7 @@ private def markedHitProb (R : ℕ) (U : Finset (Site d)) (δ : ℝ) (z : Site d
     spreadAdj R u v ∧ spreadWeight ω u v ≤ δ ∧
     connectedIn (U : Set (Site d))ᶜ (spreadOpened ω (spreadPc d R : ℝ)) z u}
 
-/-- `lem:soft-far-hit` (paper lines 870–882).
+/-- `lem:soft-far-hit` (paper lines 1388–1400).
 
 ```latex
 Let $U$ be a finite nonempty set. Sample independent critical bond
@@ -390,7 +390,7 @@ private def referenceConnection (R : ℕ) (U : Finset (Site d)) (b : ℝ)
   (spreadLaw d R).real {ω | ∃ u ∈ U,
     connectedIn W (fun x y => spreadOpened ω (referenceBondParam R U b x y) x y) u z}
 
-/-- `lem:reference-exits` (paper lines 1016–1036).
+/-- `lem:reference-exits` (paper lines 1534–1554).
 
 ```latex
 Let $U\subseteq W$ be nonempty finite sets. On the whole lattice use
@@ -441,7 +441,7 @@ private def deletedTargetEdgeCount (ω : WeakExitWgt R D) (U : Finset (Site d)) 
 private def fewDeletedEdgesProb (R : ℕ) (D U : Finset (Site d)) (b : ℝ) (m : ℕ) : ℝ :=
   (weakExitLaw R D).real {ω | deletedTargetEdgeCount ω U b < m}
 
-/-- The independent interpolating law of lines 1067–1079 is realized by thresholding
+/-- The independent interpolating law of lines 1585–1597 is realized by thresholding
 the ordinary uniform coordinates. The path stops at its first visit to Dᶜ. -/
 private def weakEscapeFailure (R : ℕ) (D U : Finset (Site d)) (b s : ℝ) : ℝ :=
   let p (u v : Site d) :=
@@ -452,7 +452,7 @@ private def weakEscapeFailure (R : ℕ) (D U : Finset (Site d)) (b s : ℝ) : �
   (spreadLaw d R).real {ω | ¬ ∃ u ∈ U, ∃ v ∉ D,
     Relation.ReflTransGen (fun x y => x ∈ D ∧ spreadOpened ω (p x y) x y) u v}
 
-/-- `lem:weak-escape` (paper lines 1081–1096).
+/-- `lem:weak-escape` (paper lines 1599–1614).
 
 ```latex
 For every nonempty $U\subseteq D$ and $0<s<b/2$,
@@ -498,7 +498,7 @@ private def prefixSites (ω : WeakExitWgt R D) (o : D) (n : ℕ) : Finset (Site 
 private def prefixTargetEdgeCount (ω : WeakExitWgt R D) (o : D) (b : ℝ) (n : ℕ) : ℕ :=
   (edgesBetween R (prefixSites ω o n : Set (Site d)) (S_b ω (b / 2))).ncard
 
-/-- `lem:target-many-edges` (paper lines 1155–1161).
+/-- `lem:target-many-edges` (paper lines 1673–1679).
 
 ```latex
 For each integer $k\ge1$,
@@ -518,7 +518,7 @@ def paperLemTargetManyEdges : Prop :=
           (weakExitLaw R D).real {ω | n ≤ X_b ω o b ∧ m ≤ prefixTargetEdgeCount ω o b n}
             ≤ ((1 - pBar) / (1 - q)) ^ m
 
-/-- `lem:target-few-edges` (paper lines 1185–1192).
+/-- `lem:target-few-edges` (paper lines 1703–1710).
 
 ```latex
 For a deterministic nonempty $U\subseteq D$ write $\psi_k(U)=\PP(K_U<k)$.
@@ -538,7 +538,7 @@ def paperLemTargetFewEdges : Prop :=
             ≤ ∫ ω, (if retainedPrefix ω o n then
                 fewDeletedEdgesProb R D (prefixSites ω o n) b m else 0) ∂weakExitLaw R D
 
-/-- `prop:prefix-transfer` (paper lines 1218–1225).
+/-- `prop:prefix-transfer` (paper lines 1736–1743).
 
 ```latex
 For every integer $n\ge1$, $M>0$ and $0<b\le b_{\max}$,

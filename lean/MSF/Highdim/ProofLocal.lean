@@ -203,7 +203,7 @@ private theorem last_departure {V : Type*} {Q S : Set V} {edge : V → V → Pro
     · obtain ⟨u, hu, v, hv, huv, hPath⟩ := ih ⟨he.1, ha⟩
       exact ⟨u, hu, v, hv, huv, hPath.tail ⟨⟨he.1, ha⟩, hy, he.2.2⟩⟩
 
-/-- The sprinkling inequality in lines 613–619, obtained by taking the last
+/-- The sprinkling inequality in lines 519–525, obtained by taking the last
 departure from the critical cluster of the source. -/
 private theorem twoPoint_sprinkling (Q : Finset (Site d)) {z y : Site d} (hz : z ∈ Q)
     {h : ℝ} (hh : 0 ≤ h) (hTop : (spreadPc d R : ℝ) + h ≤ 1)
@@ -348,7 +348,7 @@ private theorem kernel_half_distance {j : ℝ} (hj : j ≤ d) {v w : Site d}
       rw [Real.div_rpow (by positivity) (by norm_num), div_eq_mul_inv,
         ← Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2), neg_sub, mul_comm]
 
-/-- The finite-volume convolution in lines 627 and 635–636. Summing the
+/-- The finite-volume convolution in lines 533 and 541–542. Summing the
 radial kernels up to the cube diameter suffices for the absorption estimate. -/
 private theorem cube_kernel_sum (hd : 6 < d) :
     ∃ K : ℝ, 0 < K ∧ ∀ (x z y : Site d) (n : ℕ), z ∈ box x n → y ∈ box x n →

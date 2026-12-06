@@ -51,7 +51,7 @@ private def testedEvent (o : D) (m : ℕ) (q : ℝ)
 
 /-- Entrance records use only bonds incident to earlier visits. The cluster test
 uses the remaining interior bonds, so its probability is paid once per entrance
-(lines 1995–1998 and 2013–2017). -/
+(lines 2517–2520 and 2535–2539). -/
 private theorem testedEvent_probability_le (o : D) (m : ℕ) (q : ℝ)
     (test : Set (Site d) → Site d → Set (WeakExitWgt R D))
     (hMeas : ∀ A z, MeasurableSet (test A z))
@@ -142,7 +142,7 @@ private theorem massTest_stable {q : ℝ} {k : ℕ} {A : Set (Site d)} {z : Site
     ⟨(Finset.mem_filter.mp hy).1, connection_congr hEq (Finset.mem_filter.mp hy).2⟩))
 
 /-- A critical cluster larger than `k` either has an arm of radius `k^(1/4)`
-or contains more than `k` sites in the corresponding ball (lines 1998–2003). -/
+or contains more than `k` sites in the corresponding ball (lines 2520–2525). -/
 private theorem critical_mass_tail (inputs : paperLemPercolationInputs) (mf : MeanField d R) :
     ∃ K : ℝ, 0 < K ∧ ∀ (D : Finset (Site d)) (A : Set (Site d)), A ⊆ (D : Set (Site d)) →
       ∀ (z : Site d) (k : ℕ), 1 ≤ k →
@@ -230,8 +230,8 @@ private theorem interior_weight {ω : SpreadWgt d R} {u v : Site d}
   simp only [resampleLabels, weakThreshold_edge (D : Set (Site d)) hu ha,
     ite_eq_left (show v ∈ (D : Set (Site d)) from hv), Icc.convexComb_zero_one]
 
-/-- The near-critical arm estimate (line 1283) also bounds the probability
-of an arm in any remaining interior subdomain, as used at line 2014. -/
+/-- The near-critical arm estimate (line 1802) also bounds the probability
+of an arm in any remaining interior subdomain, as used at line 2536. -/
 private theorem restricted_near_arm {h₀ c C : ℝ}
     (hArm : ∀ h : ℝ, 0 < h → h ≤ h₀ → ∀ m : ℕ, 1 ≤ m → (m : ℝ) ≤ c / Real.sqrt h →
       (spreadLaw d R).real {ω | ∃ y ∈ spreadCluster ω ((spreadPc d R : ℝ) + h) 0, m ≤ rad y}
@@ -286,7 +286,7 @@ private theorem ordinary_step_exists (mf : MeanField d R) (ω : SpreadWgt d R) (
   exact ordinaryPrimNext_exists ⟨(x, y), hx, hy, hxy⟩
 
 /-- All comparisons up to the given visit are interior to the auxiliary cube
-(lines 1989–1993). Coupling the label laws fixes those comparisons pointwise. -/
+(lines 2511–2515). Coupling the label laws fixes those comparisons pointwise. -/
 private theorem coupled_prefix (mf : MeanField d R) (ω : SpreadWgt d R) (o : D)
     {N r : ℕ} (hD : D = finiteBox o.val r) (hNR : N * R ≤ r) :
     (∀ j ≤ N, ordinaryPrimSites ω {o.val} j = weakPrimVisited (weakLabels D ω) o j) ∧
@@ -372,7 +372,7 @@ private theorem mem_testedEvent {ω : WeakExitWgt R D} {o : D} {m i : ℕ} {q : 
   exact mem_iUnion₂.mpr ⟨z, hz, mem_iUnion.mpr ⟨P, ⟨i, hi, rfl, hEnter⟩, hTest⟩⟩
 
 /-- Without a closed frontier in the visit interval, the last cluster entered
-by visit `m` contains all visits from `m` through `T + 1` (lines 2004–2006). -/
+by visit `m` contains all visits from `m` through `T + 1` (lines 2526–2528). -/
 private theorem heavy_step_of_no_massTest {ω : WeakExitWgt R D} {o : D} {m T : ℕ} {q : ℝ}
     (hm : 1 ≤ m) (hmT : m ≤ T + 1) (hVisits : ∀ j ≤ T, ∃ z ∈ D, weakPrimAt ω o j = some z)
     (hGood : ω ∉ testedEvent o m q (massTest q (T + 1 - m))) :
@@ -416,7 +416,7 @@ private theorem heavy_step_of_no_massTest {ω : WeakExitWgt R D} {o : D} {m T : 
   exact (show T + 1 - m < T + 1 - i by omega).trans_le (hCard ▸ Finset.card_le_card hSub)
 
 /-- The first contact with the exterior cluster starts an entrance test. Its
-path to the boundary stays among sites unvisited at that entrance (lines 2009–2015). -/
+path to the boundary stays among sites unvisited at that entrance (lines 2531–2537). -/
 private theorem first_contact_has_arm {ω : WeakExitWgt R D} {o : D} {m L r : ℕ} {b : ℝ}
     (hD : D = finiteBox o.val r)
     (hDepth : ∀ j < m, ∀ z, weakPrimAt ω o j = some z → rad (z - o.val) + L + R ≤ r)
@@ -546,7 +546,7 @@ private theorem restrictedArm_stable {q r : ℝ} {A : Set (Site d)} {z : Site d}
   fun ⟨y, hy, hPath⟩ => ⟨y, hy, connection_congr hEq hPath⟩
 
 /-- Transfer the three error events from the auxiliary weak-exit law to the
-ordinary law, then stop at the first successful candidate (lines 2023–2026). -/
+ordinary law, then stop at the first successful candidate (lines 2545–2548). -/
 private theorem completion_probability_of_tails (mf : MeanField d R) (o : Site d)
     {ℓ b : ℝ} {m lambdaP L : ℕ} (hm : 1 ≤ m) (hmM : m ≤ lambdaP * m) (hℓ : 2 * (R : ℝ) ≤ ℓ)
     (hMass : ∀ (D : Finset (Site d)) (o : D), (weakExitLaw R D).real
@@ -653,9 +653,9 @@ private theorem inverse_square_of_arm_radius {c b : ℝ} (hc : 0 < c) (hb : 0 < 
       rw [div_div, div_pow, mul_pow, Real.sq_sqrt hb.le, inv_div]
       ring
 
-/-- Lemma 28 (lines 1982–2026). Lemma 7 (lines 546–564) supplies the critical
-arm bound. The Lean interface of Proposition 22 (lines 1568–1575) supplies
-the volume moments and the local tests, including the arm bound of line 1283.
+/-- Lemma 28 (lines 2504–2548). Lemma 7 (lines 450–468) supplies the critical
+arm bound. The Lean interface of Proposition 22 (lines 2089–2096) supplies
+the volume moments and the local tests, including the arm bound of line 1802.
 These yield the cluster count of Lemma 24 and the radius tail of Proposition 25. -/
 theorem completedLocation_proved (inputs : paperLemPercolationInputs)
     (moments : paperPropExactMoment) : paperLemCompletedLocation := by

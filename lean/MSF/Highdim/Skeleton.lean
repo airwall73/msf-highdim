@@ -9,14 +9,14 @@ open WP2 (Site rad)
 
 /-- Fitzner and van der Hofstad, *Mean-field behavior for nearest-neighbor percolation
 in d > 10* (arXiv:1506.07977v2), Theorem 1.4 (two-point function asymptotics).
-The manuscript uses this input at lines 116–118. -/
+The manuscript uses this input at lines 3041–3043. -/
 structure FitznerVanderHofstadInput : Prop where
   meanField : ∀ d : ℕ, 11 ≤ d → MeanField d 1
 
 /-- Hara, van der Hofstad and Slade, *Critical two-point functions and the lace expansion
 for spread-out high-dimensional percolation and related models* (arXiv:math-ph/0011046),
 Definition 1.1 and the percolation case of Theorem 1.2. The manuscript takes the uniform
-step distribution on the punctured ℓ¹ ball at lines 119–124. -/
+step distribution on the punctured ℓ¹ ball at lines 3044–3049. -/
 structure HaraVanderHofstadSladeInput : Prop where
   meanField : ∀ d : ℕ, 6 < d → ∃ R₀ : ℕ, ∀ R : ℕ, R₀ ≤ R → MeanField d R
 
@@ -40,7 +40,7 @@ private theorem fullPrimVisited_eq_ordinaryPrimSites {d R : ℕ}
     · simp only [Finset.insert_eq_of_mem (seed_mem n)]
 
 open private mainConclusion invasionProb invasionSites forestProb from MSF.Highdim.StatementsA in
-/-- The upper bounds and the two lower bounds imply the criterion (lines 129–135). -/
+/-- The upper bounds and the two lower bounds imply the criterion (lines 3033–3039). -/
 theorem criterion_of_upper_and_lowers :
     paperPropUpper → paperPropForestLower → paperPropInvasionLower → paperThmCriterion := by
   intro upper forestLower invasionLower
@@ -68,7 +68,7 @@ theorem criterion_of_upper_and_lowers :
     linarith only [hmin, hx]
   · exact (upperBounds x).2
 
-/-- The two external inputs give the two cases of the main theorem (lines 116–127). -/
+/-- The two external inputs give the two cases of the main theorem (lines 3041–3050). -/
 theorem main_of_criterion :
     FitznerVanderHofstadInput → HaraVanderHofstadSladeInput → paperThmCriterion → paperThmMain := by
   intro nearestNeighbor spreadOut criterion

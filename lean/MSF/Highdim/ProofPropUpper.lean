@@ -34,7 +34,7 @@ local instance propUpperOptionMeasurable {α : Type*} : MeasurableSpace (Option 
 
 variable {d R : ℕ}
 
-/-- The forest meeting criterion on the lattices in lines 513–523.
+/-- The forest meeting criterion on the lattices in lines 655–665.
 Alexander, *Percolation and minimal spanning forests in infinite graphs* (1995),
 Proposition 2.1 and Theorem 4.2(i),(iii). Lyons, Peres and Schramm,
 *Minimal spanning forests* (2006), Propositions 3.3, 3.4 and 3.5(c). -/
@@ -54,7 +54,7 @@ private theorem mem_invasionSites_iff (ω : SpreadWgt d R) (o z : Site d) :
     z ∈ invasionSites ω o ↔ ∃ n, z ∈ ordinaryPrimSites ω {o} n := by
   simp only [invasionSites, Set.mem_ofPred_eq, fullPrimVisited_eq_ordinaryPrimSites]
 
-/-! ### Step A, finite domains and the full lattice (lines 474–489) -/
+/-! ### Step A, finite domains and the full lattice (lines 616–631) -/
 
 private theorem ordinaryPrimSites_subset_box (ω : SpreadWgt d R) (o : Site d) (n : ℕ) :
     ordinaryPrimSites ω {o} n ⊆ finiteBox o (n * R) := by
@@ -185,7 +185,7 @@ private theorem measure_le_of_prefixes {A : ℕ → Set (SpreadWgt d R)}
     exact ENNReal.ofReal_le_ofReal (h n)
 
 /-- The lattice occupation bound, by coupling each finite prefix to the invasion
-stopped at the boundary of a large cube (lines 474–483). -/
+stopped at the boundary of a large cube (lines 616–625). -/
 theorem invasionUpper_of_point (point : paperPropPoint) (mf : MeanField d R) :
     ∃ C : ℝ, 0 < C ∧ ∀ y : Site d, invasionProb d R y ≤ C * k 4 y := by
   obtain ⟨C, hC, hPoint⟩ := point d R mf
@@ -278,7 +278,7 @@ private theorem measurableSet_weakVisit {D : Finset (Site d)} (o : D) (w : Site 
   (Measurable.exists fun j => (measurable_weakPrimAt o j).eq_const (some w)).setOf
 
 /-- The first-hit bound for a deterministic target, with boundary labels uniform
-on (p_c, 1) (lines 483–489). The product is generated from fresh uniforms. -/
+on (p_c, 1) (lines 625–631). The product is generated from fresh uniforms. -/
 private theorem weakFirstHit_le {C : ℝ}
     (hExit : ∀ D : Finset (Site d), ∀ o : D, ∀ w ∉ D,
       (weakExitLaw R D).real {labels | ∃ j, weakPrimAt labels o j = some w} ≤ C * k 2 (w - o.val))
@@ -339,7 +339,7 @@ private theorem measurableSet_hitsBy (o : Site d) (T : Set (Site d)) (n : ℕ) :
   (measurable_of_countable (fun P : Finset (Site d) => ∃ z ∈ P, z ∈ T) |>.comp
     (measurable_ordinaryPrimSites o n)).setOf
 
-/-! ### Step A, hitting the first invasion (lines 491–511) -/
+/-! ### Step A, hitting the first invasion (lines 633–653) -/
 
 private theorem invasionSites_mem_iff_history (ω : SpreadWgt d R) (w : Site d) :
     w ∈ invasionSites ω 0 ↔ w = 0 ∨ ∃ n, w = (winningHistory ω n).1.2 := by
@@ -791,7 +791,7 @@ private theorem meetingBy_le (unused : paperLemUnusedLabels) (mf : MeanField d R
 private def invasionMeeting (o : Site d) : Set (SpreadWgt d R) :=
   {ω | (invasionSites ω 0 ∩ invasionSites ω o).Nonempty}
 
-/-- The conditional bound of lines 508–510, integrated over any event in the
+/-- The conditional bound of lines 650–652, integrated over any event in the
 first invasion's winning history. The ENNReal series permits an arbitrary
 history event before the convolution summability estimate is applied. -/
 private theorem invasionMeeting_le (point : paperPropPoint) (unused : paperLemUnusedLabels)
@@ -832,7 +832,7 @@ private theorem invasionMeeting_le (point : paperPropPoint) (unused : paperLemUn
     · exact Or.inr ⟨⟨hω, h⟩, hHit⟩
   exact ((measure_mono hSub).trans (measure_union_le _ _)).trans (add_le_add le_rfl hOutside)
 
-/-! ### Step B, the forest two-point function (lines 513–526) -/
+/-! ### Step B, the forest two-point function (lines 655–668) -/
 
 /-- Sum the radial majorant on finite sets. The inner layers are bounded by
 the outermost inner layer, and the outer layers by an inverse-square tail. -/
@@ -972,7 +972,7 @@ private theorem kernel_conv_finite (hd : 6 < d) :
     _ = _ := by simp only [r, shellRadius, Nat.cast_add, Nat.cast_one, k, add_comm (1 : ℝ)]; ring
 
 /-- Averaging the hitting estimate over the first invasion gives the first
-inequality in line 526. Summability lets us take real-valued probabilities. -/
+inequality in line 668. Summability lets us take real-valued probabilities. -/
 private theorem forestProb_le_convolution (meeting : ForestMeetingInput) (mf : MeanField d R)
     {C : ℝ} (hC : 0 ≤ C)
     (hHit : ∀ (o : Site d) (H : Set (SpreadWgt d R)), MeasurableSet[winningHistoryInfo d R] H →
@@ -1014,7 +1014,7 @@ private theorem forestProb_le_convolution (meeting : ForestMeetingInput) (mf : M
   exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hAvg').trans_eq
     (ENNReal.toReal_ofReal (add_nonneg hgNonneg (tsum_nonneg hn)))
 
-/-- The two-point bounds of Proposition 6 (lines 478 and 526). -/
+/-- The two-point bounds of Proposition 6 (lines 620 and 668). -/
 theorem propUpper_twoPoint_of_inputs (point : paperPropPoint) (unused : paperLemUnusedLabels)
     (percolation : paperLemPercolationInputs) (meeting : ForestMeetingInput) (mf : MeanField d R) :
     ∃ C : ℝ, 0 < C ∧ ∀ x : Site d,
@@ -1048,7 +1048,7 @@ theorem propUpper_twoPoint_of_inputs (point : paperPropPoint) (unused : paperLem
         (mul_le_mul_of_nonneg_left hConv hh.le)
     _ = C * k 6 x := by dsimp [C]; ring
 
-/-! ### Step C, infinitely many trees (lines 528–533) -/
+/-! ### Step C, infinitely many trees (lines 670–675) -/
 
 private theorem spreadAdj_translate (a u v : Site d) :
     spreadAdj R (a + u) (a + v) ↔ spreadAdj R u v := by
@@ -1116,7 +1116,7 @@ private theorem forest_stationary (o x : Site d) :
   rw [← hPre, ← map_measureReal_apply hm hA, hMap]
   rfl
 
-/-- The finite-seed argument in lines 528–533. For each tuple size, the pair
+/-- The finite-seed argument in lines 670–675. For each tuple size, the pair
 probabilities vanish as the spacing tends to infinity. -/
 private theorem infinitelyManyTrees_of_decay (hd : 6 < d) {C : ℝ} (hC : 0 ≤ C)
     (hBound : ∀ x : Site d, forestProb d R x ≤ C * k 6 x) :
@@ -1167,7 +1167,7 @@ private theorem infinitelyManyTrees_of_decay (hd : 6 < d) {C : ℝ} (hC : 0 ≤ 
   exact le_antisymm (le_of_tendsto_of_tendsto' tendsto_const_nhds hLim (fun K =>
     (measureReal_mono (hCover K)).trans (measureReal_iUnion_fintype_le _))) measureReal_nonneg
 
-/-- Proposition 6 (lines 465–534), with the cited forest meeting criterion. -/
+/-- Proposition 6 (lines 607–676), with the cited forest meeting criterion. -/
 theorem propUpper_of_inputs :
     paperPropPoint → paperLemUnusedLabels → paperLemPercolationInputs →
       ForestMeetingInput → paperPropUpper := by

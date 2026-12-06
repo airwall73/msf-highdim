@@ -1,6 +1,6 @@
 import MSF.Highdim.ProofTargetManyEdges
 
-/-! The few-edges estimate for the exposed target, manuscript lines 1185–1216. -/
+/-! The few-edges estimate for the exposed target, manuscript lines 1703–1734. -/
 
 noncomputable section
 
@@ -86,7 +86,7 @@ private theorem measurable_retainedPrefixEvent (o : D) (n : ℕ) (U : Finset (Si
   exact (hRetained.and ((measurable_visited o (n - 1)).eq_const U)).setOf
 
 /-- All comparisons through a prefix with site set `U` use bonds incident to `U`
-(lines 1195–1199). -/
+(lines 1713–1717). -/
 private theorem retainedPrefixEvent_congr {ω η : WeakExitWgt R D} {o : D} {n : ℕ}
     {U : Finset (Site d)} (hUD : U ⊆ D)
     (hEq : EqOn ω η {e | e.val ∈ (cubeBonds R (U : Set (Site d))ᶜ)ᶜ})
@@ -119,7 +119,7 @@ private theorem measurable_fewDeletedEdges {U : Finset (Site d)} (hUD : U ⊆ D)
   exact (hCount.lt measurable_const).setOf
 
 /-- A deleted target uses only labels on bonds with both endpoints outside `U`
-(lines 1200–1202). -/
+(lines 1718–1720). -/
 private theorem deletedTarget_congr {ω η : WeakExitWgt R D} {U : Finset (Site d)} (hUD : U ⊆ D)
     (a : ℝ) (hEq : EqOn ω η {e | e.val ∈ cubeBonds R (U : Set (Site d))ᶜ}) :
     deletedTarget ω U a = deletedTarget η U a := by
@@ -134,7 +134,7 @@ private theorem deletedTarget_congr {ω η : WeakExitWgt R D} {U : Finset (Site 
     reachesExterior_mono (fun x y hx => (hEdge x y hx).mpr)⟩
 
 /-- An open path to the exterior lies in the target, so it survives deletion of
-any disjoint set `U` (lines 1204–1207). -/
+any disjoint set `U` (lines 1722–1725). -/
 private theorem deletedTarget_eq_of_avoids {ω : WeakExitWgt R D} {U : Finset (Site d)} {a : ℝ}
     (hAvoid : ∀ u ∈ U, u ∉ S_b ω a) : deletedTarget ω U a = S_b ω a := by
   ext x
