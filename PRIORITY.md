@@ -47,11 +47,22 @@ Tokens for the earlier versions are kept. In particular `timestamps/main.pdf.tsr
 binds the 0.1.0 PDF, which is no longer in the tree: the token verifies against its stored
 query file, and the file itself is recoverable from the 0.1.0 tag.
 
-The Software Heritage save for this release is **pending**: the anonymous API refuses it
-and the working route is the web form at
-<https://archive.softwareheritage.org/save/>, entered by hand. Its `swh:1:dir` / `swh:1:rel`
-/ `swh:1:snp` identifiers go in a follow-up commit, as they did for `claim-v0.1.0` and
-`verify-v0.2.0`.
+### Independent archive
+
+Software Heritage archived this release on 2026-12-06 at 19:28:19 UTC (visit 3, status
+`full`), independent of GitHub and of the authors:
+
+| Object | SWHID |
+| --- | --- |
+| origin | `swh:1:ori:9e69ba06b1298f0f548577b2afa52e0f5fd41130` |
+| snapshot | `swh:1:snp:e06891915df725790b2fb2f9095c3eece3b9c3c9` |
+| release `v0.3.0` | `swh:1:rel:cc05775ca5a5e50122fac11b5a4b5a4d470cd68f` |
+| revision | `swh:1:rev:bc2b27a4116ac03f22d2a65242aba9347108fdf9` |
+| directory (released tree) | `swh:1:dir:0c6f4fd7cf6ca91c09bf4370d5ff5f45533378ad` |
+
+The snapshot carries all five tags: `claim-v0.1.0`, `v0.2.0`, `v0.3.0`, `verify-v0.1.0` and
+`verify-v0.2.0`. Because the signed tags are annotated tag objects, Software Heritage files
+them under `refs/tags/…` as *releases* rather than under *branches*.
 
 ## Version 0.2.0 — 2026-12-05, 12:14 UTC
 
