@@ -142,3 +142,17 @@ Every line must read `[propext, Classical.choice, Quot.sound]`; a line mentionin
 The Lean build is memory-hungry — each module compiles against all of Mathlib and peaks
 around 6 GB — so on a small machine build one target at a time rather than everything at
 once.
+
+## 8. The independent archive of `verify-v0.2.0`
+
+The release is archived by Software Heritage, which does not answer to the authors:
+
+```bash
+curl -s https://archive.softwareheritage.org/api/1/revision/b20894142a393e3268c33e5b344d1ac1763df65f/
+```
+
+Expect a `directory` field equal to
+`0ea2bed2776747755fbdf7b41eb79a62bc14c9d0`, and a `date` of 2026-12-06T23:45:57+08:00.
+The snapshot `39f19ef1b3cc88b021782d9f1d8bab7c9036cad1` holds
+`refs/tags/verify-v0.2.0` as a release object, so the signed tag is preserved in the
+archive even if the GitHub repository is later changed or deleted.
