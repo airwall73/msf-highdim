@@ -154,7 +154,7 @@ private theorem measurable_weakWeight (u v : Site d) :
 
 section
 
-local instance {α : Type*} : MeasurableSpace (Option α) := ⊤
+local instance statementsBOptionMeasurable {α : Type*} : MeasurableSpace (Option α) := ⊤
 
 open private chooseEdge measurable_chooseEdge from MSF.ModelChecks in
 private theorem measurable_weakPrimNext {seen : WeakExitWgt R D → Finset (Site d)}

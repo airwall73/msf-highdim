@@ -106,3 +106,39 @@ means the development is not what it claims.
 
 Note that the Lean build is memory-hungry: each module compiles against all of Mathlib
 and peaks around 6 GB, so build one target at a time on a small machine.
+
+## 7. The Lean verification, version 0.2.0 (`verify-v0.2.0`)
+
+Recompute the archive digest and compare with `PRIORITY.md`:
+
+```bash
+sha256sum lean.tar.gz
+```
+
+Verify its RFC 3161 token, from inside `timestamps/`:
+
+```bash
+cd timestamps
+openssl ts -verify -in lean-0.2.0/lean.tar.gz.tsr -queryfile lean-0.2.0/lean.tar.gz.tsq \
+  -CAfile freetsa-cacert.pem -untrusted freetsa-tsa.crt
+```
+
+Expected `Verification: OK`, serial `0x0B1CDA86`.
+
+Check the tag and rebuild:
+
+```bash
+git -c gpg.ssh.allowedSignersFile=keys/allowed_signers tag -v verify-v0.2.0
+cd lean
+lake exe cache get
+lake build
+lake env lean MainAxioms.lean
+```
+
+The last command prints, for each of the thirty-five entry points, the axioms it depends on.
+Every line must read `[propext, Classical.choice, Quot.sound]`; a line mentioning
+`sorryAx` means the development is not what it claims.
+
+The Lean build is memory-hungry — each module compiles against all of Mathlib and peaks
+around 6 GB — so on a small machine build one target at a time rather than everything at
+once.

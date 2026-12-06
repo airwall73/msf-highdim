@@ -217,6 +217,10 @@ def finiteBox {d : ℕ} (x : Site d) (r : ℕ) : Finset (Site d) :=
   apply forall_congr' fun j => ?_
   omega
 
+-- Copied from MSF/FaceMass.lean.
+@[simp] theorem coe_finiteBox {d : ℕ} (x : Site d) (r : ℕ) :
+    (finiteBox x r : Set (Site d)) = box x r := Set.ext fun y => mem_finiteBox x y r
+
 theorem card_finiteBox {d : ℕ} (x : Site d) (r : ℕ) :
     (finiteBox x r).card = (2*r+1)^d := by
   simp only [finiteBox, Fintype.card_piFinset, Int.card_Icc]
@@ -326,3 +330,191 @@ theorem half_rows_of_energy {ι : Type*} (V : Finset ι) (K : ι → ι → ℝ)
   exact ⟨T, hTV, by omega, fun x hx => (Finset.mem_filter.mp hx).2⟩
 
 end WP2.SlabCore
+
+namespace WP2.PrefixCore
+open MeasureTheory Set
+open scoped Classical BigOperators
+
+-- Copied from MSF/PrefixCore.lean.
+/-- The lattice sites of the paper's finite box. -/
+def boxSites (d R : ℕ) : Finset (Site d) :=
+  Finset.Icc (fun _ => -(R : ℤ)) (fun _ => (R : ℤ))
+
+-- Copied from MSF/PrefixCore.lean.
+@[simp] theorem coe_boxSites (d R : ℕ) : (boxSites d R : Set (Site d)) = box 0 R := by
+  ext x
+  change x ∈ Finset.Icc (fun _ => -(R : ℤ)) (fun _ => (R : ℤ)) ↔ rad (x - 0) ≤ R
+  rw [sub_zero, rad, Finset.mem_Icc, Finset.sup_le_iff]
+  simp only [Finset.mem_univ, forall_const]
+  change (∀ i, -(R : ℤ) ≤ x i) ∧ (∀ i, x i ≤ (R : ℤ)) ↔ ∀ i, (x i).natAbs ≤ R
+  simp only [← Int.ofNat_le, Int.natCast_natAbs, abs_le, forall_and]
+
+end WP2.PrefixCore
+
+namespace WP2.PointwiseWiring
+open Set MeasureTheory Filter
+open scoped BigOperators Classical
+open WP2.PrefixCore (boxSites)
+
+-- Copied from MSF/PointwiseWiring.lean.
+/-- Number of lattice sites in the closed sup-norm box. -/
+theorem boxSites_card (d r : ℕ) : (boxSites d r).card = (2*r+1)^d := by
+  unfold boxSites
+  rw [Pi.card_Icc]
+  simp only [Int.card_Icc]
+  have h : ((r : ℤ) + 1 + r).toNat = 2 * r + 1 := by omega
+  simp [h]
+
+end WP2.PointwiseWiring
+
+namespace WP2.AbsorbAssembly
+open MeasureTheory Set Filter
+open scoped Classical BigOperators ENNReal Topology
+
+variable {d : ℕ}
+
+-- Copied from MSF/AbsorbAssembly.lean.
+private def shellRadius (x : Site d) : ℕ := rad x + 1
+
+-- Copied from MSF/AbsorbAssembly.lean.
+private def shellCount (d : ℕ) : ℝ := (2 * d * 2^(d-1) : ℕ)
+
+-- Copied from MSF/AbsorbAssembly.lean.
+private theorem shellRadius_pos (x : Site d) : 0 < shellRadius x := Nat.succ_pos _
+
+-- Copied from MSF/AbsorbAssembly.lean.
+open PrefixCore (boxSites) in
+private theorem count_layer (hd : 1 ≤ d) (S : Finset (Site d)) (t : ℕ) (ht : 0 < t) :
+    ((S.filter (fun z => shellRadius z = t)).card : ℝ) ≤ shellCount d * (t : ℝ)^(d-1) := by
+  classical
+  have memB (z : Site d) (j : ℕ) : z ∈ boxSites d j ↔ rad z ≤ j := by
+    change z ∈ (boxSites d j : Set _) ↔ _
+    rw [PrefixCore.coe_boxSites]
+    change rad (z-0) ≤ j ↔ _
+    rw [sub_zero]
+  have bd : (S.filter (fun z => shellRadius z = t)).card ≤ 2*d*(2*t)^(d-1) := by
+    obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero ht.ne'
+    cases j with
+    | zero =>
+      have sub : S.filter (fun z => shellRadius z = 1) ⊆ boxSites d 0 := by
+        intro z hz
+        apply (memB ..).2
+        have h := (Finset.mem_filter.mp hz).2
+        simpa [shellRadius] using h
+      have h := (Finset.card_le_card sub).trans_eq (PointwiseWiring.boxSites_card d 0)
+      simp at h
+      exact h.trans (show 0 < 2*d*(2*1)^(d-1) by positivity)
+    | succ j =>
+      have mono : boxSites d j ⊆ boxSites d (j+1) := fun z hz =>
+        (memB ..).2 (((memB ..).1 hz).trans j.le_succ)
+      have sub : S.filter (fun z => shellRadius z = j+1+1) ⊆
+          boxSites d (j+1) \ boxSites d j := by
+        intro z hz
+        have h := (Finset.mem_filter.mp hz).2
+        dsimp [shellRadius] at h
+        exact Finset.mem_sdiff.mpr ⟨(memB ..).2 (by omega),fun h' => by
+          have := (memB ..).1 h'; omega⟩
+      have card := Finset.card_le_card sub
+      rw [Finset.card_sdiff_of_subset mono, PointwiseWiring.boxSites_card,
+        PointwiseWiring.boxSites_card] at card
+      have diff : (2*(j+1)+1)^d - (2*j+1)^d ≤ 2*d*(2*j+3)^(d-1) := by
+        grind [abs_pow_sub_pow_le (α := ℤ) (2*j+3) (2*j+1) d]
+      exact (card.trans diff).trans (by gcongr; omega)
+  simpa [shellCount,mul_pow,mul_assoc] using
+    (show ((S.filter (fun z => shellRadius z = t)).card : ℝ) ≤ ((2*d*(2*t)^(d-1) : ℕ) : ℝ) by exact_mod_cast bd)
+
+end WP2.AbsorbAssembly
+
+namespace MSF.Sprinkling
+
+open MeasureTheory ProbabilityTheory Set WP2
+open scoped ENNReal
+
+-- Copied from MSF/Sprinkling.lean.
+/-- Upper threshold written in terms of a conditional sprinkling parameter. -/
+def upperCut (c q : unitInterval) : unitInterval :=
+  ⟨(c : ℝ) + (1 - c) * q,
+    add_nonneg c.2.1 (mul_nonneg (sub_nonneg.mpr c.2.2) q.2.1),
+    by nlinarith [mul_nonneg (sub_nonneg.mpr c.2.2) (sub_nonneg.mpr q.2.2)]⟩
+
+-- Copied from MSF/Sprinkling.lean.
+theorem le_upperCut (c q : unitInterval) : c ≤ upperCut c q := by
+  change (c : ℝ) ≤ c + (1 - c) * q
+  linarith [mul_nonneg (sub_nonneg.mpr c.2.2) q.2.1]
+
+-- Copied from MSF/Sprinkling.lean.
+private theorem mul_le_critical (c q : unitInterval) : c * q ≤ c := by
+  change (c : ℝ) * q ≤ c
+  nlinarith [mul_nonneg c.2.1 (sub_nonneg.mpr q.2.2)]
+
+-- Copied from MSF/Sprinkling.lean.
+/-- Critical indicator of a single uniform edge label. -/
+def criticalBit (c u : unitInterval) : Bool := decide (u ≤ c)
+
+-- Copied from MSF/Sprinkling.lean.
+/-- The independent candidate bit, read at fraction `q` of whichever interval contains the label. -/
+def sprinkleBit (c q u : unitInterval) : Bool :=
+  decide (u ≤ c * q ∨ (c < u ∧ u ≤ upperCut c q))
+
+-- Copied from MSF/Sprinkling.lean.
+theorem measurable_criticalBit (c : unitInterval) : Measurable (criticalBit c) := by
+  apply measurable_to_bool
+  convert (measurableSet_Iic : MeasurableSet (Iic c)) using 1
+  ext x
+  simp [criticalBit]
+
+-- Copied from MSF/Sprinkling.lean.
+theorem measurable_sprinkleBit (c q : unitInterval) : Measurable (sprinkleBit c q) := by
+  apply measurable_to_bool
+  convert (measurableSet_Iic.union measurableSet_Ioc :
+      MeasurableSet (Iic (c * q) ∪ Ioc c (upperCut c q))) using 1
+  ext x
+  simp [sprinkleBit]
+
+-- Copied from MSF/Sprinkling.lean.
+theorem measurable_bits (c q : unitInterval) :
+    Measurable (fun u => (criticalBit c u, sprinkleBit c q u)) :=
+  (measurable_criticalBit c).prodMk (measurable_sprinkleBit c q)
+
+-- Copied from MSF/Sprinkling.lean.
+/-- In critical/candidate order the four preimages are intervals of the label space. -/
+private def bitCell (c q : unitInterval) : Bool → Bool → Set unitInterval
+  | false, false => Ioi (upperCut c q)
+  | false, true  => Ioc c (upperCut c q)
+  | true, false  => Ioc (c * q) c
+  | true, true   => Iic (c * q)
+
+-- Copied from MSF/Sprinkling.lean.
+private theorem bits_preimage_singleton (c q : unitInterval) (a s : Bool) :
+    (fun u => (criticalBit c u, sprinkleBit c q u)) ⁻¹' {(a,s)} = bitCell c q a s := by
+  ext u
+  have h₁ := mul_le_critical c q
+  have h₂ := le_upperCut c q
+  cases a <;> cases s <;>
+    simp [criticalBit, sprinkleBit, bitCell, Prod.mk.injEq] <;> grind
+
+-- Copied from MSF/Sprinkling.lean.
+/-- One uniform label produces independent Bernoulli critical and candidate bits. -/
+theorem map_bits (c q : unitInterval) :
+    (volume : Measure unitInterval).map (fun u => (criticalBit c u, sprinkleBit c q u)) =
+      (bernoulliMeasure true false c).prod (bernoulliMeasure true false q) := by
+  apply MeasureTheory.ext_iff_measureReal_singleton.mpr
+  rintro ⟨a,s⟩
+  rw [map_measureReal_apply (measurable_bits c q) (measurableSet_singleton _),
+    bits_preimage_singleton, ← singleton_prod_singleton, measureReal_prod_prod]
+  have h₁ : 0 ≤ 1 - (upperCut c q : ℝ) := sub_nonneg.mpr (upperCut c q).2.2
+  have h₂ : 0 ≤ (upperCut c q : ℝ) - c := sub_nonneg.mpr (le_upperCut c q)
+  have h₃ : 0 ≤ (c : ℝ) - (c : ℝ) * q := sub_nonneg.mpr (mul_le_critical c q)
+  have h₄ : 0 ≤ (c : ℝ) * q := mul_nonneg c.2.1 q.2.1
+  cases a <;> cases s <;>
+    simp [bitCell, measureReal_def, h₁, h₂, h₃, h₄, unitInterval.coe_symm_eq]
+  all_goals try dsimp only [upperCut]
+  all_goals ring
+
+-- Copied from MSF/Sprinkling.lean.
+theorem map_criticalBit (c : unitInterval) :
+    (volume : Measure unitInterval).map (criticalBit c) = bernoulliMeasure true false c := by
+  have h := congrArg (fun μ : Measure (Bool × Bool) => μ.map Prod.fst) (map_bits c c)
+  simpa [Measure.map_map measurable_fst (measurable_bits c c), Function.comp_def] using h
+
+end MSF.Sprinkling

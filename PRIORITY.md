@@ -139,3 +139,49 @@ lake exe cache get
 lake build MSF.Highdim.Skeleton      # and the other targets, one at a time
 lake env lean MainAxioms.lean
 ```
+
+## Lean verification, version 0.2.0 (2026-12-06)
+
+A second Lean release, tagged `verify-v0.2.0`. It supersedes `verify-v0.1.0` (which
+recorded six proved results); in this one **every numbered result of the manuscript is a
+theorem**, except result 7, which is the bundle of percolation estimates the paper cites
+from the literature and is therefore an explicit hypothesis.
+
+The main theorem now rests on four literature inputs and on nothing else:
+
+```lean
+MSF.Highdim.main_of_literature :
+  paperLemPercolationInputs → ForestMeetingInput →
+  FitznerVanderHofstadInput → HaraVanderHofstadSladeInput → paperThmMain
+```
+
+There is no `sorry` and no `axiom` in `lean/`; `lake env lean MainAxioms.lean`
+prints the axiom profile of thirty-five entry points, each reporting only `propext`,
+`Classical.choice` and `Quot.sound`. `lean/CITED-INPUTS.md` lists the four inputs and,
+per result, which of them that proof consumes.
+
+The tree's only lake dependency is Mathlib (`v4.35.0-rc2`, `0653561`). One file,
+`lean/MSF/Highdim/BK.lean`, is the van den Berg–Kesten module vendored from
+`lattice-probability` under its Apache-2.0 licence, kept beside it as `BK.LICENSE`.
+
+### Released artifact
+
+The whole tree is archived as `lean.tar.gz` (the `lean/` directory only, no build
+artifacts).
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `lean.tar.gz` | 372638 | `fb4aa642fac17a46f7226f40d7b86f7cc16b4f656dc05ccb25d647fed7ed5ff0` |
+
+| Artifact | Token | Policy OID | Serial | GenTime |
+| --- | --- | --- | --- | --- |
+| `lean.tar.gz` | `timestamps/lean-0.2.0/lean.tar.gz.tsr` | `tsa_policy1` | `0x0B1CDA86` | 2026-12-06 15:04:53 UTC |
+
+Build and check, from a clone:
+
+```sh
+cd lean
+lake exe cache get
+lake build
+lake env lean MainAxioms.lean
+```
