@@ -1,0 +1,242 @@
+\section{The primitive matrix estimates used in the continuation}
+We give the replacements for the Bounds on $A$, $A^\iota$, their starred
+and double-open variants, and the two double-triangle blocks. Our labels
+refer to the extended Fitzner--van der Hofstad percolation paper,
+arXiv:1506.07977. Write $J$ for the simple random walk probability kernel,
+$D=2d$, $t=Dp$, and $V_{n,l}=J^{*l}*\tau_p^{*n}$. In the verifier each
+occurrence of a nonnegative $V_{n,l}(x)$ with $n\le3$ can be estimated by
+the minimum of the direct infrared bound and its value at $p_2$ plus the
+integrated Russo bound of the preceding sections. This applies at a fixed
+neighbour, at the origin and to suprema over nonzero displacements. All
+factors $1/p$ in an upper bound are evaluated at a lower bound on $p$;
+positive powers use an upper bound.
+
+\paragraph{Ordinary open triangles, Tables 8 and 9.}
+Put $Q=2d$. Write $U^{s}_{k,m}$ for the positive trail bound with
+$k$ variable-length legs and total minimum length $m$, at an endpoint of
+type $s=0,N,O$ (the origin, a specified nearest neighbour, or an
+arbitrary nonzero point). All compulsory one-edge steps are included
+in $m$. Their positions in a trail are uniquely determined once the $k$
+variable lengths are known. Thus the same length-composition
+multiplicities as in the finite chain expansion apply. For the fixed
+nearest neighbour $e$ the verifier takes the smaller of
+$(Qp)^mV_{k,m}(e)$ and
+\[
+ \sum_{j=m}^{10}{j-m+k-1\choose k-1}p^j b_j(e)
+ +(Qp)^{11}\sum_{i=1}^k
+       {11-m+k-i-1\choose k-i}V_{i,11}(e).
+\]
+Here $b_j$ counts bond-avoiding walks. To apply the expansion, first
+strip all exact edges and the required minimum of every other leg from
+their respective legs, and then allocate the remaining variable lengths.
+For fully exposed short paths the concatenate is a single trail; its
+mark positions require no additional choice. For the remainder the
+unexposed legs are bounded by unrestricted two-point functions.
+
+For both matrices the row types are $(0,N,O)$ because the initial
+gap has length zero, one, or at least two. The column determines
+$k$: it is $2,2,3$ for the three columns. The minimum lengths $m$ are
+\[
+ A:\quad\begin{pmatrix} *&3&4\\2&2&3\\1&2&3\end{pmatrix},
+ \qquad
+ A^\iota:\quad\begin{pmatrix}3&3&4\\2&2&3\\2&2&3\end{pmatrix}.
+\]
+The remaining $A_{00}$ is at most half the closed two-leg bound of
+minimum length two, by (4.20)--(4.21). These counts follow directly
+by traversing the chain in the definition column of each table.
+For $A^\iota_{01}$, when the initial exact bond ends at $x$, its
+additional suffix has length zero in the first term of Table 9.
+The second term has a positive suffix. The sum of these two cases
+therefore uses only one set of length compositions, with two compulsory
+unit edges, suffix minimum zero, and last return leg of length at least
+one. The first term actually requires the last return leg to have
+length at least two. For the $b=0$ starred entries Table 2 permits the
+same repulsive bound. These estimates avoid appending an extra closing
+edge to a trail whose endpoint is a nearest neighbour.
+
+\paragraph{The supplementary right blocks, Table 10.}
+Write $F_2=U^N_{2,2}$, $F_3=U^N_{3,3}$, $T_4=U^0_{3,4}$,
+$O_2=U^O_{2,2}$, $O_3=U^O_{3,3}$ and $S_4=U^O_{4,4}$.
+Table 2 specifies that the small triangle is nontrivial; in particular
+$w\ne u$. The columns $b=0,1$ of $B^{(2)}$ vanish. In the only
+nonzero column the following bounds separately list the contributions
+from $d(u,w)=1$ and $d(u,w)\ge2$:
+\[
+\begin{array}{c|cc}
+ a & d(u,w)=1 & d(u,w)\ge2 \\ \hline
+ 0 & Qp F_2F_3 & T_4 O_3\\
+ 1 & F_2F_3 & T_4 O_3/(Qp)\\
+ 2 & F_2 O_3 & O_2 S_4 .
+\end{array}
+\]
+For the first column, fix $w,u$ at neighbouring sites. Summing the
+inner triangle over $y$ costs at most $p F_2$. When the exact leg
+is the fixed edge $uw$, remove it and retain the two remaining
+positive-length arms from $w$ to $u$, with join $y$ summed.
+The same bound holds for the literal printed arrangement
+$\mathcal T_{1,1,\underline1}(u-y,w-y,0)$ in rows $a=0,2$.
+In that arrangement $y\sim w$. Remove the final exact edge,
+average $u$ over all $Q$ neighbours of $w$ by rotational symmetry,
+then allow its join position to range over all sites. This gives
+$Q^{-1}p\sum_{y\sim w}F_2=pF_2$.
+Removing an exact edge and retaining repulsion of the other legs
+is justified by disjoint occurrence and independence of its bond
+state, or by requiring the remaining legs to avoid that edge and then
+dropping the avoidance. The outer chain at $a=0$ has three free
+legs and total minimum three; its endpoint $e_\iota$ is summed,
+so it costs $QF_3$. At $a=1,2$ the factor $p^{-1}$ in Table 10
+cancels the factor $p$; the outer chain has the same three free
+legs and minimum three, with endpoint $v$ of type $N,O$ respectively.
+
+In the second column put $z=w-u\ne0$. For $a=0$, summing the
+square for fixed $z$ costs at most $O_3$: its three free lengths
+have minima $1,0,1$ and the fourth leg is an exact unit edge.
+The remaining closed triangle sums to at most $T_4$.
+For $a=1$, $v$ is a prescribed neighbour of the origin and the
+full expression, summed over $z$ and the other joins, is identical
+for all choices of $v$ by rotation. Sum over all $v\sim0$ and
+divide by $Q$. For fixed $z$ the pentagon now has two compulsory
+unit edges and three free lengths with minima $1,0,0$. All their
+join positions, including $v$, are summed. It costs $O_3$, and
+the explicitly printed $p^{-1}$ remains. The closed triangle costs
+$T_4$. Finally for $a=2$ the inner bubble summed over $y$ costs
+$O_2$, since $z\ne0$. The pentagon in the last row is
+$\mathcal P_{\underline1,0,1,2,0}(e_\iota,x,u,w,v)$.
+Its four free lengths have minima $0,1,2,0$, besides the prescribed
+first unit step. Its endpoint $v$ is nonzero, so $S_4$ bounds it.
+A lower interval endpoint is used in the displayed reciprocal of $p$.
+
+\paragraph{Positive final gaps.}
+For $A^*$ use Table 8, dropping repulsion. Its first row in columns 1 and
+2 is bounded by $t^3V_{2,3}(0)$ and $t^4V_{3,4}(0)$, respectively. For
+$A^{\iota,*}$ the first row entries in those columns are bounded by
+\[
+ t^4\big[V_{1,4}(0)+V_{2,4}(0)\big],\qquad t^4 V_{3,4}(0).
+\]
+Indeed the first addend in the $b=1$ case of Table 9 has two prescribed
+single bonds and a line of length at least two. The second has two single
+bonds and two lines of length at least one. When $b=2$ there is one single
+bond and three remaining lines with total minimum length three. For
+$a=1,2$, both $A^*$ and $A^{\iota,*}$ are bounded in the same two columns
+by $t^2 V_{2,2}(v)$ and $t^3 V_{3,3}(v)$, using a fixed neighbour when
+$a=1$ and the supremum over $v\ne0$ otherwise. These estimates follow by
+summing the nonnegative convolution after removing all further exclusions.
+The first $r$ steps of a line of minimum length $r$ contribute at most
+$t^r J^{*r}$ followed by $\tau_p$.
+
+In the double-open variants formulas (B.1)--(B.5) give the starred or
+unstarred unbarred entry in column zero, a reduction by $Dp$ in column
+one with $a=0$ (by rotational symmetry), and at most the corresponding
+unbarred entry divided by $p$ for $a=1,2$. For $a=1,2$ in both positive
+columns the upper bound $t\sup_z V_{2,1}(z)$ holds by removing the
+terminal bond and keeping the initial specified bond. For $a=0,b=2$
+both (B.3) blocks are bounded by $t^2\sup_{z\ne0}V_{2,2}(z)$.
+For the auxiliary vectors (C.62)--(C.65) it is safe to take the
+elementwise largest of $A^\iota$, $A^{\iota,*}$, $\bar A^\iota$ and
+$\bar A^{\iota,*}$ wherever the printed bound asks for $A^\iota$.
+We use this larger bound in every such vector.
+
+\subsection{The exceptional left double block}
+We give independent bounds for all nine entries of $\bar B^{(2)}$ from
+Tables 11 and 12 of the full Fitzner--van der Hofstad percolation paper
+(arXiv:1506.07977). This block enters both (5.5) and (C.55).
+Write $s=2dp$, $J$ for the nearest-neighbour step probability, and
+$V_{k,l}=\tau^{*k}*J^{*l}$. Let $F_{k,m}^{0}, F_{k,m}^{e},
+F_{k,m}^{*}$ bound a repulsive chain with $k$ variable-length
+connections, with endpoint at zero, a prescribed neighbour, or any
+nonzero site, respectively. Its minimum total length $m$ includes
+every edge of prescribed length one. Each specified edge's direction
+is summed unless already named in the endpoint. These bounds are
+exactly the finite bond-avoiding expansions described above:
+the short term at length $n$ has coefficient
+$\binom{n-m+k-1}{k-1}$ since only the $k$ variable lengths receive
+increments. For $F_{k,m}^e$, the sum through ten uses the exact
+walk counts to $e_1$, the $N=11$ tail uses the unrestricted
+$V_{j,11}(e_1)$, and the alternative upper bound is
+$s^m V_{k,m}(e_1)$. We abbreviate $Q_0=F_{2,2}^0/2$,
+$E=F_{2,2}^{e}$, $T=F_{3,4}^{0}$,
+and $V_{k,l}^{\max}=\sup_z V_{k,l}(z)$.
+The resulting upper bounds, with row and column order $0,1,2$, are
+\begin{align*}
+ \bar B^{(2)}_{0,b}&=0,\qquad 0\le b\le 2,\\
+ \bar B^{(2)}_{1,0}&\le Q_0 F_{2,3}^*,&
+ \bar B^{(2)}_{1,1}&\le Q_0F_{2,3}^*/s,&
+ \bar B^{(2)}_{1,2}&\le Q_0s^2 V_{2,2}^{\max},\\
+ \bar B^{(2)}_{2,0}&\le Q_0 F_{3,4}^*+ET+T F_{3,3}^*,\\
+ \bar B^{(2)}_{2,1}&\le
+ (Q_0 F_{3,4}^*+T F_{3,3}^*)/s+E F_{3,3}^e,\\
+ \bar B^{(2)}_{2,2}&\le
+ Q_0s^3V_{3,3}^{\max}+E\max(F_{3,3}^0,F_{3,3}^*)
+             +T s^2V_{3,2}^{\max}.
+\end{align*}
+A reciprocal $1/s$ takes its upper end when using parameter intervals.
+As required by the norm in Section 5.1, fix $v$ and sum $x,y$ and
+the orientation $\iota$, together with the internal variables.
+The first row is identically zero by the statement following Table 12.
+Table 2 stipulates $w\ne u,y$ in this block. Therefore the mass of a
+factor $\mathbb P(y\Leftrightarrow w)$ as a function of $y-w$ is
+bounded by $Q_0$. This exclusion also makes the other outer-chain
+endpoints $u-w$ and $y-w$ nonzero.
+
+Here are the reductions row by row. In Table 12, fix $t=w-y$ and sum
+the remaining chain in the first entry. Its increments have lengths
+$(\underline 1,0,1,\underline 1)$, where an underline marks an
+exact step. Thus it ends at $t\ne0$ and has $k=2,m=3$. In the
+second entry the increments are
+$(\underline 1,0,\underline 1,0,\underline 1)$, with the
+middle step equal to the fixed $v$. The prefactor is $1/p$.
+After summing $t$ against its radial double connection the bound
+is symmetric in all possible directions of $v$. Average over
+its $2d$ directions and sum the now-free step. This gives
+$Q_0F_{2,3}^*/s$. Dropping restrictions on the two bubbles in
+the third entry gives exactly the majorant
+\[
+ \sum_w (sJ*\tau)(v-w)\,(\tau*sJ)(w-t)
+     =s^2 V_{2,2}(v-t).
+\]
+The supremum in $v-t$ is necessary, including zero. This explains
+why taking the product of two individual supremum point
+probabilities in that entry would give insufficient control.
+
+For Table 11, preserve the order of the three cases printed within
+each $(a,b)$ block. In $(2,0)$, the first outer chain ends at $y-w$
+and has increments $(\underline1,1,0,2)$, giving
+$Q_0F_{3,4}^*$. In the second case $r=u-w$ is a neighbour; the
+inner triangle, whose final step from $u-w$ to zero is prescribed,
+has sum over $y-w$ at most $p E$ by dropping the disjointness from
+that last step. Its $p$ cancels the displayed $1/p$. Sum the outer
+pentagon over $x,u,w,\iota$. It runs from $0$ to $0$ and has
+increments $(0,1,\underline1,\underline1,1)$, hence costs $T$.
+In the third case, first bound the outer chain uniformly at $u-w$;
+it has increments $(\underline1,1,0,1)$ and costs $F_{3,3}^*$.
+The remaining triangle is closed with minimum lengths $(1,1,2)$,
+and costs $T$.
+
+For $(2,1)$, in the first and third cases the outer chain has two
+exact steps, including the one with displacement $-v$. Compared with
+the $(2,0)$ calculation it has the same number of free lengths and
+the same minimum total length. Average the fixed $v$ over all its
+directions before taking the uniform bound on the outer chain.
+This is permissible after summing the other displacements, since
+the full expression is invariant under simultaneous lattice rotations.
+Together with the displayed $1/p$, this yields $1/s$ on those two
+terms. In the middle case the inner triangle still costs $pE$.
+The remaining outer chain has increments
+$(0,1,\underline1,\underline1,0)$ and ends at the prescribed
+neighbour $v$, hence costs $F_{3,3}^e$ with no further division.
+
+For $(2,2)$ the first case has two separate bubbles. With $t=y-w$
+fixed, discarding their repulsion and stripping two steps from the
+$x$--$y$ leg gives
+\[
+ \sum_w(sJ*\tau)(v-w)\,(s^2J^{*2}*\tau^{*2})(w+t)
+     =s^3 V_{3,3}(v+t).
+\]
+Multiplication by the nonzero double-connection mass gives the
+first term. The middle case uses the same $pE$ as above but now the
+outer endpoint need not be a neighbour; use the maximum of the
+closed and open chain bounds. In the last case fix $r=u-w$. The
+two bubbles now give $s^2V_{3,2}(v+r)$ by stripping one step from
+the $x$--$u$ leg. Summing the remaining closed triangle over
+$r,y-w$ gives $T$. All these steps use inequalities between
+nonnegative spatial functions.

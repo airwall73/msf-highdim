@@ -1,0 +1,53 @@
+\section{Five certified continuation intervals in dimension ten}
+Let $p_2=16972096665/321732209477$ and $p_j^{\star}=p_2+j(0.00787)/(5\cdot20)$
+for $j=0,\ldots,5$. The $j$th line applies on
+$[p_{j-1}^{\star},p_j^{\star}]\cap[p_2,p_c)$.
+The normalized parameter increment $20(p_j^{\star}-p_{j-1}^{\star})$ is
+exactly $0.001574$. In every row $c_\mu=1.00262$. The weighted entries
+are ordered as $W_{1,6}(0)$ and the off-origin suprema of
+$W_{0,0}, W_{1,0}, W_{1,1}, W_{1,2}, W_{1,3}$.
+The first table gives the boxes assumed in each interval. The second gives
+outward upper bounds derived under those assumptions. The $f_1$ column
+uses the separate bound $f_1(p)\le19p$ for $p\ge p_2$.
+\[
+\begin{array}{c|cc|rrrrrr}
+j&\Gamma_1&\Gamma_2&W_{1,6}&W_{0,0}&W_{1,0}&W_{1,1}&W_{1,2}&W_{1,3}\\ \hline
+1 & 1.003789 & 1.148340 & .008290 & .058751 & .097015 & .041010 & .027810 & .016699\\
+2 & 1.005285 & 1.161513 & .009769 & .061232 & .104010 & .045235 & .030853 & .019230\\
+3 & 1.006780 & 1.176780 & .011354 & .063881 & .111614 & .049820 & .034141 & .021960\\
+4 & 1.008275 & 1.196551 & .013106 & .066777 & .120173 & .054968 & .037813 & .025001\\
+5 & 1.009771 & 1.220102 & .015054 & .069968 & .129853 & .060779 & .041936 & .028407\\
+\end{array}
+\]
+\[
+\begin{array}{c|cc|rrrrrr}
+j&f_1&f_2&W_{1,6}&W_{0,0}&W_{1,0}&W_{1,1}&W_{1,2}&W_{1,3}\\ \hline
+1 & 1.0037880 & 1.1444476 & 0.0080184 & 0.0584776 & 0.0967921 & 0.0407620 & 0.0275524 & 0.0164365\\
+2 & 1.0052833 & 1.1576192 & 0.0094996 & 0.0609597 & 0.1037996 & 0.0449949 & 0.0306003 & 0.0189722\\
+3 & 1.0067786 & 1.1730404 & 0.0110893 & 0.0636142 & 0.1114294 & 0.0495943 & 0.0338983 & 0.0217098\\
+4 & 1.0082739 & 1.1918931 & 0.0128220 & 0.0664884 & 0.1198796 & 0.0546788 & 0.0375265 & 0.0247155\\
+5 & 1.0097692 & 1.2153793 & 0.0147719 & 0.0696806 & 0.1295713 & 0.0604964 & 0.0416540 & 0.0281255\\
+\end{array}
+\]
+The starting row gives $f_2(p_2)<1.127$ and the independent entrywise
+bounds $(.006898,.056411,.090520,.037079,.024968,.014330)$ on the six
+weighted quantities. On the later intervals, the starting weights in
+the integrated derivative estimate are the preceding row of the first
+table. Every upper bound uses the right endpoint of the interval where a
+majorant on $p$ is needed. The two-point bound used inside the unweighted
+Russo increment is valid over all earlier intervals as well, by the
+increasing sequence of $\Gamma_2$ values. The interval computation also
+checks the numerical lower bound on $\widehat\Phi$ exceeds $.969$, the
+denominator lower coefficient exceeds $.890$, and the geometric series
+parameter is less than $.007$ throughout the five outer rows.
+For all $N\ge2$ the positive formulae of Propositions 5.5 and 5.6 are used
+directly. The Collatz test finds positive vectors for both diagram
+matrices with $Bh\le h/4$. No refined $N=2,3$ formulae enter the tables.
+All short-leg upper bounds use bond-avoiding counts, including those for
+unrestricted terminal connections. At length four a bond-avoiding trail
+with repeated vertex is necessarily a four-cycle, and cannot end at a
+nonzero displacement of $\ell^1$ length two. The forbidden six-step
+simple paths subtracted in restricted-edge upper bounds are also
+forbidden bond-avoiding trails.
+
+The repulsive path estimates use Tables 8 and 9. The positive-gap starred entries use the direct convolutions in the primitive matrix note. The right and left supplementary double triangles use the tablewise upper bounds of Tables 10 and 11--12, respectively. The $h$-vector computation takes the larger of all four single-direction matrix variants at every occurrence of $A^\iota$.

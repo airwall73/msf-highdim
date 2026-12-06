@@ -4,9 +4,10 @@
 
 [[PDF]](paper/main.pdf) &nbsp;·&nbsp; [[Source]](paper/main.tex) &nbsp;·&nbsp; [[Timestamp record]](PRIORITY.md) &nbsp;·&nbsp; [[Cite]](CITATION.cff)
 
-> This preprint has not yet been posted to arXiv. The revision history and the
+> Manuscript A was submitted to arXiv on 2026-12-06; the identifier will be
+> recorded here once it is assigned. Until then, the revision history and the
 > cryptographic timestamp record in [`PRIORITY.md`](PRIORITY.md) establish when
-> this version of the manuscript became public.
+> each version of the manuscript became public.
 
 ## Manuscripts
 
@@ -15,9 +16,13 @@
 | `paper/` | *The minimal spanning forest is disconnected in high dimensions* — nearest-neighbour $\mathbb{Z}^d$ for $d \ge 11$, spread-out lattices for $d \ge 7$ | 33 |
 | `dimension-ten/` | *Critical percolation and disconnection of the minimal spanning forest on $\mathbb{Z}^{10}$* — computer-assisted, lowers the nearest-neighbour threshold to $d = 10$ | 22 |
 
-The second note depends on four verification scripts and two companion notes
-that are not yet in this repository; see `dimension-ten/README.md` for the exact
-list. Read its status section before relying on any of its numerical claims.
+The second note ships with its verification bundle in `dimension-ten/checks/` and
+with the two companion notes it cites typeset under `dimension-ten/notes/`. Its
+numerical claims are conditional on those checks; read
+`dimension-ten/README.md` before relying on them.
+
+`lean/` contains a Lean 4 formalization of every numbered result of the first
+manuscript, modulo four cited literature inputs. See `lean/README.md`.
 
 ## Abstract
 
@@ -49,7 +54,10 @@ estimate the probability that both invasions enter a common critical cluster.
 | `paper/Makefile` | Build target (`make`) |
 | `dimension-ten/main.tex` | Source of the $d = 10$ note |
 | `dimension-ten/main.pdf` | Compiled note, 22 pages |
-| `timestamps/` | RFC 3161 timestamp tokens for the source and the PDF |
+| `dimension-ten/checks/` | Verification bundle, 42 files, self-verifying via `SHA256SUMS` |
+| `dimension-ten/notes/` | The two companion notes the $d = 10$ argument cites, typeset |
+| `lean/` | Lean 4 formalization of the 34 numbered results of the first manuscript |
+| `timestamps/` | RFC 3161 timestamp tokens for the sources and PDFs |
 | `PRIORITY.md` | Hashes, timestamp serials, and verification instructions |
 | `VERIFY.md` | How to check every claim in `PRIORITY.md` yourself |
 
@@ -63,10 +71,10 @@ cd paper && make
 
 ## Status
 
-Preprint. Not yet on arXiv, not yet submitted for publication. Comments and
-corrections are welcome via the issue tracker; errata will be recorded in the
-commit history and in `PRIORITY.md` rather than by silently replacing a released
-version.
+Preprints. Manuscript A was submitted to arXiv on 2026-12-06; manuscript B is not
+submitted anywhere. Comments and corrections are welcome via the issue tracker;
+errata will be recorded in the commit history and in `PRIORITY.md` rather than by
+silently replacing a released version.
 
 ## Citation
 

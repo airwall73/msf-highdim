@@ -10,8 +10,48 @@ Two manuscripts are released here:
   Tianyi Bai, Chenlin Gu, Yuval Peres. Directory `paper/`.
 - **B** — *Critical percolation and disconnection of the minimal spanning forest
   on $\mathbb{Z}^{10}$.* Directory `dimension-ten/`. Computer-assisted; its
-  supporting code and companion notes are not yet in this repository, see
-  `dimension-ten/README.md`.
+  verification bundle and the companion notes it cites are under
+  `dimension-ten/checks/` and `dimension-ten/notes/`.
+
+## Version 0.3.0 — 2026-12-06, 19:22 UTC
+
+- Manuscript **A** replaced by the revision submitted to arXiv on 2026-12-06. Still 33
+  pages; the section order changed and five statements were copy-edited, but the set of 34
+  numbered results and their labels is unchanged. `lean/` has been reconciled with it.
+- Manuscript **B** gains its supporting material: `dimension-ten/checks/` (the verification
+  bundle, 42 files, self-verifying through its own `SHA256SUMS`) and `dimension-ten/notes/`
+  (the two companion notes B cites, typeset). `dimension-ten/main.tex` and `main.pdf` are
+  unchanged from 0.2.0.
+
+| File | Size (bytes) | SHA-256 |
+| --- | ---: | --- |
+| `paper/main.pdf` | 775324 | `7f5b38686776ff2483e52a3931cd737fb76daca44b509f3cb940c64df3dab14a` |
+| `paper/main.tex` | 163110 | `5e61e754cf1c3568e25dd9c6d675af22693194993c7dda37a0349db94b083c9c` |
+| `dimension-ten/notes/subcritical-9-10.pdf` | 263227 | `ae761e1f220981154f199a1eca3a918134741c41213f7b1763780129e7cb65fd` |
+| `dimension-ten/notes/one-sided-decay.pdf` | 449429 | `daa50e8f228e39f180802dbd302e49a283ec72aa8364e05443fa8f5a14ed743c` |
+| `dimension-ten/checks/SHA256SUMS` | see file | `151b76c4f5a02e0dc9941b1b871489aac3e952d2bdf34868537b0f41a14d9c1d` |
+
+The checksum list above is a single hash because the bundle carries its own: `SHA256SUMS`
+fixes all 42 files under `dimension-ten/checks/`, so one token covers the whole bundle as
+long as that file is intact.
+
+| Artifact | Token | Serial | GenTime |
+| --- | --- | --- | --- |
+| `paper/main.pdf` | `timestamps/v030-paper-main.pdf.tsr` | `0x0B1E42D0` | 2026-12-06 19:22:14 UTC |
+| `paper/main.tex` | `timestamps/v030-paper-main.tex.tsr` | `0x0B1E42D2` | 2026-12-06 19:22:14 UTC |
+| `dimension-ten/notes/subcritical-9-10.pdf` | `timestamps/v030-notes-subcritical-9-10.pdf.tsr` | `0x0B1E42D5` | 2026-12-06 19:22:15 UTC |
+| `dimension-ten/notes/one-sided-decay.pdf` | `timestamps/v030-notes-one-sided-decay.pdf.tsr` | `0x0B1E42DC` | 2026-12-06 19:22:15 UTC |
+| `dimension-ten/checks/SHA256SUMS` | `timestamps/v030-checks-SHA256SUMS.tsr` | `0x0B1E42E1` | 2026-12-06 19:22:16 UTC |
+
+Tokens for the earlier versions are kept. In particular `timestamps/main.pdf.tsr` still
+binds the 0.1.0 PDF, which is no longer in the tree: the token verifies against its stored
+query file, and the file itself is recoverable from the 0.1.0 tag.
+
+The Software Heritage save for this release is **pending**: the anonymous API refuses it
+and the working route is the web form at
+<https://archive.softwareheritage.org/save/>, entered by hand. Its `swh:1:dir` / `swh:1:rel`
+/ `swh:1:snp` identifiers go in a follow-up commit, as they did for `claim-v0.1.0` and
+`verify-v0.2.0`.
 
 ## Version 0.2.0 — 2026-12-05, 12:14 UTC
 

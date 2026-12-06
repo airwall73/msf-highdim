@@ -13,7 +13,7 @@ else comes from outside this tree, and nothing here imports a private developmen
 ## Status
 
 Every numbered result of the manuscript is a theorem proved by the kernel (33 of
-34), except result 7, which is the bundle of percolation estimates the paper
+34), except result 4, which is the bundle of percolation estimates the paper
 cites from the literature and is therefore an explicit hypothesis (1 of 34).
 No result is left unproved.
 
@@ -30,44 +30,65 @@ MSF.Highdim.main_of_literature :
   FitznerVanderHofstadInput → HaraVanderHofstadSladeInput → paperThmMain
 ```
 
+## Manuscript revision
+
+The formalization was checked against the 2026-12-05 revision of `paper/main.tex`. The
+repository now carries the 2026-12-06 revision, which re-typesets the paper: section 2 and
+section 3 were exchanged, the two proofs that stood in the introduction moved to a final
+section, and five statements were copy-edited.
+
+The correspondence is unaffected. All 34 result labels are present in both revisions and
+none was added, removed or renamed; 29 of the 34 statement bodies are byte-identical after
+whitespace normalisation, and the other five (`thm:main`, `thm:criterion`, `cor:volume`,
+`lem:unused-labels`, `lem:flagged-cubes`) were reworded without change of content. The
+result *numbering* did change, but only for the first block: results 4–8 were permuted,
+and results 9–34 keep their old numbers. The table below is numbered against the current
+revision, and the dependency columns have been renumbered to match.
+
+**Known documentation debt.** The 268 line citations of the form `Paper lines N–M` in the
+docstrings of 25 modules under `MSF/Highdim/` still point at the 2026-12-05 revision. They
+are comments only — no declaration's meaning depends on them — but they are stale and
+should be remapped in a separate pass, because the sections were moved rather than locally
+edited and a mechanical offset would be wrong.
+
 ## Results
 
 | # | Paper | Lines | Lean declaration | Status |
 |---|---|---|---|---|
-| 1 | `thm:main` (theorem) | 89–104 | ``main_of_literature`` | **PROVED** (from the four literature inputs) |
-| 2 | `thm:criterion` (theorem) | 106–114 | ``criterion_of_literature`` | **PROVED** (from 7, forest meeting) |
-| 3 | corollary, expected volumes | 137–144 | ``corVolume_proved`` | **PROVED** |
-| 4 | `prop:point` | 428–435 | ``propPoint_of_inputs`` | **PROVED** (from 22,9,25,26,8) |
-| 5 | `lem:unused-labels` | 437–445 | ``unusedLabels_proved`` | **PROVED** |
-| 6 | `prop:upper` | 465–471 | ``propUpper_of_inputs`` | **PROVED** (from 4,5,7,forest-meeting) |
-| 7 | `lem:percolation-inputs` | 546–564 | ``paperLemPercolationInputs`` | INPUT |
-| 8 | `lem:local` | 605–611 | ``local_proved`` | **PROVED** (from 7) |
-| 9 | `lem:exploration` | 748–757 | ``exploration_proved`` | **PROVED** (no input needed) |
-| 10 | `lem:count-cap` | 855–860 | ``lemCountCap`` | **PROVED** |
-| 11 | `lem:soft-far-hit` | 870–882 | ``softFarHit_proved`` | **PROVED** (no input) |
-| 12 | `lem:reference-exits` | 1016–1036 | ``referenceExits_proved`` | **PROVED** |
-| 13 | `lem:weak-escape` | 1081–1096 | ``weakEscape_proved`` | **PROVED** (from 12) |
-| 14 | `lem:target-many-edges` | 1155–1161 | ``targetManyEdges_proved`` | **PROVED** |
-| 15 | `lem:target-few-edges` | 1185–1192 | ``targetFewEdges_proved`` | **PROVED** |
-| 16 | `prop:prefix-transfer` | 1218–1225 | ``prefixTransfer_of_inputs`` | **PROVED** (from 13,14,15) |
-| 17 | `lem:local-tests` | 1279–1287 | ``localTests_proved`` | **PROVED** (from 7) |
-| 18 | `lem:target-density` | 1326–1337 | ``targetDensity_proved`` | **PROVED** (from 7, 17) |
-| 19 | `lem:capacity-volume` | 1398–1406 | ``capacityVolume_of_prefixTransfer`` | **PROVED** (from 16) |
-| 20 | `lem:flagged-cubes` | 1429–1445 | ``flaggedCubes_proved`` | **PROVED** (no input) |
-| 21 | `lem:prefix-energy` | 1484–1494 | ``prefixEnergy_of_inputs`` | **PROVED** (from 7, 20) |
-| 22 | `prop:exact-moment` | 1568–1575 | ``exactMoment_of_lemmas`` | **PROVED** (from 16, 21, 18) |
-| 23 | `cor:prefix-energy` | 1612–1621 | ``corPrefixEnergy_of_inputs`` | **PROVED** (from 21,22) |
-| 24 | `lem:cluster-tests` | 1643–1653 | ``clusterTests_of_inputs`` | **PROVED** (from 7, 22) |
-| 25 | `prop:prefix-radius` | 1713–1720 | ``prefixRadius_of_inputs`` | **PROVED** (from 7,24,22) |
-| 26 | `lem:dyadic-density` | 1801–1806 | ``dyadicDensity_of_exploration_and_radius`` | **PROVED** (from 9, 25) |
-| 27 | `lem:completed-law` | 1963–1969 | ``completedLaw_proved`` | **PROVED** (no input) |
-| 28 | `lem:completed-location` | 1982–1987 | ``completedLocation_proved`` | **PROVED** (from 7, 22) |
-| 29 | `lem:completed-prefix` | 2029–2044 | ``completedPrefix_proved`` | **PROVED** (from 7, 22) |
-| 30 | `lem:two-soft-sets` | 2079–2098 | ``twoSoftSets_proved`` | **PROVED** (no input) |
-| 31 | `lem:one-soft-set` | 2186–2203 | ``oneSoftSet_proved`` | **PROVED** (no input) |
-| 32 | `lem:competing` | 2263–2276 | ``competing_of_percolationInputs`` | **PROVED** (from 7) |
-| 33 | `prop:forest-lower` | 2405–2409 | ``forestLower_of_inputs`` | **PROVED** (from 7,27–32) |
-| 34 | `prop:invasion-lower` | 2474–2478 | ``invasionLower_of_inputs`` | **PROVED** (from 7,27,28,29,31,32) |
+| 1 | `thm:main` (theorem) | 122–135 | ``main_of_literature`` | **PROVED** (from the four literature inputs) |
+| 2 | `thm:criterion` (theorem) | 145–149 | ``criterion_of_literature`` | **PROVED** (from 4, forest meeting) |
+| 3 | corollary, expected volumes | 152–158 | ``corVolume_proved`` | **PROVED** |
+| 4 | `lem:percolation-inputs` | 450–468 | ``paperLemPercolationInputs`` | INPUT |
+| 5 | `lem:local` | 511–517 | ``local_proved`` | **PROVED** (from 4) |
+| 6 | `prop:point` | 569–576 | ``propPoint_of_inputs`` | **PROVED** (from 22,9,25,26,5) |
+| 7 | `lem:unused-labels` | 579–585 | ``unusedLabels_proved`` | **PROVED** |
+| 8 | `prop:upper` | 607–613 | ``propUpper_of_inputs`` | **PROVED** (from 4,6,7,forest-meeting) |
+| 9 | `lem:exploration` | 1266–1275 | ``exploration_proved`` | **PROVED** (no input needed) |
+| 10 | `lem:count-cap` | 1373–1378 | ``lemCountCap`` | **PROVED** |
+| 11 | `lem:soft-far-hit` | 1388–1400 | ``softFarHit_proved`` | **PROVED** (no input) |
+| 12 | `lem:reference-exits` | 1534–1554 | ``referenceExits_proved`` | **PROVED** |
+| 13 | `lem:weak-escape` | 1599–1614 | ``weakEscape_proved`` | **PROVED** (from 12) |
+| 14 | `lem:target-many-edges` | 1673–1679 | ``targetManyEdges_proved`` | **PROVED** |
+| 15 | `lem:target-few-edges` | 1703–1710 | ``targetFewEdges_proved`` | **PROVED** |
+| 16 | `prop:prefix-transfer` | 1736–1743 | ``prefixTransfer_of_inputs`` | **PROVED** (from 13,14,15) |
+| 17 | `lem:local-tests` | 1798–1806 | ``localTests_proved`` | **PROVED** (from 4) |
+| 18 | `lem:target-density` | 1845–1856 | ``targetDensity_proved`` | **PROVED** (from 4, 17) |
+| 19 | `lem:capacity-volume` | 1917–1925 | ``capacityVolume_of_prefixTransfer`` | **PROVED** (from 16) |
+| 20 | `lem:flagged-cubes` | 1948–1966 | ``flaggedCubes_proved`` | **PROVED** (no input) |
+| 21 | `lem:prefix-energy` | 2005–2015 | ``prefixEnergy_of_inputs`` | **PROVED** (from 4, 20) |
+| 22 | `prop:exact-moment` | 2089–2096 | ``exactMoment_of_lemmas`` | **PROVED** (from 16, 21, 18) |
+| 23 | `cor:prefix-energy` | 2133–2142 | ``corPrefixEnergy_of_inputs`` | **PROVED** (from 21,22) |
+| 24 | `lem:cluster-tests` | 2164–2174 | ``clusterTests_of_inputs`` | **PROVED** (from 4, 22) |
+| 25 | `prop:prefix-radius` | 2234–2241 | ``prefixRadius_of_inputs`` | **PROVED** (from 4,24,22) |
+| 26 | `lem:dyadic-density` | 2322–2327 | ``dyadicDensity_of_exploration_and_radius`` | **PROVED** (from 9, 22, 25) |
+| 27 | `lem:completed-law` | 2485–2491 | ``completedLaw_proved`` | **PROVED** (no input) |
+| 28 | `lem:completed-location` | 2504–2509 | ``completedLocation_proved`` | **PROVED** (from 4, 22) |
+| 29 | `lem:completed-prefix` | 2551–2566 | ``completedPrefix_proved`` | **PROVED** (from 4, 22) |
+| 30 | `lem:two-soft-sets` | 2601–2620 | ``twoSoftSets_proved`` | **PROVED** (no input) |
+| 31 | `lem:one-soft-set` | 2708–2725 | ``oneSoftSet_proved`` | **PROVED** (no input) |
+| 32 | `lem:competing` | 2784–2797 | ``competing_of_percolationInputs`` | **PROVED** (from 4) |
+| 33 | `prop:forest-lower` | 2926–2930 | ``forestLower_of_inputs`` | **PROVED** (from 4,27–32) |
+| 34 | `prop:invasion-lower` | 2995–2999 | ``invasionLower_of_inputs`` | **PROVED** (from 4,27,28,29,31,32) |
 
 ## Build
 

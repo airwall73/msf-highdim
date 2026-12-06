@@ -1,0 +1,67 @@
+\section{Validated evaluation of the finite inequalities}
+The interval calculation uses the exact walk counts and computer-evaluable equations
+specified below.  Every nonintegral scalar in the reported inclusion tests is
+enclosed by an Arb ball.  Matrix operations employ interval arithmetic.
+\subsection{Green integrals}
+For the nearest-neighbour walk kernel $D$ in $d=10$, put
+\[
+ I_{n,l}(x)=\int_{[-\pi,\pi]^{10}}e^{-ik\cdot x}\widehat D(k)^l
+ (1-\widehat D(k))^{-n}\frac{dk}{(2\pi)^{10}}.
+\]
+Writing $H_x(t)=(e^{-t(1-D)})(0,x)$, the Laplace transform and separation
+of the individual coordinates give
+\[
+ I_{n,0}(x)=\int_0^\infty\frac{t^{n-1}}{(n-1)!}\prod_{i=1}^{10}
+ e^{-t/10}\mathsf I_{|x_i|}(t/10)\,dt,\qquad 1\le n\le4.
+\]
+Here $\mathsf I_a$ is the modified Bessel function.  The script
+\texttt{srw\_arb\_cert.py} evaluates all these integrals for all endpoint
+orbits of $\|x\|_1\le10$.  It uses $q=48$ nodes of Gauss--Legendre
+quadrature on $[0,1]$ and $[a,2a]$ for $a=1,2,\dots,2^{99}$, where
+$a$ runs over powers of two.  The following bounds also certify the
+quadrature truncation, independently of the evaluation of its nodes and weights.
+
+On a subinterval of length $h$, the quadrature error is at most
+\[
+ \frac{h^{2q+1}\sup|f^{(2q)}|}{(2q)!}
+ B_q,\qquad B_q=\frac1{(2q+1){2q\choose q}^{2}},
+ \qquad f(z)=\frac{z^{n-1}H_x(z)}{(n-1)!}.
+\]
+For $u\in[a,2a]$, $|z-u|=a/2$, one has
+$|H_x(z)|\le H_0(a/2)\le(\pi d/(4a))^5$, by the Fourier representation
+and $1-\cos\theta\ge2\theta^2/\pi^2$.  Cauchy's estimate bounds the sum
+of all these panels' errors by
+\[
+ \frac{B_q2^{2q}(5/2)^{n-1}(\pi d/4)^5}{(n-1)!(1-2^{n-5})}.
+\]
+On $[0,1]$, Cauchy's estimate on circles of radius one gives error at
+most $B_q2^{n-1}e^2/(n-1)!$. The omitted tail beyond $T=2^{100}$ is at
+most $(\pi d/8)^5 T^{n-5}/((n-1)!(5-n))$. The sum of the three bounds
+is below $3.1\cdot 10^{-24}$ for every $n$.  The node, weight,
+integrand and partial-sum enclosures use 180-bit Arb midpoint precision.
+Multiplying by $\widehat D=1-(1-\widehat D)$ gives
+$I_{n,l+1}=I_{n,l}-I_{n-1,l}$, with $I_{0,l}=D^{*l}$ obtained by exact
+integer path counting.
+
+\subsection{Short self-avoiding and bond-avoiding paths}
+The program \texttt{verify\_walk\_counts.cc} enumerates all bond-avoiding
+nearest-neighbour paths of lengths one through ten, checking vertex repetition
+separately for self-avoidance. It keeps one representative for each orbit
+under signed coordinate permutations by requiring new axes to appear in their
+order of first use, with a positive first step. On introducing the
+$(k+1)$st axis, its multiplicity is $2(10-k)$. The weight is accumulated
+by endpoint orbit and divided by that orbit's exact size. The sum in
+each row thus counts walks to one specified endpoint. These integers
+supply every short-path count in the certified calculation. In the
+distributed notebook, the nine-step bond-avoiding count to
+$(1,1,1,1,1,1,1,1,1,0)$ is missing. The correct entry is $9!$.
+
+\subsection{Strict comparisons}
+The scalar and weighted finite inequalities are checked with outward enclosures
+at rational decimal inputs. A successful strict comparison means that the
+computed upper endpoint is smaller than the prescribed lower endpoint. For
+the optional eigenvalue diagnostics, floating-point eigenvalues select
+test intervals only. Opposite rigorous signs of the characteristic polynomial
+at the endpoints of three isolated real intervals certify the full cubic
+spectrum. The high-order diagram sums used in the tested inequalities use
+positive matrix powers and their explicitly bounded geometric remainders.

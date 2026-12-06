@@ -3,11 +3,15 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
 \usepackage[hmargin=26mm,vmargin=24.5mm]{geometry}
 \usepackage{array,xcolor}
+\usepackage{longtable}
 \usepackage{tikz}
 \usetikzlibrary{decorations.pathmorphing,decorations.pathreplacing}
 \usepackage[colorlinks=true,linkcolor=blue!38!black,citecolor=blue!38!black,urlcolor=blue!38!black]{hyperref}
-\hypersetup{pdfauthor={Tianyi Bai, Chenlin Gu, Yuval Peres},pdftitle={The minimal spanning forest is disconnected in high dimensions}}
-\newtheorem{theorem}{Theorem}
+\hypersetup{pdfauthor={Tianyi Bai, Chenlin Gu, Yuval Peres},
+  pdftitle={The minimal spanning forest is disconnected in high dimensions},
+  pdfkeywords={minimal spanning forest, invasion percolation, critical two-point function, lace expansion, high-dimensional percolation},
+  hypertexnames=false}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -37,106 +41,116 @@
 
 \begin{abstract}
 We prove that the minimal spanning forest has infinitely many components
-almost surely on the nearest-neighbour lattice $\mathbb Z^d$ for $d\ge 11$
+almost surely on the nearest-neighbor lattice $\mathbb Z^d$ for $d\ge 11$
 and on sufficiently spread-out lattices for $d\ge 7$. In both settings,
 the probability that two vertices at distance $r$ belong to the same
 tree is of order $r^{6-d}$, and the probability that invasion percolation
 from one vertex visits the other is of order $r^{4-d}$.
 More generally, for the finite-range models considered here in $d>6$,
 these conclusions follow whenever the critical Bernoulli percolation
-two-point function is of order $r^{2-d}$. Within distance $r$ of the
-origin, the invasion from the origin has expected volume of order $r^4$,
-and the forest tree containing it has expected volume of order $r^6$.
-For the upper bound on forest
-connectivity, we condition on the first invasion and estimate where the
-second invasion first meets it. For the lower bound, we estimate the
-probability that both invasions enter a common critical cluster.
+two-point function is of order $r^{2-d}$. 
+To prove the upper bound on forest connectivity, we condition on the first invasion and estimate where the
+second invasion first meets it. For the lower bound, we study the
+probability that both invasions enter a common critical cluster. As a corollary, within distance $r$ of the
+origin, the invasion has expected volume of order $r^4$,
+and the forest has a volume of order $r^6$. 
 \end{abstract}
+
+\vspace{0.4em}
+\noindent{\small\rule{\textwidth}{0.4pt}}
+
+\vspace{0.2em}
+{\small
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 60K35; Secondary 82B43, 05C80, 60J45.
+
+\smallskip
+\noindent\textbf{Key words and phrases.}
+Minimal spanning forest; invasion percolation; critical two-point function;
+lace expansion; high-dimensional percolation.
+
+\smallskip
+\noindent\textbf{ACM Classification (2012 CCS).}
+Mathematics of computing $\rightarrow$ Probability and statistics
+$\rightarrow$ Stochastic processes;
+Mathematics of computing $\rightarrow$ Discrete mathematics
+$\rightarrow$ Graph theory;
+Theory of computation $\rightarrow$ Random walks and Markov chains.
+\emph{(Legacy ACM codes: G.3, G.2.2.)}
+\par}
+
+\vspace{0.2em}
+\noindent{\small\rule{\textwidth}{0.4pt}}
+\vspace{0.4em}
 
 \section{Introduction}
 
-Give the edges of a graph independent uniform labels in $[0,1]$. Its free
-minimal spanning forest consists of the edges that are not the
-largest-labelled edge of any finite cycle. On the transitive amenable
-graphs considered here this forest agrees almost surely with the wired
-minimal spanning forest \cite[Proposition~3.5(c)]{LPS}. We denote it by $F$.
-
-For integers $d,R\ge1$, let $G_d(R)$ have vertex set $\mathbb Z^d$ and an
-edge between $x$ and $y$ when $0<\|x-y\|_1\le R$. Thus $G_d(1)$ is the
-usual nearest-neighbour lattice. Invasion from a vertex $o$ begins at $o$
-and repeatedly adds the least-labelled edge from the visited set to an
-unvisited vertex; this is Prim's algorithm run on the infinite graph.
-At each step the edges from the visited set to unvisited vertices are
-called \emph{eligible}, or \emph{frontier}, edges. The edge added is the
-\emph{winning} edge, its label is the \emph{winning} label, and an edge is
-\emph{compared} at a step if it is eligible then. Write $I(o)$ for the set
-of all vertices the invasion visits and set
+Consider $\mathbb Z^d$ and its spread-out variant.  
+For integers $d,R\ge1$, let $G_d(R)$ be the graph with vertex set $\mathbb Z^d$ and edge set 
 \[
- g(x)=\PP(x\in I(0)),\qquad
+\{(x,y)\,:\,0<\|x-y\|_1\le R\}.
+\]
+In particular, $G_d(1)$ is the
+usual nearest-neighbor lattice.
+
+On $G_d(R)$, we consider the minimal spanning forest $F$: 
+assign i.i.d. labels uniformly distributed in $[0,1]$ to the edges. The free
+minimal spanning forest consists of the edges that are not the
+largest-labelled edge of any finite cycle, and we denote it by $F$. Since $G_d(R)$ is transitive and amenable, $F$ agrees almost surely with the wired
+minimal spanning forest of \cite[Proposition~3.5(c)]{LPS}. 
+% We denote by $F$ the minimal spanning forest throughout the paper.
+
+Equivalently, $F$ can be described by invasion percolation. Starting at any point $x$, the invasion $I(x)$ is the set of vertices produced by Prim's algorithm as follows.
+% i.e. by repeatedly adding the least-labelled edge from the visited set to an
+% unvisited vertex. 
+At each step, the edges from the visited set to unvisited vertices are
+called \emph{frontier} edges. The labels on these edges are compared, where the one with least label is the
+\emph{winning} edge, and its label is added to $I(x)$.
+Define
+\[
+g(x)=\PP(x\in I(0)), \qquad \tau_F(x)=\PP(I(0)\cap I(x)\ne\varnothing).
+\]
+By \cite[Proposition~2.1 and Theorem~4.2]{Alex95}, the invasion and minimal spanning forest are  connected via
+\[
+F = \bigcup_{x \in \mathbb Z^d} I(x),\qquad
  \tau_F(x)=\PP(0\text{ and }x\text{ belong to the same tree of }F).
 \]
-On these lattices, the invasion trees from all seeds have union $F$,
-and $\tau_F(x)=\PP(I(0)\cap I(x)\ne\varnothing)$
-\cite[Proposition~2.1 and Theorem~4.2]{Alex95}.
-We use $|x|=\|x\|_\infty$ to measure separation and write $k_j(x)=(1+|x|)^{j-d}$.
 
-Declare an edge open at level $p$, or \emph{$p$-open}, if its label is at
-most $p$; a \emph{$p$-cluster} is a connected component of $p$-open edges.
-This gives Bernoulli bond percolation, with critical probability
-$p_c=p_c(G_d(R))$. Clusters at level $p_c$ are called \emph{critical clusters}.
-Write $\tau_p(x)=\PP_p(0\leftrightarrow x)$ for its two-point function.
 
-\begin{theorem}[Nearest-neighbour and spread-out lattices]\label{thm:main}\leavevmode
+
+In the paper, we study connectivity of $F$ in high dimensions by estimates for $g$ and $\tau_F$.
+\begin{theorem}\label{thm:main}
 \begin{enumerate}
-\item For every $d\ge 11$, the minimal spanning forest on the
-      nearest-neighbour lattice $\mathbb Z^d$ has infinitely many
+\item For every $d\ge 11$, on the
+      nearest-neighbor lattice $G_d(1)=\mathbb Z^d$, $F$ has infinitely many
       components almost surely.
-\item For every $d\ge 7$, there is $R_0(d)<\infty$ such that, for every
-      integer $R\ge R_0(d)$, the minimal spanning forest on $G_d(R)$
-      has infinitely many components almost surely.
+\item For every $d\ge 7$, there is $R_0(d)<\infty$ such that, on $G_d(R)$ for every $R\ge R_0(d)$, $F$ has infinitely many components almost surely.
 \end{enumerate}
 In both cases, uniformly in $x\in\mathbb Z^d$,
 \begin{equation}\label{eq:main}
   g(x)\asymp (1+|x|)^{4-d},\qquad
-  \tau_F(x)\asymp (1+|x|)^{6-d}.
+  \tau_F(x)\asymp (1+|x|)^{6-d},
 \end{equation}
-The comparison constants may depend on $d$ and $R$.
+where the comparison constants depend on $d$ and $R$.
 \end{theorem}
 
-\begin{theorem}[A critical two-point criterion]\label{thm:criterion}
-Fix $d>6$ and any finite integer interaction range $R\ge1$. Suppose that, for
-constants $0<c\le C<\infty$ and all $x\in\mathbb Z^d$,
+Invasion percolation is closely related to critical Bernoulli percolation. 
+On Bernoulli percolation with parameter $p$, denote the two-point function by
+\[\tau_p(x)=\PP_p(0\leftrightarrow x).\]
+At criticality $p_c=p_c(G_d(R))$, we consider the condition 
 \begin{equation}\tag{MF}\label{eq:MF}
  c(1+|x|)^{2-d}\le \tau_{p_c}(x)\le C(1+|x|)^{2-d}.
 \end{equation}
-Then \eqref{eq:main} holds on $G_d(R)$ and its minimal spanning forest
+
+\begin{theorem}\label{thm:criterion}
+Fix $d>6$ and any finite integer range $R\ge1$. Suppose that \eqref{eq:MF} holds for
+some $0<c\le C<\infty$ and all $x\in\mathbb Z^d$. Then \eqref{eq:main} holds on $G_d(R)$ and its minimal spanning forest $F$
 has infinitely many components almost surely.
 \end{theorem}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-We apply the critical two-point criterion of Theorem~\ref{thm:criterion}. For nearest-neighbour percolation, Fitzner and van der Hofstad
-\cite[Theorem~1.4]{FH} give \eqref{eq:MF} for every $d\ge11$.
-For the spread-out lattice in dimension $d>6$, take the step distribution
-uniform on the punctured $\ell^1$ ball of radius $R$. The theorem of
-Hara, van der Hofstad and Slade \cite[Definition~1.1 and Theorem~1.2]{HHS}
-then gives \eqref{eq:MF} for all sufficiently large $R$. Their intensity
-parameter multiplies this step distribution, which amounts to a constant
-rescaling of our bond parameter. In each case Theorem~\ref{thm:criterion}
-gives both estimates in \eqref{eq:main} and shows that the forest has
-infinitely many components almost surely.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
-Under \eqref{eq:MF}, Proposition~\ref{prop:upper} gives the upper bounds
-in \eqref{eq:main} and proves that the forest has infinitely many
-components almost surely. Propositions~\ref{prop:forest-lower}
-and~\ref{prop:invasion-lower} give the matching lower bounds for
-$\tau_F$ and $g$, respectively.
-\end{proof}
-
+Moreover, \eqref{eq:main} yields the volume estimates for the invasion and forest tree.
 \begin{corollary}[Expected volumes of an invasion and its forest tree]\label{cor:volume}
-Under the hypotheses of Theorem~\ref{thm:criterion}, let $T(0)$ be the
-forest tree containing the origin. For $r\ge1$,
+Under the hypotheses of Theorem~\ref{thm:criterion}, let $T(0)$ be the component of the origin in $F$. For $r\ge1$,
 \[
  \E\big|I(0)\cap[-r,r]^d\big|\asymp r^4,\qquad
  \E\big|T(0)\cap[-r,r]^d\big|\asymp r^6.
@@ -144,22 +158,18 @@ forest tree containing the origin. For $r\ge1$,
 \end{corollary}
 \begin{proof}
 Sum $g(x)$ and $\tau_F(x)$, respectively, over $[-r,r]^d$. For each
-integer $n\ge1$ the shell $|x|=n$ contains order $n^{d-1}$ sites.
-By \eqref{eq:main} the shell contributes order $n^3$ to the expected
-invasion volume and order $n^5$ to the expected forest-tree volume.
+integer $n\ge1$, the shell $|x|=n$ contains order $n^{d-1}$ sites, and contributes order $n^3$ to the expected
+invasion volume and order $n^5$ to the expected forest-tree volume, by \eqref{eq:main}.
 Summing over $n\le\lfloor r\rfloor$ gives the two bounds.
 \end{proof}
 
-On sufficiently spread-out lattices, the forest connection probability at
-distance $r$ is of order $r^{-1}$ in dimension seven and $r^{-2}$ in
-dimension eight. In both dimensions the forest has infinitely many
+On sufficiently spread-out lattices, the forest connection probability $\tau_F(x)$ is of order $|x|^{-1}$ when $d=7$ and $|x|^{-2}$ when $d=8$. In both dimensions, $F$ has infinitely many
 components even though $\sum_x g(x)^2$ diverges. These cases lie beyond
 the square-summability criterion of Newman and Stein \cite[Secs.~4--5]{NS}.
 Indeed, under \eqref{eq:MF} the shell of radius $n$ contributes order
 $n^{7-d}$ to the sum, which is finite exactly when $d>8$. For the
-nearest-neighbour lattice in dimensions seven through ten, the conclusions
-of Theorem~\ref{thm:criterion} remain conditional on \eqref{eq:MF}
-\cite{FH}.
+nearest-neighbor lattice in dimensions $7\le d\le 10$, the conclusions
+of Theorem~\ref{thm:criterion} remain conditional on \eqref{eq:MF}.
 
 \subsection{History and related work}
 
@@ -171,12 +181,15 @@ through invasion on the lattice and characterized membership in the same
 forest tree by finite symmetric difference. Aizenman, Burchard, Newman
 and Wilson \cite[Secs.~1.a and~6.b]{ABNW} used invasion to construct
 finite-volume minimal spanning trees in the planar model. Alexander
-and Molchanov \cite{AM94} proved that the nearest-neighbour square
+and Molchanov \cite{AM94} proved that the nearest-neighbor square
 lattice has a single one-ended forest tree. Alexander gave a proof of
 connectivity by planar duality \cite[Theorems~2.5--2.6 and Example~2.7]{Alex95}.
 Newman, Tassion and Wu \cite{NTW} proved connectivity on slabs of fixed
 thickness. For planar invasion, Bock and Damron \cite{BD} studied the
-probability of accepting edges with labels near $p_c$.
+probability of accepting edges with labels near $p_c$. J\'arai's planar
+proof uses a related stopping time: once invasion takes an edge of the
+infinite cluster at a chosen supercritical level, all subsequent
+vertices belong to that cluster \cite[Sec.~3, before (3.7)]{Jarai03}.
 
 Newman and Stein \cite{NS94,NS} related the number of trees in the
 lattice invasion forest to the number of ground states of a highly
@@ -199,30 +212,31 @@ For invasion percolation on a regular tree, Angel, Goodman, den Hollander
 and Slade \cite{AGdHS} obtained scaling limits for the multipoint functions
 and for the volume of the invasion cluster.
 
-For sufficiently spread-out percolation with an $\ell^\infty$
-interaction ball, Duminil-Copin and Panis
-\cite[Theorems~1.1 and~1.3]{DCP} proved the critical estimate
+The triangle inequality in high-dimensional percolation was obtained by Hara and Slade \cite{HS} for the nearest-neighbor model in $d \geq 19$ and the spread-out model $d>6$. In these cases Hara, van der Hofstad and Slade established the two-point function estimate \eqref{eq:MF} in \cite{HHS}. Later, Fitzner and van der Hofstad \cite{FH} reduced the dimension to $d\ge11$ for the nearest-neighbor percolation. Recently, Duminil-Copin and Panis
+\cite[Theorems~1.1 and~1.3]{DCP} gave a new proof of the critical estimate
 \eqref{eq:MF} in every $d>6$ and obtained subcritical and half-space
-bounds. For our $\ell^1$ interaction ball, \eqref{eq:MF} follows from
-\cite{HHS} when $R$ is sufficiently large.
+bounds. 
 
-\subsection{The scale of a first contact}
 
-Take two seeds at distance $r$. Treating their invasion clusters as
-independent gives an expected intersection count of order $r^{8-d}$
+\subsection{Heuristics}
+
+Take two seeds at distance $r$ and suppose that their invasion clusters were
+independent. The expected intersection count would then be of order $r^{8-d}$
 when $d>8$, by convolving two visitation probabilities of order
-$k_4$. The composition rule for independent random relations in
-\cite[Theorem~2.4]{BKPS} likewise requires independence, whereas
-the two invasions here use the same labels.
+$r^{4-d}$. The composition rule for independent random relations in
+\cite[Theorem~2.4]{BKPS} likewise requires independence, whereas the two
+invasions here use the same labels: every Prim comparison couples them,
+so no product of marginals can produce the right exponent.
 
-Jackson and Read's observation is that a possible meeting edge was
-already available to the first invasion and was passed over. To enter
-along that edge at distance $r$, the second invasion must accept its
-label. Their scaling argument places the relevant labels in a
-near-critical window of width $r^{-2}$ \cite[Sec.~II.E]{JR}. This
-suggests a cost of order $r^{2-d}$ for a specified first contact, two
-powers smaller than the order $r^{4-d}$ of an interior visit.
-See Figure~\ref{fig:first-contact}.
+Jackson and Read's observation \cite{JR} is that a possible meeting edge was
+already available to the first invasion and was passed over. Its label
+is thereby conditioned to exceed the labels accepted while it stayed on
+the frontier. To enter along that edge at distance $r$, the second
+invasion must accept a label in the surviving near-critical window, and
+their scaling argument places this window at width $r^{-2}$ above $p_c$
+\cite[Sec.~II.E]{JR}. This suggests a cost of order $r^{2-d}$ for a
+specified first contact, two powers smaller than the order $r^{4-d}$ of
+an interior visit. See Figure~\ref{fig:first-contact}.
 
 \begin{figure}[ht]
 \centering
@@ -251,7 +265,7 @@ See Figure~\ref{fig:first-contact}.
   \draw[densely dotted] (6.6,0.2) -- (6.6,-1.55);
   \draw[<->] (3.1,-1.45) -- node[fill=white,inner sep=1pt] {$|x-w|$} (6.6,-1.45);
   % label axis
-  \begin{scope}[xshift=8.0cm,yshift=-1.4cm]
+  \begin{scope}[xshift=8.9cm,yshift=-1.4cm]
     \draw[->] (0,0) -- (0,3.2) node[above] {label};
     \draw (-0.08,0) -- (0.08,0) node[right] {$0$};
     \draw (-0.08,3.0) -- (0.08,3.0) node[right] {$1$};
@@ -263,137 +277,156 @@ See Figure~\ref{fig:first-contact}.
       node[midway,left,align=right,font=\footnotesize] {$L_e\sim$\\$\mathrm{Unif}(s_e,1)$,\\ $s_e\ge p_c$};
   \end{scope}
 \end{tikzpicture}
-\caption{First contact. Conditional on the ordered history and winning
-labels of the first invasion, each surviving boundary edge has a label
-uniform above its threshold $s_e\ge p_c$ (Lemma~\ref{lem:unused-labels}).
-The shaded window illustrates Jackson and Read's predicted width $r^{-2}$
-at spatial scale $r$. In the weak-exit comparison, summing over all label
-levels bounds the probability of first hitting a specified $w\in T$ by
-$C(1+|x-w|)^{2-d}$.}
+\caption{First contact. The first invasion $T=I(0)$ has already
+inspected the meeting edge $e$ and passed it over, so the label of $e$
+is conditioned to lie above the threshold $s_e\ge p_c$ at which it was
+last compared. The shaded window on the label axis has the width
+$r^{-2}$ predicted in \cite[Sec.~II.E]{JR} at spatial scale $r$.}
 \label{fig:first-contact}
 \end{figure}
 
-The rigorous estimate begins by exposing $T=I(0)$. For $x\notin T$,
-lowering the labels on the boundary of $T$ to independent uniforms on
-$(p_c,1)$ increases the chance of hitting $T$ somewhere.
-In this comparison process the first hit at a specified
-$w\in T$ has probability at most $Ck_2(x-w)$. Averaging over $T$
-then gives
+The same two powers are visible in the exit edge alone. Once the visited
+set holds an open path to the target at level $p_c+b$, that path supplies
+a frontier edge of label at most $p_c+b$ at every later step, so no
+label above $p_c+b$ is ever accepted again. Hence an exit label above
+$p_c+b$ can be chosen only from a vertex visited before such a path
+exists. At spatial scale $r$ the level is $b\asymp r^{-2}$, so an
+interior visit and an exit at a prescribed site differ by one
+near-critical window, and the upper bound has to pay for that window
+once rather than twice.
+
+Two indices then combine. The first invasion visits $w$ with probability
+of order $(1+|w|)^{4-d}$, and the second one first meets it at $w$ at
+cost $(1+|x-w|)^{2-d}$. Their convolution is of order
 \[
- \tau_F(x)\le g(x)+C\sum_{w\in\Z^d}g(w)k_2(x-w)\le C' k_6(x).
+ \sum_{w\in\Z^d}(1+|w|)^{4-d}(1+|x-w|)^{2-d}
+ \ \asymp\ (1+|x|)^{6-d},
 \]
-The term $g(x)$ accounts for a seed already in $T$. The last inequality
-uses $k_4*k_2\le Ck_6$, valid for $d>6$ by \eqref{eq:kernel} below. Thus the task for the upper
-bound is to distinguish the probability of an interior visit from the probability of a first exit at a prescribed site.
-The distinction comes from the label of the exit edge. Once the invasion
-has an open path to the target at level $p_c+b$, that path always
-supplies an eligible edge of label at most $p_c+b$. Hence an exit label
-above $p_c+b$ can be selected only from a vertex visited before such a
-path is found.
+and the sum converges exactly when $d>6$. This reproduces the predicted
+order $\tau_F(x)\asymp(1+|x|)^{6-d}$ and identifies $d=6$ as the critical
+dimension, as in \cite[Sec.~II.E]{JR}.
+
+The lower bound uses the same window twice, and there the volume scales
+enter. At level $b\asymp r^{-2}$ a prefix that has not yet met the target
+has of order $b^{-2}\asymp r^4$ sites. Each of them carries a chance of
+order $b$ that its exit label falls inside the window, and the critical
+cluster of the far seed is met with probability of order $r^{2-d}$. One
+marked edge gives $b\cdot b^{-2}r^{2-d}\asymp r^{4-d}$, the predicted
+order of $g$; one marked edge from each of two prefixes gives
+$b^2\cdot b^{-4}r^{2-d}\asymp r^{6-d}$. Both orders appear without ever
+treating the two invasions as independent.
 
 \subsection{Outline of the proof}
 
-Section~\ref{sec:reduction} formulates this task on a finite set $D$,
-with seed $o\in D$. Interior edges have ordinary uniform labels, and
-exit edges have independent uniform labels on $(p_c,1)$. Write
-$\PP_o^D$ for this weak-exit law. At level $p_c+b$ let $S_b(D)$ be
-$D^c$ together with the vertices of $D$ that have an open path to $D^c$.
-Let $T_z$ be the visit time of $z$ and $\sigma_b$ the first visit to
-$S_b(D)$, with a missing visit assigned time $\infty$. Our basic
-quantity is
-\[
-       f_b^D(z)=\PP_o^D(T_z<\sigma_b).
-\]
-First contact may occur inside $D$, before the first exit. From contact
-until exit, an open edge towards $D^c$ is always available. Every
-subsequent winning label is therefore at most $p_c+b$.
-Section~\ref{sec:local-exploration} shows that $f_b^D(z)$ is exactly the
-probability of visiting $z$ before exit and then accepting a label
-greater than $p_c+b$ on or before the exit step.
+Throughout, assume \eqref{eq:MF} with $d>6$.
+In Section~\ref{sec:percolation}, we collect preliminary percolation estimates. Section~\ref{sec:reduction} reduces the upper bounds of \eqref{eq:main}
+to two single-site estimates
+\eqref{eq:occ} and \eqref{eq:exit}, which are proved in Sections~\ref{sec:local-exploration}-\ref{sec:sharp-exit}.
+Section~\ref{sec:local-exploration} studies the cluster at level $p_c+b$, 
+identifies the probability of a visit before contact with the probability
+that a label above $p_c+b$ is accepted after that visit, and proves the
+three convolution inequalities \eqref{eq:g}, \eqref{eq:bins-final} and
+\eqref{eq:face}. Section~\ref{sec:capacity} bounds from below the
+probability that a critical cluster reaches a finite set through a marked
+edge using capacity estimates. Section~\ref{sec:transfer}
+turns this into a fixed-set escape estimate and then into the transfer
+inequality \eqref{eq:transfer}, which controls the probability that a long
+prefix of visited sites still avoids the target set.
+Section~\ref{sec:mass} gives the moments \eqref{eq:mom} of the volume
+before contact and shows that half of a retained prefix lies in a set of
+linear energy. Section~\ref{sec:sharp-radius} controls the number and
+diameters of the cluster tests, and obtains the tail
+\eqref{eq:prefix-radius} of the radius of the pre-contact set, which
+decays on the scale $b^{-1/2}$. Section~\ref{sec:sharp-exit} sums the
+bounds of Sections~\ref{sec:local-exploration}-\ref{sec:sharp-radius} over the dyadic levels, obtains
+\eqref{eq:sharp-density}, then proves \eqref{eq:occ} and
+\eqref{eq:exit}.
+Finally, Section~\ref{sec:sharp-lower} gives the matching lower
+bounds for \eqref{eq:main}, and Section~\ref{sec:proofs} assembles the proofs of Theorems~\ref{thm:main} and~\ref{thm:criterion}.
 
-J\'arai's planar proof uses a related stopping time. Once invasion takes
-an edge of the infinite cluster at a chosen supercritical level, all
-subsequent vertices belong to that cluster
-\cite[Sec.~3, before (3.7)]{Jarai03}. Here the open path leads to the
-boundary of a finite domain, and we estimate the probability of a visit
-before that path becomes available.
+% \begin{center}
+% \small
+% \renewcommand{\arraystretch}{1.18}
+% \begin{tabular}{@{}p{.07\linewidth}>{\raggedright\arraybackslash}p{.87\linewidth}@{}}
+% \hline
+% Section & Goal \\ \hline
+% \ref{sec:percolation} &
+% Lemmas~\ref{lem:percolation-inputs} and~\ref{lem:local}: the percolation
+% inputs used by every later section. \\
+% \ref{sec:reduction} &
+% The weak-exit model on a finite set, and Proposition~\ref{prop:point}:
+% the single-site bounds for an interior visit and for a first exit at a
+% prescribed site. Proposition~\ref{prop:upper} then gives the two upper
+% bounds in \eqref{eq:main} and the existence of infinitely many components. \\
+% \ref{sec:local-exploration} &
+% Lemma~\ref{lem:exploration}: the three exploration inequalities
+% \eqref{eq:g}, \eqref{eq:bins-final} and \eqref{eq:face}. \\
+% \ref{sec:capacity} &
+% Lemmas~\ref{lem:count-cap} and~\ref{lem:soft-far-hit}: a lower bound for
+% a marked connection to a finite set in terms of its capacity. \\
+% \ref{sec:transfer} &
+% Lemma~\ref{lem:weak-escape} and Proposition~\ref{prop:prefix-transfer}:
+% the fixed-set escape bound and the transfer inequality \eqref{eq:transfer}. \\
+% \ref{sec:mass} &
+% Proposition~\ref{prop:exact-moment} and Corollary~\ref{cor:prefix-energy}:
+% the moments of the volume before contact, and the linear energy of a
+% retained prefix. \\
+% \ref{sec:sharp-radius} &
+% Lemma~\ref{lem:cluster-tests}: the number and the diameters of the cluster
+% tests, hence the spatial tail of the set visited before contact. \\
+% \ref{sec:sharp-exit} &
+% Lemma~\ref{lem:dyadic-density}: the weighted sum over dyadic levels, hence
+% both estimates of Proposition~\ref{prop:point}. \\
+% \ref{sec:sharp-lower} &
+% Propositions~\ref{prop:forest-lower} and~\ref{prop:invasion-lower}: the two
+% lower bounds in \eqref{eq:main}. \\
+% \hline
+% \end{tabular}
+% \end{center}
 
-With the percolation inputs of Section~\ref{sec:percolation} in hand,
-Section~\ref{sec:local-exploration} proves the three convolution
-inequalities. The first, \eqref{eq:g}, charges each interior visit to
-the entrance of a critical cluster. The second, \eqref{eq:bins-final},
-charges an arrival with label in $(p_c+b,p_c+2b]$ to its parent before
-contact and supplies the factor $b$ for the width of the interval.
-The third, \eqref{eq:face}, bounds $f_b^D$ in a cube by its entrances
-in the interior and an average of $f_b^D$ near the faces. This average
-requires both the mass and the radius of the pre-contact set. At level
-$b\asymp r^{-2}$, mass $O(b^{-2})$ averaged over volume $r^d$ and
-weighted by the interval width $b$ gives the scale $r^{2-d}$.
-
-\begin{center}
-\small
-\renewcommand{\arraystretch}{1.18}
-\begin{tabular}{@{}p{.10\linewidth}>{\raggedright\arraybackslash}p{.43\linewidth}>{\raggedright\arraybackslash}p{.40\linewidth}@{}}
-\hline
-Section & Estimate & How it is used \\ \hline
-\ref{sec:capacity}--\ref{sec:transfer} &
-Lemma~\ref{lem:soft-far-hit} bounds marked connections in terms of capacity. Lemma~\ref{lem:weak-escape} turns this into a fixed-set escape estimate. &
-The transfer bound \eqref{eq:transfer} controls the probability that a long invasion prefix still avoids $S_b(D)$. \\
-\ref{sec:mass} &
-Lemmas~\ref{lem:capacity-volume} and~\ref{lem:prefix-energy} turn volume bounds into capacity bounds and back. &
-Iteration in \eqref{eq:transfer} gives $\E[X_b(D)^j]\le C_j b^{-2j}$. \\
-\ref{sec:sharp-radius} &
-Lemma~\ref{lem:cluster-tests} controls the number and diameters of the cluster tests. &
-The part of the pre-contact mass beyond radius $r$ decays rapidly in $r\sqrt b$. \\
-\ref{sec:sharp-exit} &
-Insert the mass and radius bounds into \eqref{eq:face} and sum over dyadic label intervals. &
-The weighted sum $F_D$ is bounded by $Ck_2(\cdot-o)$. This gives the first-exit bound and, via \eqref{eq:g}, the interior-visit bound. \\
-\hline
-\end{tabular}
-\end{center}
-
-For the lower bound, Section~\ref{sec:sharp-lower} grows invasions in
-two disjoint cubes at separation $r$. Each stops when it has visited
-a number of sites comparable to $r^4$ and has just exhausted a critical cluster. At that
-time the conditional law of every unused frontier label is explicit.
-An exterior critical cluster incident to both prefixes can be entered
-from both sides through edges in a window of width $r^{-2}$. Once an
-invasion enters such a cluster it stays in it up to its first visit to
-the local boundary layer. Thus at most one candidate cluster can be
-entered this way by both invasions, and summing their chances of entry
-gives a lower bound for $\tau_F(x)$ (Figure~\ref{fig:lower-bound}). With one local invasion and the
-exterior critical cluster of $x$, the same argument gives the lower
-bound for $g(x)$.
+% Taken together, these statements give \eqref{eq:main} and
+% Theorem~\ref{thm:criterion}.
 
 \subsection{Notation}
 
-The interaction range $R$ is fixed. All cubes use the $\ell^\infty$
-norm, and $*$ denotes convolution on $\Z^d$. The quantities involving
-an invasion in $D$ also depend on its seed $o$. We use repeatedly the
-kernel bound
+Below we will keep a fixed interaction range $R$ (as in $G_d(R)$). All cubes will use the $\ell^\infty$
+norm, in the sense that $|x|=\|x\|_\infty$.
+We use $C$ to denote numerical constants, which may depend on the dimension $d$ and fixed range $R$.
+We denote $k_j(x)=(1+|x|)^{j-d}$, where we shall need the simple bound
 \begin{equation}\label{eq:kernel}
- k_i*k_j\le Ck_{i+j}\qquad(i,j>0,\ i+j<d),
+ k_i*k_j\le Ck_{i+j}\qquad(i,j>0,\ i+j<d).
 \end{equation}
-which follows by summing over the two balls of radius $|x|/2$ about the
-endpoints $0$ and $x$, and then over dyadic annuli.
+Below is a complete list of notations used in later sections (Table~\ref{tab:notation}).
+% The quantities involving
+% an invasion in $D$ also depend on its seed $o$. 
 
-\begin{center}
-\small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}p{.21\linewidth}>{\raggedright\arraybackslash}p{.74\linewidth}@{}}
+\begin{longtable}{@{}p{.21\linewidth}>{\raggedright\arraybackslash}p{.74\linewidth}@{}}
+\caption{Notation used in the later sections.}\label{tab:notation}\\
 \hline
 Symbol & Meaning \\ \hline
-$k_j,\ \mathcal E_j(U)$ & $k_j(z)=(1+|z|)^{j-d}$ and the energy
+\endfirsthead
+\multicolumn{2}{@{}l}{\emph{Table 1 (continued).}}\\
+\hline
+Symbol & Meaning \\ \hline
+\endhead
+\hline
+\multicolumn{2}{r@{}}{\emph{Continued on the next page.}}\\
+\endfoot
+\hline
+\endlastfoot
+\small
+\renewcommand{\arraystretch}{1.15}
+$\mathcal E_j(U)$ &  energy function
 $\displaystyle\mathcal E_j(U)=\sum_{u,v\in U}k_j(u-v)$. \\
-$\tau_p,\ \tau_p^A$ & Two-point functions for ordinary $p$-percolation on the lattice and on the induced graph on $A$, respectively. \\
-$B(z,r),\ \partial_R B$ & Cube of radius $r$ about $z$, and the vertices of $B$ with a neighbour outside $B$. \\
+$\tau_p,\ \tau_p^A$ & Two-point functions for Bernoulli $p$-percolation on the lattice and on the induced graph on $A$. \\
+$B(z,r),\ \partial_R B$ & Cube of radius $r$ about $z$, and the vertices of $B$ with a neighbor outside $B$. \\
 $\PP_o^D,\ g_D^o(z)$ & Weak-exit invasion from $o$ in $D$, and its probability of visiting $z\in D$ before exit. \\
-$S_b(D),\ C_b(D)$ & Vertices connected to $D^c$ at level $p_c+b$, including $D^c$ itself, and their interior part $C_b(D)=S_b(D)\cap D$. \\
-$V_b(D),\ X_b(D)$ & Sites visited strictly before first contact with $S_b(D)$, and their number. \\
+$S_b(D),\ C_b(D)$ & Vertices connected to $D^c$ at level $p_c+b$, including $D^c$ itself, and their interior part $C_b(D) :=S_b(D)\cap D$. \\
+$V_b(D),\ X_b(D)$ & $V_b(D)$ for the set of sites visited strictly before first contact with $S_b(D)$, and $X_b(D) := \vert V_b(D) \vert$. \\
 $f_b^D(z),\ a_b^D(z)$ & Probability of visiting $z$ before contact, and probability of entering $z$ on an interior edge with label greater than $p_c+b$. \\
 $M_D(z),\ Y_D(z)$ & Largest label accepted after the discovery of $z$ up to exit, and its truncated excess $\min\{(M_D(z)-p_c)_+,b_*\}$ (Section~\ref{sec:local-exploration}). \\
 $b_{\max},\ h_0,\ b_*$ & Fixed cutoffs $b_*\le h_0\le b_{\max}$ for the levels $p_c+b$ (Section~\ref{sec:local-exploration}). \\
-$F_D$ & Weighted sum $\sum_{j\ge1} b_j f_{b_j}^D$ with $b_j=2^{-j}b_*$. \\
+$F_D$ & Weighted sum $F_D :=\sum_{j\ge1} b_j f_{b_j}^D$ with $b_j=2^{-j}b_*$. \\
 $\capacity(U)$ & Capacity of a finite set for the kernel $k_2$ (Section~\ref{sec:capacity}). \\
 $\Delta,\ E(A,B)$ & Degree of $G_d(R)$, and the set of edges between disjoint sets $A$ and $B$. \\
 $\gamma,\ \kappa$ & $\gamma=2/(d-2)$ and $\kappa=1-\gamma$ (Section~\ref{sec:transfer}). \\
@@ -401,147 +434,18 @@ $\mathcal R_n,\ U_n$ & The event that the first $n$ visited vertices exist and l
 $K_U,\ J_n$ & Number of edges from $U$ to the target cluster formed with $U$ deleted, and from $U_n$ to $S_{b/2}(D)$ (Section~\ref{sec:transfer}). \\
 $\rho_b(D)$ & Largest distance from $o$ of a site of $V_b(D)$ (Section~\ref{sec:sharp-radius}). \\
 \hline
-\end{tabular}
-\end{center}
-
-\section{Reduction to an invasion stopped on leaving a set}
-\label{sec:reduction}
-
-The edge by which the second invasion first hits the first invasion has
-already been passed over by the first. To account for its conditional
-label law, fix a finite set $D\subset\Z^d$ and a seed $o\in D$.
-In the \emph{weak-exit model}, with law $\PP_o^D$, the edge labels
-incident to $D$ are independent and have distributions
-\[
- L_e\sim
- \begin{cases}
-  \operatorname{Unif}(0,1), & \text{if both endpoints of $e$ lie in $D$},\\
-  \operatorname{Unif}(p_c,1), & \text{if exactly one endpoint lies in $D$}.
- \end{cases}
-\]
-Run invasion from $o$ until it first visits $D^c$. Edges with both
-endpoints in $D$ are called \emph{interior} edges. We call the edges
-from $D$ to $D^c$ weak exits and denote by $g_D^o(y)$ the
-$\PP_o^D$-probability that the invasion visits $y\in D$ before exit.
-The following two bounds are proved in Section~\ref{sec:sharp-exit}.
-
-\begin{proposition}[Interior visits and the first exit]\label{prop:point}
-Assume \eqref{eq:MF} in $d>6$.
-Uniformly over finite sets $D$ and seeds $o\in D$,
-\begin{align}
- g_D^o(y)&\le C k_4(y-o) &&(y\in D),\label{eq:occ}\\
- \PP_o^D(\text{first exit from }D\text{ is at }w)&\le C k_2(w-o) &&(w\notin D).\label{eq:exit}
-\end{align}
-\end{proposition}
-
-\begin{lemma}[Unused labels after an invasion]\label{lem:unused-labels}
-Suppose that every critical cluster is almost surely finite. Let $T=I(0)$ and condition on the
-ordered winning edges and their labels. Edges with both endpoints
-outside $T$ have independent uniform labels on $(0,1)$. Independently
-of these, the edges $e$ from $T$ to $T^c$ have independent labels
-uniform on $[s_e,1]$, where $s_e$ is the supremum of the winning
-labels selected while $e$ was eligible. Almost surely $s_e\ge p_c$
-for every such edge.
-\end{lemma}
-
-\begin{proof}
-Condition on the first $n$ winning edges and their labels. Each unused edge
-independently must exceed the maximum winning label in all comparisons
-in which it was eligible, or zero if it has never been compared.
-Conversely these inequalities characterize the history. For any fixed
-finite family of edges, conditional expectations of products of bounded
-continuous functions converge by the martingale convergence theorem.
-On the event that none of the edges is ever selected the thresholds
-increase to their suprema, giving the asserted product law, with a point mass at one if necessary.
-Taking a countable determining class gives this conclusion simultaneously
-for every finite family. An edge with both endpoints outside $T$ is never compared. An edge
-from $T$ to $T^c$ remains eligible forever after its first endpoint is
-visited. There must subsequently be a winning label above $p_c$.
-Otherwise the remaining infinite invasion would lie in the union of
-the critical clusters of finitely many sites, all finite almost surely
-by assumption. Thus $s_e\ge p_c$ as claimed.
-\end{proof}
-
-\begin{proposition}[Upper bounds and infinitely many components]\label{prop:upper}
-Assume \eqref{eq:MF} in $d>6$. Then, uniformly in $x\in\mathbb Z^d$,
-\[
-  g(x)\le Ck_4(x),\qquad \tau_F(x)\le Ck_6(x).
-\]
-The minimal spanning forest has infinitely many components almost surely.
-\end{proposition}
-
-\begin{proof}
-\step{Step 1: from finite domains to the lattice}
-Write $I(o)$ for the full-lattice invasion from $o$. Taking $o=0$ and $D=B(0,M)$
-in \eqref{eq:occ} and letting $M\to\infty$ we get
-\begin{equation}\label{eq:full-g}
- g(y)=\PP(y\in I(0))\le C k_4(y).
-\end{equation}
-Indeed any finite sequence of Prim steps and all labels used in their
-comparisons lie strictly inside all sufficiently large cubes, so an
-ordinary and a stopped invasion can be coupled to agree through those
-steps. For any deterministic absorbing set $T$ and $o\notin T$, define
-$\PP_o^{T^c}$ by the same independent label laws and stop upon hitting
-$T$. For a fixed number $n$ of steps, take $D=B(o,M)\setminus T$
-with $M>(n+1)R$. Up to step $n$ the invasion cannot reach the outer
-boundary. Its first hit of $T$ by step $n$ therefore agrees with that under
-$\PP_o^{T^c}$. Apply \eqref{eq:exit} and let $n\to\infty$ to obtain
-the same bound on the probability of an eventual first hit at $w\in T$.
-
-\step{Step 2: hitting the first invasion}
-By the critical case of \eqref{eq:arm}, all critical clusters are finite almost surely.
-Condition on the ordered invasion from $0$ and its winning labels, and
-write $T=I(0)$. Lemma~\ref{lem:unused-labels} gives the conditional
-law of the exterior and boundary labels.
-
-For $x\notin T$, lower just the boundary labels to independent uniforms
-on $(p_c,1)$ by the quantile coupling. This increases the probability
-of ever reaching $T$. Indeed, keep all exterior labels fixed. The two
-runs choose exactly the same interior edges while neither has hit $T$.
-If the run with higher boundary labels hits first, the other must hit
-on that step or earlier. Thus we can bound the probability of a hit
-somewhere in $T$ by that of the same event in the weak-exit model.
-In that model the first hit has a unique endpoint. Summing
-\eqref{eq:exit} over its possible locations and including the event
-that the seed already belongs to $T$, we obtain
-\[
- \PP\big(I(x)\cap T\ne\varnothing\mid\text{first history}\big)
- \le \one_{\{x\in T\}}+
- C\sum_{w\in T} k_2(x-w).
-\]
-\step{Step 3: the forest two-point function}
-On these lattices, two seeds are in the same forest tree exactly
-when their invasion vertex sets meet. Indeed each invasion edge belongs
-to the forest, and invasions from two seeds in one tree have finite
-symmetric difference of invaded vertex sets. These sets are infinite,
-so they intersect. On the lattice this criterion follows from Alexander
-\cite[Proposition~2.1 and Theorem~4.2(i),(iii)]{Alex95}. On locally finite
-graphs, Lyons, Peres and Schramm identify the union of the invasion
-trees with the wired minimal spanning forest and prove the
-finite-symmetric-difference statement in each wired component
-\cite[Propositions~3.3 and~3.4]{LPS}. The free and wired forests agree
-on our lattices by transitivity and amenability \cite[Proposition~3.5(c)]{LPS}.
-Consequently, averaging over $T$ gives
-\[
- \tau_F(x)\le g(x)+C\sum_w g(w) k_2(x-w)\le C' k_6(x).
-\]
-\step{Step 4: infinitely many trees}
-For each $m$ choose $m$ deterministic seeds at pairwise distance at least
-$K$. The probability that any two are connected is at most
-$\binom m2 C(1+K)^{6-d}$. Letting $K\to\infty$ shows that the forest has
-at least $m$ components almost surely. Intersecting over $m$ proves
-disconnection into infinitely many trees.
-\end{proof}
+\end{longtable}
 
 \section{Percolation estimates}\label{sec:percolation}
 
-We collect the Bernoulli percolation estimates used to control a
-newly explored cluster, both inside a cube and near its boundary.
-Throughout the proof $d>6$, the interaction range $R$ is fixed, and
-\eqref{eq:MF} holds. Constants may depend on $d,R$. Let $B(z,r)=\{y:|z-y|\le r\}$,
-$\partial_R B$ be the vertices of $B$ with a neighbour outside $B$,
-and $\tau_p^A(x,y)=\PP_p(x\leftrightarrow y\text{ in }A)$.
-For cubes of radius at least $R$, $\partial_R B$ consists of their inner $R$ layers.
+In this section, we collect fundamental estimates on Bernoulli percolation used in the rest of the
+paper.
+% Throughout the proof $d>6$, the interaction range $R$ is fixed, and
+% \eqref{eq:MF} holds. 
+% Constants may depend on $d,R$. 
+Let $B(z,r)=\{y:|z-y|\le r\}$,
+$\partial_R B$ be the vertices of $B$ with a neighbor outside $B$, which means the outermost $R$ layers since our model is $G_d(R)$.
+Let $\tau_p^A(x,y)=\PP_p(x\leftrightarrow y\text{ in }A)$.
 
 \begin{lemma}[One-arm, half-space, and boundary estimates]\label{lem:percolation-inputs}
 Assume \eqref{eq:MF} in $d>6$. The following three estimates hold.
@@ -584,7 +488,7 @@ plane to be $x_1=0$ and put $s=|y-z|$. The upper bound of
  \le C_R k_1(y-z)
 \]
 when $z_1\le R$. For a seed on the boundary plane in the
-nearest-neighbour model, this upper bound is due to Chatterjee and Hanson \cite[Theorem~7.2, (7.3)]{CH}.
+nearest-neighbor model, this upper bound is due to Chatterjee and Hanson \cite[Theorem~7.2, (7.3)]{CH}.
 For the exit count, each independent exit edge contributes $p_c$ and the
 connection inside $A$ contributes $\tau_{p_c}^A(z,v)$. The sum in
 \eqref{eq:pioneer} is therefore the quantity $\varphi_{p_c}(A-z)$
@@ -592,12 +496,14 @@ of \cite[(1.5)]{PSflux}. Its uniform bound is
 \cite[Theorem~1.4]{PSflux}.
 \end{proof}
 
-The uniformity in $A$ matters in dimensions seven and eight. For
-nearest-neighbour percolation, the disjoint-crossing construction of Gu,
+The critical exit bound \eqref{eq:pioneer} applies to every finite $A$, and
+in Section~\ref{sec:mass} we apply it with $A$ an arbitrary finite domain,
+which need not be a cube. The uniformity in $A$ matters in dimensions
+seven and eight. For
+nearest-neighbor percolation, the disjoint-crossing construction of Gu,
 Hutchcroft and Li \cite[(9.64) and (9.66)]{GHL} requires both
 $|A|\ge c n^2$ and $|A|=o(n^{d-6})$, which are incompatible in those
-dimensions. The critical exit bound \eqref{eq:pioneer} applies to
-every finite $A$. Asselah and Schapira \cite[Theorem~1.1]{AS} also
+dimensions. Asselah and Schapira \cite[Theorem~1.1]{AS} also
 compare the expected number of exterior boundary sites reached by a
 critical connection avoiding a prescribed set with the probability
 that a simple random walk hits the set.
@@ -637,10 +543,622 @@ the error is at most $Ch k_3(y-z)\le C'k_1(y-z)$. Restriction to
 a smaller domain decreases all connection probabilities.
 \end{proof}
 
-\section{First contact and the three exploration inequalities}\label{sec:local-exploration}
+\section{Reduction to an invasion stopped on leaving a set}
+\label{sec:reduction}
+Return to the study of upper bounds in \eqref{eq:main}. We compare two invasions 
+$I(0)$ and $I(x)$. The edge $e=\{w,u\}$ by which $I(x)$ first reaches
+$I(0)$ satisfies $w\in I(0)$ and $u\notin I(0)$, hence $e$ was compared at every step of the
+$I(0)$ after $w$ was visited.
+To account for its conditional
+label law, fix a finite set $D\subset\Z^d$ and a seed $o\in D$.
+In the \emph{weak-exit model}, with law $\PP_o^D$, the edge labels
+incident to $D$ are independent and have distributions
+\[
+ L_e\sim
+ \begin{cases}
+  \operatorname{Unif}(0,1), & \text{if both endpoints of $e$ lie in $D$},\\
+  \operatorname{Unif}(p_c,1), & \text{if exactly one endpoint lies in $D$}.
+ \end{cases}
+\]
+Run invasion from $o$ until it first visits $D^c$. Edges with both
+endpoints in $D$ are called \emph{interior} edges. We call the edges
+from $D$ to $D^c$ weak exits and denote by $g_D^o(y)$ the
+$\PP_o^D$-probability that the invasion visits $y\in D$ before exit.
+The following proposition will be proved in Section~\ref{sec:sharp-exit}.
 
-The difference between visiting an interior site and first exiting at a
-specified site comes from the edge used for the exit. In the weak-exit
+\begin{proposition}[Interior visits and the first exit]\label{prop:point}
+Assume \eqref{eq:MF} in $d>6$.
+Uniformly over finite sets $D$ and seeds $o\in D$,
+\begin{align}
+ g_D^o(y)&\le C k_4(y-o) &&(y\in D),\label{eq:occ}\\
+ \PP_o^D(\text{first exit from }D\text{ is at }w)&\le C k_2(w-o) &&(w\notin D).\label{eq:exit}
+\end{align}
+\end{proposition}
+
+The following lemma supplies the conditional law referred to above (about the edge $e$): once an invasion is exposed, every edge leaving its visited set carries an independent uniform label above a threshold that is at least $p_c$.
+\begin{lemma}[Unused labels after an invasion]\label{lem:unused-labels}
+Suppose that every critical cluster is almost surely finite. Let $T=I(0)$ and condition on the
+ordered winning edges and their labels. Edges with both endpoints
+outside $T$ have independent uniform labels on $(0,1)$. Independent from them and from each other, the edges $e$ between $T$ and $T^c$ have labels
+uniformly distributed in $[s_e,1]$, where $s_e$ is the supremum of the winning
+labels selected while $e$ was frontier, and $s_e\ge p_c$ almost surely for every $e$.
+\end{lemma}
+
+\begin{proof}
+Given the first $n$ winning edges and their labels, each unused edge
+ must independently exceed the maximum winning label in all comparisons
+in which it was frontier (or zero if it has never been compared).
+
+In contrast, these inequalities characterize the history. For every fixed
+finite family of edges, conditional expectations of products of bounded
+continuous functions converge by the martingale convergence theorem.
+Given that none of the edges is ever selected, the thresholds
+increase to their suprema, giving the asserted product law, with a point mass at one if necessary.
+Taking a countable determining class gives this conclusion simultaneously
+for every finite family. An edge with both endpoints outside $T$ is never compared. An edge
+from $T$ to $T^c$ remains frontier forever after its first endpoint is
+visited. There must subsequently be a winning label above $p_c$.
+Otherwise the remaining infinite invasion would lie in the union of
+the critical clusters of finitely many sites, all finite almost surely
+by assumption. Thus $s_e\ge p_c$ as claimed.
+\end{proof}
+
+Let us prove \eqref{eq:main} on assuming Proposition \ref{prop:point}, which motivates the estimates in the following sections.
+\begin{proposition}[Upper bounds and infinitely many components]\label{prop:upper}
+Assume \eqref{eq:MF} in $d>6$. Then, uniformly in $x\in\mathbb Z^d$,
+\[
+  g(x)\le Ck_4(x),\qquad \tau_F(x)\le Ck_6(x).
+\]
+The minimal spanning forest has infinitely many components almost surely.
+\end{proposition}
+
+\begin{proof}
+\step{Step 1: from finite domains to the lattice}
+Write $I(o)$ for the full-lattice invasion from $o$. Taking $o=0$ and $D=B(0,M)$
+in \eqref{eq:occ} and letting $M\to\infty$ we get
+\begin{equation}\label{eq:full-g}
+ g(y)=\PP(y\in I(0))\le C k_4(y).
+\end{equation}
+Indeed any finite sequence of Prim steps and all labels used in their
+comparisons lie strictly inside all sufficiently large cubes, so an
+ordinary and a stopped invasion can be coupled to agree through those
+steps. For any deterministic absorbing set $T$ and $o\notin T$, define
+$\PP_o^{T^c}$ by the same independent label laws and stop upon hitting
+$T$. For a fixed number $n$ of steps, take $D=B(o,M)\setminus T$
+with $M>(n+1)R$. Up to step $n$ the invasion cannot reach the outer
+boundary. Its first hit of $T$ by step $n$ therefore agrees with that under
+$\PP_o^{T^c}$. Apply \eqref{eq:exit} and let $n\to\infty$ to obtain
+the same bound on the probability of an eventual first hit at $w\in T$.
+
+\step{Step 2: hitting the first invasion}
+By the critical case of \eqref{eq:arm}, all critical clusters are finite almost surely.
+Condition on the ordered history $\mathcal H_0$ of the invasion from $0$
+and its winning labels, and write $T=I(0)$. Lemma~\ref{lem:unused-labels}
+gives the conditional law of the exterior and boundary labels.
+
+For $x\notin T$, lower just the boundary labels to independent uniforms
+on $(p_c,1)$ by the quantile coupling. This increases the probability
+of ever reaching $T$. Indeed, keep all exterior labels fixed. The two
+runs choose exactly the same interior edges while neither has hit $T$.
+If the run with higher boundary labels hits first, the other must hit
+on that step or earlier. Thus we can bound the probability of a hit
+somewhere in $T$ by that of the same event in the weak-exit model.
+In that model the first hit has a unique endpoint. Summing
+\eqref{eq:exit} over its possible locations and including the event
+that the seed already belongs to $T$, we obtain
+\[
+ \PP\big(I(x)\cap T\ne\varnothing\mid\mathcal H_0\big)
+ \le \one_{\{x\in T\}}+
+ C\sum_{w\in T} k_2(x-w).
+\]
+\step{Step 3: the forest two-point function}
+On these lattices, two seeds are in the same forest tree exactly
+when their invasion vertex sets meet. Indeed each invasion edge belongs
+to the forest, and invasions from two seeds in one tree have finite
+symmetric difference of invaded vertex sets. These sets are infinite,
+so they intersect. On the lattice this criterion follows from Alexander
+\cite[Proposition~2.1 and Theorem~4.2(i),(iii)]{Alex95}. On locally finite
+graphs, Lyons, Peres and Schramm identify the union of the invasion
+trees with the wired minimal spanning forest and prove the
+finite-symmetric-difference statement in each wired component
+\cite[Propositions~3.3 and~3.4]{LPS}. The free and wired forests agree
+on our lattices by transitivity and amenability \cite[Proposition~3.5(c)]{LPS}.
+Consequently, averaging over $T$ gives
+\[
+ \tau_F(x)\le g(x)+C\sum_w g(w) k_2(x-w)\le C' k_6(x).
+\]
+\step{Step 4: infinitely many trees}
+For each $m$ choose $m$ deterministic seeds at pairwise distance at least
+$K$. The probability that any two are connected is at most
+$\binom m2 C(1+K)^{6-d}$. Letting $K\to\infty$ shows that the forest has
+at least $m$ components almost surely. Intersecting over $m$ proves
+disconnection into infinitely many trees.
+\end{proof}
+
+% \subsection{Outline of the proof}
+
+% Throughout, we assume \eqref{eq:MF} and $d>6$. Sections~\ref{sec:reduction}-\ref{sec:sharp-exit} prove the upper bounds in \eqref{eq:main} and
+% Section~\ref{sec:sharp-lower} proves the matching lower bounds. The
+% percolation inputs are collected in Section~\ref{sec:percolation};
+% every other section uses only these. The table below records the target
+% statement of each section.
+
+% \begin{center}
+% \small
+% \renewcommand{\arraystretch}{1.18}
+% \begin{tabular}{@{}p{.07\linewidth}>{\raggedright\arraybackslash}p{.87\linewidth}@{}}
+% \hline
+% Section & Goal \\ \hline
+% \ref{sec:reduction} &
+% The weak-exit model on a finite set, and Proposition~\ref{prop:point}:
+% the single-site bounds for an interior visit and for a first exit at a
+% prescribed site. Proposition~\ref{prop:upper} then gives the two upper
+% bounds in \eqref{eq:main} and the existence of infinitely many components. \\
+% \ref{sec:percolation} &
+% Lemmas~\ref{lem:percolation-inputs} and~\ref{lem:local}: the percolation
+% inputs used by every later section. \\
+% \ref{sec:local-exploration} &
+% Lemma~\ref{lem:exploration}: the three exploration inequalities
+% \eqref{eq:g}, \eqref{eq:bins-final} and \eqref{eq:face}. \\
+% \ref{sec:capacity} &
+% Lemmas~\ref{lem:count-cap} and~\ref{lem:soft-far-hit}: a lower bound for
+% a marked connection to a finite set in terms of its capacity. \\
+% \ref{sec:transfer} &
+% Lemma~\ref{lem:weak-escape} and Proposition~\ref{prop:prefix-transfer}:
+% the fixed-set escape bound and the transfer inequality \eqref{eq:transfer}. \\
+% \ref{sec:mass} &
+% Proposition~\ref{prop:exact-moment} and Corollary~\ref{cor:prefix-energy}:
+% the moments of the volume before contact, and the linear energy of a
+% retained prefix. \\
+% \ref{sec:sharp-radius} &
+% Lemma~\ref{lem:cluster-tests}: the number and the diameters of the cluster
+% tests, hence the spatial tail of the set visited before contact. \\
+% \ref{sec:sharp-exit} &
+% Lemma~\ref{lem:dyadic-density}: the weighted sum over dyadic levels, hence
+% both estimates of Proposition~\ref{prop:point}. \\
+% \ref{sec:sharp-lower} &
+% Propositions~\ref{prop:forest-lower} and~\ref{prop:invasion-lower}: the two
+% lower bounds in \eqref{eq:main}. \\
+% \hline
+% \end{tabular}
+% \end{center}
+
+% Taken together, these statements give \eqref{eq:main} and
+% Theorem~\ref{thm:criterion}.
+
+% % \subsection{Heuristics}
+
+% % Take two seeds at distance $r$. Treating their invasion clusters as
+% % independent gives an expected intersection count of order $r^{8-d}$
+% % when $d>8$, by convolving two visiting probabilities of order
+% % $r^{4-d}$. The composition rule for independent random relations in
+% % \cite[Theorem~2.4]{BKPS} likewise requires independence, whereas
+% % the two invasions here use the same labels.
+
+% % Jackson and Read's observation \cite{JR} is that a possible meeting edge was
+% % already available to the first invasion and was passed over. To enter
+% % along that edge at distance $r$, the second invasion must accept its
+% % label. Their scaling argument places the relevant labels in a
+% % near-critical window of width $r^{-2}$ \cite[Sec.~II.E]{JR}. This
+% % suggests a cost of order $r^{2-d}$ for a specified first contact, two
+% % powers smaller than the order $r^{4-d}$ of an interior visit.
+% % See Figure~\ref{fig:first-contact}.
+
+% % \begin{figure}[ht]
+% % \centering
+% % \begin{tikzpicture}[scale=1,>=stealth]
+% %   % first invasion T = I(0)
+% %   \draw[thick,blue!70!black] (0,0) -- (0.8,0.4) -- (1.6,0.3) -- (2.4,0.8) -- (3.1,0.6);
+% %   \draw[thick,blue!70!black] (0.8,0.4) -- (1.1,1.2) -- (1.8,1.6);
+% %   \draw[thick,blue!70!black] (1.6,0.3) -- (2.0,-0.5) -- (2.8,-0.8);
+% %   \draw[thick,blue!70!black] (0,0) -- (-0.6,-0.6) -- (-0.4,-1.3);
+% %   \draw[thick,blue!70!black] (2.4,0.8) -- (2.9,1.5);
+% %   \fill (0,0) circle (1.8pt) node[below left] {$0$};
+% %   \node[blue!70!black] at (1.0,1.65) {$T=I(0)$};
+% %   % second invasion from x
+% %   \draw[thick,orange!80!black] (6.6,0.2) -- (5.9,0.5) -- (5.2,0.3) -- (4.5,0.7) -- (3.85,0.75);
+% %   \draw[thick,orange!80!black] (5.9,0.5) -- (6.1,1.2);
+% %   \draw[thick,orange!80!black] (5.2,0.3) -- (5.0,-0.4);
+% %   \fill (6.6,0.2) circle (1.8pt) node[above right] {$x$};
+% %   \node[orange!80!black] at (5.9,1.55) {$I(x)$};
+% %   % meeting edge
+% %   \draw[ultra thick,red!80!black] (3.85,0.75) -- (3.1,0.6);
+% %   \fill[red!80!black] (3.1,0.6) circle (1.6pt);
+% %   \node[red!80!black,above] at (3.45,0.8) {$e$};
+% %   \node[red!80!black,above left] at (3.1,0.6) {$w$};
+% %   % distance from x to w
+% %   \draw[densely dotted] (3.1,0.6) -- (3.1,-1.55);
+% %   \draw[densely dotted] (6.6,0.2) -- (6.6,-1.55);
+% %   \draw[<->] (3.1,-1.45) -- node[fill=white,inner sep=1pt] {$|x-w|$} (6.6,-1.45);
+% %   % label axis
+% %   \begin{scope}[xshift=8.0cm,yshift=-1.4cm]
+% %     \draw[->] (0,0) -- (0,3.2) node[above] {label};
+% %     \draw (-0.08,0) -- (0.08,0) node[right] {$0$};
+% %     \draw (-0.08,3.0) -- (0.08,3.0) node[right] {$1$};
+% %     \draw[thick] (-0.12,1.5) -- (0.12,1.5) node[right] {$p_c$};
+% %     \fill[red!25] (-0.12,1.5) rectangle (0.12,1.85);
+% %     \draw[red!80!black,thick] (0.25,1.5) -- (0.25,1.85);
+% %     \node[right,red!80!black,align=left,font=\footnotesize] at (0.35,1.95) {width\\ $r^{-2}$};
+% %     \draw[decorate,decoration={brace,mirror,amplitude=3pt}] (-0.25,3.0) -- (-0.25,1.5)
+% %       node[midway,left,align=right,font=\footnotesize] {$L_e\sim$\\$\mathrm{Unif}(s_e,1)$,\\ $s_e\ge p_c$};
+% %   \end{scope}
+% % \end{tikzpicture}
+% % \caption{First contact. Conditional on the ordered history and winning
+% % labels of the first invasion, each surviving boundary edge has a label
+% % uniform above its threshold $s_e\ge p_c$ (Lemma~\ref{lem:unused-labels}).
+% % The shaded window illustrates Jackson and Read's predicted width $r^{-2}$
+% % at spatial scale $r$. In the weak-exit comparison, summing over all label
+% % levels bounds the probability of first hitting a specified $w\in T$ by
+% % $C(1+|x-w|)^{2-d}$.}
+% % \label{fig:first-contact}
+% % \end{figure}
+
+% % The rigorous estimate begins by exposing $T=I(0)$. For $x\notin T$,
+% % lowering the labels on the boundary of $T$ to independent uniforms on
+% % $(p_c,1)$ increases the chance of hitting $T$ somewhere.
+% % In this comparison process the first hit at a specified
+% % $w\in T$ has probability at most $C|x-w|^{2-d}$. Averaging over $T$
+% % then gives
+% % \[
+% %  \tau_F(x)\le g(x)+C\sum_{w\in\Z^d}g(w)|x-w|^{2-d}\le C' |x|^{6-d},
+% % \]
+% % where the term $g(x)$ accounts for a seed already in $T$.  Thus the task for the upper
+% % bound is to distinguish the probability of an interior visit from the probability of a first exit at a prescribed site.
+% % The distinction comes from the label of the exit edge. Once the invasion
+% % has an open path to the target at level $p_c+b$, that path always
+% % supplies a frontier edge of label at most $p_c+b$. Hence an exit label
+% % above $p_c+b$ can be selected only from a vertex visited before such a
+% % path is found.
+
+% % \subsection{Outline of the proof}
+
+% % Section~\ref{sec:reduction} formulates this task on a finite set $D$,
+% % with seed $o\in D$. Interior edges have ordinary uniform labels, and
+% % exit edges have independent uniform labels on $(p_c,1)$. Write
+% % $\PP_o^D$ for this weak-exit law. At level $p_c+b$ let $S_b(D)$ be
+% % $D^c$ together with the vertices of $D$ that have an open path to $D^c$.
+% % Let $T_z$ be the visit time of $z$ and $\sigma_b$ the first visit to
+% % $S_b(D)$, with a missing visit assigned time $\infty$. Our basic
+% % quantity is
+% % \[
+% %        f_b^D(z)=\PP_o^D(T_z<\sigma_b).
+% % \]
+% % First contact may occur inside $D$, before the first exit. From contact
+% % until exit, an open edge towards $D^c$ is always available. Every
+% % subsequent winning label is therefore at most $p_c+b$.
+% % Section~\ref{sec:local-exploration} shows that $f_b^D(z)$ is exactly the
+% % probability of visiting $z$ before exit and then accepting a label
+% % greater than $p_c+b$ on or before the exit step.
+
+% % J\'arai's planar proof uses a related stopping time. Once invasion takes
+% % an edge of the infinite cluster at a chosen supercritical level, all
+% % subsequent vertices belong to that cluster
+% % \cite[Sec.~3, before (3.7)]{Jarai03}. Here the open path leads to the
+% % boundary of a finite domain, and we estimate the probability of a visit
+% % before that path becomes available.
+
+% % With the percolation inputs of Section~\ref{sec:percolation} in hand,
+% % Section~\ref{sec:local-exploration} proves the three convolution
+% % inequalities. The first, \eqref{eq:g}, charges each interior visit to
+% % the entrance of a critical cluster. The second, \eqref{eq:bins-final},
+% % charges an arrival with label in $(p_c+b,p_c+2b]$ to its parent before
+% % contact and supplies the factor $b$ for the width of the interval.
+% % The third, \eqref{eq:face}, bounds $f_b^D$ in a cube by its entrances
+% % in the interior and an average of $f_b^D$ near the faces. This average
+% % requires both the mass and the radius of the pre-contact set. At level
+% % $b\asymp r^{-2}$, mass $O(b^{-2})$ averaged over volume $r^d$ and
+% % weighted by the interval width $b$ gives the scale $r^{2-d}$.
+
+% % \begin{center}
+% % \small
+% % \renewcommand{\arraystretch}{1.18}
+% % \begin{tabular}{@{}p{.10\linewidth}>{\raggedright\arraybackslash}p{.43\linewidth}>{\raggedright\arraybackslash}p{.40\linewidth}@{}}
+% % \hline
+% % Section & Estimate & How it is used \\ \hline
+% % \ref{sec:capacity}--\ref{sec:transfer} &
+% % Lemma~\ref{lem:soft-far-hit} bounds marked connections in terms of capacity. Lemma~\ref{lem:weak-escape} turns this into a fixed-set escape estimate. &
+% % The transfer bound \eqref{eq:transfer} controls the probability that a long invasion prefix still avoids $S_b(D)$. \\
+% % \ref{sec:mass} &
+% % Lemmas~\ref{lem:capacity-volume} and~\ref{lem:prefix-energy} turn volume bounds into capacity bounds and back. &
+% % Iteration in \eqref{eq:transfer} gives $\E[X_b(D)^j]\le C_j b^{-2j}$. \\
+% % \ref{sec:sharp-radius} &
+% % Lemma~\ref{lem:cluster-tests} controls the number and diameters of the cluster tests. &
+% % The part of the pre-contact mass beyond radius $r$ decays rapidly in $r\sqrt b$. \\
+% % \ref{sec:sharp-exit} &
+% % Insert the mass and radius bounds into \eqref{eq:face} and sum over dyadic label intervals. &
+% % The weighted sum $F_D$ is bounded by $Ck_2(\cdot-o)$. This gives the first-exit bound and, via \eqref{eq:g}, the interior-visit bound. \\
+% % \hline
+% % \end{tabular}
+% % \end{center}
+
+% % For the lower bound, Section~\ref{sec:sharp-lower} grows invasions in
+% % two disjoint cubes at separation $r$. Each stops when it has visited
+% % a number of sites comparable to $r^4$ and has just exhausted a critical cluster. At that
+% % time the conditional law of every unused frontier label is explicit.
+% % An exterior critical cluster incident to both prefixes can be entered
+% % from both sides through edges in a window of width $r^{-2}$. Once an
+% % invasion enters such a cluster it stays in it up to its first visit to
+% % the local boundary layer. Thus at most one candidate cluster can be
+% % entered this way by both invasions, and summing their chances of entry
+% % gives a lower bound for $\tau_F(x)$ (Figure~\ref{fig:lower-bound}). With one local invasion and the
+% % exterior critical cluster of $x$, the same argument gives the lower
+% % bound for $g(x)$.
+
+% \subsection{Notation}
+
+% Below we will keep a fixed interaction range $R$. All cubes will use the $\ell^\infty$
+% norm, in the sense that $|x|=\|x\|_\infty$.
+% We denote $k_j(x)=(1+|x|)^{j-d}$, where we shall need the simple bound
+% \begin{equation}\label{eq:kernel}
+%  k_i*k_j\le Ck_{i+j}\qquad(i,j>0,\ i+j<d).
+% \end{equation}
+% % The quantities involving
+% % an invasion in $D$ also depend on its seed $o$. 
+
+% \begin{center}
+% \small
+% \renewcommand{\arraystretch}{1.15}
+% \begin{tabular}{@{}p{.21\linewidth}>{\raggedright\arraybackslash}p{.74\linewidth}@{}}
+% \hline
+% Symbol & Meaning \\ \hline
+% $\mathcal E_j(U)$ &  energy function
+% $\displaystyle\mathcal E_j(U)=\sum_{u,v\in U}k_j(u-v)$. \\
+% $\tau_p,\ \tau_p^A$ & Two-point functions for Bernoulli $p$-percolation on the lattice and on the induced graph on $A$. \\
+% $B(z,r),\ \partial_R B$ & Cube of radius $r$ about $z$, and the vertices of $B$ with a neighbor outside $B$. \\
+% $\PP_o^D,\ g_D^o(z)$ & Weak-exit invasion from $o$ in $D$, and its probability of visiting $z\in D$ before exit. \\
+% $S_b(D),\ C_b(D)$ & Vertices connected to $D^c$ at level $p_c+b$, including $D^c$ itself, and their interior part $C_b(D)=S_b(D)\cap D$. \\
+% $V_b(D),\ X_b(D)$ & Sites visited strictly before first contact with $S_b(D)$, and their number. \\
+% $f_b^D(z),\ a_b^D(z)$ & Probability of visiting $z$ before contact, and probability of entering $z$ on an interior edge with label greater than $p_c+b$. \\
+% $M_D(z),\ Y_D(z)$ & Largest label accepted after the discovery of $z$ up to exit, and its truncated excess $\min\{(M_D(z)-p_c)_+,b_*\}$ (Section~\ref{sec:local-exploration}). \\
+% $b_{\max},\ h_0,\ b_*$ & Fixed cutoffs $b_*\le h_0\le b_{\max}$ for the levels $p_c+b$ (Section~\ref{sec:local-exploration}). \\
+% $F_D$ & Weighted sum $\sum_{j\ge1} b_j f_{b_j}^D$ with $b_j=2^{-j}b_*$. \\
+% $\capacity(U)$ & Capacity of a finite set for the kernel $k_2$ (Section~\ref{sec:capacity}). \\
+% $\Delta,\ E(A,B)$ & Degree of $G_d(R)$, and the set of edges between disjoint sets $A$ and $B$. \\
+% $\gamma,\ \kappa$ & $\gamma=2/(d-2)$ and $\kappa=1-\gamma$ (Section~\ref{sec:transfer}). \\
+% $\mathcal R_n,\ U_n$ & The event that the first $n$ visited vertices exist and lie in $D$, and their set. \\
+% $K_U,\ J_n$ & Number of edges from $U$ to the target cluster formed with $U$ deleted, and from $U_n$ to $S_{b/2}(D)$ (Section~\ref{sec:transfer}). \\
+% $\rho_b(D)$ & Largest distance from $o$ of a site of $V_b(D)$ (Section~\ref{sec:sharp-radius}). \\
+% \hline
+% \end{tabular}
+% \end{center}
+
+% \section{Reduction to an invasion stopped on leaving a set}
+% \label{sec:reduction}
+
+% The edge by which the second invasion first hits the first invasion has
+% already been passed over by the first. To account for its conditional
+% label law, fix a finite set $D\subset\Z^d$ and a seed $o\in D$.
+% In the \emph{weak-exit model}, with law $\PP_o^D$, the edge labels
+% incident to $D$ are independent and have distributions
+% \[
+%  L_e\sim
+%  \begin{cases}
+%   \operatorname{Unif}(0,1), & \text{if both endpoints of $e$ lie in $D$},\\
+%   \operatorname{Unif}(p_c,1), & \text{if exactly one endpoint lies in $D$}.
+%  \end{cases}
+% \]
+% Run invasion from $o$ until it first visits $D^c$. Edges with both
+% endpoints in $D$ are called \emph{interior} edges. We call the edges
+% from $D$ to $D^c$ weak exits and denote by $g_D^o(y)$ the
+% $\PP_o^D$-probability that the invasion visits $y\in D$ before exit.
+% The following two bounds are proved in Section~\ref{sec:sharp-exit}.
+
+% \begin{proposition}[Interior visits and the first exit]\label{prop:point}
+% Assume \eqref{eq:MF} in $d>6$.
+% Uniformly over finite sets $D$ and seeds $o\in D$,
+% \begin{align}
+%  g_D^o(y)&\le C k_4(y-o) &&(y\in D),\label{eq:occ}\\
+%  \PP_o^D(\text{first exit from }D\text{ is at }w)&\le C k_2(w-o) &&(w\notin D).\label{eq:exit}
+% \end{align}
+% \end{proposition}
+
+% \begin{lemma}[Unused labels after an invasion]\label{lem:unused-labels}
+% Suppose that every critical cluster is almost surely finite. Let $T=I(0)$ and condition on the
+% ordered winning edges and their labels. Edges with both endpoints
+% outside $T$ have independent uniform labels on $(0,1)$. Independently
+% of these, the edges $e$ from $T$ to $T^c$ have independent labels
+% uniform on $[s_e,1]$, where $s_e$ is the supremum of the winning
+% labels selected while $e$ was frontier. Almost surely $s_e\ge p_c$
+% for every such edge.
+% \end{lemma}
+
+% \begin{proof}
+% Condition on the first $n$ winning edges and their labels. Each unused edge
+% independently must exceed the maximum winning label in all comparisons
+% in which it was frontier, or zero if it has never been compared.
+% Conversely these inequalities characterize the history. For any fixed
+% finite family of edges, conditional expectations of products of bounded
+% continuous functions converge by the martingale convergence theorem.
+% On the event that none of the edges is ever selected the thresholds
+% increase to their suprema, giving the asserted product law, with a point mass at one if necessary.
+% Taking a countable determining class gives this conclusion simultaneously
+% for every finite family. An edge with both endpoints outside $T$ is never compared. An edge
+% from $T$ to $T^c$ remains frontier forever after its first endpoint is
+% visited. There must subsequently be a winning label above $p_c$.
+% Otherwise the remaining infinite invasion would lie in the union of
+% the critical clusters of finitely many sites, all finite almost surely
+% by assumption. Thus $s_e\ge p_c$ as claimed.
+% \end{proof}
+
+% \begin{proposition}[Upper bounds and infinitely many components]\label{prop:upper}
+% Assume \eqref{eq:MF} in $d>6$. Then, uniformly in $x\in\mathbb Z^d$,
+% \[
+%   g(x)\le Ck_4(x),\qquad \tau_F(x)\le Ck_6(x).
+% \]
+% The minimal spanning forest has infinitely many components almost surely.
+% \end{proposition}
+
+% \begin{proof}
+% \step{Step 1: from finite domains to the lattice}
+% Write $I(o)$ for the full-lattice invasion from $o$. Taking $o=0$ and $D=B(0,M)$
+% in \eqref{eq:occ} and letting $M\to\infty$ we get
+% \begin{equation}\label{eq:full-g}
+%  g(y)=\PP(y\in I(0))\le C k_4(y).
+% \end{equation}
+% Indeed any finite sequence of Prim steps and all labels used in their
+% comparisons lie strictly inside all sufficiently large cubes, so an
+% ordinary and a stopped invasion can be coupled to agree through those
+% steps. For any deterministic absorbing set $T$ and $o\notin T$, define
+% $\PP_o^{T^c}$ by the same independent label laws and stop upon hitting
+% $T$. For a fixed number $n$ of steps, take $D=B(o,M)\setminus T$
+% with $M>(n+1)R$. Up to step $n$ the invasion cannot reach the outer
+% boundary. Its first hit of $T$ by step $n$ therefore agrees with that under
+% $\PP_o^{T^c}$. Apply \eqref{eq:exit} and let $n\to\infty$ to obtain
+% the same bound on the probability of an eventual first hit at $w\in T$.
+
+% \step{Step 2: hitting the first invasion}
+% By the critical case of \eqref{eq:arm}, all critical clusters are finite almost surely.
+% Condition on the ordered invasion from $0$ and its winning labels, and
+% write $T=I(0)$. Lemma~\ref{lem:unused-labels} gives the conditional
+% law of the exterior and boundary labels.
+
+% For $x\notin T$, lower just the boundary labels to independent uniforms
+% on $(p_c,1)$ by the quantile coupling. This increases the probability
+% of ever reaching $T$. Indeed, keep all exterior labels fixed. The two
+% runs choose exactly the same interior edges while neither has hit $T$.
+% If the run with higher boundary labels hits first, the other must hit
+% on that step or earlier. Thus we can bound the probability of a hit
+% somewhere in $T$ by that of the same event in the weak-exit model.
+% In that model the first hit has a unique endpoint. Summing
+% \eqref{eq:exit} over its possible locations and including the event
+% that the seed already belongs to $T$, we obtain
+% \[
+%  \PP\big(I(x)\cap T\ne\varnothing\mid\text{first history}\big)
+%  \le \one_{\{x\in T\}}+
+%  C\sum_{w\in T} k_2(x-w).
+% \]
+% \step{Step 3: the forest two-point function}
+% On these lattices, two seeds are in the same forest tree exactly
+% when their invasion vertex sets meet. Indeed each invasion edge belongs
+% to the forest, and invasions from two seeds in one tree have finite
+% symmetric difference of invaded vertex sets. These sets are infinite,
+% so they intersect. On the lattice this criterion follows from Alexander
+% \cite[Proposition~2.1 and Theorem~4.2(i),(iii)]{Alex95}. On locally finite
+% graphs, Lyons, Peres and Schramm identify the union of the invasion
+% trees with the wired minimal spanning forest and prove the
+% finite-symmetric-difference statement in each wired component
+% \cite[Propositions~3.3 and~3.4]{LPS}. The free and wired forests agree
+% on our lattices by transitivity and amenability \cite[Proposition~3.5(c)]{LPS}.
+% Consequently, averaging over $T$ gives
+% \[
+%  \tau_F(x)\le g(x)+C\sum_w g(w) k_2(x-w)\le C' k_6(x).
+% \]
+% \step{Step 4: infinitely many trees}
+% For each $m$ choose $m$ deterministic seeds at pairwise distance at least
+% $K$. The probability that any two are connected is at most
+% $\binom m2 C(1+K)^{6-d}$. Letting $K\to\infty$ shows that the forest has
+% at least $m$ components almost surely. Intersecting over $m$ proves
+% disconnection into infinitely many trees.
+% \end{proof}
+
+% \section{Percolation estimates}\label{sec:percolation}
+
+% We collect the Bernoulli percolation estimates used to control a
+% newly explored cluster, both inside a cube and near its boundary.
+% Throughout the proof $d>6$, the interaction range $R$ is fixed, and
+% \eqref{eq:MF} holds. Constants may depend on $d,R$. Let $B(z,r)=\{y:|z-y|\le r\}$,
+% $\partial_R B$ be the vertices of $B$ with a neighbor outside $B$,
+% and $\tau_p^A(x,y)=\PP_p(x\leftrightarrow y\text{ in }A)$.
+% For cubes of radius at least $R$, $\partial_R B$ consists of their inner $R$ layers.
+
+% \begin{lemma}[One-arm, half-space, and boundary estimates]\label{lem:percolation-inputs}
+% Assume \eqref{eq:MF} in $d>6$. The following three estimates hold.
+% \begin{enumerate}
+% \item For $0\le \delta \le p_c/2$ and $r\ge 2R+2$,
+% \begin{equation}\label{eq:arm}
+%  \PP_{p_c-\delta}(z\leftrightarrow\partial_R B(z,r))
+%  \le C r^{-2}\exp(-c r\sqrt \delta).
+% \end{equation}
+% \item Let $\mathbb H$ be a coordinate half-space. If $z,y\in\mathbb H$
+% and $z$ is within $R$ of its face, then
+% $\tau_{p_c}^{\mathbb H}(z,y)\le C_R k_1(y-z)$.
+% \item For every finite $A$ and $z\in A$, the expected number of open exit edges
+% from $A$ whose inner endpoint is connected to $z$ in $A$ is
+% bounded uniformly in $A,z$. More precisely,
+% \begin{equation}\label{eq:pioneer}
+%  p_c\sum_{\substack{v\in A,\ w\notin A\\v\sim w}}\tau_{p_c}^A(z,v)\le C.
+% \end{equation}
+% \end{enumerate}
+% \end{lemma}
+
+% \begin{proof}
+% Hutchcroft, Michta and Slade \cite[Section~1.2 and Theorem~1.2]{HMS}
+% prove the one-arm bound under their condition (T), which is
+% \eqref{eq:MF}, on the graph with $\ell^1$ interaction range $R\ge1$.
+% Their bound holds for $p_c/2\le p\le p_c$. Sum it over the radii
+% $r-R+1,\ldots,r$ of the inner layers. Each radius is at least $r-R\ge r/2$, since $r\ge2R+2$,
+% which gives \eqref{eq:arm}. At $p=p_c$ the one-arm estimate is due to
+% Kozma and Nachmias \cite{KN}. Letting $r\to\infty$ gives almost sure
+% finiteness of every critical cluster.
+
+% Both papers of Panis and Schapira \cite[Section~1]{PS,PSflux} define
+% the spread-out graph by $0<\|u-v\|_1\le R$, with $R\ge1$, and use
+% \eqref{eq:MF} as their condition $(*)$. For the half-space estimate, take the boundary
+% plane to be $x_1=0$ and put $s=|y-z|$. The upper bound of
+% \cite[Theorem~1.4, (1.8)]{PS} is
+% \[
+%  \tau_{p_c}^{\mathbb H}(z,y)
+%  \le C\frac{(1+\min\{z_1,s\})(1+\min\{y_1,s\})}{1+s^d}
+%  \le C_R k_1(y-z)
+% \]
+% when $z_1\le R$. For a seed on the boundary plane in the
+% nearest-neighbor model, this upper bound is due to Chatterjee and Hanson \cite[Theorem~7.2, (7.3)]{CH}.
+% For the exit count, each independent exit edge contributes $p_c$ and the
+% connection inside $A$ contributes $\tau_{p_c}^A(z,v)$. The sum in
+% \eqref{eq:pioneer} is therefore the quantity $\varphi_{p_c}(A-z)$
+% of \cite[(1.5)]{PSflux}. Its uniform bound is
+% \cite[Theorem~1.4]{PSflux}.
+% \end{proof}
+
+% The uniformity in $A$ matters in dimensions seven and eight. For
+% nearest-neighbor percolation, the disjoint-crossing construction of Gu,
+% Hutchcroft and Li \cite[(9.64) and (9.66)]{GHL} requires both
+% $|A|\ge c n^2$ and $|A|=o(n^{d-6})$, which are incompatible in those
+% dimensions. The critical exit bound \eqref{eq:pioneer} applies to
+% every finite $A$. Asselah and Schapira \cite[Theorem~1.1]{AS} also
+% compare the expected number of exterior boundary sites reached by a
+% critical connection avoiding a prescribed set with the probability
+% that a simple random walk hits the set.
+
+% \begin{lemma}[Two-point bounds in a cube]\label{lem:local}
+% There is a constant $c_{\rm cube}>0$ with the following property.
+% Let $B$ be a cube of radius $\ell\ge1$ and $p=p_c+h$, where $0\le h\ell^2\le c_{\rm cube}$.
+% The two-point function restricted to $B$ is at most $C k_2(y-z)$.
+% If $z$ belongs to the inner $R$ layers of a face, it is at most
+% $C_R k_1(y-z)$. These upper bounds also hold in every subset of $B$.
+% \end{lemma}
+% \begin{proof}
+% Superpose independent sprinkling of density $h/(1-p_c)$ on the critical
+% configuration. Splitting a simple open path at its first noncritical
+% edge and applying the van den Berg--Kesten inequality (BK) \cite{BK} in the product of the two layers gives
+% \[
+%  \tau_p^B(z,y)\le\tau_{p_c}^B(z,y)+C h
+%   \sum_{u,v\in B:\ u\sim v}\tau_{p_c}^B(z,u)\tau_p^B(v,y).
+% \]
+% A shift by an edge changes $k_j$ by at most a constant factor. Put
+% \[
+%  A_B=\max_{y,z\in B}\frac{\tau_p^B(z,y)}{k_2(y-z)},
+% \]
+% which is finite because $B$ is finite. Insert
+% $\tau_{p_c}^B\le\tau_{p_c}\le Ck_2$ (by \eqref{eq:MF}) and
+% $\tau_p^B(v,y)\le A_Bk_2(y-v)$ into the last display. Using
+% $k_2*k_2\le Ck_4$ from \eqref{eq:kernel} and $k_4(y-z)\le(1+2\ell)^2k_2(y-z)$ for $y,z\in B$,
+% we get
+% \[
+%  \tau_p^B(z,y)\le Ck_2(y-z)+ChA_B\,k_4(y-z)
+%  \le \big[C+Ch(1+\ell)^2A_B\big]k_2(y-z),
+% \]
+% so $A_B\le C+Ch(1+\ell)^2A_B$. Choose $c_{\rm cube}$ so small that
+% $Ch(1+\ell)^2\le1/2$, and absorb to obtain $A_B\le 2C$. From a boundary layer, the first critical kernel is at most
+% $C_R k_1$ by the containing half-space. Since $k_1*k_2\le Ck_3$ by \eqref{eq:kernel},
+% the error is at most $Ch k_3(y-z)\le C'k_1(y-z)$. Restriction to
+% a smaller domain decreases all connection probabilities.
+% \end{proof}
+
+\section{First contact and the three exploration inequalities}\label{sec:local-exploration}
+Proposition~\ref{prop:point} asserted two different orders for an
+interior visit and for a first exit at a prescribed site, and the difference
+between them comes from the edge used for the exit. In the weak-exit
 model of Section~\ref{sec:reduction}, an exit edge with label above
 $p_c+b$ can be taken only from a vertex visited before the invasion
 finds a path to $D^c$ at that level.
@@ -659,7 +1177,7 @@ from outside, the entering edge has label greater than $p_c+b$, so
 every competing frontier edge then has label greater than $p_c+b$.
 From first contact until exit, the visited set has a path to $Q$ at level
 $p_c+b$. The first edge on this path leading to an unvisited vertex is
-an eligible edge. Hence all subsequent growth uses edges of label at
+a frontier edge. Hence all subsequent growth uses edges of label at
 most $p_c+b$ and takes place within $S_b(D)$. The same argument starts
 at time zero if the seed belongs to $C_b(D)$. In particular, every
 interior vertex visited before exit lies in $V_b(D)\cup C_b(D)$. See Figure~\ref{fig:weak-exit}.
@@ -719,7 +1237,7 @@ exit edge. Put $M_D(z)=p_c$ if $z$ is never visited. Then
  f_b^D(z)=\PP_o^D\big(M_D(z)>p_c+b\big).
 \]
 Indeed, any $(p_c+b)$-open path from the set already visited to $D^c$
-supplies an eligible edge until exit. Conversely, if every edge accepted
+supplies a frontier edge until exit. Conversely, if every edge accepted
 after discovering $z$ has label at most $p_c+b$, tracing the exit vertex's
 attachment edges back to the set visited by the time of $z$'s discovery
 gives such a path.
@@ -996,9 +1514,9 @@ and taking the lower limit as $|z|\to\infty$ proves the lemma.
 \end{proof}
 
 \section{Escape and the prefix before contact}\label{sec:transfer}
-
-A long prefix that still avoids $S_b(D)$ is unlikely to have large
-capacity. We quantify this by applying a fixed-set escape bound
+A long prefix, that is, an initial segment of the invasion, is
+unlikely to have large capacity while it still avoids $S_b(D)$.
+We quantify this by applying a fixed-set escape bound
 to each possible vertex set of the prefix. H\"aggstr\"om, Peres and Schonmann
 \cite[proof of Proposition~3.1]{HPS} expose infinite clusters at one
 level and test their boundary edges at a higher level. Here the target
@@ -1195,7 +1713,7 @@ Fix a deterministic $n$-site set $U\subseteq D$ containing $o$.
 Let $A_U=\mathcal R_n\cap\{U_n=U\}$. This event can be decided using only labels on edges
 incident to $U$. Indeed, start at $o$ and check Prim's comparisons
 until the first step leaving $U$ or the $n$th vertex, whichever comes
-first. Until this decision every eligible edge has an endpoint in $U$.
+first. Until this decision every frontier edge has an endpoint in $U$.
 For $n=1$ the event holds for $U=\{o\}$ without any comparison.
 The variable $K_U$ is determined by labels with both endpoints outside
 $U$, since all edges incident to $U$ were removed before exposing
@@ -1248,7 +1766,8 @@ This proves \eqref{eq:transfer}.
 \end{proof}
 
 \section{Mass before contact}\label{sec:mass}
-The local average in \eqref{eq:face} involves the mass
+The face inequality \eqref{eq:face} bounds $f_b^D$ in a cube by a
+local average, and that average is controlled by the mass
 $\sum_z f_b^D(z)=\E X_b(D)$. We prove that the $j$th moment of the
 pre-contact volume is at most
 $C_j b^{-2j}$ (Proposition~\ref{prop:exact-moment}). We also prove that,
@@ -1439,8 +1958,10 @@ Fix $\nu>d+3$ and $\xi>\nu+d(d-1)+3$. There exist $r_0,c'>0$,
 depending only on $C_*,c_*,\nu,\xi$, $d$ and $R$, such that for
 $r\ge r_0$, $r^\xi\le\sqrt n$ and every site $o$,
 \[
- \PP\big(\text{some connected $n$-vertex set containing $o$ meets more
- than $nr^{-\nu}$ flagged cubes}\big)\le\exp(-c'\sqrt n).
+ \begin{gathered}
+  \PP\Big(\text{some connected $n$-vertex set containing $o$ meets}\\
+  \text{more than $nr^{-\nu}$ flagged cubes}\Big)\le\exp(-c'\sqrt n).
+ \end{gathered}
 \]
 \end{lemma}
 
@@ -1630,8 +2151,8 @@ zero. Increasing $C_H$ for the finitely many smaller $n$ proves
 
 \section{The radius before first contact}\label{sec:sharp-radius}
 
-The moment bound \eqref{eq:mom} puts the volume of $V_b(D)$ on the upper
-scale $b^{-2}$. We now bound the probability that any of these vertices
+The moment bound \eqref{eq:mom} puts the volume $X_b(D)=|V_b(D)|$
+of the set visited before contact on the upper scale $b^{-2}$. We now bound the probability that any of these vertices
 lies farther than a multiple of $b^{-1/2}$ from $o$. The cutoff $b_*\le h_0$ places these levels in the range of \eqref{eq:mom}.
 
 Let $N_m(q)$ count the interior edges with label greater than $q$
@@ -1927,9 +2448,10 @@ by \eqref{eq:sharp-density} with $H\ge d$ in the preceding tail bound.
 \end{proof}
 
 \section{Two local invasions and a common critical cluster}\label{sec:sharp-lower}
-At separation $r$, we stop each local invasion as soon as it has visited
-at least $m\asymp r^4$ sites and exhausted its current critical cluster,
-provided that its size is still within a fixed multiple of $m$.
+Throughout this section the seeds are $0$ and $x$ with $r=|x|$.
+Each of the two invasions is stopped as soon as it has visited at least
+$m\asymp r^4$ sites and exhausted its current critical cluster, provided
+that its size is still within a fixed multiple of $m$.
 On most of these sites the conditional lower thresholds of the frontier
 edges lie within $O(r^{-2})$ of $p_c$. At a suitable level
 $q=p_c+O(r^{-2})$, each such edge is open with probability at least
@@ -2067,7 +2589,7 @@ Choose $\beta_\eta$ so this is at most $1/16$. On the complementary
 event the invasion has reached the cluster of $D^c$ at level $p_c+b$
 by visit $\lfloor\eta m\rfloor$. Every subsequent winning edge up to
 exit has label at most $p_c+b$. Each final frontier edge from $G$
-became eligible only when its endpoint in $G$ was visited. Its
+became frontier only when its endpoint in $G$ was visited. Its
 threshold in Lemma~\ref{lem:completed-law} is therefore at most $p_c+b$.
 Both estimates are measurable from the completed record. Intersecting
 them with the event in Lemma~\ref{lem:completed-location} gives the
@@ -2138,7 +2660,7 @@ potentials are bounded by constants. Summing over the two oriented edges now giv
        \mathbb E\sum_{\mathcal K} N_1(\mathcal K)N_2(\mathcal K)\ge c_{\lambda_*} m^2r^{2-d} .
 \end{equation}
 Every summand with both counts positive comes from a cluster reaching a
-neighbour of each $U_i$. In particular it extends outside both
+neighbor of each $U_i$. In particular it extends outside both
 $B(o_i,r/3)$.
 
 \step{Step 4: clusters with many incident edges}
@@ -2234,8 +2756,7 @@ multiple of $b$.
 
 \subsection{Entering the same exterior cluster}
 
-We first describe the configuration in which the capture lemma is applied.
-
+We first describe the configuration in which  the following Lemma~\ref{lem:competing} will applied.
 \paragraph{The capture setting.} Fix constants $\delta_{\rm bd}>0$ and
 $A_q>0$, an integer $\ell\ge1$, and disjoint cubes $Q_1,Q_2$ of radius
 $\ell$. We call $\partial_R Q_i$, the inner $R$
@@ -2286,8 +2807,8 @@ $\mathcal K$ and on the open edges from the prefixes into it, since that
 conditioning involves only edges incident to $\mathcal K$ or to the
 prefixes.
 
-\step{Step 2: a neighbour of a prefix rarely reaches the rim}
-Let $y$ be a neighbour of $P_i$. If $y\in S_i$, then $y$ has a $q$-open
+\step{Step 2: a neighbor of a prefix rarely reaches the rim}
+Let $y$ be a neighbor of $P_i$. If $y\in S_i$, then $y$ has a $q$-open
 arm to distance $\delta_{\rm bd}\ell/2$, for $\ell$ large. Truncate this
 arm at radius $m_\ell=\lfloor c\ell/\sqrt{1+A_q}\rfloor$, with $c>0$
 small enough in terms of $\delta_{\rm bd}$ and $c_{\rm arm}$. Since
@@ -2299,7 +2820,7 @@ $q-p_c\le A_q\ell^{-2}$, this radius lies in the range of
 
 \step{Step 3: closing the edges to $S_1$ and $S_2$}
 Let $N=\sum_i|E(P_i,S_i)|$. The designated edges into $\mathcal K$ play
-no part in $N$. Each vertex has at most $\Delta$ neighbours, so
+no part in $N$. Each vertex has at most $\Delta$ neighbors, so
 \eqref{eq:capture-arm} gives
 \[
  \E N\le C_{A_q,\delta_{\rm bd}}\,\ell^{-2}(|P_1|+|P_2|).
@@ -2349,7 +2870,7 @@ event instead of on designated edges therefore gives the same bound.
       \node[blue!60!black,font=\footnotesize] at (0,-1.2) {$P_\i\supset G_\i$};
       \node[font=\footnotesize] at (-1.2,1.55) {$Q_\i$};
       \node[font=\footnotesize] at (1.25,-1.88) {$\partial_R Q_\i$};
-      % an inward branch of S_i reaching a neighbour of P_i, and a closed edge to it
+      % an inward branch of S_i reaching a neighbor of P_i, and a closed edge to it
       \draw[thick,gray!60!black,decorate,decoration={random steps,segment length=4pt,amplitude=1pt}]
          (-0.3,-1.75) -- (-0.35,-1.35) -- (-0.15,-1.05);
       \draw[thick,dashed,gray!60!black] (-0.2,-0.85) -- (-0.15,-1.05);
@@ -2379,7 +2900,7 @@ incident to both $G_1$ and $G_2$ has designated $q$-open edges from each
 side, with $q=p_c+O(r^{-2})$. These edges provide possible entrances
 into $\mathcal K$. After deleting both prefixes and $\mathcal K$, the random set
 $S_i$ consists of the remaining vertices $q$-connected to the rim
-$\partial_R Q_i$ (shaded), and it may reach a neighbour of $P_i$ deep inside
+$\partial_R Q_i$ (shaded), and it may reach a neighbor of $P_i$ deep inside
 the cube. When all edges from $P_i$ to $S_i$ (dashed) are closed at level $q$,
 the invasion must reach $\mathcal K$ by its first visit to the rim
 (Lemma~\ref{lem:competing}), possibly through another edge.}
@@ -2462,11 +2983,11 @@ lexicographic order as the representative of each set. For each term
 we condition only on the record and on the event that the critical
 cluster of that representative has vertex set $\mathcal K$. By
 Steps~2 and~3, and then Lemma~\ref{lem:two-soft-sets} with $b=r^{-2}$,
-\[
- \mathbb P(0\leftrightarrow x\text{ in }F\mid\text{records})
- \ge c\,\mathbb E\Big[\sum_{\mathcal K}[1-(1-b)^{N_1(\mathcal K)}][1-(1-b)^{N_2(\mathcal K)}]\Bigm|\text{records}\Big]
+\begin{multline*}
+ \PP(0\leftrightarrow x\text{ in }F\mid\text{records})\\
+ \ge c\,\E\Big[\sum_{\mathcal K}[1-(1-b)^{N_1(\mathcal K)}][1-(1-b)^{N_2(\mathcal K)}]\Bigm|\text{records}\Big]
  \ge c' r^{-4}m^2r^{2-d}\ge c'' r^{6-d}.
-\]
+\end{multline*}
 Averaging over successful histories proves the bound. For bounded $r$,
 opening one fixed connecting path below $p_c$ gives a positive lower bound.
 \end{proof}
@@ -2506,8 +3027,34 @@ has probability bounded below by a positive constant. Averaging
 to $x$ is open at $p_c$ gives a positive lower bound.
 \end{proof}
 
+\section{Proof of the main theorems}\label{sec:proofs}
+In the end, we are ready to prove Theorem~\ref{thm:criterion} and Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+Under \eqref{eq:MF}, Proposition~\ref{prop:upper} gives the upper bounds
+in \eqref{eq:main} and proves that the forest has infinitely many
+components almost surely. Propositions~\ref{prop:forest-lower}
+and~\ref{prop:invasion-lower} give the matching lower bounds for
+$\tau_F$ and $g$, respectively.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply the critical two-point criterion of Theorem~\ref{thm:criterion}. For nearest-neighbor percolation, Fitzner and van der Hofstad
+\cite[Theorem~1.4]{FH} give \eqref{eq:MF} for every $d\ge11$.
+For the spread-out lattice in dimension $d>6$, take the step distribution
+uniform on the punctured $\ell^1$ ball of radius $R$. The theorem of
+Hara, van der Hofstad and Slade \cite[Definition~1.1 and Theorem~1.2]{HHS}
+then gives \eqref{eq:MF} for all sufficiently large $R$. 
+%Their intensity parameter multiplies this step distribution, which amounts to a constant rescaling of our bond parameter. 
+In each case, Theorem~\ref{thm:criterion} gives both estimates in \eqref{eq:main} and shows that the forest has infinitely many components almost surely.
+\end{proof}
+
+
+
+
 \section*{AI statement}
-Our first proof of Theorem 1 was more involved and used heavily the recent work~\cite{GHL}. We then used ChatGPT 6.2 to simplify the argument and Claude Opus 5.5 to polish the exposition. The authors verified all mathematical content and take full responsibility
+Our first proof of Theorem \ref{thm:main} was more involved and used heavily the recent work~\cite{GHL}. We then used ChatGPT 6.2 to simplify the argument and Claude Opus 5.5 to polish the exposition. 
+ The authors verified all mathematical content and take full responsibility
 for the paper.
 
 \section*{Funding}
@@ -2575,6 +3122,9 @@ The incipient infinite cluster for high-dimensional unoriented percolation.
 Invasion percolation and the incipient infinite cluster in 2D.
 \emph{Comm. Math. Phys.} \textbf{236} (2003), 311--334.
 \href{https://doi.org/10.1007/s00220-003-0796-6}{doi:10.1007/s00220-003-0796-6}.
+
+\bibitem{HS} T. Hara and G. Slade. Mean-field critical behaviour for percolation in high dimensions. \emph{Comm. Math. Phys.} {\bf 128} (1990), 333--391. \href{ https://doi.org/10.1007/BF02108785}{doi:10.1007/BF02108785}.
+
 \bibitem{JR} T. S. Jackson and N. Read. Theory of minimum spanning trees. I. Mean-field theory and strongly disordered spin-glass model. \emph{Phys. Rev. E} \textbf{81} (2010), 021130. \href{https://doi.org/10.1103/PhysRevE.81.021130}{doi:10.1103/PhysRevE.81.021130}.
 \bibitem{KN} G. Kozma and A. Nachmias. Arm exponents in high dimensional percolation.
 \emph{J. Amer. Math. Soc.} \textbf{24} (2011), 375--409.

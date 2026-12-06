@@ -1,0 +1,349 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\pc}{p_{\rm c}}
+\newcommand{\tr}{\mathsf T}
+\setlength{\emergencystretch}{2em}
+\title{A subcritical two-point bound on the ordinary lattices\\
+       \(\boldsymbol{\Z^9}\) and \(\boldsymbol{\Z^{10}}\)}
+\author{}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For nearest-neighbor Bernoulli bond percolation we give an explicit
+parameter above the nonbacktracking-walk threshold at which the full-space
+two-point function is bounded by a simple-random-walk Green function.
+At the same parameter the susceptibility is greater than 113.72 in
+dimension nine and 153.59 in dimension ten. We prove the bounds by
+inserting squares into simple paths and by counting failed attempts in
+a breadth-first exploration. We give exact arithmetic for the numerical
+bounds. Passing from this single parameter to the critical point
+remains the missing step in an application to the minimal spanning forest.
+\end{abstract}
+
+\section{A spatial bound and a susceptibility bound at the same parameter}
+Let \(G(x)=\sum_{n\ge0}\Pp(S_n=x)\) for ordinary simple random walk from
+the origin on \(\Z^d\). Write \(\tau_p(x)=\Pp_p(0\leftrightarrow x)\)
+and \(\chi(p)=\sum_x\tau_p(x)\). Put \(D=2d,\ s=D-1,\ q=1/s\) and
+\[
+ p_*=\frac1s\left(1+\frac{(D-3)^2+1}{s^4-s(s-1)}\right).
+\]
+\begin{theorem}
+In each dimension in the table \(p_*<\pc\), and for every \(x\)
+\begin{equation}\label{eq:green}
+ \tau_{p_*}(x)\le (1-1/s)G(x).
+\end{equation}
+The susceptibility at this same parameter lies within the indicated bounds.
+\begin{center}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+\(d\)& Exact \(p_*\)& \(p_*\) to eight decimal places & Susceptibility\\
+\midrule
+9 & \(83475/1415233\) & 0.05898322 & \(113.72<\chi(p_*)<2828.50\)\\
+10 & \(130269/2469601\) & 0.05274901 & \(153.59<\chi(p_*)<3882.83\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The one-sided MSF argument in the accompanying project note \cite{MSF}
+would give infinitely many trees from
+\(\tau_{\pc}(x)\lesssim(1+|x|)^{-b}\) with \(b>6\) in dimension nine
+or \(b>20/3\) in dimension ten. Both hypotheses already imply finiteness
+of the percolation triangle diagram, since \(\tau_{\pc}\in\ell^{3/2}\).
+The distinction between \(p_*\) and \(\pc\) is therefore material.
+Blanc-Renaudie's Theorem 1.1 gives one precise test \cite{BR}. Put
+\[
+ C_d=(1-1/s)\sup_x(1\vee\|x\|_2)^{d-2}G(x)<\infty .
+\]
+An upper bound on the theorem's computable threshold \(F_d(C_d)\) of
+113.72 or 153.59, respectively, would suffice. The values of \(F_d(C_d)\)
+required for this inference have not been verified.
+
+\section{Counting paths with square insertions}
+Let \(N_n(x)\) count length-\(n\) nonbacktracking walks from \(0\) to
+\(x\), and let \(A\) be the adjacency matrix of the lattice. The
+two-step recursion for nonbacktracking walks gives
+\[
+ \sum_{n\ge0}z^n N_n=(1-z^2)(I-zA+sz^2I)^{-1}\delta_0 .
+\]
+Taking \(z\uparrow q\) gives \(\sum_n q^nN_n(x)=(1-1/s)G(x)\).
+We compare this series with the simple-path series at \(p_*\).
+
+Before each step of a simple path at \(u\), insert any number of squares
+of the form \(a,b,-a,-b\), with \(a,b\) perpendicular signed unit vectors.
+Call the original steps genuine. Denote the previous genuine site by \(u+A\).
+If the site three genuine steps back is adjacent to \(u\), write it
+\(u+B\). Then \(B\perp A\), since the last three steps form three sides
+of a square. In other cases choose an arbitrary \(B\perp A\), and at the
+initial vertex choose \(A\) arbitrarily. For every inserted square
+require \(b\ne w\), where \(w\) is the step immediately following the
+square. For the first square at a site also require \(a\notin\{A,B\}\)
+and \(b\ne A\).
+
+The resulting walk is nonbacktracking. It determines its original path by
+the following rule. At the current site, erase the next four steps if
+they return to that site. Otherwise keep one step and advance.
+Four genuine steps cannot return. A false erasure beginning one, two or
+three genuine steps before the next inserted square is also impossible.
+For one step the third site of the square would have to equal \(u+A\),
+forcing \(b=A\). For two steps its midpoint would have to be the
+two-step predecessor. Its displacement is either \(2A\), which cannot
+equal \(a+b\), or a sum of two perpendicular directions including
+\(A\). For three steps its first site would be the third predecessor,
+forcing \(a=B\). These cases also prove injectivity for cyclic simple
+polygons of length at least six when the three predecessors are read
+cyclically. In that case the output is cyclically nonbacktracking across
+the starting point, since the final step is genuine.
+
+Count the choices at a site backwards from the outgoing genuine direction.
+Each square after the first has \(H=(D-1)(D-2)\) choices. For the first
+there are initially \((D-2)^2\) pairs after excluding two choices of \(a\).
+Excluding \(b=A\) costs \(D-3\) pairs. Excluding \(b=w\) costs at most
+another \(D-3\), since at least one of \(A,B\) is perpendicular to \(w\).
+There remain at least \(K=(D-3)^2+1\) choices. Thus the total weight
+of possible insertions at a site is at least
+\[
+ 1+Kq^4\sum_{i\ge0}(Hq^4)^i= p_*/q .
+\]
+Summation over simple paths, followed by the union bound for an open
+simple path, proves \eqref{eq:green}.
+
+\paragraph{Strict subcriticality.}
+Every simple path avoids immediate reversals and contiguous four-step
+squares. For their joint avoidance the extension counts have matrix
+\[
+ M=\begin{pmatrix}1&s-1&0\\1&s-2&1\\1&s-2&0\end{pmatrix}.
+\]
+The states record straight last two directions, perpendicular last two
+directions, and three sides of a square. The middle state excludes the
+third one. Start in the straight state after one step. Write
+\(\Delta(p)=1-(s-1)p-(s-1)p^2-p^3\). Direct multiplication gives
+\[
+ h=(I-pM)^{-1}{\bf1}
+   =\Delta(p)^{-1}(1+p+p^2,\,1+p,\,1)^\tr .
+\]
+At each listed \(p_*\), \(\Delta(p_*)>0\) by rational substitution. Thus
+\(p_*Mh<h\), and the spectral radius is less than one also for parameters
+slightly above \(p_*\). The path count bounds the susceptibility above
+by \(1+Dp_*h_1\), giving the upper bounds of the table.
+
+\section{A lower bound from rejected child attempts}
+Generate the percolation cluster by breadth-first search. An accepted
+vertex tests each direction except its incoming edge, and the root tests
+all \(D\) directions. If the target is undiscovered, use a fresh
+Bernoulli \(p\) coin and add the site on success. If it is already
+discovered, use an independent auxiliary coin and discard the attempt.
+An open discarded attempt is called a rejection. Equivalently, attach
+independent coins to the edges of the tree of all nonbacktracking walks,
+and prune at repeated sites as the breadth-first search proceeds.
+The resulting accepted tree has the lattice percolation law.
+Counting attempts and subtracting the accepted nonroot vertices gives
+\begin{equation}\label{eq:budget}
+ \Ee J=Dp+(sp-1)(\chi(p)-1)
+\end{equation}
+for the total number \(J\) of rejections whenever \(\chi(p)<\infty\).
+
+Match each rejection to the previously accepted tree vertex at the same
+lattice site. Below their last common ancestor the two arms have lengths
+\(k\ge j\ge0\), with \(k\) the rejected arm. Their projections, joined
+at the common endpoint, form a rooted simple polygon of length
+\(\ell=k+j\). All vertices except the final rejected copy were accepted
+and distinct. In particular, when \(j=0\) the closing edge returns to
+the ancestor, and nonbacktracking precludes a cycle of length two.
+
+Let \(a_\ell\) count oriented rooted simple polygons through \(0\), with
+the direction of traversal distinguished. For \(k>j\), a polygon and
+the split specify both tree arms, whose \(\ell\) distinct tree edges
+all require open coins. For \(k=j\) divide the count by two, since at
+most one member of an unordered pair is discarded. There is an extra
+factor \(1-p\) for each split \(k-j\ge4\). To see it, let \(v\) be the
+accepted endpoint of the shorter arm and \(w\) the parent of the
+rejected endpoint. The depth of \(w\) exceeds that of \(v\) by at
+least three. When \(v\) was processed, \(w\) was still undiscovered.
+The coin tested from \(v\) towards \(w\) had to be closed. It is a
+separate tree coin from the auxiliary closing test from \(w\) and
+from every required open coin on the arms. This also covers \(j=0\).
+
+There are \(\ell/2-1\) splits with \(k-j\ge4\), one split of difference
+two, and the half-weight split of equal length. Set
+\[
+ w_\ell=(\ell+1)/2-p(\ell/2-1),\qquad
+ B(p)=\sum_{\ell\ge4}w_\ell a_\ell p^\ell .
+\]
+At the instant the common ancestor is accepted, its descendant tree
+coins are fresh. The above counts bound its expected charge by \(B(p)\)
+at the root and by \((D-2)B(p)/D\) elsewhere. At a nonroot ancestor
+neither neighbor on the polygon may be its retained parent. For
+\(j=0\) this includes the penultimate site, a retained descendant.
+By signed coordinate symmetry the excluded direction belongs to exactly
+a fraction \(2/D\) of the oriented polygons. Summing the charges and
+using \eqref{eq:budget} gives
+\[
+ Dp-B(p)\le
+ \big[(D-2)B(p)/D-(sp-1)\big]\,(\chi(p)-1).
+\]
+The same inequality holds on replacing \(B(p)\) by an upper bound.
+
+\section{Exact evaluation}
+Let \(C_n\) be the number of rooted cyclically nonbacktracking closed
+walks of length \(n\) and let \(N(z)=\sum_{n\ge0}N_n(0)z^n\).
+Removing initial and terminal mutually reversed steps until none remain
+gives
+\[
+ C(z)=\sum_{n\ge1}C_nz^n=(N(z)-1)\frac{1-sz^2}{1-z^2}.
+\]
+Indeed a stem of length \(j\ge1\) on a cyclically nonbacktracking
+core can be chosen in \((D-2)s^{j-1}\) ways. The square insertion
+injection preserves endpoints and increases length. Since \(w_\ell\)
+is increasing, for \(p=p_*\) it gives the computable bound
+\begin{equation}\label{eq:series}
+ B(p)\le \sum_{n\ge1}w_n C_nq^n
+  +\sum_{\ell=4,6,8,10} w_\ell\big(a_\ell p^\ell-C_\ell q^\ell\big).
+\end{equation}
+Only polygons of length \(>10\) use the injection in this inequality.
+
+Here are details for reproducing the infinite sum. Put
+\(U=\sum_{m\ge0}\Pp(S_m=0)\) and \(V=\sum_{m\ge0}m\Pp(S_m=0)\).
+The walk generating function gives
+\[
+ N(q)=(1-1/s)U,\qquad
+ qN'(q)=-2U/D+\frac{(s-1)^2}{sD}\,V .
+\]
+Thus \(C(q)\) and \(qC'(q)\) give the first term of \eqref{eq:series}
+by differentiation. The coefficients up to length 320 are evaluated
+using \(T_{0,0}=1\), \(T_{n,0}=0\) for \(n>0\), and
+\[
+ T_{n,j}=\sum_{i=0}^n {n\choose i}^{\!2}T_{n-i,j-1},
+ \qquad \Pp(S_{2n}=0)={2n\choose n}T_{n,d}/D^{2n}.
+\]
+For the tail use \(\Pp(S_{2n}=0)\le
+2(\sqrt{\pi d}/4)^d n^{-d/2}\). To verify it, split the Fourier domain
+by the sign of the walk symbol. Translation by \((\pi,\dots,\pi)\)
+interchanges the two halves. On the positive half use
+\(1-\cos u\ge2u^2/\pi^2\), then integrate the Gaussian over
+\(\mathbb R^d\). Integral comparison bounds both remaining positive
+tails. All upper roundings use \(\pi<22/7\).
+
+For the four short polygon counts, enumerate rooted simple closed words
+in signed coordinate directions. Introduce each new coordinate with
+positive sign in order of its first use. A word using \(j\) coordinates
+then contributes \(2^j d!/(d-j)!\) oriented polygons. The accompanying
+checker generates these words and the short cyclic walk counts
+independently. With outward rounding \eqref{eq:series} gives
+\(B(p_*)<0.013515186\) for \(d=9\) and \(B(p_*)<0.010087186\) for
+\(d=10\). Substitution of the rational bounds in the last inequality
+of Section 3 proves the lower bounds in the theorem.
+
+\section{How far the estimates reach}
+\paragraph{A larger parameter up to which paths can be counted.}
+Every shortest open path with three consecutive directions \(a,b,-a\),
+\(a\perp b\), forces the edge joining the endpoints of these three
+steps to be closed. Distinct occurrences force distinct edge labels,
+all off the path, by simplicity. The extension count therefore remains
+an upper bound if \(M_{23}=1\) is replaced by \(1-p\) in the
+square-avoidance matrix. The new \(I-pM(p)\) has determinant
+\[
+ 1-(s-1)(p+p^2)+(s-3)p^3+p^4 .
+\]
+Its inverse applied to \({\bf1}\) has numerator vector
+\((1+p+p^2-p^3,1+p-p^2,1)^\tr\). Substitution shows all entries
+positive at \(p=0.05917\) in dimension nine and \(p=0.05288\) in
+dimension ten. The positive-vector argument proves strict subcriticality
+at these parameters. In particular there is a genuine interval above
+the explicit Green-function comparison that still lies below \(\pc\).
+
+Keeping the last seven directions improves these two lower bounds to
+\[
+ \pc(\Z^9)>0.05926938,\qquad \pc(\Z^{10})>0.05294834 .
+\]
+The following describes the exact certificate in the checker. For each
+next step, reject any return to a vertex in the last eight steps.
+For each previous vertex at three, five or seven steps from the new
+endpoint along the path that is a lattice neighbor, charge one factor
+\(1-p\). These factors concern distinct edges on every genuine simple
+path. Identify direction words under signed coordinate permutations.
+Every admissible seven-step word is accessible from a straight history:
+prepend a straight run in a coordinate unused by the word, which exists
+in both dimensions. This gives a transition matrix \(T(p)\) on 3715 states.
+An entry sums \(p(1-p)^j\) over allowed choices leading to that state,
+where \(j\) is the number of new forced closures. Starting with the all-ones
+vector and applying 64 normalized power iterations provides a trial
+vector. Integer arithmetic verifies entry by entry \(T(p)v<v\), with
+\(v>0\), at both displayed rational parameters. Continuity gives the
+strict inequality for \(\pc\). Run the checker with the option
+\texttt{--geodesic} to reproduce this calculation.
+
+\paragraph{Testing the nonbacktracking lace expansion.}
+We also evaluated the improvement step of Fitzner and van der Hofstad
+\cite{FH} with the inputs used in their dimension-eleven computation.
+The test asks for a dimensionless bound \(f_3<1\). We reproduced the
+authors' \(0.999971\) in dimension eleven. With the same inputs the
+numerical outputs are \(2.58110\) in dimension ten and \(13.44459\)
+in dimension nine. In dimension ten the initial test gives about
+\(0.8534\), so it is the improvement step that fails. These floating-point
+results diagnose that implementation and play no part in the exact
+percolation bounds of Theorem 1. The original computation is on page
+43 of the authors' notebook \cite{notebook}.
+
+\newpage
+\section{An unconditional bound for invasion above criticality}
+Let \(R_h\) be the largest distance from the seed before invasion
+first hits the infinite \((\pc+h)\)-cluster, taking zero if the seed
+is already in it. Duminil-Copin, Kozma and Tassion give, in the proof
+of their Theorem 2, a slab of width \(2n+1\), \(n\le e^{C/h^2}\),
+in which a boundary vertex connects to infinity with probability
+\(\sigma\ge c\,n^{1-d}/\sqrt{\log n}\) \cite{DKT}.
+In each positive or negative coordinate direction use successive disjoint
+slabs of this width. Just before the first visit to a fresh slab, the
+entrance vertex is determined without seeing any internal edge of the
+slab. Conditional on the history, including tests in the previous slabs,
+the entrance has probability \(\sigma\) of leading to infinity within the
+new slab. Testing whole slabs in this argument is legitimate because
+distinct slabs have disjoint internal edge sets. If \(R_h\ge r\), in
+one of the \(2d\) directions all the trials strictly before distance \(r\)
+failed. Iterating conditional probabilities gives
+\[
+ \Pp(R_h\ge r)\le C\exp\{-cr e^{-C/h^2}\}.
+\]
+After first hitting the infinite cluster invasion stays in it. Indeed
+if the hit is not at the seed, the entering edge has label \(>\pc+h\),
+so all other old boundary edges exceed \(\pc+h\) at that instant.
+Thereafter an open continuation in the infinite cluster is always
+available. It follows that
+\[
+ \Pp(x\in I(0))\le
+ \theta(\pc+h)+C\exp\{-c\|x\|_\infty e^{-C/h^2}\}.
+\]
+The bound controls the invasion away from criticality. As \(h\downarrow0\),
+its exponential scale grows too fast to prove square summability in
+dimension nine or ten.
+
+\begin{thebibliography}{9}
+\bibitem{BR} A. Blanc-Renaudie,
+\emph{Markovian renormalisation for percolation in high-dimension:
+Semi-decidability of mean field behavior}, Theorem 1.1 (2026).
+\url{https://arxiv.org/abs/2609.20764}
+\bibitem{DKT} H. Duminil-Copin, G. Kozma and V. Tassion,
+\emph{Upper bounds on the percolation correlation length}, proof of
+Theorem 2, Section 6. \url{https://arxiv.org/abs/1902.03207}
+\bibitem{FH} R. Fitzner and R. van der Hofstad,
+\emph{Mean-field behavior for nearest-neighbor percolation in
+\(d>10\)}, Electron. J. Probab. 22 (2017).
+\url{https://doi.org/10.1214/17-EJP56}
+\bibitem{notebook} R. Fitzner,
+\emph{NoBLE for percolation}, accompanying Mathematica notebook, p.~43.
+\url{https://fitzner.nl/noble/mathematicaFiles/Percolation.pdf}
+\bibitem{MSF} \emph{One-sided critical percolation bounds sufficient for
+disconnection of the lattice minimal spanning forest}, supplied project note,
+5 December 2026, Theorem 1.
+\end{thebibliography}
+\end{document}
