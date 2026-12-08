@@ -7,11 +7,41 @@ tree, so the hashes below can be recomputed by anyone with a clone.
 Two manuscripts are released here:
 
 - **A** — *The minimal spanning forest is disconnected in high dimensions.*
-  Tianyi Bai, Chenlin Gu, Yuval Peres. Directory `paper/`.
+  Tianyi Bai, Chenlin Gu, Yuval Peres. Directory `paper/`. On arXiv as
+  [arXiv:2612.09960](https://arxiv.org/abs/2612.09960) [math.PR].
 - **B** — *Critical percolation and disconnection of the minimal spanning forest
   on $\mathbb{Z}^{10}$.* Directory `dimension-ten/`. Computer-assisted; its
   verification bundle and the companion notes it cites are under
   `dimension-ten/checks/` and `dimension-ten/notes/`.
+
+## Version 0.3.2 — 2026-12-08
+
+Metadata release: **no file under `paper/`, `dimension-ten/` or `lean/` changed**, so no
+new artifact is timestamped here. What it records is the arXiv listing and the exact
+identity of the file that was listed.
+
+Manuscript A is now public as [arXiv:2612.09960](https://arxiv.org/abs/2612.09960)
+(math.PR, v1 submitted 2026-12-06 19:12:41 UTC, 33 pages, 3 figures, arXiv-issued DOI
+`10.48550/arXiv.2612.09960`). That listing is an independent public timestamp: it is
+issued by a third party, was announced on 2026-12-07 in the math.PR mailing, and is
+indexed outside this repository.
+
+| Object | Size (bytes) | SHA-256 |
+| --- | ---: | --- |
+| arXiv v1 source, `msf_sharp_main_results_readable.tex` | 161864 | `4ddc0fe1cdd7d56944fd08725a9952c81d328c9cdddc3314aa953b454ba3fb00` |
+| this repository's `paper/main.tex` | 163110 | `5e61e754cf1c3568e25dd9c6d675af22693194993c7dda37a0349db94b083c9c` |
+
+**The two differ.** The arXiv v1 submission used the revision that existed at 19:12 UTC on
+2026-12-06; `paper/main.tex` was revised eleven minutes later and that later revision is
+what version 0.3.0 onwards carries. The difference is editorial only — a `longtable`
+environment for the notation table, an MSC/keywords block after the abstract, and wording
+and line-breaking fixes — and no numbered statement, hypothesis or proof changed. The
+divergence is recorded rather than papered over because the two hashes will never agree;
+anyone comparing the arXiv PDF against `paper/main.pdf` should expect typographic
+differences. A v2 submission will carry the later revision.
+
+The arXiv source is retrievable in perpetuity from the listing itself
+(<https://arxiv.org/e-print/2612.09960>), so it is not duplicated here.
 
 ## Version 0.3.1 — 2026-12-08, 09:50 UTC
 

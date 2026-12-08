@@ -12,9 +12,17 @@ authors:
   - family-names: Peres
     given-names: Yuval
     affiliation: "Beijing Institute of Mathematical Sciences and Applications"
-version: 0.3.1
+version: 0.3.2
 date-released: 2026-12-08
 license: CC-BY-4.0
+repository-code: "https://github.com/airwall73/msf-highdim"
+identifiers:
+  - type: doi
+    value: 10.48550/arXiv.2612.09960
+    description: "arXiv-issued DOI of the preprint"
+  - type: url
+    value: "https://arxiv.org/abs/2612.09960"
+    description: "arXiv listing, math.PR, v1 submitted 2026-12-06"
 preferred-citation:
   type: article
   title: "The minimal spanning forest is disconnected in high dimensions"
@@ -26,3 +34,7 @@ preferred-citation:
     - family-names: Peres
       given-names: Yuval
   year: 2026
+  url: "https://arxiv.org/abs/2612.09960"
+  identifiers:
+    - type: doi
+      value: 10.48550/arXiv.2612.09960

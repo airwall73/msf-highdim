@@ -2,7 +2,8 @@
 
 Computer-assisted argument that the minimal spanning forest on the ordinary
 ten-dimensional lattice has infinitely many components almost surely, extending
-Theorem 1.1 of the main manuscript (which covers $d \ge 11$) down to $d = 10$.
+Theorem 1.1 of the main manuscript — [arXiv:2612.09960](https://arxiv.org/abs/2612.09960),
+which covers $d \ge 11$ — down to $d = 10$.
 
 | Path | Contents |
 |---|---|

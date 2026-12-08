@@ -65,10 +65,14 @@ Resolve any of them without trusting this repository:
 curl -s https://archive.softwareheritage.org/api/1/revision/cfdd3eb4e7054aa9c831501d3aec75b1e202b0a2/
 ```
 
-A Zenodo DOI will be recorded in `PRIORITY.md` once the deposit exists.
+The manuscript itself has a citable identifier outside this repository:
+[arXiv:2612.09960](https://arxiv.org/abs/2612.09960), with the arXiv-issued DOI
+`10.48550/arXiv.2612.09960`. The listing carries its own submission timestamp
+(2026-12-06 19:12:41 UTC), which is an anchor no one involved can revise. No Zenodo deposit
+was made, deliberately: the arXiv listing serves the same purpose.
 
-If this repository is ever deleted or rewritten, the Software Heritage archive
-and the RFC 3161 tokens still establish the release date.
+If this repository is ever deleted or rewritten, the arXiv listing, the Software Heritage
+archive and the RFC 3161 tokens still establish what was public and when.
 
 ## 6. The Lean verification (`verify-v0.1.0`)
 

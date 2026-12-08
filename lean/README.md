@@ -4,6 +4,7 @@ A Lean 4 / Mathlib formalization of results from
 
 > Tianyi Bai, Chenlin Gu, Yuval Peres,
 > *The minimal spanning forest is disconnected in high dimensions*.
+> [arXiv:2612.09960](https://arxiv.org/abs/2612.09960) [math.PR]
 
 This directory is the publication copy. Its only lake dependency is Mathlib, pinned in
 `lake-manifest.json`. One file, `MSF/Highdim/BK.lean`, is the van den Berg–Kesten module
@@ -51,6 +52,10 @@ are comments only — no declaration's meaning depends on them — but they were
 rather than offset, because sections 2 and 3 were exchanged and the two introduction proofs
 moved to the end, so no single shift would have been correct. Every cited endpoint was
 checked to land on live text; none points at a blank or commented-out line.
+
+The citations count lines in `paper/main.tex` as released here. That file is an editorial
+revision of the source submitted to arXiv, so its line numbering is not the arXiv v1 one;
+`../PRIORITY.md` records both hashes and says what changed.
 
 ## Results
 
