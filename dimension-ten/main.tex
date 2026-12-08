@@ -2,21 +2,49 @@
 \usepackage{xcolor,graphicx,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,hyperref}
 \usepackage[margin=.92in]{geometry}
 \hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\hypersetup{pdfauthor={Tianyi Bai, Chenlin Gu, Yuval Peres},pdftitle={Critical percolation and disconnection of the minimal spanning forest on Z\string^10}}
 \setlength{\emergencystretch}{2em}
 \newtheorem{proposition}{Proposition}
 \newtheorem{theorem}{Theorem}
 \title{Critical percolation and disconnection of the minimal spanning forest on $\mathbb Z^{10}$}
-\author{}\date{Research manuscript, 5 December 2026}
+\author{Tianyi Bai\textsuperscript{1}, Chenlin Gu\textsuperscript{2}, Yuval Peres\textsuperscript{3} \\[5pt]
+\begin{minipage}{0.92\textwidth}\centering\footnotesize
+\textsuperscript{1}State Key Laboratory of Mathematical Sciences, Academy of Mathematics and Systems Science, Chinese Academy of Sciences, Beijing, China.\quad
+\href{mailto:tianyi.bai73@amss.ac.cn}{\nolinkurl{tianyi.bai73@amss.ac.cn}}
+\\[3pt]
+\textsuperscript{2}Yau Mathematical Sciences Center, Tsinghua University, Beijing, China.\quad
+\href{mailto:gclmath@tsinghua.edu.cn}{\nolinkurl{gclmath@tsinghua.edu.cn}}\\[3pt]
+\textsuperscript{3}Beijing Institute of Mathematical Sciences and Applications, Beijing, China.\quad
+\href{mailto:yperes@gmail.com}{\nolinkurl{yperes@gmail.com}}
+\end{minipage}}
+\date{Research manuscript, 5 December 2026}
 \begin{document}\maketitle
 \begin{abstract}
-We give a computer-assisted argument for infinitely many components of the minimal spanning forest on the ordinary ten-dimensional lattice. Starting at a rigorously subcritical parameter, we bound the remaining parameter interval by a susceptibility differential inequality. Integrating six weighted diagrams and checking five strict sets of inequalities for the non-backtracking lace expansion gives a uniform infrared bound. A weighted $\ell^2$ estimate and a finite-source invasion argument yield the forest result from $\tau_{p_c}\in\ell^{21/16}$. A separate classical lace argument yields the spatial asymptotic $\tau_{p_c}(x)\sim c|x|^{-8}$. The tables record strict bounds obtained by outward-rounded interval arithmetic.
+We give a computer-assisted argument that the minimal spanning forest on the nearest-neighbour lattice $\mathbb Z^{10}$ has infinitely many components almost surely. As the Euclidean distance $r$ between two vertices tends to infinity, their critical percolation connection probability is asymptotic to $a_{10}r^{-8}$ for some $a_{10}>0$. The probability that invasion from one vertex visits the other is of order $r^{-6}$, and the probability that the two vertices belong to the same forest tree is of order $r^{-4}$.
+Starting at a rigorously subcritical parameter, we bound the remaining parameter interval by a susceptibility differential inequality. Integrating six weighted diagrams and checking five sets of strict inequalities for the non-backtracking lace expansion gives a uniform infrared bound. A weighted $\ell^2$ estimate and a finite-source invasion argument give disconnection directly from $\tau_{p_c}\in\ell^{21/16}$. A classical lace argument yields the pointwise critical asymptotic. The tables record strict bounds obtained by outward-rounded interval arithmetic.
 \end{abstract}
-\begin{theorem}
-For independent continuous identically distributed edge weights on the nearest-neighbour lattice $\mathbb Z^{10}$, the minimal spanning forest has infinitely many connected components almost surely.
+
+\begin{theorem}\label{thm:dimension-ten}
+Give the edges of the nearest-neighbour lattice $\mathbb Z^{10}$ independent, identically distributed continuous weights. Let $F$ be the minimal spanning forest and let $I(x)$ be the set of vertices visited by invasion from $x$. The forest $F$ has infinitely many trees almost surely.
+
+For vertices $x,y$, write $z=y-x$ and $r=|z|_2$. At the critical probability $p_c$ for Bernoulli bond percolation, there is a constant $a_{10}>0$ such that
+\[
+  \tau_{p_c}(z):=\mathbb P_{p_c}(x\leftrightarrow y)\sim a_{10}r^{-8}
+  \qquad\text{as }r\to\infty .
+\]
+The invasion and forest two-point functions satisfy
+\begin{align*}
+  \pi_{\rm inv}(z)&:=\mathbb P(y\in I(x))\asymp (1+r)^{-6},\\
+  \tau_F(z)&:=\mathbb P(x\text{ and }y\text{ belong to the same tree of }F)\asymp (1+r)^{-4}.
+\end{align*}
+Here $\asymp$ denotes upper and lower bounds by positive constant multiples, uniformly in $x$ and $y$.
 \end{theorem}
 
 \section{What has to be continued}
-We consider independent bond percolation on the ordinary nearest-neighbour graph of $\mathbb Z^{10}$. Write $J$ for the simple random walk step distribution, $j=\widehat J$, $G=\sum_{n\ge0}J^{*n}$, $\alpha=18/19$, $\tau_p(x)=\mathbb P_p(0\leftrightarrow x)$, and $\chi(p)=\sum_x\tau_p(x)$. Fourier integrals use normalized Haar measure. The sufficient pointwise exponent for MSF disconnection obtained in the accompanying note \cite{onesided} is $b>20/3$ in a uniform bound $\tau_{p_c}(x)\le C(1+|x|)^{-b}$. The proof below uses a summability criterion and reaches the forest without identifying a pointwise exponent.
+In our companion preprint we prove that the minimal spanning forest almost surely has infinitely many components on the nearest-neighbour lattice for $d\ge11$ and on sufficiently spread-out lattices for $d\ge7$ \cite[Theorem~1]{BGP}.
+
+\phantomsection\label{claim:setup}
+We consider independent bond percolation on the ordinary nearest-neighbour graph of $\mathbb Z^{10}$. Write $J$ for the simple random walk step distribution, $j=\widehat J$, $G=\sum_{n\ge0}J^{*n}$, $\alpha=18/19$, $\tau_p(x)=\mathbb P_p(0\leftrightarrow x)$, and $\chi(p)=\sum_x\tau_p(x)$. Fourier integrals use normalized Haar measure. The sufficient pointwise exponent for MSF disconnection obtained in the accompanying note \cite{onesided} is $b>20/3$ in a uniform bound $\tau_{p_c}(x)\le C(1+|x|)^{-b}$. Our summability argument gives disconnection directly. For the sharp invasion and forest estimates, we use the pointwise critical asymptotic proved in Section~\ref{sec:pointwise} and the critical two-point criterion in the companion preprint \cite[Theorem~2]{BGP}.
 
 Blanc-Renaudie and Hutchcroft \cite[Lemma~2.1]{BH} give a first-pivotal identity on a general graph. Their exact finite-order expansion applies to this lattice. The convergent estimate on the coefficients in their Theorem~2.3 and the asymptotic hypothesis (A) enter their subsequent results; Remark~2.6 explains the role of these inputs. The numerical continuation considered here uses the non-backtracking organization of Fitzner and van der Hofstad \cite{FH,FHg}. Its main change is to integrate the weighted diagrams in the percolation parameter. This reduces the dimension-ten continuation to explicit strict inequalities on five subintervals.
 
@@ -32,23 +60,29 @@ Write $S_*=\mathbb Z^{10}\setminus\{0\}$ and take the following six suprema, in 
 Fix $p_2=16972096665/321732209477$.
 
 \begin{proposition}\label{firstexit}
+\phantomsection\label{prop:firstexit}
 Fix $[a,b]$ with $a<p_c$, a constant $g>0$, and six positive numbers $c_i$. Suppose $F_2(a)<g$ and $W_i(a)<c_i$ for every $i$. Suppose further that on each closed subinterval $[a,p]\subset[a,b]\cap[0,p_c)$ where $F_2\le g$, $\mathbf W\le\mathbf c$, the following estimates hold:
 \[
  F_2(p)\le g'<g,\qquad W_i(p)\le c'_i<c_i .
 \]
 Then on $[a,b]\cap[0,p_c)$ the same improved bounds hold. In particular $\widehat\tau_p(k)\le\alpha g/(1-j(k))$ for $k\ne0$.
 \end{proposition}
-On a compact subcritical interval the two-point functions have a common exponential majorant. Monotone convergence and continuity in $p$ give continuity in all the weighted $\ell^1$ norms needed here. This gives continuity of each supremum in the proposition, including the one over all nonzero lattice sites. The first possible contact with a face of the closed box contradicts its strict improvement. To handle the additional NoBLE function, use $\mu_p=p\,\mathbb P_p(0\nleftrightarrow e_1\mid \{0,e_1\}\text{ vacant})$. The 18 three-bond square detours are edge-disjoint, giving $1.00262\,\mu_p\le1.00262\,p(1-p_2^3)^{18}<p$ when $p\ge p_2$. Thus the remaining function $F_1=19\max(p,1.00262\,\mu_p)$ is exactly $19p$ on the interval, and the interval-length estimate controls it directly.
+\phantomsection\label{claim:firstexit-proof}
+On a compact subcritical interval the two-point functions have a common exponential majorant. Monotone convergence and continuity in $p$ give continuity in all the weighted $\ell^1$ norms needed here. This gives continuity of each supremum in the proposition, including the one over all nonzero lattice sites. The first possible contact with a face of the closed box contradicts its strict improvement.
+\phantomsection\label{claim:F1}To handle the additional NoBLE function, use $\mu_p=p\,\mathbb P_p(0\nleftrightarrow e_1\mid \{0,e_1\}\text{ vacant})$. The 18 three-bond square detours are edge-disjoint, giving $1.00262\,\mu_p\le1.00262\,p(1-p_2^3)^{18}<p$ when $p\ge p_2$. Thus the remaining function $F_1=19\max(p,1.00262\,\mu_p)$ is exactly $19p$ on the interval, and the interval-length estimate controls it directly.
 
 
 \section{The subcritical point}
+\phantomsection\label{claim:p2-comparison}
 Set $v=19$, $q=1/v$, $K_1=290$, $K_2=306$, $H=342$ and $L_i=1+K_i/(v^4-H)$. Then $p_2=q\,2L_1L_2/(L_1+L_2)$. We recall the path comparison from \cite{start} and give its modification at $p_2$.
 
 Before each step of a self-avoiding walk, insert any number of oriented squares. Decode from left to right by erasing the next four steps whenever they return to their starting point, and keeping the next step otherwise. Write $A$ for the direction to the preceding genuine vertex. A second forbidden direction $B$ is present when the genuine vertex three steps back is adjacent to the insertion point. The first square has increments $a,b,-a,-b$, with $a\perp b$, $a\notin\{A,B\}$, $b\ne A$. In every square exclude $b=w$, where $w$ is the direction following that square. These rules exclude nonbacktracking violations and false four-step returns straddling a genuine segment. Specifically a false return using one genuine step forces $b=A$, one using two forces $a=A$ or $b=A$, and one using three forces $a=B$. With no previous genuine step use any fixed $A$; the first site has no $B$.
-When choosing squares backwards from the next genuine step, the number of choices for the first is at least $K_1$. At bases without $B$ it is at least $K_2$. Each additional square has $H$ choices. The resulting sum of the $q$-weights of all decorations of an edge is at least $L_1$ or $L_2$. Consecutive sites cannot both have a $B$, as their two three-sided-square words would complete a genuine square. At least half the edges use $L_2$, so summing the injected walks gives $\tau_{p_2}(x)\le (1-q)G(x)$. The rational number $p_*=130269/2469601$ is below $p_2$; the susceptibility calculation of \cite{start} gives $\chi(p_2)\ge\chi(p_*)>153.59$. The three-state matrix for paths avoiding reversals and elementary squares in \cite{start} bounds the susceptibility whenever $1-18p-18p^2-p^3>0$. At $p=p_2$ this polynomial is greater than $0.000222$, so $p_2<p_c$ strictly.
+When choosing squares backwards from the next genuine step, the number of choices for the first is at least $K_1$. At bases without $B$ it is at least $K_2$. Each additional square has $H$ choices. The resulting sum of the $q$-weights of all decorations of an edge is at least $L_1$ or $L_2$. Consecutive sites cannot both have a $B$, as their two three-sided-square words would complete a genuine square. At least half the edges use $L_2$, so summing the injected walks gives $\tau_{p_2}(x)\le (1-q)G(x)$. The rational number $p_*=130269/2469601$ is below $p_2$; the susceptibility calculation of \cite{start} gives $\chi(p_2)\ge\chi(p_*)>153.59$.
+\phantomsection\label{claim:p2-subcritical}The three-state matrix for paths avoiding reversals and elementary squares in \cite{start} bounds the susceptibility whenever $1-18p-18p^2-p^3>0$. At $p=p_2$ this polynomial is greater than $0.000222$, so $p_2<p_c$ strictly.
 
 
 \subsection{Initial weighted estimates}
+\phantomsection\label{claim:initial-weights}
 Write $D=J$, $C=G$, and $S=\mathbb Z^{10}\setminus\{0\}$ in the following simple-walk formulas. For $m\ge1$ let $I_m=C^{*m}$ and $I_{m,l}=D^{*l}*I_m$. At $p_2$, positive convolution bounds $W_{n,l,p_2}$ by $\alpha^{n+1}\mathcal J_{n,l}$, where $\mathcal J_{n,l}=D^{*l}*\mathcal J_{n,0}$ and $\mathcal J_{0,0}(x)=|x|_2^2 C(x)$. For the other required value $n=1$,
 \[
  \mathcal J_{1,0}(x)=\frac{I_3(x)+(|x|_2^2-1)I_2(x)}{3} .
@@ -73,6 +107,7 @@ The Fourier initializer uses the NoBLE coefficient bounds. In the initial branch
 \section{An upper bound on the length of the bootstrap interval}
 Let $D=2d$, let $J$ be the uniform nearest-neighbour step kernel, and fix a lattice edge $e=\{u,v\}$. Write $T_e(a,b)$ for the percolation two-point function after deleting $e$. All matrix powers of $T_e$ in this section are ordinary matrix products on the lattice with the edge deleted. Write $f(x)=\tau_p(0,x)$ and $\chi=\sum f$.
 
+\phantomsection\label{claim:del-susc}
 For $0<p<p_c$ one has
 \begin{equation}\label{eq:del-susc}
  \frac{\chi'(p)}{\chi(p)^2}\ge D\left[(1+p)^{-2}-T_e^3(u,v)\right].
@@ -88,6 +123,7 @@ A connection lost on removing $A$ visits some $y\in A$. Apply BK to the connecti
 \]
 For all translates of this orientation together, summing over $x$ gives an upper bound $\chi^2 T_e^3(u,v)$ on the error and main term $\chi_e(u)\chi_e(v)$, where $\chi_e$ denotes the edge-deleted susceptibility. Indeed, for each translation the $x$-sum removes $f(x-y)$; summing the remaining $f(z)$ over translations then leaves exactly the stated matrix entry. Reflection interchanges the endpoint susceptibilities. Conditioning on $e$ shows $\chi\le \chi_e(u)+p\chi_e(v)$. This proves \eqref{eq:del-susc} after summing the $D$ orientations. All terms are summable subcritically, and the derivative identities follow first in finite volume and then by exhaustion (or the usual subcritical differentiability of connectivity).
 
+\phantomsection\label{claim:del-trider}
 If the Fourier bootstrap supplies $\widehat f\le g\widehat G$ on an interval, where $G=(I-J)^{-1}$, then on that interval
 \begin{equation}\label{eq:del-trider}
  \partial_p T_e^3(u,v)\le3D(J*f^{*4})(v-u)=3D(J^{*2}*f^{*4})(0)
@@ -96,6 +132,7 @@ If the Fourier bootstrap supplies $\widehat f\le g\widehat G$ on an interval, wh
 Russo's formula, after exposing each deleted pivot cluster as above, gives $\partial_pT_e(a,b)\le D(f*J*f)(b-a)$. Bound each of the three derivatives in the product and use $T_e(a,b)\le f(b-a)$ for every other factor. The right hand side is now an unrestricted, lattice-symmetric convolution, so its value at the specified neighbour equals its average over all neighbours. One has $\widehat f\ge0$ since the percolation connectivity matrix is positive semidefinite. The Fourier integral uses normalized Haar measure. Finiteness of the displayed integral in dimension ten follows from $d>8$.
 
 \paragraph{Preserving the deleted edge at the subcritical starting parameter.}
+\phantomsection\label{claim:punctured-edge}
 Use the square-insertion construction at $p_2$ with $v_0=D-1$, $q=1/v_0$, $H=v_0(v_0-1)$, $K_1=(D-3)^2+1$, $K_2=(D-2)(D-3)$ and
 \[
  L_i(s)=1+\frac{K_i-s}{v_0^4-H+s},\qquad
@@ -116,6 +153,7 @@ The rank-two resolvent calculation below and the simple random walk return sum g
 For the last two numerical integrals, the return estimate $\mathbb P(S_{2n}=0)\le2n^{-5}$ suffices for $n\ge100$. Indeed, on the positive half of the Fourier symbol $\widehat J^{2n}\le\prod_i\exp[-a(1-\cos k_i)]$ with $a=n/5$. By symmetry the integrated even power is at most twice the integral of this product. On $|k_i|\le1$ use $1-\cos k_i\ge11 k_i^2/24$. On its complement use $1-\cos k_i\ge11/24$. The one-dimensional integral is at most $(3/7+1/100)/\sqrt a<4/(9\sqrt a)$ for $a\ge20$. Since $4\sqrt5<9$, the asserted estimate follows. In particular the integral in \eqref{eq:del-trider} is $\sum_{n\ge1}\binom{2n+1}3\mathbb P(S_{2n}=0)$, whose remainder after the 160th term is at most $8/(3\cdot160)$.
 
 \paragraph{Integration before a hypothetical first bootstrap exit.}
+\phantomsection\label{claim:exit-length}
 Suppose $\chi(p_2)>153.59$ and $\widehat f\le g\widehat G$ at each point of $[p_2,p]$ with $g=18\Gamma_2/19$. For $u=p-p_2$ such that $p_2+u\le0.054$, put $M=(1.054)^{-2}-0.063$ and $B=3Dg^4\int\widehat J^2\widehat G^4$. Equations \eqref{eq:del-susc}--\eqref{eq:del-trider} give
 \[
  0<\frac1{\chi(p_2+u)}\le\frac1{153.59}-D\left(Mu-\frac{B u^2}{2}\right).
@@ -131,6 +169,7 @@ All tests use rational arithmetic in \texttt{deleted\_time\_cert.py}. This inter
 
 
 \paragraph{The punctured nonbacktracking resolvent.}
+\phantomsection\label{claim:punctured-resolvent}
 Here is the calculation used for $B_e^3(u,v;q)$. Write $B=(1-q)G$ for the full-lattice nonbacktracking kernel at $q$. On the graph with $e$ removed, the inverse nonbacktracking Green matrix has the finite-rank correction $B_e^{-1}=B^{-1}+C_e$, with diagonal entries $-q^2/(1-q^2)$ and off-diagonal entries $q/(1-q^2)$ on the two endpoints. This follows from the usual nonbacktracking recursion $(1-q^2)[I-q\,\mathrm{Adj}+q^2(\mathrm{Deg}-I)]^{-1}$, first below $q$, then by increasing limits. In the even and odd endpoint vectors $s_\pm=(\mathbf1_u\pm\mathbf1_v)/\sqrt2$ the two rank-one corrections have eigenvalues $c_+=q/(1+q)$ and $c_-=-q/(1-q)$ respectively. Put $F_j=\langle s_\pm,B^js_\pm\rangle$, $h=1+c_\pm F_1$. The rank-one resolvent identity, differentiated twice after introducing a spectral parameter, gives
 \[
  \langle s_\pm,B_e^3s_\pm\rangle=F_3/h^2-c_\pm F_2^2/h^3.
@@ -153,6 +192,7 @@ oriented pivotal bond, its two endpoints connect to the origin and
 the destination on edge-disjoint paths avoiding that bond. All
 differentiations can equivalently be obtained first in finite boxes.
 
+\phantomsection\label{claim:quotient-derivatives}
 Let $F,\Phi$ denote the Fourier-space denominator kernel and numerator
 of the expansion, so $u=\widehat\tau_p=\Phi/(1-F)$. Suppose throughout
 the continuation interval that $0\le u\le Lg$, $0<(1-F)^{-1}\le Kg$,
@@ -196,6 +236,7 @@ Fourier inversion and orbit averaging give
 $W_{n,l}(x)\le U_{n,l}(x)$ and $V_{n,l}(x)\le P_{n,l}(x)$.
 In applying these upper bounds below, the parameters never require $h>4$.
 
+\phantomsection\label{claim:weighted-derivative}
 For each $x$, Russo's inequality and positivity of convolution imply
 \[
  D^{-1}\partial_p W_{n,l}(x)\le
@@ -231,7 +272,8 @@ Taking the smaller bound at each endpoint class and integrating from the left en
 
 
 \paragraph{Fourier inversion uniform in the endpoint.}
-For a signed-coordinate orbit $\mathcal O(x)$ write $c_x(k)=|\mathcal O(x)|^{-1}\sum_{y\in\mathcal O(x)}\cos(k\cdot y)$. Define $L_n(x)=\int g^n c_x^2$ and $I_{n,t}(x)=\int e^{ik\cdot x}g^n j^t$, with $j=\widehat J$. Orbit averaging and Cauchy--Schwarz give $Q_x(n,t)\le[I_{n,2t}(0)L_n(x)]^{1/2}$. For a neighbour, $c_x=j$ and the direct majorant is $Q_0(n,t+1)$; at the origin even powers integrate exactly, odd powers use Cauchy--Schwarz between the adjacent even powers. For $x=me_i$, $m\ge2$, the formula
+\phantomsection\label{claim:fourier-uniform}
+For a signed-coordinate orbit $\mathcal O(x)$ write $c_x(k)=|\mathcal O(x)|^{-1}\sum_{y\in\mathcal O(x)}\cos(k\cdot y)$. Define $L_n(x)=\int g^n c_x^2$ and $I_{n,t}(x)=\int e^{ik\cdot x}g^n j^t$, with $j=\widehat J$. Orbit averaging and Cauchy--Schwarz give $\mathcal I_x(g^n|j|^t)\le[I_{n,2t}(0)L_n(x)]^{1/2}$. We choose the right-hand side as the general majorant $Q_x(n,t)$. For a neighbour, $c_x=j$ and the direct majorant is $Q_0(n,t+1)$; at the origin even powers integrate exactly, odd powers use Cauchy--Schwarz between the adjacent even powers. For $x=me_i$, $m\ge2$, the formula
 \[
  L_n(x)=|\mathcal O(x)|^{-1}\sum_{y\in\mathcal O(x)} I_{n,0}(x+y)
 \]
@@ -239,6 +281,7 @@ and coordinate monotonicity give $L_n(x)\le L_n(2e_1)$. For at least two nonzero
 
 
 \paragraph{Recovering the Fourier bound from the coefficient estimates.}
+\phantomsection\label{claim:coefficient-to-Fourier}
 The coefficient expansion converges absolutely under the positive matrix bounds in the appendix. The finite-order remainder tends to zero by the remainder estimate of \cite[Proposition 2.1 and Section 3]{FH}. Thus the subcritical Fourier identity holds in each box. Let $a_-$ be a lower bound for $a_F$ and let $s_-$ satisfy $R_F(0)-R_F(k)\ge s_-(1-j(k))$. The appendix bounds the signed difference directly from the expansion. The calculation also checks $\Phi(k)>0$ for every $k$. At zero frequency $1-F(0)=\Phi(0)/\chi(p)>0$. It follows that
 \[
   1-F(k)\ge (a_-+s_-)(1-j(k)),\qquad
@@ -247,6 +290,7 @@ The coefficient expansion converges absolutely under the positive matrix bounds 
 The positive denominator coefficient gives $K=(a_-+s_-)^{-1}$ in the differentiated estimates above.
 
 \section{Five certified continuation intervals in dimension ten}
+\phantomsection\label{claim:five-bins}
 Let $p_2=16972096665/321732209477$ and $p_j^{\star}=p_2+j(0.00787)/(5\cdot20)$
 for $j=0,\ldots,5$. The $j$th line applies on
 $[p_{j-1}^{\star},p_j^{\star}]\cap[p_2,p_c)$.
@@ -304,6 +348,7 @@ On each interval, up to $p_c$, the derivative estimate for the edge-deleted tria
 
 
 \section{A summability route from the Fourier bounds to the forest}
+\phantomsection\label{claim:l2-estimate}
 We record a route in dimension ten that uses the infrared and derivative
 bounds without a pointwise spatial asymptotic. Assume those bounds on
 $[p_2,p_c)$, the uniform positive lower bound for the real-valued
@@ -353,7 +398,7 @@ At $q=21/16$ the exponent is $-1/42$. Summing the dyadic shells shows
                     \qquad(17/13<q<4/3).
 \]
 
-\subsection{From summability to invasion} We use the finite-source and entrance arguments of \cite{onesided}, replacing their comparison kernel by $\tau$. Write $P_n$ for the first $n$ sites invaded from the origin, $T(h)$ for the infinite $(p_c+h)$-cluster, and $X_h$ for the number of sites invaded before first entering $T(h)$. For a finite $U$, $\operatorname{cap}_\tau(U)$ is the maximum of $\mu(U)$ over nonnegative measures supported on $U$ with $\tau*\mu\le1$.
+\subsection{From summability to invasion} \phantomsection\label{claim:summability-invasion}We use the finite-source and entrance arguments of \cite{onesided}, replacing their comparison kernel by $\tau$. Write $P_n$ for the first $n$ sites invaded from the origin, $T(h)$ for the infinite $(p_c+h)$-cluster, and $X_h$ for the number of sites invaded before first entering $T(h)$. For a finite $U$, $\operatorname{cap}_\tau(U)$ is the maximum of $\mu(U)$ over nonnegative measures supported on $U$ with $\tau*\mu\le1$.
 If the critical kernel $\tau$ of nearest-neighbour percolation is in
 $\ell^q$ for some $1<q<4/3$, its decreasing rearrangement satisfies
 $\tau^*(j)\le C j^{-1/q}$. In particular the triangle condition holds
@@ -409,14 +454,17 @@ Thus $\operatorname{cap}_\tau(P_n)\ge c_H n^A$ for every
 $A<\min(1,(1+a)/q)$. Already the initial $t=2q$ permits $a=1/3$ since $q<4/3$. The power $1-4/(3q)$ is strictly negative, so the displayed bound is $O_H(\log^2(2n))$. Outside probability $O_H(n^{-H})$ this gives $\operatorname{cap}_\tau(P_n)\ge c_H n/\log^2(2n)$. In the transfer estimate choose $M=c_H n/\log^2(2n)$. Since $2-q>1/2$, summation of the two resulting exponential tails gives every $t>2$ admissible. The finite-set entrance recursion in \cite[section on entrance estimates]{onesided}, with $\lambda=1-1/q$, now gives $\pi_{\rm inv}^*(j)\le C_vj^{-v}$ whenever $v<1-t\lambda$. Here $\pi_{\rm inv}(x)=\mathbb P(x\in I(0))$ is the invasion occupation probability. For example, take $q=21/16$, $t=41/20$ and any $1/2<v<43/84$. Hence $\pi_{\rm inv}\in\ell^2$. The invasion-forest intersection criterion of Newman and Stein \cite[Sec.~5]{NS}, also derived in \cite{onesided}, gives infinitely many components almost surely. The invasion trees generate the wired MSF. The free and wired MSFs coincide on $\mathbb Z^{10}$ by uniqueness of the infinite Bernoulli cluster for each fixed parameter and \cite[Prop.~3.6]{LPS}.
 
 
-\section{A second deduction via the pointwise critical asymptotic}
+\section{The pointwise critical asymptotic and the invasion and forest bounds}\label{sec:pointwise}
+\phantomsection\label{claim:classical-BT}
 Let $D$ be the nearest-neighbour step distribution, $G=(I-D)^{-1}$,
 $\alpha=18/19$, and $A=(5/4)\alpha$. The inputs in this section are
 \[
  \tau_{p_2}\le\alpha G,\qquad 20(p_c-p_2)\le\delta=0.00787,\qquad
  |\widehat\tau_p(k)|\le A(1-\widehat D(k))^{-1}\quad(p_2\le p<p_c),
 \]
-as well as boundedness of the standard percolation bootstrap function $f_3$.
+as well as boundedness of $f_3$. The six continued entries of $\mathbf W(p)$,
+divided by their fixed positive normalizations, bound the terms of $f_3$
+in \cite[arXiv v2, (2.33)--(2.35)]{FH}, since $\{x:|x|_2>1\}\subset S_*$.
 Write $I_n=G^{*n}$ and $\tau=\tau_{p_c}$. The two constants entering the
 classical percolation lace diagrams are
 \[
@@ -458,6 +506,7 @@ times a power of $N$ and preserves geometric summability. The
 unweighted square is finite by the infrared bound since $d=10>8$.
 
 \paragraph{The numerical condition in the marked classical diagrams.}
+\phantomsection\label{claim:marked-diagrams}
 The small parameter in Hara's Lemmas 1.7--1.8 can be checked at the level of the unmarked ladder blocks. In the notation of \cite{BCHSS}, the estimate (4.45) reads
 \[
  \sup_{s,t}\sum_{u,v,x,y}B_1(s,t,u,v)B_2(u,v,x,y)\le 2T T',
@@ -465,8 +514,6 @@ The small parameter in Hara's Lemmas 1.7--1.8 can be checked at the level of the
 \]
 Their proof bounds each of the two diagram types contributing to $B_2$ by $T T'$; their reversed chain following (4.57) satisfies the same estimate. These are uniform estimates in the unsummed boundary sites. They continue to hold on $\mathbb Z^{10}$ by the same positive sums, since the convolution bounds used there are finite. Consequently every run of intact blocks that is peeled from either end in Hara's Sections 3.4 and 3.5 costs a factor $(T T')^r$ for a fixed choice of its $r$ types, or $(2T T')^r$ after summing these choices. The middle run between the weighted factors in Fig.~4(e),(f) is likewise peeled after fixing its boundary offsets. Hara's (3.14)--(3.15) leave at most two exceptional loops, and his case analysis in Section 3.5 leaves at most three, the additional square there being finite for $d>8$. Summing the polynomial number of placements of these marks is legitimate when $2T T'<1$. This supplies the smallness needed in these two diagrammatic arguments.
 \par
-For Lemma 1.9, choose $\beta=2$ and $\gamma=3/2,5/2,7/2$ successively. All three choices are non-odd, have fractional-part sum $1/2<1$, satisfy $\gamma<10-6$ and $\beta+\gamma<10-4$, and obey the running integer-moment upper bounds. This proves the moment $11/2$ and then the pointwise exponent $11/2$ using (1.54). In applying Corollary 1.6, positivity of $K_1=\sum|x|^2J(x)$ follows by Taylor expansion of the symmetric Fourier transform at the origin and the proved lower bound on $1-\widehat J(k)$. Away from zero, a zero of $1-\widehat J$ would force $\widehat g\ne0$ there from the identity $\widehat J=20p_c\widehat D\widehat g$. This contradicts the locally bounded infrared majorant and $(1-\widehat J)\widehat\tau=\widehat g$ almost everywhere. Its sign is positive on the punctured torus since the punctured torus is connected and $1-\widehat J=1$ where $\widehat D=0$.
-
 
 For clarity, the initial absolute second moment for the classical
 coefficients can be obtained directly. In Hara's notation the
@@ -484,6 +531,28 @@ $(\beta,\gamma)=(2,0)$, now gives
 $\sum_x |x|_2^2|\Pi(x)|<\infty$. In that proof only a bounded number
 of factors are weighted and $2T(1+B)<1$ sums the unweighted factors.
 
+In the classical critical lace equation write
+$g=\delta_0+\Pi$ and $J=20p_cD*g$. The subcritical zero-mode identity gives
+$20p\widehat g_p(0)=20p\chi(p)/(1+20p\chi(p))\to1$.
+The geometric bounds permit passage to the critical classical
+coefficients as in Hara's Appendix~A. This gives
+$\widehat J(0)=1$, $\widehat g(0)=(20p_c)^{-1}>0$ and
+$(1-\widehat J)\widehat\tau=\widehat g$ almost everywhere.
+Near zero $\widehat g$ is positive, and $\widehat\tau\ge0$ by positive
+definiteness of percolation connectivity. The identity and the infrared
+bound give $1-\widehat J(k)\ge c|k|^2$ there by continuity.
+Away from zero, a zero of $1-\widehat J$ would force $\widehat g\ne0$
+there from $\widehat J=20p_c\widehat D\widehat g$. This contradicts
+the locally bounded infrared majorant and the critical identity.
+The denominator is positive on the punctured torus by connectedness,
+since $1-\widehat J=1$ where $\widehat D=0$. Compactness extends the
+quadratic lower bound to the torus with its centred coordinates.
+Thus $\widehat\tau=\widehat g/(1-\widehat J)$ almost everywhere.
+The gradient estimate $|\nabla\widehat J(k)|\le C|k|$ follows by symmetry
+and the finite second moment. Taylor expansion at the origin now gives
+$K_1=\sum|x|^2J(x)>0$ for Corollary~1.6.
+
+\phantomsection\label{claim:six-derivative}
 We give the dimensional step explicitly. Hara's
 \emph{Decay of correlations in nearest-neighbor self-avoiding walk,
 percolation, lattice trees and animals} (2008), Lemmas 1.8--1.9 and
@@ -493,30 +562,19 @@ percolation, lattice trees and animals} (2008), Lemmas 1.8--1.9 and
  \tau(x)\le C r(x)^{-11/2}.
 \]
 Indeed the iteration with $\varepsilon=1/2$ takes the successive values
-$2,7/2,9/2,11/2$. The hypotheses on weighted diagrams in Lemma 1.9
-hold because its triangle weights are strictly below $d-6$ and the
-two bubble weights sum to strictly less than $d-4$. Hara's
+$2,7/2,9/2,11/2$. For Lemma 1.9, choose $\beta=2$ and
+$\gamma=3/2,5/2,7/2$ successively. All three choices are non-odd,
+have fractional-part sum $1/2<1$ and obey the running integer-moment
+upper bounds. At $d=10$ the triangle weight satisfies $\gamma<d-6$
+and the two bubble weights satisfy $\beta+\gamma<d-4$. This proves the
+moment $11/2$ and then the pointwise exponent $11/2$ using (1.54). Hara's
 Lemma~1.7, equation (1.46), now gives $|\Pi(x)|\le Cr(x)^{-11}$.
-In particular $\sum_x r(x)^{12}|\Pi(x)|^2<\infty$.
+Thus $r(x)^{12}|\Pi(x)|^2=(r(x)^{11}|\Pi(x)|)\,r(x)|\Pi(x)|
+\le C r(x)|\Pi(x)|$. Since $r(x)\ge1$, the absolute $11/2$ moment gives
+$\sum_x r(x)|\Pi(x)|<\infty$, hence $\sum_x r(x)^{12}|\Pi(x)|^2<\infty$.
 
-In the classical critical lace equation write
-$g=\delta_0+\Pi$, $J=20p_cD*g$, and $\widehat\tau=\widehat g/(1-\widehat J)$.
 All derivatives through order five of $\widehat g,\widehat J$ are
 bounded. Their pure sixth derivatives belong to $L^2$ by Plancherel.
-We have $1-\widehat J(k)\ge c|k|^2$ and
-$|\nabla\widehat J(k)|\le C|k|$ on the torus with its centred
-coordinates. Indeed the subcritical zero-mode identity gives
-$20p\widehat g_p(0)=20p\chi(p)/(1+20p\chi(p))\to1$.
-The geometric bounds permit passage to the critical classical
-coefficients as in Hara's Appendix~A. This gives
-$\widehat J(0)=1$ and $\widehat g(0)=(20p_c)^{-1}>0$.
-Near zero the infrared bound and the quotient identity give the
-lower bound. The denominator has no other zero since at a zero
-$20p_c\widehat D(k)\widehat g(k)=1$, while the infrared bound is
-locally bounded away from zero wave number. Its sign is positive
-by continuity and by $\widehat\tau\ge0$, the latter following
-from positive definiteness of percolation connectivity. The gradient
-estimate follows by symmetry and the finite second moment.
 
 In the order-six derivative in a fixed coordinate of the quotient,
 the terms involving only derivatives of $g,J$ of orders at most five
@@ -544,11 +602,16 @@ The other hypotheses of Corollary~1.6 follow from criticality,
 the elliptic inequality above, lattice symmetry, and the already
 proved absolute second moment. This proves
 $\tau_{p_c}(x)\sim c|x|_2^{-8}$ with $c>0$.
- The exponent $8$ also exceeds the $3d/4$ pointwise criterion of \cite{onesided} and gives a second deduction of the forest result.
+ The exponent $8$ exceeds the $3d/4$ pointwise criterion of \cite{onesided}, giving a second deduction of disconnection.
+
+\paragraph{The invasion and forest two-point functions.}
+\phantomsection\label{claim:MF-and-BGP}
+Every fixed vertex has positive critical connection probability to the origin, since a specified finite path is open with positive probability. The asymptotic therefore gives $\tau_{p_c}(x)\asymp(1+|x|_2)^{-8}$ for all $x$. Equivalence of the Euclidean and maximum norms verifies the two-sided hypothesis (MF) in \cite[Theorem~2]{BGP} for the nearest-neighbour graph ($R=1$) in $d=10$. That theorem gives the exponents $4-d=-6$ for invasion occupation and $6-d=-4$ for connection in the forest. Translation invariance gives the bounds for every pair $x,y$ in Theorem~\ref{thm:dimension-ten}.
 
 \appendix
 
 \section{Elementary diagram estimates in the dimension-ten continuation}
+\phantomsection\label{claim:appendix-diagrams}
 This section gives the bounds used for the elementary diagrams in place of
 cells 3--13, 21--25 of the accompanying Fitzner--van der Hofstad Mathematica
 notebook. Equation and table numbers headed by FH refer to the full version
@@ -799,6 +862,7 @@ Indeed, for $y=z-t$ the sum over $x$ equals $\sum_e E(e,e+y)$. At fixed $u,w,y$,
 
 
 \section{The primitive matrix estimates used in the continuation}
+\phantomsection\label{claim:appendix-primitive}
 We give the replacements for the Bounds on $A$, $A^\iota$, their starred
 and double-open variants, and the two double-triangle blocks. Our labels
 refer to the extended Fitzner--van der Hofstad percolation paper,
@@ -1102,6 +1166,7 @@ The cross term vanishes since the $\Psi$-majorant $r\Xi_h$ has zero first moment
 
 
 \section{Validated evaluation of the finite inequalities}
+\phantomsection\label{claim:appendix-arithmetic}
 The interval calculation uses the exact walk counts and computer-evaluable equations
 specified below.  Every nonintegral scalar in the reported inclusion tests is
 enclosed by an Arb ball.  Matrix operations employ interval arithmetic.
@@ -1170,7 +1235,13 @@ spectrum. The high-order diagram sums used in the tested inequalities use
 positive matrix powers and their explicitly bounded geometric remainders.
 
 
-\begin{thebibliography}{9}
+\section*{Funding}
+The National Natural Science Foundation of China supported
+Tianyi Bai (Grant Nos.\ 12595284, 12595280, and 12501195),
+Chenlin Gu (Grant Nos.\ 12622111, 12595284, and 12595280), and
+Yuval Peres (Grant No.\ W2531011).
+
+\begin{thebibliography}{10}
 \bibitem{BH} A. Blanc-Renaudie and T. Hutchcroft. \emph{Super-Brownian limits and the $k$-point function for high-dimensional percolation}. \href{https://arxiv.org/abs/2607.22387}{arXiv:2607.22387} (2026).
 \bibitem{FH} R. Fitzner and R. van der Hofstad. \emph{Mean-field behavior for nearest-neighbor percolation in $d>10$}. Electron. J. Probab. 22 (2017), paper 43. \href{https://arxiv.org/abs/1506.07977}{arXiv:1506.07977}.
 \bibitem{FHg} R. Fitzner and R. van der Hofstad. \emph{Generalized approach to the non-backtracking lace expansion}. Probab. Theory Related Fields 169 (2017), 1041--1119. \href{https://arxiv.org/abs/1506.07969}{arXiv:1506.07969}.
@@ -1180,6 +1251,7 @@ positive matrix powers and their explicitly bounded geometric remainders.
 \bibitem{NS} C. M. Newman and D. L. Stein. \emph{Ground-state structure in a highly disordered spin-glass model}. J. Stat. Phys. 82 (1996), 1113--1132.
 \bibitem{start} \emph{A subcritical two-point bound on the ordinary lattices $\mathbb Z^9$ and $\mathbb Z^{10}$}. Accompanying project note, 5 December 2026.
 \bibitem{onesided} \emph{One-sided critical percolation bounds sufficient for disconnection of the lattice minimal spanning forest}. Accompanying project note, 5 December 2026.
+\bibitem{BGP} T. Bai, C. Gu and Y. Peres. \emph{The minimal spanning forest is disconnected in high dimensions}. Preprint, \href{https://github.com/airwall73/msf-highdim/blob/claim-v0.1.0/paper/main.tex#L106}{\texttt{claim-v0.1.0}, Theorem~2}.
 \end{thebibliography}
 
 

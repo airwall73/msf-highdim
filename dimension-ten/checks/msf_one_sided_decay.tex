@@ -4,6 +4,7 @@
 \usepackage[margin=0.92in]{geometry}
 \usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
 \newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\Z}{\mathbb Z}
 \setlength{\emergencystretch}{1.5em}
 \title{One-sided critical percolation bounds sufficient for\\disconnection of the lattice minimal spanning forest}
@@ -31,7 +32,10 @@ d & \text{Sufficient one-sided exponent} & \text{Mean-field exponent}\\ \hline
 In dimension ten the endpoint $b=20/3$ also suffices if the upper bound includes the factor $(\log(2+|x|))^{-B}$ for some $B>1$.
 \end{theorem}
 
-The bounds need only hold for all sufficiently distant $x$. A larger exponent implies any smaller one. In particular, $\tau(x)\le |x|^{2-d+o(1)}$ suffices in all four dimensions, with the estimate uniform over lattice points tending to infinity. The table makes no claim of optimality. In dimensions nine and ten the sharper square-summability thresholds use the rectangular-box proposition of the supplied percolation note \cite{confined}. A separate proof from $b>3d/4$ avoids that proposition. In dimensions seven and eight we use the same box estimates, derive additional near-critical estimates, and adapt the first-contact argument of \cite{project}.
+The bounds need only hold for all sufficiently distant $x$. A larger exponent implies any smaller one. In particular, $\tau(x)\le |x|^{2-d+o(1)}$ suffices in all four dimensions, with the estimate uniform over lattice points tending to infinity. The table makes no claim of optimality.
+
+% [PROVED] Scope of the dimension-ten argument.
+The dimension-ten manuscript uses the finite-source and entrance estimates below and can also apply the criterion $b>3d/4$. The proofs of the sharper thresholds and the logarithmic endpoint use the rectangular-box proposition of \cite{confined}, absent from this bundle. The endpoint needs both cube bounds below for $d=10$, $b=20/3$ and $B>1$. These sharper criteria, the near-critical and first-contact arguments in dimensions seven and eight using the same bounds and the method of \cite{project}, and the confined approximation in Section~\ref{sec:endpoints} lie outside the dimension-ten formalization.
 
 \paragraph{Proof outline.}
 Let $T(h)$ be the infinite $(p_c+h)$-open cluster and $X_h$ the number of vertices visited before invasion first reaches it. Sections~\ref{sec:onesided-escape} and~\ref{sec:prefix} prove, when $b>2d/3$, that for every $t>2$ and integer $j\ge1$,
@@ -55,16 +59,39 @@ uniformly in $x$. For any set $E$ of $m$ points, sum this inequality over $E$ an
 
 \section{A one-sided estimate for escape from a finite source}
 \label{sec:onesided-escape}
-Suppose $\tau_{p_c}(x)\le C k(x)$, where $k(x)=(1+|x|)^{-b}$,
-$s=d-b$, and $0<s<d/3$. All distances in this section use the
-maximum norm. For a nonempty finite $U$ set
+On the nearest-neighbour lattice $\Z^d$, $d\ge2$, use the maximum norm.
+For a bounded nonnegative kernel $k$ with $k(0)>0$ and a nonempty finite $U$ set
 \[
  m(U)=\max\{\mu(U):\ \mu\ge0,\ \operatorname{supp}\mu\subset U,
                             \ k*\mu\le1\text{ everywhere}\}.
 \]
-The maximum exists since each point mass is at most one.
-Put $\gamma=s/b$ and $\kappa=1-\gamma>1/2$.
 Throughout, $h>0$ is sufficiently small in terms of $p_c$.
+
+\begin{proposition}[Finite-source transfer]\label{prop:kernel-transfer}% [PROVED]
+Suppose $\tau_{p_c}(x)\le Ck(x)$ for every $x$. The maximum defining
+$m(U)$ is attained. If every maximizing $\mu$ satisfies
+$\|k*\mu\|_2^2\le C m(U)^{1+\gamma}$ uniformly in $U$ for some
+$0\le\gamma<1$, then the flux bound \eqref{eq:onesided-flux}, the basin
+estimate \eqref{eq:onesided-set-escape} and the invasion prefix bound
+\eqref{eq:onesided-transfer} hold with $\kappa=1-\gamma$.
+For $k\in\ell^q(\Z^d)$, $1<q<4/3$, this applies with
+$\gamma=q-1$ and $\kappa=2-q$. In this case
+\[
+ \|k*\mu\|_2^2\le\|k\|_q^q m(U)^q,\qquad
+ m(U)\ge |U|^{1/q}/\|k\|_q,\qquad
+ \mathbb E X_h^j\le C_j h^{-2qj}\quad(j=1,2,\ldots).
+\]
+In particular one may take $k=\tau=\tau_{p_c}$ when $\tau\in\ell^q$.
+\end{proposition}
+
+\begin{proof}
+Since $k(0)\mu(u)\le(k*\mu)(u)\le1$ at each $u\in U$, the admissible
+set is a closed subset of $[0,1/k(0)]^U$ containing zero. Thus mass
+attains its maximum there. If $k\in\ell^q$, the cap $k*\mu\le1$
+and Young's inequality give
+$\|k*\mu\|_2^2\le\|k*\mu\|_q^q\le\|k\|_q^q\mu(U)^q$.
+H\"older's inequality gives $k*\mathbf1_U\le\|k\|_q |U|^{1-1/q}$
+everywhere, so rescaling counting measure gives the stated capacity bound.
 
 \paragraph{A lower bound for escape flux.}
 For finite $W\supseteq U$ give each edge $e$ a reference opening
@@ -82,12 +109,16 @@ in $U,W,\delta$, that
 \end{equation}
 
 Choose a maximizing $\mu$, write $m=\mu(U)$ and $H=k*\mu$.
+For the power kernel $k(x)=(1+|x|)^{-b}$ with $0<s=d-b<d/3$,
+take $\gamma=s/b$, so $\kappa=1-\gamma>1/2$.
 For any finite $D$, summing the $|D|$ largest values of $k$ gives
 $\sum_{w\in D}H(w)\le C m |D|^{s/d}$. Consequently
 $|\{H>t\}|\le(Cm/t)^{d/b}$. Integration over $0<t<1$ yields
-$\sum_w H(w)^2\le C m^{d/b}$, since $d/b<2$.
+$\sum_w H(w)^2\le C m^{d/b}$, since $d/b=1+\gamma<2$.
 
-Fix $q\in(p_c/2,p_c)$. In ordinary $q$-percolation define
+For the flux calculation fix a bond density $q\in(p_c/2,p_c)$ and
+write $\tau_q(x)=\mathbb P_q(0\leftrightarrow x)$ and $\chi(q)=\sum_x\tau_q(x)$.
+Monotonicity gives $\tau_q\le\tau_{p_c}\le Ck$. In ordinary $q$-percolation define
 $Y_z=\sum_{v\in U}\mu(v)\mathbf1_{\{z\leftrightarrow v\}}$.
 For $z\notin U$, expose its $q$-cluster $K_z$ inside $U^c$, let
 $Z_z=\mathbb E_q[Y_z\mid K_z]$, and let $N_z$ count the edges between
@@ -106,7 +137,7 @@ By translation invariance and the three-branch BK tree inequality,
  \sum_{z\notin U}\mathbb E_q Z_z^2
     \le\sum_{z}\mathbb E_qY_z^2
     \le\chi(q)\sum_w(\tau_q*\mu)(w)^2
-    \le C\chi(q)m^{d/b}.
+    \le C\chi(q)m^{1+\gamma}.
 \]
 The first sum is also at most $m\chi(q)$.
 
@@ -128,11 +159,21 @@ probability by their reference values in $\Phi(U,W)$. The last
 connection is bounded by $\tau_q(z-v)$ from the outer endpoint $v$,
 since every edge in the source model has probability at most $q$.
 Summation gives $\sum_{z\notin U}\mathbb P(B_z)
-\le |W|+\chi(q)\Phi(U,W)$. Now divide by $\chi(q)$ and take
-$q\uparrow p_c$ with $W,U$ fixed. Since $\chi(q)\to\infty$, the
-last two displays prove \eqref{eq:onesided-flux}. This use of the
-susceptibility supplies the lower estimate without a pointwise
-critical lower bound.
+\le |W|+\chi(q)\Phi(U,W)$. For nearest-neighbour Bernoulli bond
+percolation on $\Z^d$, $d\ge2$, \cite[v1, Theorem~1.1]{DCT} gives
+subcritical exponential decay, so $\chi(q)<\infty$. Its finite-set
+criterion identifies $p_c$ as the supremum of the densities at which
+some finite set containing the origin has boundary flux less than one.
+The flux of each finite cube is continuous in the density, so
+\[
+ 1\le p_c\sum_{u\in B_R,\,v\notin B_R:\,u\sim v}\tau_{p_c}^{B_R}(0,u)
+   \le 2d p_c\sum_{|u|=R}\tau_{p_c}(u) \qquad(R\ge1).
+\]
+Summing over the disjoint shells gives $\chi(p_c)=\infty$. Almost surely
+no label equals $p_c$, so every finite critical open path is open at some
+$q<p_c$. Monotone convergence gives $\chi(q)\uparrow\infty$ as
+$q\uparrow p_c$. Dividing the preceding path bounds by $\chi(q)$ with
+$U,W,\delta$ fixed now proves \eqref{eq:onesided-flux}. % [PROVED]
 
 \paragraph{A near-critical basin with the source removed.}
 Fix a finite cube $D$, put $Q=D^c$, and let $U\subseteq D$.
@@ -240,7 +281,14 @@ $\mathbf1_{\{X_{h,D}\ge n\}}\to\mathbf1_{\{X_h\ge n\}}$.
 Since $L_M\asymp\min(h^2M,hM^\kappa)$, passage to the limit gives
 \eqref{eq:onesided-transfer}.
 
-Finally, every $n$-site set has $m(U)\ge c n^{b/d}$. Indeed, the sum
+For $k\in\ell^q$ as in Proposition~\ref{prop:kernel-transfer}, take
+$M=n^{1/q}/\|k\|_q$ in \eqref{eq:onesided-transfer}. The capacity
+bound makes the last probability zero. Summing the two exponential tails
+gives $\mathbb E X_h^j\le C_j(h^{-2qj}+h^{-qj/(2-q)})\le C'_j h^{-2qj}$,
+since $2-q>1/2$.
+\end{proof}
+
+Finally, for the power kernel every $n$-site set has $m(U)\ge c n^{b/d}$. Indeed, the sum
 of the $n$ largest values of $k$ is at most $C n^{s/d}$, so a fixed
 multiple of $n^{-s/d}$ times counting measure is admissible. Put
 $M=c n^{b/d}$ in \eqref{eq:onesided-transfer}. Summing the resulting
@@ -459,11 +507,15 @@ Starting from $v_0=0$, the successive exponents for $g$ are therefore
 \]
 Here $u\ge 1/t>\lambda$ at every step. If $2t\lambda<1$, the limit exceeds $1/2$.
 For a finite $n$ with $v_n>1/2$, $g^*(j)\le C_n j^{-v_n}$ implies
-$\sum_x g(x)^2<\infty$. The invasion square-summability theorem of
-Newman and Stein \cite[Section~5]{NS} now gives infinitely many disjoint invasions almost surely.
-Distinct invasions in the same wired MSF component coalesce by the
-Lyons--Peres--Schramm characterization \cite[Propositions~3.4--3.5]{LPS}, so the nearest-neighbour
-lattice MSF has infinitely many components almost surely.
+$\sum_x g(x)^2<\infty$. The unnumbered theorem of Newman and Stein
+\cite[v1, Section~5, equations (7)--(12)]{NS} gives infinitely many pairwise
+disjoint invasion trees almost surely in the common label field.
+By Lyons, Peres and Schramm \cite[Proposition~3.3]{LPS}, the wired MSF
+is the union of the invasion trees. Their Proposition~3.4 gives finite
+symmetric difference for invasion trees started in the same wired component,
+so disjoint trees lie in distinct components. Their Proposition~3.5(c)
+identifies the free and wired forests on the transitive amenable lattice
+$\Z^d$, giving infinitely many MSF components almost surely. % [PROVED]
 
 \section{Sharp subcritical length from a one-sided power bound}
 \label{sec:power-sharp-length}
@@ -866,7 +918,7 @@ Run the full invasion from 0 and condition on its ordered winning edges and thei
 \[
                        g(x)+C(g*k_a)(x)\longrightarrow0.
 \]
-Invasions from seeds in the same MSF component meet by the Lyons--Peres--Schramm characterization. For each fixed $m$ choose $m$ seeds at pairwise distances tending to infinity and apply a union bound. The probability of having fewer than $m$ components is zero, proving the assertion.
+Invasions from seeds in the same wired component meet by \cite[Proposition~3.4]{LPS}, and the free and wired forests agree here by \cite[Proposition~3.5(c)]{LPS}. For each fixed $m$ choose $m$ seeds at pairwise distances tending to infinity and apply a union bound. The probability of having fewer than $m$ components is zero, proving the assertion. % [PROVED]
 
 
 \section{Range of one-sided powers in dimensions seven and eight}
@@ -1007,12 +1059,12 @@ All percolation hypotheses in the displayed tests concern the infinite nearest-n
 \bibitem{AN} M. Aizenman and C. M. Newman. Tree graph inequalities and critical behavior in percolation models. \emph{J. Stat. Phys.} \textbf{36} (1984), 107--143.
 \bibitem{AS} A. Asselah and B. Schapira. On the intersection of critical percolation clusters and other tree-like random graphs. \href{https://arxiv.org/abs/2411.19145}{arXiv:2411.19145}.
 \bibitem{BR} A. Blanc-Renaudie. Markovian renormalisation for percolation in high-dimension: Semi-decidability of mean field behavior. \href{https://arxiv.org/abs/2609.20764}{arXiv:2609.20764} (2026).
-\bibitem{DCT} H. Duminil-Copin and V. Tassion. A new proof of the sharpness of the phase transition for Bernoulli percolation on $\mathbb Z^d$. \emph{Enseign. Math.} \textbf{62} (2016), 199--206.
+\bibitem{DCT} H. Duminil-Copin and V. Tassion. A new proof of the sharpness of the phase transition for Bernoulli percolation on $\mathbb Z^d$. \emph{Enseign. Math.} \textbf{62} (2016), 199--206. \href{https://arxiv.org/abs/1502.03051v1}{arXiv:1502.03051v1}.
 \bibitem{FH} R. Fitzner and R. van der Hofstad. Mean-field behavior for nearest-neighbor percolation in $d>10$. \emph{Electron. J. Probab.} \textbf{22} (2017), paper 43. \href{https://doi.org/10.1214/17-EJP56}{doi:10.1214/17-EJP56}.
 \bibitem{Hut} T. Hutchcroft. Slightly supercritical percolation on nonamenable graphs I: The distribution of finite clusters. Lemma 2.1. \href{https://arxiv.org/abs/2002.02916}{arXiv:2002.02916}.
 \bibitem{triangle} T. Hutchcroft. On the derivation of mean-field percolation critical exponents from the triangle condition. \emph{J. Stat. Phys.} \textbf{189} (2022), article 6.
 \bibitem{LPS} R. Lyons, Y. Peres and O. Schramm. Minimal spanning forests. \emph{Ann. Probab.} \textbf{34} (2006), 1665--1692. \href{https://doi.org/10.1214/009117906000000269}{doi:10.1214/009117906000000269}.
-\bibitem{NS} C. M. Newman and D. L. Stein. Ground-state structure in a highly disordered spin-glass model. Section 5. \href{https://arxiv.org/abs/adap-org/9505005}{arXiv:adap-org/9505005}.
+\bibitem{NS} C. M. Newman and D. L. Stein. Ground-state structure in a highly disordered spin-glass model. Section 5. \href{https://arxiv.org/abs/adap-org/9505005v1}{arXiv:adap-org/9505005v1}.
 \bibitem{PS} R. Panis and B. Schapira. On reversing the Simon--Lieb inequality in high-dimensional percolation. \href{https://arxiv.org/abs/2605.30299}{arXiv:2605.30299} (2026).
 \end{thebibliography}
 \end{document}

@@ -1,6 +1,7 @@
 from fractions import Fraction as F
 from functools import lru_cache
 from math import comb
+import sys
 
 D=20;v=D-1;q=F(1,v);H=v*(v-1);K=(17**2+1,18*17)
 def L(K,s=0): return 1+F(K-s,v**4-H+s)
@@ -27,9 +28,9 @@ c=-q/(1-q);sg=-1
 Pminus_lo=Wlo(3,sg)/(1+c*Wlo(1,sg))**2 -c*Wlo(2,sg)**2/(1+c*Wlo(1,sg))**3
 assert 1+c*Whi(1,sg)>0
 punctured=(Pplus_hi-Pminus_lo)/2
-assert punctured<F(62623,1000000)
+assert punctured<F(31083,500000)
 init=A**3*punctured
-assert A<F(10012,10000) and init<F(63,1000)
+assert A<F(100111,100000) and init<F(63,1000)
 I42=sum(comb(2*n+1,3)*a for n,a in enumerate(P) if n)+F(8,3*N)
 assert I42<F(405,1000)
 for g2,cap in [(F(5,4),F(787,100000)),(F(13,10),F(79,10000)),(F(7,5),F(793,100000))]:
@@ -40,4 +41,9 @@ for g2,cap in [(F(5,4),F(787,100000)),(F(13,10),F(79,10000)),(F(7,5),F(793,10000
     margin=D*T*(M-B*T/2)-1/F('153.59')
     assert margin>0
     print(float(g2),' D delta p <',float(cap),'margin',float(margin))
-print('A',float(A),'B_e³',float(punctured),'triangle at p2',float(init),'I42',float(I42))
+cube_label = 'B_e³'
+try:
+    cube_label.encode(sys.stdout.encoding or 'utf-8')
+except UnicodeEncodeError:
+    cube_label = 'B_e^3'
+print('A',float(A),cube_label,float(punctured),'triangle at p2',float(init),'I42',float(I42))

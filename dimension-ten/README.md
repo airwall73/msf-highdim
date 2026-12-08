@@ -6,11 +6,12 @@ Theorem 1.1 of the main manuscript (which covers $d \ge 11$) down to $d = 10$.
 
 | Path | Contents |
 |---|---|
-| `main.tex` | source, 22 pages |
+| `main.tex` | source, 23 pages |
 | `main.pdf` | compiled note |
 | `notes/subcritical-9-10.pdf` | companion note *A subcritical two-point bound on the ordinary lattices Z^9 and Z^10* (`\cite{start}`), 6 pages |
 | `notes/one-sided-decay.pdf` | companion note *One-sided critical percolation bounds sufficient for disconnection of the lattice minimal spanning forest* (`\cite{onesided}`), 18 pages |
-| `checks/` | the verification bundle, 42 files, with its own `SHA256SUMS` and `README.md` |
+| `checks/` | the verification bundle, 44 files, with its own `SHA256SUMS` and `README.md` |
+| `lean/` | the Lean 4 formalization: every labelled statement of this note is a theorem, the two companion notes included |
 
 The two companion notes are typeset from `checks/msf_subcritical_9_10.tex` and
 `checks/msf_one_sided_decay.tex`; the sources are kept inside the bundle so that
@@ -18,7 +19,7 @@ its checksum list stays meaningful.
 
 ## The verification bundle
 
-`checks/SHA256SUMS` lists 42 files and verifies with
+`checks/SHA256SUMS` lists 43 files and verifies with
 
 ```
 cd checks && sha256sum -c SHA256SUMS
@@ -42,15 +43,29 @@ comparisons proved in the note.
 
 ## Status of the verification
 
-The bundle is a frozen snapshot of the `d = 10` work as of 2026-12-06; the hashes
-in `../PRIORITY.md` fix exactly what was published. Formal verification of this
-note is being carried out separately from this repository and is not claimed
-here. Treat `main.tex` and the bundle as a matched pair: the note's numerical
-claims are conditional on the checks, and the checks are meaningful only against
-the note's notation.
+The bundle is a snapshot of the `d = 10` work; the hashes in `../PRIORITY.md` fix
+exactly what was published. Treat `main.tex` and the bundle as a matched pair:
+the note's numerical claims are conditional on the checks, and the checks are
+meaningful only against the note's notation.
+
+`lean/` formalizes the note and both companion notes in Lean 4. Every labelled
+statement carries a theorem (`claim01_proved` through `claim25_proved`), and
+`MSF10.main_of_hypotheses` derives the four assertions of the note from six
+arguments and nothing else: the numeric certificate above and five literature
+structures, each with its theorem numbers in `lean/MAIN-HYPOTHESES.md`.
+`lake build` completes 9056 jobs; `lake build MSF10.AxiomAudit` reports
+`propext, Classical.choice, Quot.sound` for every entry point, with no `sorry`,
+no `admit` and no `axiom` declaration in the tree.
+
+The formalization also records six statement-level defects that this revision
+repairs in the Lean statements; they are listed in the working repository's
+`HANDOVER.md`. Two of them concern the dependency structure of a claim rather
+than a formula, and one — the cutoff of `claim:six-derivative` — asks in Lean for
+`ContDiff R top`, which in the pinned Mathlib revision means real analyticity and
+therefore admits no cutoff at all. The Lean statements use smoothness there.
 
 ## The author field
 
-`main.tex` has an empty `\author{}`, so the PDF carries no author names. This is
-a defect, not a decision, and should be fixed in a later revision rather than by
-rewriting a released version.
+The released v0.3.0 note had an empty `\author{}`, so its PDF carried no author
+names. This revision fills the field with the three authors; the earlier release
+is left as it was, as the note there said it should be.

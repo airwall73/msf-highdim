@@ -13,6 +13,44 @@ Two manuscripts are released here:
   verification bundle and the companion notes it cites are under
   `dimension-ten/checks/` and `dimension-ten/notes/`.
 
+## Version 0.3.1 — 2026-12-08, 09:50 UTC
+
+- Manuscript **B** replaced by the December revision: 23 pages instead of 22, the author field filled in (the
+  v0.3.0 note recorded its empty `\author{}` as a defect to be fixed in a later revision, not by rewriting a
+  released one), and one verifier added to the bundle (`verify_quadrature_bound.py`), so `SHA256SUMS` now fixes
+  43 files instead of 42.
+- Manuscript **B** gains its Lean formalization in `dimension-ten/lean/`: every labelled statement of the note
+  carries a theorem (`claim01_proved` through `claim25_proved`), the two companion notes are formalized too, and
+  `MSF10.main_of_hypotheses` derives the four assertions of the note from the numeric certificate and five
+  literature structures. `lake build` completes 9056 jobs; the axiom audit reports `propext, Classical.choice,
+  Quot.sound` for every entry point, with no `sorry`, no `admit` and no `axiom` declaration.
+- Manuscript **A** and `lean/` are unchanged.
+- The tokens for this version are issued by DigiCert rather than by the TSA of the earlier releases, which was
+  returning a serial-number error on 2026-12-08 for every query. Each token embeds its signing chain and
+  verifies against `timestamps/digicert-root-g4.crt` (DER; convert with
+  `openssl x509 -inform DER -in … -out …pem`).
+
+The lean tree is fixed by one token: `dimension-ten/lean/SOURCE-HASHES` lists the SHA-256 of every file of the
+formalization, so one token covers the whole tree as long as that file is intact.
+
+| File | Size (bytes) | SHA-256 |
+| --- | ---: | --- |
+| `dimension-ten/main.tex` | 88157 | `7821f318d4448f664b0f6ee6bc06835057ec32d9ba78cf3a972fc352de3bf96e` |
+| `dimension-ten/main.pdf` | 498828 | `86f47c675ddc763f41c721002ff1cd75efc055ccf2fc584fec0d966babed16b9` |
+| `dimension-ten/notes/subcritical-9-10.pdf` | 264708 | `a55fd1b4f7343e3bb75375743b438ab6a4bdbc206ed49161a7ae26c184b16da5` |
+| `dimension-ten/notes/one-sided-decay.pdf` | 457464 | `7ab88e0c8e07042c248f06142e145a0e24ed8aad382b69b3766b8bf45b9d038a` |
+| `dimension-ten/checks/SHA256SUMS` | 3753 | `214f24af99e82e84412764e6d68cd8d367035906f5473d6f3c5a580922f6fbb7` |
+| `dimension-ten/lean/SOURCE-HASHES` | 8492 | `cf7d121ffad2f2340a403dcddc7c6514ca85aca16037fbce4384d7f168562715` |
+
+| Artifact | Token | Serial | GenTime |
+| --- | --- | --- | --- |
+| `dimension-ten/main.tex` | `timestamps/v031-main.tex.tsr` | `0x312C41C3B95C708B682A2551DC3FB38B` | 2026-12-08 09:50:13 UTC |
+| `dimension-ten/main.pdf` | `timestamps/v031-main.pdf.tsr` | `0x7621A05B3AFC2E2FDD07A1928FF7E801` | 2026-12-08 09:50:15 UTC |
+| `dimension-ten/notes/subcritical-9-10.pdf` | `timestamps/v031-notes-subcritical-9-10.pdf.tsr` | `0x03B8F8DBC6079B0CE1D86F2A564130F4` | 2026-12-08 09:50:15 UTC |
+| `dimension-ten/notes/one-sided-decay.pdf` | `timestamps/v031-notes-one-sided-decay.pdf.tsr` | `0x3E1E3328538F09E549DAA270B3715185` | 2026-12-08 09:50:16 UTC |
+| `dimension-ten/checks/SHA256SUMS` | `timestamps/v031-checks-SHA256SUMS.tsr` | `0x61F7A4D53BA9939BC6168C60BD0767A2` | 2026-12-08 09:50:17 UTC |
+| `dimension-ten/lean/SOURCE-HASHES` | `timestamps/v031-lean-SOURCE-HASHES.tsr` | `0x2C05D86F124B07EB4FB78CAB073558F9` | 2026-12-08 09:50:19 UTC |
+
 ## Version 0.3.0 — 2026-12-06, 19:22 UTC
 
 - Manuscript **A** replaced by the revision submitted to arXiv on 2026-12-06. Still 33

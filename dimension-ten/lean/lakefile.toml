@@ -1,0 +1,20 @@
+name = "msf10"
+defaultTargets = ["MSF10"]
+# Keep this package's outputs local when .lake is a junction to the shared cache.
+buildDir = ".msf10-build.tmp/build"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+
+[[require]]
+name = "msf"
+git = "https://github.com/airwall73/msf-highdim"
+rev = "85b0a763498f7c491375da863e12ebf1bff14212"
+subDir = "lean"
+
+[[lean_lib]]
+name = "MSF10"
+roots = ["MSF10.Defs", "MSF10.Functionals", "MSF10.Sanity"]
+globs = ["MSF10.+", "MSF10"]

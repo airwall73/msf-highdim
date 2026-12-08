@@ -13,3 +13,6 @@ Thumbs.db
 # Lean build artifacts
 lean/.lake/
 
+# Lean build artifacts of the dimension-ten formalization
+dimension-ten/lean/.lake/
+dimension-ten/lean/.msf10-build.tmp/

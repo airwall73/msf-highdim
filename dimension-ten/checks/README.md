@@ -17,7 +17,7 @@ Run these commands from this directory, using ordinary Python 3 with assertions 
 
     python verify_initial_weights.py
     python verify_msf_subcritical.py
-    python deleted_time_cert.py
+    python -X utf8 deleted_time_cert.py
     python critical_triangle_10.py
 
 The first checks all lattice-site classes in the six starting diagrams. The second proves the susceptibility lower bound used at the starting point. The third uses rational arithmetic for the punctured-edge estimate and the maximum width of the continuation. The fourth checks the two smallness inequalities for the separate pointwise argument. The tables in srw10_cert.json can be regenerated with cert_srw_bessel.py. The direct forest argument in the paper uses the supplied msf_one_sided_decay.tex. Its simpler summability criterion is independent of the additional rectangular-box estimates in that earlier note.

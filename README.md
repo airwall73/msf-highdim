@@ -14,15 +14,16 @@
 | Directory | Contents | Pages |
 | --- | --- | --- |
 | `paper/` | *The minimal spanning forest is disconnected in high dimensions* — nearest-neighbour $\mathbb{Z}^d$ for $d \ge 11$, spread-out lattices for $d \ge 7$ | 33 |
-| `dimension-ten/` | *Critical percolation and disconnection of the minimal spanning forest on $\mathbb{Z}^{10}$* — computer-assisted, lowers the nearest-neighbour threshold to $d = 10$ | 22 |
+| `dimension-ten/` | *Critical percolation and disconnection of the minimal spanning forest on $\mathbb{Z}^{10}$* — computer-assisted, lowers the nearest-neighbour threshold to $d = 10$ | 23 |
 
 The second note ships with its verification bundle in `dimension-ten/checks/` and
 with the two companion notes it cites typeset under `dimension-ten/notes/`. Its
-numerical claims are conditional on those checks; read
-`dimension-ten/README.md` before relying on them.
+numerical claims are conditional on those checks, and its Lean formalization sits in
+`dimension-ten/lean/`; read `dimension-ten/README.md` before relying on either.
 
 `lean/` contains a Lean 4 formalization of every numbered result of the first
-manuscript, modulo four cited literature inputs. See `lean/README.md`.
+manuscript modulo four cited literature inputs, and `dimension-ten/lean/` the same for the second note and
+its two companion notes, with no `sorry` and no `axiom`. See the two `README.md` files.
 
 ## Abstract
 

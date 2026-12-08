@@ -68,6 +68,13 @@ An upper bound on the theorem's computable threshold \(F_d(C_d)\) of
 113.72 or 153.59, respectively, would suffice. The values of \(F_d(C_d)\)
 required for this inference have not been verified.
 
+% [PROVED] Scope of the dimension-ten argument.
+The dimension-ten manuscript uses the square-insertion and walk bounds of
+Section~2 and the dimension-ten susceptibility lower bound of Sections~3--4.
+The Blanc-Renaudie test, the larger subcritical parameters and notebook
+diagnostic in Section~5, and the final slab estimate lie outside its
+formalization.
+
 \section{Counting paths with square insertions}
 Let \(N_n(x)\) count length-\(n\) nonbacktracking walks from \(0\) to
 \(x\), and let \(A\) be the adjacency matrix of the lattice. The
@@ -97,8 +104,10 @@ three genuine steps before the next inserted square is also impossible.
 For one step the third site of the square would have to equal \(u+A\),
 forcing \(b=A\). For two steps its midpoint would have to be the
 two-step predecessor. Its displacement is either \(2A\), which cannot
-equal \(a+b\), or a sum of two perpendicular directions including
-\(A\). For three steps its first site would be the third predecessor,
+equal \(a+b\), or \(A+C\) with \(C\) a unit step perpendicular to \(A\).
+The two nonzero coordinates of \(a+b=A+C\) force \(a=A\) or \(b=A\),
+both forbidden for the first square. % [PROVED]
+For three steps its first site would be the third predecessor,
 forcing \(a=B\). These cases also prove injectivity for cyclic simple
 polygons of length at least six when the three predecessors are read
 cyclically. In that case the output is cyclically nonbacktracking across
@@ -191,7 +200,10 @@ using \eqref{eq:budget} gives
  Dp-B(p)\le
  \big[(D-2)B(p)/D-(sp-1)\big]\,(\chi(p)-1).
 \]
-The same inequality holds on replacing \(B(p)\) by an upper bound.
+Since \(\chi(p)\ge1\), the same inequality holds with any finite
+\(B_0\ge B(p)\) in place of \(B(p)\). At \(p=p_*\) put
+\(c_0=(D-2)B_0/D-(sp_*-1)\). When \(Dp_*-B_0>0\) and \(c_0>0\),
+division gives \(\chi(p_*)\ge1+(Dp_*-B_0)/c_0\). % [PROVED]
 
 \section{Exact evaluation}
 Let \(C_n\) be the number of rooted cyclically nonbacktracking closed
@@ -238,10 +250,19 @@ in signed coordinate directions. Introduce each new coordinate with
 positive sign in order of its first use. A word using \(j\) coordinates
 then contributes \(2^j d!/(d-j)!\) oriented polygons. The accompanying
 checker generates these words and the short cyclic walk counts
-independently. With outward rounding \eqref{eq:series} gives
-\(B(p_*)<0.013515186\) for \(d=9\) and \(B(p_*)<0.010087186\) for
-\(d=10\). Substitution of the rational bounds in the last inequality
-of Section 3 proves the lower bounds in the theorem.
+independently. With outward rounding \eqref{eq:series} gives \(B(p_*)<B_0\),
+where \(B_0=13515186/10^9=0.013515186\) for \(d=9\) and
+\(B_0=10087186/10^9=0.010087186\) for \(d=10\). Substitution of
+the two rational parameters gives \(Dp_*-B_0>0\) and \(c_0>0\) in
+each case. The lower bound from Section~3 now reads % [PROVED]
+\[
+\begin{aligned}
+ \chi(p_*)&\ge\frac{2244874143795277}{19739849637784}>\frac{11372}{100}
+     &&(d=9),\\
+ \chi(p_*)&\ge\frac{12986894337683607}{84550960847537}>\frac{15359}{100}
+     &&(d=10).
+\end{aligned}
+\]
 
 \section{How far the estimates reach}
 \paragraph{A larger parameter up to which paths can be counted.}
