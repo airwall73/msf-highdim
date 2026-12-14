@@ -19,6 +19,34 @@ Three manuscripts are released here:
   `critical-percolation-7-10/`, with its Lean formalization in that directory's
   `lean/`.
 
+## Version 0.4.1 — 2026-12-14, 22:15 UTC
+
+- Manuscript **A** (`paper/main.tex`) replaced by the author-updated file: 36 pages,
+  same 2026-12-13 exposition with the remark on the computer-assisted companion updated
+  (now citing `\cite{BP}` for the $\mathbb{Z}^{10}$ and $G_7(4),G_8(3),G_9(3)$ cases, and
+  the Lean remark updated to cover present paper, companion paper and earlier $d=10$
+  argument). `paper/main.pdf` rebuilt.
+- Manuscript **C** (`critical-percolation-7-10/main.tex`): the PDF metadata `pdfauthor`
+  corrected from three names to the two authors, Tianyi Bai and Yuval Peres; the
+  mathematical text is unchanged. `main.pdf` rebuilt.
+- The $d=10$ note (`dimension-ten/`) is retired from the top-level README: it is kept in
+  the repository as a historical archive and is still imported by the Lean formalization
+  of Manuscript C (`msf10` path dependency).
+
+| File | Size (bytes) | SHA-256 |
+| --- | ---: | --- |
+| `paper/main.tex` | 120652 | `0ec9502f54083fc61481c77286259c03f300da58f416db23fc9e52ee26d3f3e8` |
+| `paper/main.pdf` | 812597 | `f9d333bd9c4e1fe9f8425acdbb1e9876b06f8f1d2c7e65ea78696a705eb5aa2d` |
+| `critical-percolation-7-10/main.tex` | 112526 | `ac305f3883bd9c5f6854046331d791cc15be6b2326d89c6228fadef9c49f6a82` |
+| `critical-percolation-7-10/main.pdf` | 685260 | `2e5d29761d9f4152174cc3ff86799a5992e4e9af5598ca000431f02d8ec6dab4` |
+
+| Artifact | Token | Serial | GenTime |
+| --- | --- | --- | --- |
+| `paper/main.tex` | `timestamps/v041-paper-main.tex.tsr` | `0x0AC88B66` | 2026-12-14 22:15:03 UTC |
+| `paper/main.pdf` | `timestamps/v041-paper-main.pdf.tsr` | `0x0AC88B78` | 2026-12-14 22:15:03 UTC |
+| `critical-percolation-7-10/main.tex` | `timestamps/v041-c710-main.tex.tsr` | `0x0AC88B83` | 2026-12-14 22:15:04 UTC |
+| `critical-percolation-7-10/main.pdf` | `timestamps/v041-c710-main.pdf.tsr` | `0x0AC88B94` | 2026-12-14 22:15:05 UTC |
+
 ## Version 0.4.0 — 2026-12-14, 21:44 UTC
 
 - Manuscript **A** replaced by the 2026-12-13 revision (36 pages). The authors describe it as

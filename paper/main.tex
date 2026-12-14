@@ -141,8 +141,12 @@ the square-summability criterion of Newman and Stein \cite[Sections~4--5]{NS}.
  \E\big[\big|I(0)\cap[-r,r]^d\big|\big]\asymp r^4,\qquad
  \E\big[\big|T(0)\cap[-r,r]^d\big|\big]\asymp r^6.
 \]
-\item We also show that the nearest-neighbor model $\mathbb Z^{10}$ is disconnected via an  computer-assisted argument, see \cite{github}.
-\item In the same github repository \cite{github}, both the present paper and the $d=10$ argument are formalized in Lean, conditionally on the input results quoted from the literature, which are not themselves formalized.
+\item We proved in the computer-assisted companion paper \cite{BP} that \MF{} holds (thereby implying disconnectedness) on the nearest-neighbor lattice
+$\mathbb Z^{10}$ and on the spread-out lattices $G_7(4)$, $G_8(3)$, and $G_9(3)$.
+\item In the same github repository \cite{github}, the present paper, the companion
+paper \cite{BP}, and the earlier $d=10$ argument are formalized in Lean,
+conditionally on the input results quoted from the literature, which are not
+themselves formalized.
 \end{itemize}
 \end{remark}
 
@@ -2313,13 +2317,10 @@ For nearest-neighbor percolation in $d\ge11$, Fitzner and van der Hofstad \cite[
 \end{proof}
 
 
-
-
-
 \section*{AI statement}
 Our first proof of Theorem \ref{thm:main} was more involved and used heavily the recent work~\cite{GHL}. We then used Chatgpt 6.2 to simplify the argument and Claude opus 5.5 to polish the exposition.
-The authors verified all mathematical content and take full responsibility
-for the paper.
+ The authors verified all mathematical content and take full responsibility
+ for the paper.
 
 
 \section*{Funding}
@@ -2399,6 +2400,7 @@ Critical percolation and the minimal spanning tree in slabs.
 \href{https://doi.org/10.1002/cpa.21714}{doi:10.1002/cpa.21714}.
 \bibitem{PS} R. Panis and B. Schapira. Sharp bounds on the half-space two-point function for high-dimensional Bernoulli percolation. \href{https://arxiv.org/abs/2512.13624}{arXiv:2512.13624} (2025).
 \bibitem{PSflux} R. Panis and B. Schapira. On reversing the Simon--Lieb inequality in high-dimensional percolation. \href{https://arxiv.org/abs/2605.30299}{arXiv:2605.30299} (2026).
+\bibitem{BP} T. Bai and Y. Peres. Critical two-point functions on $\mathbb Z^{10}$ and on spread-out lattices above dimension six. Manuscript, 2026. \href{https://github.com/airwall73/msf-highdim}{github.com/airwall73/msf-highdim}.
 \bibitem{github} T. Bai, C. Gu and Y. Peres. Lean formalization of
 the proofs, including the numerical verification in the $d=10$ case.
 \href{https://github.com/airwall73/msf-highdim}{github.com/airwall73/msf-highdim}
