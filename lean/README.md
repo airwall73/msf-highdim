@@ -66,7 +66,7 @@ correspondence.
 | 3 | `lem:percolation-inputs` | 244–261 | ``paperLemPercolationInputs`` | INPUT |
 | 4 | `lem:local` | 287–299 | ``local_proved`` | **PROVED** (from 3) |
 | 5 | `prop:point` | 363–370 | ``propPoint_of_inputs`` | **PROVED** (from 21,9,24,25,4) |
-| 6 | `lem:cond-product` | 374–386 | conditional law inside ``unusedLabels_proved`` | **PROVED** (general form; see note) |
+| 6 | `lem:cond-product` | 374–386 | no separate declaration | **PROVED** as the conditioning step of result 7 (special case) |
 | 7 | `cor:unused-labels` | 388–398 | ``unusedLabels_proved`` | **PROVED** |
 | 8 | `prop:upper` | 405–410 | ``propUpper_of_inputs`` | **PROVED** (from 3,5,7,forest-meeting) |
 | 9 | `lem:exploration` | 596–607 | ``exploration_proved`` | **PROVED** (no input needed) |
