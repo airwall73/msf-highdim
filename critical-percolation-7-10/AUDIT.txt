@@ -1,0 +1,71 @@
+C710  |  Round 21 final verification  |  2026-12-14
+Manuscript revision 9df3e54
+Working directory for Lean commands  claude-7-10/lean
+Lean (version 4.35.0-rc2, x86_64-w64-windows-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+Lake version 5.0.0-src+11acb17 (Lean version 4.35.0-rc2)
+Mathlib  065356127b1dc0016f66b7283ce0ce2c4055aa55
+All nine Git package HEADs matched the root Lake manifest.
+msf    85b0a763498f7c491375da863e12ebf1bff14212  ../../msf-highdim/lean
+msf10  523b99ce48f11232ac3772e132a8753af9fbf1a3  ../../spanning-minimal/d=10/lean
+
+BUILD
+$ lake build
+Incremental build with a populated cache. The last line was
+Build completed successfully (9924 jobs).
+Exit code 0. Error lines 0. Replayed dependency warnings 53 (MSF 4, MSF10 49).
+
+PROOF TYPES
+$ lake env lean --stdin
+Imports C710 and Insertion.Round20 with pp.proofs true. See VERIFY.md for the input.
+C710.Criterion.main_of_literature
+  (lit : ∀ (d : ℕ) (S : Set (C710.Site d)), 7 ≤ d → C710.Admissible S → C710.Criterion.Literature S)
+  (finite : ∀ (d : ℕ) (S : Set (C710.Site d)), 7 ≤ d → ∀ (h : C710.Admissible S), C710.Exhaustion.FiniteBCH h.finite)
+  (nw : C710.Packing.NashWilliams) : C710.claim_main
+C710.Criterion.spatial_of_literature
+  (lit : ∀ (d : ℕ) (S : Set (C710.Site d)), 7 ≤ d → C710.Admissible S → C710.Criterion.Literature S)
+  (finite : ∀ (d : ℕ) (S : Set (C710.Site d)), 7 ≤ d → ∀ (h : C710.Admissible S), C710.Exhaustion.FiniteBCH h.finite)
+  (nw : C710.Packing.NashWilliams) : C710.claim_spatialCriterion
+C710.Bootstrap.exit : C710.claim_firstExit
+C710.Deconvolution.of_walk (hw : C710.Deconvolution.NearestHara) : C710.claim_deconvolution
+
+AXIOM REPORT
+$ lake env lean Audit4.lean
+'C710.Criterion.main_of_literature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C710.Criterion.spatial_of_literature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C710.Bootstrap.exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C710.Deconvolution.of_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0 for both Lean commands.
+
+The seven explicit literature inputs to THM and CRIT are LAB, LEXP, LBK,
+LBCH1, LBCH3, LNW and LHARA. DECONV assumes nearest-neighbour LHARA only.
+EXIT has no external inputs. All four have zero internal proof obligations.
+
+SOURCE COUNTS AND FORBIDDEN-TOKEN SCAN
+C710.lean 1 + C710/**/*.lean 268 + Insertion/**/*.lean 671 = 940 library sources.
+Audit4.lean is a separate driver, giving 941 project Lean files including the driver.
+round9/sources.sha256 lists 38 MSF and 13 MSF10 imported sources. All 51 hash
+checks passed. The list equals the transitive closure of the project’s MSF imports.
+The scan covers 992 files including the driver and the 51 local dependencies.
+Whole words, case sensitive, including comments, using the command in VERIFY.md
+\b(?:sorry|axiom|admit|native_decide|opaque)\b
+project SHA-256 a5996bf804cc985889eecc0585a9b2b81987a34b3d154c475643b77e85747150
+sibling hashes OK 51
+project: 940 files, 0 hits
+driver: 1 files, 0 hits
+siblings: 51 files, 0 hits
+Total forbidden-token count 0.
+
+MANUSCRIPT AND LEDGER
+Theorem 1.1, Proposition 1.2, Lemma 2.3 and Proposition 4.1 against paper.tex
+and PDF results 1 through 4 at revision 9df3e54 — no discrepancy.
+X01–X07 remain resolved. All 394 distinct ledger rows are unchanged.
+Both manuscript digests match the Round 20 audit.
+
+SHA-256 OF FILES RELATIVE TO claude-7-10
+80a68bfacd44b405dbcd0bfc2c9e0cfb90dfb6651056da80f46333142823ddcd  paper.tex
+84972cbb4e832ead2005d06d7b464534bb1762f57d14f39e4b1107932b3b36bd  critical_percolation_7_to_10.pdf
+8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a  lean/lean-toolchain
+bdf328e56f1edba17c835894ffae4a6bcbfb02c16bc7ea49819e858d6799ef11  lean/lakefile.toml
+5204602fb251a6ac4418f9404153eb86c76bb283847968c1bc03bf65f496efb6  lean/lake-manifest.json
+940f17bde77a6065138d845feb363d686754ec218cdb0cd193301d15b59929bd  lean/Audit4.lean
+b22b2258494384155eba218fe13790e3390400ecfa58416c4e326e87ff3a28e1  round9/sources.sha256

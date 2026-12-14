@@ -4,15 +4,60 @@ This file records every public release of this repository and the cryptographic
 evidence that each one existed at the time stated. It is part of the released
 tree, so the hashes below can be recomputed by anyone with a clone.
 
-Two manuscripts are released here:
+Three manuscripts are released here:
 
 - **A** — *The minimal spanning forest is disconnected in high dimensions.*
   Tianyi Bai, Chenlin Gu, Yuval Peres. Directory `paper/`. On arXiv as
-  [arXiv:2612.09960](https://arxiv.org/abs/2612.09960) [math.PR].
+  [arXiv:2612.09960](https://arxiv.org/abs/2612.09960) [math.PR] (v1, the 2026-12-06
+  revision); the repository carries the later 2026-12-13 revision.
 - **B** — *Critical percolation and disconnection of the minimal spanning forest
   on $\mathbb{Z}^{10}$.* Directory `dimension-ten/`. Computer-assisted; its
   verification bundle and the companion notes it cites are under
   `dimension-ten/checks/` and `dimension-ten/notes/`.
+- **C** — *Critical two-point functions on $\mathbb{Z}^{10}$ and on spread-out
+  lattices above dimension six.* Tianyi Bai, Yuval Peres. Directory
+  `critical-percolation-7-10/`, with its Lean formalization in that directory's
+  `lean/`.
+
+## Version 0.4.0 — 2026-12-14, 21:44 UTC
+
+- Manuscript **A** replaced by the 2026-12-13 revision (36 pages). The authors describe it as
+  an expository rewrite: the numbered results drop from 34 to 33, the old `cor:volume` and
+  `lem:count-cap` become a remark item and equation `eq:count-cap`, the old
+  `lem:unused-labels` becomes Lemma `lem:cond-product` plus Corollary `cor:unused-labels`,
+  and several labels are renamed (`prefix-*` to `seg-*`). The Lean formalization in `lean/`
+  was built against the 2026-12-06 revision; `lean/README.md` maps the declarations to the
+  new numbering and notes that docstring line citations still point to the 2026-12-06 text.
+  arXiv v1 (2612.09960, submitted 2026-12-06) is the earlier revision; this one is not yet
+  on arXiv.
+- Manuscript **C** added: *Critical two-point functions on $\mathbb{Z}^{10}$ and on
+  spread-out lattices above dimension six*, Tianyi Bai and Yuval Peres, 30 pages, under
+  `critical-percolation-7-10/`. It includes `main.tex`, `main.pdf`, the Lean formalization
+  in `lean/` (943 source files plus the toolchain), the audit record `AUDIT.txt`, and
+  `SOURCES.sha256` for the sibling sources it imports. The lean tree is fixed by one token
+  through `critical-percolation-7-10/lean/SOURCE-HASHES`.
+- Manuscript **B** (`dimension-ten/`) is unchanged.
+
+| File | Size (bytes) | SHA-256 |
+| --- | ---: | --- |
+| `paper/main.tex` | 120291 | `8ecad0e1428ab0bc7f6dcb1057eefc89f0d48c168da6abf3b89d0d9300c9b540` |
+| `paper/main.pdf` | 810736 | `16ea83f381a49c5c3302edeaafd35261a59f4b839a0842e2ae6b9382a58fa389` |
+| `critical-percolation-7-10/main.tex` | 112538 | `9c9831d33c6d547e9aceeabf8fb50bedb150394563ef426655e12488d43f5227` |
+| `critical-percolation-7-10/main.pdf` | 685326 | `44abfcb3e42f3339af94571cc0442ba9702d6787db6ae14572ee24849ed778a8` |
+| `critical-percolation-7-10/AUDIT.txt` | 4149 | `2fb883635626c2a39f8294e9c7d363d1960d2ba1fc443877815a478d455461b1` |
+| `critical-percolation-7-10/lean/SOURCE-HASHES` | 87530 | `8a4000222169d9bd85205244aab2866d0831e794425cfd5ab457bc147695be77` |
+
+| Artifact | Token | Serial | GenTime |
+| --- | --- | --- | --- |
+| `paper/main.tex` | `timestamps/v040-paper-main.tex.tsr` | `0x0AC837F6` | 2026-12-14 21:44:12 UTC |
+| `paper/main.pdf` | `timestamps/v040-paper-main.pdf.tsr` | `0x0AC83801` | 2026-12-14 21:44:13 UTC |
+| `critical-percolation-7-10/main.tex` | `timestamps/v040-c710-main.tex.tsr` | `0x0AC8380A` | 2026-12-14 21:44:13 UTC |
+| `critical-percolation-7-10/main.pdf` | `timestamps/v040-c710-main.pdf.tsr` | `0x0AC83814` | 2026-12-14 21:44:14 UTC |
+| `critical-percolation-7-10/AUDIT.txt` | `timestamps/v040-c710-AUDIT.txt.tsr` | `0x0AC83821` | 2026-12-14 21:44:14 UTC |
+| `critical-percolation-7-10/lean/SOURCE-HASHES` | `timestamps/v040-c710-lean-SOURCE-HASHES.tsr` | `0x0AC8382B` | 2026-12-14 21:44:15 UTC |
+
+All six tokens were issued by the Free TSA and verify against
+`timestamps/freetsa-cacert.pem` and `timestamps/freetsa-tsa.crt`.
 
 ## Version 0.3.2 — 2026-12-08
 

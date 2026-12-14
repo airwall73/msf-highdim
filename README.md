@@ -4,32 +4,33 @@
 
 [[arXiv:2612.09960]](https://arxiv.org/abs/2612.09960) &nbsp;·&nbsp; [[PDF]](paper/main.pdf) &nbsp;·&nbsp; [[Source]](paper/main.tex) &nbsp;·&nbsp; [[Timestamp record]](PRIORITY.md) &nbsp;·&nbsp; [[Cite]](CITATION.cff)
 
-> Manuscript A is public as [arXiv:2612.09960](https://arxiv.org/abs/2612.09960)
-> (math.PR, v1 submitted 2026-12-06). The manuscript file here is a small editorial
-> revision made after that submission, so the PDF differs from the arXiv v1 PDF in
-> typesetting only; `PRIORITY.md` records both hashes. The revision history and the
-> cryptographic timestamp record in the same file establish when each version became
-> public.
+> Manuscript A is on arXiv as [arXiv:2612.09960](https://arxiv.org/abs/2612.09960)
+> (math.PR, v1 submitted 2026-12-06). The repository carries the later 2026-12-13
+> revision, which rewrites the exposition and renumbers the results; the mathematical
+> claims are unchanged. `PRIORITY.md` records the hashes of every released revision.
 
 ## Manuscripts
 
 | Directory | Contents | Pages |
 | --- | --- | --- |
-| `paper/` | *The minimal spanning forest is disconnected in high dimensions* — nearest-neighbour $\mathbb{Z}^d$ for $d \ge 11$, spread-out lattices for $d \ge 7$ | 33 |
+| `paper/` | *The minimal spanning forest is disconnected in high dimensions* — nearest-neighbour $\mathbb{Z}^d$ for $d \ge 11$, spread-out lattices for $d \ge 7$ | 36 |
+| `critical-percolation-7-10/` | *Critical two-point functions on $\mathbb{Z}^{10}$ and on spread-out lattices above dimension six* — computer-assisted critical two-point asymptotic in dimensions $7$–$10$ | 30 |
 | `dimension-ten/` | *Critical percolation and disconnection of the minimal spanning forest on $\mathbb{Z}^{10}$* — computer-assisted, lowers the nearest-neighbour threshold to $d = 10$ | 23 |
 
-The second note ships with its verification bundle in `dimension-ten/checks/` and
-with the two companion notes it cites typeset under `dimension-ten/notes/`. Its
-numerical claims are conditional on those checks, and its Lean formalization sits in
-`dimension-ten/lean/`; read `dimension-ten/README.md` before relying on either.
+Each directory carries its own verification material. `dimension-ten/` has its checks in
+`dimension-ten/checks/`, its cited notes under `dimension-ten/notes/` and a Lean
+formalization in `dimension-ten/lean/`; `critical-percolation-7-10/` has its Lean
+formalization in `critical-percolation-7-10/lean/` with the audit record in
+`critical-percolation-7-10/AUDIT.txt`. Read each `README.md` before relying on it.
 
-`lean/` contains a Lean 4 formalization of every numbered result of the first
-manuscript modulo four cited literature inputs, and `dimension-ten/lean/` the same for the second note and
-its two companion notes, with no `sorry` and no `axiom`. See the two `README.md` files.
+`lean/` contains a Lean 4 formalization of the numbered results of the first manuscript's
+2026-12-06 revision; the current 2026-12-13 revision renumbers them, and `lean/README.md`
+gives the correspondence. None of the three formalizations contains a `sorry` or an
+`axiom`; all leave cited literature results as explicit hypotheses.
 
 ## Abstract
 
-Quoted from [arXiv:2612.09960](https://arxiv.org/abs/2612.09960).
+Quoted from the current manuscript.
 
 We prove that the minimal spanning forest has infinitely many components almost surely
 on the nearest-neighbor lattice $\mathbb{Z}^d$ for $d \ge 11$ and on sufficiently
@@ -41,22 +42,26 @@ follow whenever the critical Bernoulli percolation two-point function is of orde
 $r^{2-d}$. To prove the upper bound on forest connectivity, we condition on the first
 invasion and estimate where the second invasion first meets it. For the lower bound, we
 study the probability that both invasions enter a common critical cluster. As a
-corollary, within distance $r$ of the origin, the invasion has expected volume of order
-$r^4$, and the forest has a volume of order $r^6$.
+corollary, we show that within distance $r$ of the origin, the invasion has expected
+volume of order $r^4$, and the tree containing the origin has volume of order $r^6$.
 
 ## Contents
 
 | Path | Contents |
 | --- | --- |
 | `paper/main.tex` | LaTeX source, single file, no external figures |
-| `paper/main.pdf` | Compiled manuscript, 33 pages |
+| `paper/main.pdf` | Compiled manuscript, 36 pages |
 | `paper/Makefile` | Build target (`make`) |
+| `critical-percolation-7-10/main.tex` | Source of the critical two-point manuscript |
+| `critical-percolation-7-10/main.pdf` | Compiled manuscript, 30 pages |
+| `critical-percolation-7-10/lean/` | Lean 4 formalization of the four named results |
+| `critical-percolation-7-10/AUDIT.txt` | Audit record of that formalization |
 | `dimension-ten/main.tex` | Source of the $d = 10$ note |
 | `dimension-ten/main.pdf` | Compiled note, 23 pages |
 | `dimension-ten/checks/` | Verification bundle, 44 files, self-verifying via `SHA256SUMS` |
 | `dimension-ten/notes/` | The two companion notes the $d = 10$ argument cites, typeset |
 | `dimension-ten/lean/` | Lean 4 formalization of the $d = 10$ note and both companion notes |
-| `lean/` | Lean 4 formalization of the 34 numbered results of the first manuscript |
+| `lean/` | Lean 4 formalization of the numbered results of the first manuscript |
 | `timestamps/` | RFC 3161 timestamp tokens for the sources and PDFs |
 | `PRIORITY.md` | Hashes, timestamp serials, and verification instructions |
 | `VERIFY.md` | How to check every claim in `PRIORITY.md` yourself |
@@ -72,8 +77,8 @@ cd paper && make
 ## Status
 
 Manuscript A is on arXiv as [2612.09960](https://arxiv.org/abs/2612.09960) [math.PR];
-manuscript B is not submitted anywhere. Comments and corrections are welcome via the
-issue tracker and by email; errata will be recorded in the commit history and in
+manuscripts B and C are not submitted anywhere. Comments and corrections are welcome via
+the issue tracker and by email; errata will be recorded in the commit history and in
 `PRIORITY.md` rather than by silently replacing a released version.
 
 ## Citation

@@ -1,3 +1,7 @@
+> Numbers, labels and line ranges in this file are those of the 2026-12-06 revision,
+> the revision the formalization is stated against. The 2026-12-13 revision renumbers the
+> results; see `README.md` for the correspondence.
+
 # CITED-INPUTS — what this formalization rests on
 
 Every numbered result of the manuscript is a theorem here: thirty-four of them, plus the

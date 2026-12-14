@@ -12,8 +12,8 @@ authors:
   - family-names: Peres
     given-names: Yuval
     affiliation: "Beijing Institute of Mathematical Sciences and Applications"
-version: 0.3.2
-date-released: 2026-12-08
+version: 0.4.0
+date-released: 2026-12-14
 license: CC-BY-4.0
 repository-code: "https://github.com/airwall73/msf-highdim"
 identifiers:
