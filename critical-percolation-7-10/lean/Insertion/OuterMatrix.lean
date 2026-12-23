@@ -1,4 +1,9 @@
-import Insertion.StartMatrix
+module
+
+public import Insertion.StartMatrix
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1571–1575. Outer matrices in the order of the five rows, lines 769–782. -/
 namespace C710.NoBLE.Finite

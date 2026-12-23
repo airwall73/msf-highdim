@@ -1,5 +1,10 @@
-import C710.Proofs.WeakLimit
-import Mathlib.Analysis.Convex.Topology
+module
+
+public import C710.Proofs.WeakLimit
+public import Mathlib.Analysis.Convex.Topology
+
+@[expose] public section
+
 
 /-! The zero set and sign of the critical denominator in §2.3. -/
 

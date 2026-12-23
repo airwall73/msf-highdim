@@ -1,4 +1,9 @@
-import Insertion.ArcCell
+module
+
+public import Insertion.ArcCell
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Use the exact origin bound for the unshifted triangle and an explicit price for the exceptional site in each translated sum. -/
 noncomputable section

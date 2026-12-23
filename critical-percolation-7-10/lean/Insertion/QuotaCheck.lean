@@ -1,5 +1,10 @@
-import Insertion.QuotaInduction
-import Insertion.QuotaPrice
+module
+
+public import Insertion.QuotaInduction
+public import Insertion.QuotaPrice
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Any failure has a finite witness on one of two fixed mass profiles. The test at a previous mark follows from the empty-block tests. -/
 noncomputable section

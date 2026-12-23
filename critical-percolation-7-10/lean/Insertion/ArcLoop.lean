@@ -1,4 +1,9 @@
-import Insertion.ArcTurn
+module
+
+public import Insertion.ArcTurn
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Weight the reflected pair by the actual gap price, retaining separate charges for coincident and distinct endpoints. -/
 noncomputable section

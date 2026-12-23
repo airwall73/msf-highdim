@@ -1,4 +1,9 @@
-import C710.Proofs.Margins
+module
+
+public import C710.Proofs.Margins
+
+@[expose] public section
+
 
 /-! From the numerical partition certificates to actual spanning-tree packings. -/
 

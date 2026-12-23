@@ -1,4 +1,9 @@
-import Insertion.CutControl
+module
+
+public import Insertion.CutControl
+
+@[expose] public section
+
 
 /-! M22–M23, lines 1577–1584. The conversion tail prices agree with the two closed forms in the paper. -/
 noncomputable section

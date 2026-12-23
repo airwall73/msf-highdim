@@ -1,4 +1,9 @@
-import Insertion.MeanPrices
+module
+
+public import Insertion.MeanPrices
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). An invariant mass profile after the first
 transition. Scale by the certified lower rate at all later orders. -/

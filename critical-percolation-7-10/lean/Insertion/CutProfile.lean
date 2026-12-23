@@ -1,4 +1,9 @@
-import Insertion.CutDirection
+module
+
+public import Insertion.CutDirection
+
+@[expose] public section
+
 
 /-! M21–M23, lines 1577–1584. Recursion for the spatial block masses and second moments. -/
 noncomputable section

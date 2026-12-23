@@ -1,4 +1,9 @@
-import Insertion.ArcRay
+module
+
+public import Insertion.ArcRay
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Average all three terms at the terminal fork with the one-, two- and three-line estimates. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import MSF.Highdim.StatementsB
+module
+
+public import MSF.Highdim.StatementsB
+
+@[expose] public section
+
 
 /-! The forest two-point lower bound from the percolation and capture estimates. -/
 
@@ -8,28 +13,21 @@ namespace MSF.Highdim
 
 open MeasureTheory ProbabilityTheory Set
 open WP2 (Site box rad)
+open WP2.ModelChecks
 open scoped BigOperators Classical
 
-open private bondAcross completedInHalfCube completionSize completionStep completionThreshold
-  cubeRim firstOrdinarySites ordinaryPrimNext ordinaryPrimSites ordinaryWinner prefixFrontier
-  pathInSet exteriorCriticalCluster freeForestEdge capturePrefix captureContinuationLaw
-  capturedByRim softSetBounds markedContactWeight sharedMarkedContactWeight
-  completionRecord completionRecordInfo
-  from MSF.Highdim.StatementsB
-open private innerBoundary from MSF.Highdim.StatementsA
-open private chooseEdge measurable_chooseEdge from MSF.ModelChecks
 
 variable {d R : ℕ}
 
-private def ordinaryEligible (R : ℕ) (P : Finset (Site d)) (e : Site d × Site d) : Prop :=
+def ordinaryEligible (R : ℕ) (P : Finset (Site d)) (e : Site d × Site d) : Prop :=
   e.1 ∈ P ∧ e.2 ∉ P ∧ spreadAdj R e.1 e.2
 
-private def ordinaryMinimizer (ω : SpreadWgt d R) (P : Finset (Site d))
+def ordinaryMinimizer (ω : SpreadWgt d R) (P : Finset (Site d))
     (e : Site d × Site d) : Prop :=
   ordinaryEligible R P e ∧ ∀ f, ordinaryEligible R P f →
     spreadWeight ω e.1 e.2 ≤ spreadWeight ω f.1 f.2
 
-private theorem ordinaryPrimNext_minimizes {ω : SpreadWgt d R} {P : Finset (Site d)}
+theorem ordinaryPrimNext_minimizes {ω : SpreadWgt d R} {P : Finset (Site d)}
     {e : Site d × Site d} (h : ordinaryPrimNext ω P = some e) : ordinaryMinimizer ω P e := by
   change (if h : ∃ f, ordinaryMinimizer ω P f then some h.choose else none) = some e at h
   split at h
@@ -38,7 +36,7 @@ private theorem ordinaryPrimNext_minimizes {ω : SpreadWgt d R} {P : Finset (Sit
     exact hex.choose_spec
   · contradiction
 
-private theorem ordinaryPrimSites_mono (ω : SpreadWgt d R) (P : Finset (Site d)) :
+theorem ordinaryPrimSites_mono (ω : SpreadWgt d R) (P : Finset (Site d)) :
     Monotone (ordinaryPrimSites ω P) := by
   apply monotone_nat_of_le_succ
   intro n
@@ -47,13 +45,13 @@ private theorem ordinaryPrimSites_mono (ω : SpreadWgt d R) (P : Finset (Site d)
   · exact Finset.subset_insert _ _
   · exact Finset.Subset.rfl
 
-private theorem rad_le_of_adj {x y : Site d} (h : spreadAdj R x y) : rad (x - y) ≤ R := by
+theorem rad_le_of_adj {x y : Site d} (h : spreadAdj R x y) : rad (x - y) ≤ R := by
   rw [WP2.ModelChecks.rad_le_iff]
   intro i
   exact (Finset.single_le_sum (f := fun j : Fin d => (x j - y j).natAbs)
     (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)).trans h.2
 
-private theorem measurable_spreadWeight (u v : Site d) :
+theorem measurable_spreadWeight (u v : Site d) :
     Measurable (fun ω : SpreadWgt d R => spreadWeight ω u v) := by
   unfold spreadWeight
   split
@@ -62,7 +60,7 @@ private theorem measurable_spreadWeight (u v : Site d) :
 
 local instance forestLowerOptionMeasurable {α : Type*} : MeasurableSpace (Option α) := ⊤
 
-private theorem measurable_ordinaryPrimNext {P : SpreadWgt d R → Finset (Site d)}
+theorem measurable_ordinaryPrimNext {P : SpreadWgt d R → Finset (Site d)}
     (hP : Measurable P) : Measurable (fun ω => ordinaryPrimNext ω (P ω)) := by
   let minimizers (ω : SpreadWgt d R) : Set (Site d × Site d) := {e | ordinaryMinimizer ω (P ω) e}
   have hEligible (e : Site d × Site d) : Measurable (fun ω => ordinaryEligible R (P ω) e) :=
@@ -87,7 +85,7 @@ private theorem measurable_ordinaryPrimNext {P : SpreadWgt d R → Finset (Site 
     if ∃ e, e ∈ minimizers ω then some (chooseEdge (0, 0) (minimizers ω)) else none
   by_cases h : ∃ e, e ∈ minimizers ω <;> simp [chooseEdge, h]
 
-private theorem measurable_ordinaryPrimSites_from (P : Finset (Site d)) (n : ℕ) :
+theorem measurable_ordinaryPrimSites_from (P : Finset (Site d)) (n : ℕ) :
     Measurable (fun ω : SpreadWgt d R => ordinaryPrimSites ω P n) := by
   induction n with
   | zero => exact measurable_const
@@ -97,11 +95,11 @@ private theorem measurable_ordinaryPrimSites_from (P : Finset (Site d)) (n : ℕ
         | some e => insert e.2 a.1
         | none => a.1)).comp (ih.prodMk (measurable_ordinaryPrimNext ih))
 
-private theorem measurable_ordinaryPrimSites (o : Site d) (n : ℕ) :
+theorem measurable_ordinaryPrimSites (o : Site d) (n : ℕ) :
     Measurable (fun ω : SpreadWgt d R => ordinaryPrimSites ω {o} n) :=
   measurable_ordinaryPrimSites_from {o} n
 
-private theorem measurable_ordinaryWinner_le (o : Site d) (j : ℕ) (a : ℝ) :
+theorem measurable_ordinaryWinner_le (o : Site d) (j : ℕ) (a : ℝ) :
     Measurable (fun ω : SpreadWgt d R => (ordinaryWinner ω o j).2 ≤ a) := by
   let next (ω : SpreadWgt d R) := ordinaryPrimNext ω (ordinaryPrimSites ω {o} j)
   have hNext : Measurable next := measurable_ordinaryPrimNext (measurable_ordinaryPrimSites o j)
@@ -113,13 +111,13 @@ private theorem measurable_ordinaryWinner_le (o : Site d) (j : ℕ) (a : ℝ) :
   exact .exists fun e => ((measurable_of_countable (fun f => f = e)).comp hNext).and
     ((measurable_spreadWeight (e.getD (o, o)).1 (e.getD (o, o)).2).le' measurable_const)
 
-private def completionCandidate (ω : SpreadWgt d R) (o : Site d) (ℓ : ℝ)
+def completionCandidate (ω : SpreadWgt d R) (o : Site d) (ℓ : ℝ)
     (m lambdaP n : ℕ) : Prop :=
   m ≤ n + 1 ∧ n + 1 ≤ lambdaP * m ∧
     (ordinaryPrimSites ω {o} n : Set (Site d)) ⊆ box o ⌊ℓ⌋₊ \ cubeRim R (box o ⌊ℓ⌋₊) ∧
     ∀ e : SpreadBond d R, prefixFrontier e (ordinaryPrimSites ω {o} n) → spreadPc d R < ω e
 
-private theorem completionStep_eq_some_iff (ω : SpreadWgt d R) (o : Site d) (ℓ : ℝ)
+theorem completionStep_eq_some_iff (ω : SpreadWgt d R) (o : Site d) (ℓ : ℝ)
     (m lambdaP n : ℕ) : completionStep ω o ℓ m lambdaP = some n ↔
       completionCandidate ω o ℓ m lambdaP n ∧ ∀ j < n, ¬ completionCandidate ω o ℓ m lambdaP j := by
   unfold completionStep
@@ -132,7 +130,7 @@ private theorem completionStep_eq_some_iff (ω : SpreadWgt d R) (o : Site d) (�
     simp only [reduceCtorEq, false_iff]
     exact fun hn => h ⟨n, hn.1⟩
 
-private theorem measurable_completionCandidate (o : Site d) (ℓ : ℝ) (m lambdaP n : ℕ) :
+theorem measurable_completionCandidate (o : Site d) (ℓ : ℝ) (m lambdaP n : ℕ) :
     Measurable (fun ω : SpreadWgt d R => completionCandidate ω o ℓ m lambdaP n) := by
   have hP := measurable_ordinaryPrimSites (R := R) o n
   exact measurable_const.and (measurable_const.and
@@ -141,7 +139,7 @@ private theorem measurable_completionCandidate (o : Site d) (ℓ : ℝ) (m lambd
       (.forall fun e => ((measurable_of_countable (prefixFrontier e)).comp hP).imp
         (Measurable.lt measurable_const (measurable_pi_apply e)))))
 
-private theorem measurable_completedInHalfCube (o : Site d) (ℓ : ℝ) (m lambdaP n : ℕ) :
+theorem measurable_completedInHalfCube (o : Site d) (ℓ : ℝ) (m lambdaP n : ℕ) :
     Measurable (fun ω : SpreadWgt d R => completedInHalfCube ω o ℓ m lambdaP n) := by
   have hStep : Measurable (fun ω : SpreadWgt d R => completionStep ω o ℓ m lambdaP = some n) := by
     simp_rw [completionStep_eq_some_iff]
@@ -151,7 +149,7 @@ private theorem measurable_completedInHalfCube (o : Site d) (ℓ : ℝ) (m lambd
     (S : Set (Site d)) ⊆ box o ⌊ℓ / 2⌋₊ ∧ m ≤ S.card ∧ S.card ≤ lambdaP * m)).comp
       (measurable_ordinaryPrimSites o n))
 
-private theorem ordinaryWinner_label_mem (ω : SpreadWgt d R) (o : Site d) (j : ℕ) :
+theorem ordinaryWinner_label_mem (ω : SpreadWgt d R) (o : Site d) (j : ℕ) :
     (ordinaryWinner ω o j).2 ∈ unitInterval := by
   let e := (ordinaryPrimNext ω (ordinaryPrimSites ω {o} j)).getD (o, o)
   change spreadWeight ω e.1 e.2 ∈ unitInterval
@@ -160,7 +158,7 @@ private theorem ordinaryWinner_label_mem (ω : SpreadWgt d R) (o : Site d) (j : 
   · exact (ω _).property
   · exact ⟨le_rfl, zero_le_one⟩
 
-private theorem completionThreshold_le_iff {ω : SpreadWgt d R} {o : Site d} {n : ℕ}
+theorem completionThreshold_le_iff {ω : SpreadWgt d R} {o : Site d} {n : ℕ}
     {a : ℝ} (ha : 0 ≤ a) (e : SpreadBond d R) :
     (completionThreshold ω o n e : ℝ) ≤ a ↔
       (prefixFrontier e (ordinaryPrimSites ω {o} n) → (spreadPc d R : ℝ) ≤ a ∧
@@ -189,7 +187,7 @@ private theorem completionThreshold_le_iff {ω : SpreadWgt d R} {o : Site d} {n 
   · rename_i hFrontier
     exact iff_of_true ha (fun h => (hFrontier h).elim)
 
-private def goodCompletion (o : Site d) (ℓ : ℝ) (m lambdaP : ℕ) (η energyBound β : ℝ) :
+def goodCompletion (o : Site d) (ℓ : ℝ) (m lambdaP : ℕ) (η energyBound β : ℝ) :
     Set (SpreadWgt d R) :=
   {ω | ∃ n, completedInHalfCube ω o ℓ m lambdaP n ∧
     let P := ordinaryPrimSites ω {o} n
@@ -198,7 +196,7 @@ private def goodCompletion (o : Site d) (ℓ : ℝ) (m lambdaP : ℕ) (η energy
     ∀ e : SpreadBond d R, bondAcross e (G : Set (Site d)) (P : Set (Site d))ᶜ →
       (completionThreshold ω o n e : ℝ) ≤ (spreadPc d R : ℝ) + β / Real.sqrt m}
 
-private theorem measurableSet_goodCompletion (o : Site d) (ℓ : ℝ) (m lambdaP : ℕ)
+theorem measurableSet_goodCompletion (o : Site d) (ℓ : ℝ) (m lambdaP : ℕ)
     (η energyBound : ℝ) {β : ℝ} (hβ : 0 ≤ β) :
     MeasurableSet (goodCompletion (R := R) o ℓ m lambdaP η energyBound β) := by
   let upper := (spreadPc d R : ℝ) + β / Real.sqrt m
@@ -229,10 +227,10 @@ private theorem measurableSet_goodCompletion (o : Site d) (ℓ : ℝ) (m lambdaP
       (((measurable_of_countable (prefixFrontier e)).comp (measurable_ordinaryPrimSites o j)).imp
         (measurable_ordinaryWinner_le o j upper)))))
 
-private def cubeBonds (R : ℕ) (B : Set (Site d)) : Set (SpreadBond d R) :=
+def cubeBonds (R : ℕ) (B : Set (Site d)) : Set (SpreadBond d R) :=
   {e | ∀ u ∈ e.val, u ∈ B}
 
-private theorem mem_cubeBonds_of_interior {B : Set (Site d)} {e : SpreadBond d R}
+theorem mem_cubeBonds_of_interior {B : Set (Site d)} {e : SpreadBond d R}
     {u : Site d} (hu : u ∈ B \ cubeRim R B) (he : u ∈ e.val) : e ∈ cubeBonds R B := by
   intro v hv
   by_contra hvB
@@ -240,7 +238,7 @@ private theorem mem_cubeBonds_of_interior {B : Set (Site d)} {e : SpreadBond d R
   have hEq := (Sym2.mem_and_mem_iff huv).mp ⟨he, hv⟩
   exact hu.2 ⟨hu.1, v, hvB, by simpa only [hEq, SimpleGraph.mem_edgeSet, spreadGraph] using e.property⟩
 
-private theorem weight_eqOn_of_interior {ω ω' : SpreadWgt d R} {B : Set (Site d)}
+theorem weight_eqOn_of_interior {ω ω' : SpreadWgt d R} {B : Set (Site d)}
     (hEq : Set.EqOn ω ω' (cubeBonds R B)) {u v : Site d} (hu : u ∈ B \ cubeRim R B) :
     spreadWeight ω u v = spreadWeight ω' u v := by
   by_cases h : spreadAdj R u v
@@ -248,7 +246,7 @@ private theorem weight_eqOn_of_interior {ω ω' : SpreadWgt d R} {B : Set (Site 
     exact congrArg Subtype.val (hEq (mem_cubeBonds_of_interior hu (Sym2.mem_mk_left u v)))
   · simp [spreadWeight, h]
 
-private theorem ordinaryPrimNext_congr {ω ω' : SpreadWgt d R} {P : Finset (Site d)}
+theorem ordinaryPrimNext_congr {ω ω' : SpreadWgt d R} {P : Finset (Site d)}
     (hEq : ∀ e, ordinaryEligible R P e → spreadWeight ω e.1 e.2 = spreadWeight ω' e.1 e.2) :
     ordinaryPrimNext ω P = ordinaryPrimNext ω' P := by
   have hMin : ordinaryMinimizer ω P = ordinaryMinimizer ω' P := by
@@ -261,12 +259,12 @@ private theorem ordinaryPrimNext_congr {ω ω' : SpreadWgt d R} {P : Finset (Sit
     (if h : ∃ e, ordinaryMinimizer ω' P e then some h.choose else none)
   rw [hMin]
 
-private theorem ordinaryPrimNext_eqOn_of_interior {ω ω' : SpreadWgt d R} {B : Set (Site d)}
+theorem ordinaryPrimNext_eqOn_of_interior {ω ω' : SpreadWgt d R} {B : Set (Site d)}
     (hEq : Set.EqOn ω ω' (cubeBonds R B)) {P : Finset (Site d)}
     (hP : (P : Set (Site d)) ⊆ B \ cubeRim R B) : ordinaryPrimNext ω P = ordinaryPrimNext ω' P :=
   ordinaryPrimNext_congr (fun _ he => weight_eqOn_of_interior hEq (hP he.1))
 
-private theorem goodCompletion_stable {ω ω' : SpreadWgt d R} {o : Site d} {ℓ : ℝ}
+theorem goodCompletion_stable {ω ω' : SpreadWgt d R} {o : Site d} {ℓ : ℝ}
     {m lambdaP : ℕ} {η energyBound β : ℝ} (hη : η ≤ 1)
     (hEq : Set.EqOn ω ω' (cubeBonds R (box o ⌊ℓ⌋₊)))
     (hGood : ω ∈ goodCompletion o ℓ m lambdaP η energyBound β) :
@@ -331,11 +329,11 @@ private theorem goodCompletion_stable {ω ω' : SpreadWgt d R} {o : Site d} {ℓ
     rw [hTrace j hj.le, hWinner j hj]
   exact hThreshold e ▸ hGood.2 e he
 
-@[instance_reducible] private def labelInfo (E : Set (SpreadBond d R)) :
+@[instance_reducible] def labelInfo (E : Set (SpreadBond d R)) :
     MeasurableSpace (SpreadWgt d R) :=
   ⨆ e ∈ E, MeasurableSpace.comap (fun ω : SpreadWgt d R => ω e) inferInstance
 
-private theorem measurableSet_labelInfo {E : Set (SpreadBond d R)} {H : Set (SpreadWgt d R)}
+theorem measurableSet_labelInfo {E : Set (SpreadBond d R)} {H : Set (SpreadWgt d R)}
     (hH : MeasurableSet H)
     (hStable : ∀ ⦃ω ω'⦄, Set.EqOn ω ω' E → ω ∈ H → ω' ∈ H) : MeasurableSet[labelInfo E] H := by
   let keep (ω : SpreadWgt d R) (e : SpreadBond d R) := if e ∈ E then ω e else (0 : unitInterval)
@@ -353,7 +351,7 @@ private theorem measurableSet_labelInfo {E : Set (SpreadBond d R)} {H : Set (Spr
     Set.ext fun ω => ⟨hStable (hEq ω).symm, hStable (hEq ω)⟩
   exact hPreimage ▸ hKeep hH
 
-private theorem goodCompletion_inter_probability {o₁ o₂ : Site d} {ℓ : ℝ} {m lambdaP : ℕ}
+theorem goodCompletion_inter_probability {o₁ o₂ : Site d} {ℓ : ℝ} {m lambdaP : ℕ}
     {η energyBound β : ℝ} (hη : η ≤ 1) (hβ : 0 ≤ β)
     (hBoxes : Disjoint (box o₁ ⌊ℓ⌋₊) (box o₂ ⌊ℓ⌋₊)) :
     let H₁ := goodCompletion (R := R) o₁ ℓ m lambdaP η energyBound β
@@ -376,7 +374,7 @@ private theorem goodCompletion_inter_probability {o₁ o₂ : Site d} {ℓ : ℝ
   exact (congrArg ENNReal.toReal ((Indep_iff ..).mp hIndep _ _ (hMeasurable o₁) (hMeasurable o₂))).trans
     (ENNReal.toReal_mul ..)
 
-private theorem forestCubes_disjoint (o₁ o₂ : Site d) (hr : 0 < rad (o₁ - o₂)) :
+theorem forestCubes_disjoint (o₁ o₂ : Site d) (hr : 0 < rad (o₁ - o₂)) :
     Disjoint (box o₁ (rad (o₁ - o₂) / 8)) (box o₂ (rad (o₁ - o₂) / 8)) := by
   refine Set.disjoint_left.mpr fun z h₁ h₂ => ?_
   have hTriangle := dist_triangle o₁ z o₂
@@ -418,11 +416,11 @@ theorem forestLower_two_histories (location : paperLemCompletedLocation)
   rw [goodCompletion_inter_probability hηOne hβ.le hBoxes, pow_two]
   exact mul_le_mul (hGood ℓ hRadius o₁) (hGood ℓ hRadius o₂) hHist.le measureReal_nonneg
 
-private local instance spreadLaw_probability : IsProbabilityMeasure (spreadLaw d R) :=
+instance spreadLaw_probability : IsProbabilityMeasure (spreadLaw d R) :=
   inferInstanceAs (IsProbabilityMeasure (Measure.infinitePi
     (fun _ : SpreadBond d R => (volume : Measure unitInterval))))
 
-private theorem measurable_reachable {Ω V : Type*} [MeasurableSpace Ω] [Countable V]
+theorem measurable_reachable {Ω V : Type*} [MeasurableSpace Ω] [Countable V]
     {edge : Ω → V → V → Prop} (he : ∀ u v, Measurable fun ω => edge ω u v) (x y : V) :
     Measurable fun ω => Relation.ReflTransGen (edge ω) x y := by
   let rec hChain : ∀ l : List V, Measurable fun ω => l.IsChain (edge ω)
@@ -437,11 +435,11 @@ private theorem measurable_reachable {Ω V : Type*} [MeasurableSpace Ω] [Counta
   simp_rw [hPath]
   exact .exists fun l => (hChain _).and measurable_const
 
-private theorem spreadWeight_eq_label (ω : SpreadWgt d R) {u v : Site d}
+theorem spreadWeight_eq_label (ω : SpreadWgt d R) {u v : Site d}
     (h : spreadAdj R u v) : spreadWeight ω u v = (ω ⟨s(u, v), h⟩ : ℝ) := by
   simp only [spreadWeight, dite_eq_left h]
 
-private theorem spreadOpened_symm {ω : SpreadWgt d R} {p : ℝ} {u v : Site d}
+theorem spreadOpened_symm {ω : SpreadWgt d R} {p : ℝ} {u v : Site d}
     (h : spreadOpened ω p u v) : spreadOpened ω p v u := by
   have h' := SimpleGraph.Adj.symm (G := spreadGraph d R) h.1
   refine ⟨h', ?_⟩
@@ -450,11 +448,11 @@ private theorem spreadOpened_symm {ω : SpreadWgt d R} {p : ℝ} {u v : Site d}
   rw [spreadWeight_eq_label ω h', he, ← spreadWeight_eq_label ω h.1]
   exact h.2
 
-private theorem measurable_spreadOpened (p : ℝ) (u v : Site d) :
+theorem measurable_spreadOpened (p : ℝ) (u v : Site d) :
     Measurable fun ω : SpreadWgt d R => spreadOpened ω p u v :=
   measurable_const.and ((measurable_spreadWeight u v).le' measurable_const)
 
-private theorem path_crosses {V : Type*} {edge : V → V → Prop} {A : Set V} {x y : V}
+theorem path_crosses {V : Type*} {edge : V → V → Prop} {A : Set V} {x y : V}
     (path : Relation.ReflTransGen edge x y) (hx : x ∈ A) (hy : y ∉ A) :
     ∃ u ∈ A, ∃ v ∉ A, edge u v ∧ Relation.ReflTransGen edge x u := by
   induction path with
@@ -464,7 +462,7 @@ private theorem path_crosses {V : Type*} {edge : V → V → Prop} {A : Set V} {
     · exact ⟨u, hu, v, hy, huv, hPath⟩
     · exact ih hu
 
-private theorem box_finite (z : Site d) (r : ℕ) : (box z r).Finite := by
+theorem box_finite (z : Site d) (r : ℕ) : (box z r).Finite := by
   convert (isCompact_closedBall z (r : ℝ)).finite_of_discrete using 1
   ext x
   simp [box, Metric.mem_closedBall, dist_eq_norm, ← WP2.ModelChecks.rad_eq_norm]
@@ -512,7 +510,7 @@ theorem criticalFiniteness_of_percolationInputs (inputs : paperLemPercolationInp
       (by simpa only [mul_comm] using mul_le_mul_of_nonneg_left hlarge hpos.le)
   exact hlt.not_ge ((measureReal_mono hsub).trans harm)
 
-private theorem spreadAdj_single (hR : 1 ≤ R) (u : Site d) (i : Fin d) :
+theorem spreadAdj_single (hR : 1 ≤ R) (u : Site d) (i : Fin d) :
     spreadAdj R u (u + Pi.single i (1 : ℤ)) := by
   have hsum : (∑ j : Fin d, (u j - (u + Pi.single i (1 : ℤ) : Site d) j).natAbs) = 1 := by
     rw [Finset.sum_eq_single i]
@@ -524,7 +522,7 @@ private theorem spreadAdj_single (hR : 1 ≤ R) (u : Site d) (i : Fin d) :
   rw [hsum]
   exact ⟨Nat.zero_lt_one, hR⟩
 
-private theorem spreadAdj_reachable (hR : 1 ≤ R) (x : Site d) :
+theorem spreadAdj_reachable (hR : 1 ≤ R) (x : Site d) :
     Relation.ReflTransGen (spreadAdj R) 0 x := by
   have hTranslate (a b z : Site d) (p : Relation.ReflTransGen (spreadAdj R) a b) :
       Relation.ReflTransGen (spreadAdj R) (z + a) (z + b) := by
@@ -555,7 +553,7 @@ private theorem spreadAdj_reachable (hR : 1 ≤ R) (x : Site d) :
   rw [← heq]
   exact hsum Finset.univ
 
-private theorem spreadLaw_coordinate_ae (p : unitInterval → Prop)
+theorem spreadLaw_coordinate_ae (p : unitInterval → Prop)
     (hp : ∀ᵐ u ∂(volume : Measure unitInterval), p u) :
     ∀ᵐ ω ∂spreadLaw d R, ∀ e, p (ω e) := by
   apply ae_all_iff.mpr
@@ -563,7 +561,7 @@ private theorem spreadLaw_coordinate_ae (p : unitInterval → Prop)
   exact (measurePreserving_eval_infinitePi (fun _ : SpreadBond d R =>
     (volume : Measure unitInterval)) e).quasiMeasurePreserving.tendsto_ae hp
 
-private theorem spreadLaw_ae_injective : ∀ᵐ ω ∂spreadLaw d R, Function.Injective ω := by
+theorem spreadLaw_ae_injective : ∀ᵐ ω ∂spreadLaw d R, Function.Injective ω := by
   change ∀ᵐ ω ∂spreadLaw d R, ∀ ⦃e f : SpreadBond d R⦄, ω e = ω f → e = f
   refine ae_all_iff.mpr fun e => ae_all_iff.mpr fun f => ?_
   by_cases hef : e = f
@@ -585,7 +583,7 @@ private theorem spreadLaw_ae_injective : ∀ᵐ ω ∂spreadLaw d R, Function.In
     exact eq_comm
   simp [hsection]
 
-private theorem spreadPc_pos (mf : MeanField d R) : 0 < (spreadPc d R : ℝ) := by
+theorem spreadPc_pos (mf : MeanField d R) : 0 < (spreadPc d R : ℝ) := by
   obtain ⟨c, C, hc, _, hMF⟩ := mf.bounds
   let i : Fin d := ⟨0, by have := mf.dim_gt_six; omega⟩
   let z : Site d := Pi.single i (1 : ℤ)
@@ -612,7 +610,7 @@ private theorem spreadPc_pos (mf : MeanField d R) : 0 < (spreadPc d R : ℝ) := 
   simp only [not_not] at hNull
   exact hpositive.ne' (by simp [t_c, Measure.real, hNull])
 
-private theorem spreadPc_lt_one (mf : MeanField d R)
+theorem spreadPc_lt_one (mf : MeanField d R)
     (hFinite : ∀ᵐ ω ∂spreadLaw d R, ∀ z, (spreadCluster ω (spreadPc d R : ℝ) z).Finite) :
     (spreadPc d R : ℝ) < 1 := by
   by_contra hn
@@ -628,7 +626,7 @@ private theorem spreadPc_lt_one (mf : MeanField d R)
   refine Relation.ReflTransGen.mono (fun a b hab => ?_) _ _ (spreadAdj_reachable mf.range_pos z)
   exact ⟨hab, by rw [spreadWeight_eq_label ω hab, hpc]; exact (ω _).property.2⟩
 
-private theorem freeForestEdge_symm {ω : SpreadWgt d R} {u v : Site d}
+theorem freeForestEdge_symm {ω : SpreadWgt d R} {u v : Site d}
     (h : freeForestEdge ω u v) : freeForestEdge ω v u := by
   have ha := SimpleGraph.Adj.symm (G := spreadGraph d R) h.1
   refine ⟨ha, fun path => h.2 ?_⟩
@@ -642,7 +640,7 @@ private theorem freeForestEdge_symm {ω : SpreadWgt d R} {u v : Site d}
     fun hb => he.2 (by simpa only [WP2.sameBond, or_comm] using hb)⟩⟩
   exact symm h'
 
-private theorem ordinaryPrimNext_freeForestEdge {ω : SpreadWgt d R} (hω : Function.Injective ω)
+theorem ordinaryPrimNext_freeForestEdge {ω : SpreadWgt d R} (hω : Function.Injective ω)
     {P : Finset (Site d)} {u v : Site d} (hNext : ordinaryPrimNext ω P = some (u, v)) :
     freeForestEdge ω u v := by
   have hm := ordinaryPrimNext_minimizes hNext
@@ -652,13 +650,13 @@ private theorem ordinaryPrimNext_freeForestEdge {ω : SpreadWgt d R} (hω : Func
   rw [spreadWeight_eq_label ω hm.1.2.2, spreadWeight_eq_label ω hab.1] at hEq
   exact hw (Sym2.eq_iff.mp (congrArg Subtype.val (hω (Subtype.ext hEq))))
 
-private theorem ordinaryPrimSites_add (ω : SpreadWgt d R) (P : Finset (Site d)) (n j : ℕ) :
+theorem ordinaryPrimSites_add (ω : SpreadWgt d R) (P : Finset (Site d)) (n j : ℕ) :
     ordinaryPrimSites ω P (n + j) = ordinaryPrimSites ω (ordinaryPrimSites ω P n) j := by
   induction j with
   | zero => rfl
   | succ j ih => rw [Nat.add_succ, ordinaryPrimSites, ordinaryPrimSites, ih]
 
-private theorem ordinaryPrimSites_connected {ω : SpreadWgt d R} (hω : Function.Injective ω)
+theorem ordinaryPrimSites_connected {ω : SpreadWgt d R} (hω : Function.Injective ω)
     (o : Site d) (n : ℕ) : ∀ y ∈ ordinaryPrimSites ω {o} n,
       Relation.ReflTransGen (freeForestEdge ω) o y := by
   induction n with
@@ -674,7 +672,7 @@ private theorem ordinaryPrimSites_connected {ω : SpreadWgt d R} (hω : Function
       · exact (ih _ (ordinaryPrimNext_minimizes he).1.1).tail (ordinaryPrimNext_freeForestEdge hω he)
       · exact ih _ hy
 
-private theorem ordinaryPrimNext_exists {ω : SpreadWgt d R} {P : Finset (Site d)}
+theorem ordinaryPrimNext_exists {ω : SpreadWgt d R} {P : Finset (Site d)}
     (h : ∃ e, ordinaryEligible R P e) : ∃ e, ordinaryPrimNext ω P = some e := by
   let edges := {e | ordinaryEligible R P e}
   have hfin : (edges : Set (Site d × Site d)).Finite := by
@@ -686,7 +684,7 @@ private theorem ordinaryPrimNext_exists {ω : SpreadWgt d R} {P : Finset (Site d
   change ∃ e, (if h : ∃ f, ordinaryMinimizer ω P f then some h.choose else none) = some e
   exact ⟨hex.choose, dite_eq_left hex⟩
 
-private theorem ordinaryPrimSites_card_le (ω : SpreadWgt d R) (P : Finset (Site d)) (n : ℕ) :
+theorem ordinaryPrimSites_card_le (ω : SpreadWgt d R) (P : Finset (Site d)) (n : ℕ) :
     (ordinaryPrimSites ω P n).card ≤ P.card + n := by
   induction n with
   | zero => simp [ordinaryPrimSites]
@@ -698,7 +696,7 @@ private theorem ordinaryPrimSites_card_le (ω : SpreadWgt d R) (P : Finset (Site
 
 /-- As long as a target in a finite open cluster remains unvisited, its open path
 supplies a frontier edge. Each step then stays in that cluster and adds a site. -/
-private theorem finite_cluster_forest_connected {ω : SpreadWgt d R} (hω : Function.Injective ω)
+theorem finite_cluster_forest_connected {ω : SpreadWgt d R} (hω : Function.Injective ω)
     {p : ℝ} {z y : Site d} (hfin : (spreadCluster ω p z).Finite) (hy : y ∈ spreadCluster ω p z) :
     Relation.ReflTransGen (freeForestEdge ω) z y := by
   by_cases hv : ∃ n, y ∈ ordinaryPrimSites ω {z} n
@@ -728,7 +726,7 @@ private theorem finite_cluster_forest_connected {ω : SpreadWgt d R} (hω : Func
   rw [(h K.card).2] at hTooMany
   omega
 
-private theorem measurableSet_exteriorCluster_eq (W : Set (Site d)) (x : Site d) (K : Set (Site d)) :
+theorem measurableSet_exteriorCluster_eq (W : Set (Site d)) (x : Site d) (K : Set (Site d)) :
     MeasurableSet {ω : SpreadWgt d R | exteriorCriticalCluster ω W x = K} := by
   apply Measurable.setOf
   simp only [Set.ext_iff, exteriorCriticalCluster, Set.mem_ofPred_eq, pathInSet]
@@ -736,7 +734,7 @@ private theorem measurableSet_exteriorCluster_eq (W : Set (Site d)) (x : Site d)
     (measurable_reachable (fun u v => measurable_const.and (measurable_const.and
       (measurable_spreadOpened _ u v))) _ _))).iff measurable_const
 
-private theorem exteriorCluster_eq_full {ω : SpreadWgt d R} {U : Finset (Site d)} {z : Site d}
+theorem exteriorCluster_eq_full {ω : SpreadWgt d R} {U : Finset (Site d)} {z : Site d}
     (hz : z ∉ U) (hClosed : ∀ e, prefixFrontier e U → spreadPc d R < ω e) :
     exteriorCriticalCluster ω (U : Set (Site d))ᶜ z = spreadCluster ω (spreadPc d R : ℝ) z := by
   ext y
@@ -759,7 +757,7 @@ private theorem exteriorCluster_eq_full {ω : SpreadWgt d R} {U : Finset (Site d
         exact ⟨hb, ih.2.tail ⟨ih.1, hb, he⟩⟩
     exact fun h => ⟨hz, (hPath h).1, (hPath h).2⟩
 
-private theorem exteriorCluster_transport {ω : SpreadWgt d R} {W : Set (Site d)} {x y z : Site d}
+theorem exteriorCluster_transport {ω : SpreadWgt d R} {W : Set (Site d)} {x y z : Site d}
     (hxy : y ∈ exteriorCriticalCluster ω W x) :
     z ∈ exteriorCriticalCluster ω W y ↔ z ∈ exteriorCriticalCluster ω W x := by
   let rel := fun a b => a ∈ W ∧ b ∈ W ∧ spreadOpened ω (spreadPc d R : ℝ) a b
@@ -768,7 +766,7 @@ private theorem exteriorCluster_transport {ω : SpreadWgt d R} {W : Set (Site d)
   exact ⟨fun hz => ⟨hxy.1, hz.2.1, h.trans hz.2.2⟩,
     fun hz => ⟨hxy.2.1, hz.2.1, (symm h).trans hz.2.2⟩⟩
 
-private theorem measurable_capturedByRim (P K : Finset (Site d)) (rim : Set (Site d)) :
+theorem measurable_capturedByRim (P K : Finset (Site d)) (rim : Set (Site d)) :
     Measurable fun ω : SpreadWgt d R => capturedByRim ω P K rim := by
   unfold capturedByRim
   exact .exists fun n => ((measurable_of_countable (fun S => (S ∩ K).Nonempty)).comp
@@ -776,7 +774,7 @@ private theorem measurable_capturedByRim (P K : Finset (Site d)) (rim : Set (Sit
       ((measurable_of_countable (fun S : Finset (Site d) => Disjoint (S : Set (Site d)) rim)).comp
         (measurable_ordinaryPrimSites_from P j)))
 
-private theorem ordinaryPrimSites_subset_before_rim {ω : SpreadWgt d R} {P : Finset (Site d)}
+theorem ordinaryPrimSites_subset_before_rim {ω : SpreadWgt d R} {P : Finset (Site d)}
     {Q : Set (Site d)} (hP : (P : Set (Site d)) ⊆ Q) {n : ℕ}
     (hRim : ∀ j < n, Disjoint (ordinaryPrimSites ω P j : Set (Site d)) (cubeRim R Q)) :
     (ordinaryPrimSites ω P n : Set (Site d)) ⊆ Q := by
@@ -796,7 +794,7 @@ private theorem ordinaryPrimSites_subset_before_rim {ω : SpreadWgt d R} {P : Fi
           ⟨hInside hm.1, e.2, hOut, hm.2.2⟩
       · exact hInside hv
 
-private theorem capturedByRim_stable {ω ω' : SpreadWgt d R} {P P' K : Finset (Site d)}
+theorem capturedByRim_stable {ω ω' : SpreadWgt d R} {P P' K : Finset (Site d)}
     {Q : Set (Site d)} (hP : (P : Set (Site d)) ⊆ Q) (hP' : Disjoint Q (P' : Set (Site d)))
     (hEq : Set.EqOn ω ω' (cubeBonds R ((P ∪ P' : Finset (Site d)) : Set (Site d)))ᶜ)
     (hCap : capturedByRim ω P K (cubeRim R Q)) : capturedByRim ω' P K (cubeRim R Q) := by
@@ -825,7 +823,7 @@ private theorem capturedByRim_stable {ω ω' : SpreadWgt d R} {P P' K : Finset (
       rw [ordinaryPrimSites, ordinaryPrimSites, ← ih hj'.le, hNext]
   exact ⟨n, ht n le_rfl ▸ hHit, fun j hj => ht j hj.le ▸ hRim j hj⟩
 
-private theorem captures_same_cluster {ω : SpreadWgt d R} {P K L : Finset (Site d)}
+theorem captures_same_cluster {ω : SpreadWgt d R} {P K L : Finset (Site d)}
     {Q : Set (Site d)} {a b : Site d} (hP : (P : Set (Site d)) ⊆ Q)
     (hPK : Disjoint P K) (hPL : Disjoint P L)
     (hK : (K : Set (Site d)) = spreadCluster ω (spreadPc d R : ℝ) a)
@@ -903,13 +901,13 @@ private theorem captures_same_cluster {ω : SpreadWgt d R} {P K L : Finset (Site
   · exact hOrdered hK hL hPL hOutK hn hm hmFirst hmRim h
   · exact (hOrdered hL hK hPK hOutL hm hn hnFirst hnRim h).symm
 
-private abbrev CompletedRecord (d : ℕ) := ℕ × (ℕ → (Site d × Site d) × ℝ)
+abbrev CompletedRecord (d : ℕ) := ℕ × (ℕ → (Site d × Site d) × ℝ)
 
-private def recordedSites (o : Site d) (record : CompletedRecord d) : ℕ → Finset (Site d)
+def recordedSites (o : Site d) (record : CompletedRecord d) : ℕ → Finset (Site d)
   | 0 => {o}
   | j + 1 => insert (record.2 j).1.2 (recordedSites o record j)
 
-private theorem measurable_recordedSites (o : Site d) (j : ℕ) : Measurable (fun r => recordedSites o r j) := by
+theorem measurable_recordedSites (o : Site d) (j : ℕ) : Measurable (fun r => recordedSites o r j) := by
   induction j with
   | zero => exact measurable_const
   | succ j ih =>
@@ -917,7 +915,7 @@ private theorem measurable_recordedSites (o : Site d) (j : ℕ) : Measurable (fu
       ((measurable_snd.comp (measurable_fst.comp
         ((measurable_pi_apply j).comp measurable_snd))).prodMk ih)
 
-private theorem recordedSites_eq {ω : SpreadWgt d R} {o : Site d} {ℓ : ℝ} {m lambdaP n : ℕ}
+theorem recordedSites_eq {ω : SpreadWgt d R} {o : Site d} {ℓ : ℝ} {m lambdaP n : ℕ}
     (hStep : completionStep ω o ℓ m lambdaP = some n) {j : ℕ} (hj : j ≤ n) :
     recordedSites o (completionRecord ω o ℓ m lambdaP) j = ordinaryPrimSites ω {o} j := by
   induction j with
@@ -931,10 +929,10 @@ private theorem recordedSites_eq {ω : SpreadWgt d R} {o : Site d} {ℓ : ℝ} {
     | none => exact Finset.insert_eq_of_mem (ordinaryPrimSites_mono ω {o} (Nat.zero_le j) (by simp [ordinaryPrimSites]))
     | some e => rfl
 
-private def recordedEarlySites (o : Site d) (record : CompletedRecord d) (j : ℕ) : Finset (Site d) :=
+def recordedEarlySites (o : Site d) (record : CompletedRecord d) (j : ℕ) : Finset (Site d) :=
   if j = 0 then ∅ else recordedSites o record (j - 1)
 
-private theorem recordedEarlySites_eq {ω : SpreadWgt d R} {o : Site d} {ℓ : ℝ} {m lambdaP n t : ℕ}
+theorem recordedEarlySites_eq {ω : SpreadWgt d R} {o : Site d} {ℓ : ℝ} {m lambdaP n t : ℕ}
     (hStep : completionStep ω o ℓ m lambdaP = some n) (ht : t ≤ n + 1) :
     recordedEarlySites o (completionRecord ω o ℓ m lambdaP) t = firstOrdinarySites ω o t := by
   unfold recordedEarlySites firstOrdinarySites
@@ -942,17 +940,17 @@ private theorem recordedEarlySites_eq {ω : SpreadWgt d R} {o : Site d} {ℓ : �
   · rfl
   · exact recordedSites_eq hStep (by omega)
 
-private def recordedComparison (o : Site d) (record : CompletedRecord d) (e : SpreadBond d R) : ℕ → ℝ
+def recordedComparison (o : Site d) (record : CompletedRecord d) (e : SpreadBond d R) : ℕ → ℝ
   | 0 => (spreadPc d R : ℝ)
   | j + 1 => if prefixFrontier e (recordedSites o record j) then (record.2 j).2 else 0
 
-private def recordedThreshold (o : Site d) (record : CompletedRecord d) (n : ℕ)
+def recordedThreshold (o : Site d) (record : CompletedRecord d) (n : ℕ)
     (e : SpreadBond d R) : unitInterval :=
   if prefixFrontier e (recordedSites o record n) then
     Set.projIcc 0 1 zero_le_one ((Finset.range (n + 1)).sup' Finset.nonempty_range_add_one (recordedComparison o record e))
   else 0
 
-private theorem measurable_recordedThreshold (o : Site d) (n : ℕ) (e : SpreadBond d R) :
+theorem measurable_recordedThreshold (o : Site d) (n : ℕ) (e : SpreadBond d R) :
     Measurable (fun r => recordedThreshold o r n e) := by
   have hFront (j : ℕ) : Measurable (fun r : CompletedRecord d => prefixFrontier e (recordedSites o r j)) :=
     (measurable_of_countable (prefixFrontier e)).comp (measurable_recordedSites o j)
@@ -963,7 +961,7 @@ private theorem measurable_recordedThreshold (o : Site d) (n : ℕ) (e : SpreadB
   | succ j =>
     exact (measurable_snd.comp ((measurable_pi_apply j).comp measurable_snd)).ite (hFront j).setOf measurable_const
 
-private theorem recordedThreshold_eq {ω : SpreadWgt d R} {o : Site d} {ℓ : ℝ} {m lambdaP n : ℕ}
+theorem recordedThreshold_eq {ω : SpreadWgt d R} {o : Site d} {ℓ : ℝ} {m lambdaP n : ℕ}
     (hStep : completionStep ω o ℓ m lambdaP = some n) (e : SpreadBond d R) :
     recordedThreshold o (completionRecord ω o ℓ m lambdaP) n e = completionThreshold ω o n e := by
   let record := completionRecord ω o ℓ m lambdaP
@@ -1000,7 +998,7 @@ private theorem recordedThreshold_eq {ω : SpreadWgt d R} {o : Site d} {ℓ : �
     · exact (completionThreshold_le_iff hNonneg e).mpr (fun _ => (hs hNonneg).mp le_rfl)
   · simp [hF, completionThreshold]
 
-private theorem measurable_countable_branch {Ω I V : Type*} [MeasurableSpace Ω] [MeasurableSpace V]
+theorem measurable_countable_branch {Ω I V : Type*} [MeasurableSpace Ω] [MeasurableSpace V]
     [Countable I] {index : Ω → I} (hIndex : ∀ i, MeasurableSet {ω | index ω = i})
     {f : I → Ω → V} (hf : ∀ i, Measurable (f i)) : Measurable (fun ω => f (index ω) ω) := by
   intro s hs
@@ -1011,7 +1009,7 @@ private theorem measurable_countable_branch {Ω I V : Type*} [MeasurableSpace Ω
   rw [heq]
   exact .iUnion fun i => (hIndex i).inter (hf i hs)
 
-private theorem measurable_completionRecord (o : Site d) (ℓ : ℝ) (m lambdaP : ℕ) :
+theorem measurable_completionRecord (o : Site d) (ℓ : ℝ) (m lambdaP : ℕ) :
     Measurable (fun ω : SpreadWgt d R => completionRecord ω o ℓ m lambdaP) := by
   have hStep (n : ℕ) : MeasurableSet {ω : SpreadWgt d R | completionStep ω o ℓ m lambdaP = some n} := by
     apply Measurable.setOf
@@ -1045,9 +1043,9 @@ private theorem measurable_completionRecord (o : Site d) (ℓ : ℝ) (m lambdaP 
       · simpa only [f, ite_eq_left hj] using hWinner j
       · simp only [ite_eq_right hj]; exact measurable_const
 
-private abbrev CompletionShape (d : ℕ) := ℕ × Finset (Site d) × Finset (Site d)
+abbrev CompletionShape (d : ℕ) := ℕ × Finset (Site d) × Finset (Site d)
 
-private def completionStratum (o : Site d) (ℓ : ℝ) (m lambdaP : ℕ)
+def completionStratum (o : Site d) (ℓ : ℝ) (m lambdaP : ℕ)
     (η energyBound β : ℝ) (shape : CompletionShape d) : Set (SpreadWgt d R) :=
   let (n, P, G) := shape
   {ω | completedInHalfCube ω o ℓ m lambdaP n ∧ ordinaryPrimSites ω {o} n = P ∧
@@ -1055,14 +1053,14 @@ private def completionStratum (o : Site d) (ℓ : ℝ) (m lambdaP : ℕ)
     ∀ e : SpreadBond d R, bondAcross e (G : Set (Site d)) (P : Set (Site d))ᶜ →
       (completionThreshold ω o n e : ℝ) ≤ (spreadPc d R : ℝ) + β / Real.sqrt m}
 
-private theorem completionStratum_subset_good {o : Site d} {ℓ : ℝ} {m lambdaP : ℕ}
+theorem completionStratum_subset_good {o : Site d} {ℓ : ℝ} {m lambdaP : ℕ}
     {η energyBound β : ℝ} {shape : CompletionShape d} :
     completionStratum o ℓ m lambdaP η energyBound β shape ⊆ goodCompletion (R := R) o ℓ m lambdaP η energyBound β := by
   rcases shape with ⟨n, P, G⟩
   rintro ω ⟨h, rfl, rfl, hEnergy, hThreshold⟩
   exact ⟨n, h, hEnergy, hThreshold⟩
 
-private theorem completionStratum_record {o : Site d} {ℓ : ℝ} {m lambdaP : ℕ}
+theorem completionStratum_record {o : Site d} {ℓ : ℝ} {m lambdaP : ℕ}
     {η energyBound β : ℝ} (hη : η ≤ 1) (shape : CompletionShape d) :
     ∃ T : Set (CompletedRecord d), MeasurableSet T ∧
       completionStratum (R := R) o ℓ m lambdaP η energyBound β shape =
@@ -1108,7 +1106,7 @@ private theorem completionStratum_record {o : Site d} {ℓ : ℝ} {m lambdaP : �
     · exact (recordedEarlySites_eq hStep (hEarlyBound hStep)) ▸ hG
     · exact fun e he => recordedThreshold_eq hStep e ▸ hThreshold e he
 
-private theorem measurableSet_completionStratum {o : Site d} {ℓ : ℝ} {m lambdaP : ℕ}
+theorem measurableSet_completionStratum {o : Site d} {ℓ : ℝ} {m lambdaP : ℕ}
     {η energyBound β : ℝ} (hη : η ≤ 1) (shape : CompletionShape d) :
     MeasurableSet (completionStratum (R := R) o ℓ m lambdaP η energyBound β shape) := by
   obtain ⟨T, hT, hEq⟩ := completionStratum_record hη (R := R) (o := o) (ℓ := ℓ)
@@ -1116,11 +1114,11 @@ private theorem measurableSet_completionStratum {o : Site d} {ℓ : ℝ} {m lamb
   rw [hEq]
   exact measurable_completionRecord o ℓ m lambdaP hT
 
-private theorem labelInfo_le (E : Set (SpreadBond d R)) :
+theorem labelInfo_le (E : Set (SpreadBond d R)) :
     labelInfo E ≤ (inferInstance : MeasurableSpace (SpreadWgt d R)) :=
   iSup₂_le fun e _ => (measurable_pi_apply e).comap_le
 
-private theorem measurable_labelInfo {Y : Type*} [MeasurableSpace Y] {E : Set (SpreadBond d R)}
+theorem measurable_labelInfo {Y : Type*} [MeasurableSpace Y] {E : Set (SpreadBond d R)}
     {f : SpreadWgt d R → Y} (hf : Measurable f)
     (hStable : ∀ ⦃ω ω'⦄, Set.EqOn ω ω' E → f ω = f ω') :
     @Measurable _ _ (labelInfo E) _ f := by
@@ -1130,38 +1128,38 @@ private theorem measurable_labelInfo {Y : Type*} [MeasurableSpace Y] {E : Set (S
   rw [← hStable hEq]
   exact h
 
-private theorem labelInfo_union (E F : Set (SpreadBond d R)) :
+theorem labelInfo_union (E F : Set (SpreadBond d R)) :
     labelInfo (E ∪ F) = labelInfo E ⊔ labelInfo F := by
   unfold labelInfo
   exact iSup_union
 
-private theorem spreadLaw_indep_labels {E F : Set (SpreadBond d R)} (h : Disjoint E F) :
+theorem spreadLaw_indep_labels {E F : Set (SpreadBond d R)} (h : Disjoint E F) :
     Indep (labelInfo E) (labelInfo F) (spreadLaw d R) :=
   indep_iSup_of_disjoint (fun e => (measurable_pi_apply e).comap_le)
     (iIndepFun_infinitePi (P := fun _ : SpreadBond d R => (volume : Measure unitInterval))
       (X := fun _ u => u) (fun _ => measurable_id)).iIndep h
 
-private theorem spreadLaw_real_inter {E F : Set (SpreadBond d R)} {A B : Set (SpreadWgt d R)}
+theorem spreadLaw_real_inter {E F : Set (SpreadBond d R)} {A B : Set (SpreadWgt d R)}
     (h : Disjoint E F) (hA : MeasurableSet[labelInfo E] A) (hB : MeasurableSet[labelInfo F] B) :
     (spreadLaw d R).real (A ∩ B) = (spreadLaw d R).real A * (spreadLaw d R).real B := by
   exact (congrArg ENNReal.toReal ((Indep_iff ..).mp (spreadLaw_indep_labels h) A B hA hB)).trans
     ENNReal.toReal_mul
 
-private theorem rectangle_labelInfo {E : Set (SpreadBond d R)} {I : Finset (SpreadBond d R)}
+theorem rectangle_labelInfo {E : Set (SpreadBond d R)} {I : Finset (SpreadBond d R)}
     {B : SpreadBond d R → Set unitInterval} (hI : (I : Set (SpreadBond d R)) ⊆ E)
     (hB : ∀ e ∈ I, MeasurableSet (B e)) : MeasurableSet[labelInfo E] (Set.pi (↑I) B) := by
   apply measurableSet_labelInfo (.pi I.countable_toSet hB)
   intro ω ω' hEq h e he
   exact hEq (hI he) ▸ h e he
 
-private theorem rectangle_real (μ : SpreadBond d R → Measure unitInterval)
+theorem rectangle_real (μ : SpreadBond d R → Measure unitInterval)
     [∀ e, IsProbabilityMeasure (μ e)] (I : Finset (SpreadBond d R)) (B : SpreadBond d R → Set unitInterval)
     (hB : ∀ e ∈ I, MeasurableSet (B e)) :
     (Measure.infinitePi μ).real (Set.pi (↑I) B) = ∏ e ∈ I, (μ e).real (B e) := by
   rw [Measure.real, Measure.infinitePi_pi _ hB, ENNReal.toReal_prod]
   rfl
 
-private theorem eq_measure_on_labels {μ ν : Measure (SpreadWgt d R)} [IsFiniteMeasure μ]
+theorem eq_measure_on_labels {μ ν : Measure (SpreadWgt d R)} [IsFiniteMeasure μ]
     {E : Set (SpreadBond d R)} (hRect : ∀ I : Finset (SpreadBond d R), (I : Set _) ⊆ E →
       ∀ B : SpreadBond d R → Set unitInterval, (∀ e ∈ I, MeasurableSet (B e)) →
         μ (Set.pi (↑I) B) = ν (Set.pi (↑I) B)) {A : Set (SpreadWgt d R)}
@@ -1195,19 +1193,19 @@ private theorem eq_measure_on_labels {μ ν : Measure (SpreadWgt d R)} [IsFinite
 
 /-- Generate the continuation from fresh uniforms. The capture event only needs
 labels outside the internal bonds of the completed prefixes. -/
-private def continueLabel (U : Finset (Site d)) (threshold : SpreadWgt d R)
+def continueLabel (U : Finset (Site d)) (threshold : SpreadWgt d R)
     (e : SpreadBond d R) (u : unitInterval) : unitInterval :=
   if e ∈ cubeBonds R (U : Set (Site d)) then 0
   else if prefixFrontier e U then Icc.convexComb (threshold e) 1 u else u
 
-private theorem measurable_affine_label {Ω : Type*} [MeasurableSpace Ω] {a u : Ω → unitInterval}
+theorem measurable_affine_label {Ω : Type*} [MeasurableSpace Ω] {a u : Ω → unitInterval}
     (ha : Measurable a) (hu : Measurable u) :
     Measurable (fun ω => Icc.convexComb (a ω) 1 (u ω)) := by
   have ha' := continuous_subtype_val.measurable.comp ha
   have hu' := continuous_subtype_val.measurable.comp hu
   exact ((measurable_const.sub hu').mul ha' |>.add (hu'.mul_const (1 : ℝ))).subtype_mk
 
-private theorem measurable_continueLabels {U : Finset (Site d)} {θ : SpreadWgt d R → SpreadWgt d R}
+theorem measurable_continueLabels {U : Finset (Site d)} {θ : SpreadWgt d R → SpreadWgt d R}
     (hθ : Measurable θ) : Measurable (fun p : SpreadWgt d R × SpreadWgt d R =>
       fun e => continueLabel U (θ p.1) e (p.2 e)) := by
   apply measurable_pi_iff.mpr
@@ -1220,7 +1218,7 @@ private theorem measurable_continueLabels {U : Finset (Site d)} {θ : SpreadWgt 
         ((measurable_pi_apply e).comp measurable_snd)
     · exact (measurable_pi_apply e).comp measurable_snd
 
-private theorem continuationLaw_eq_map (U : Finset (Site d)) (θ : SpreadWgt d R) :
+theorem continuationLaw_eq_map (U : Finset (Site d)) (θ : SpreadWgt d R) :
     captureContinuationLaw R U (fun _ => 0) θ =
       (spreadLaw d R).map (fun fresh e => continueLabel U θ e (fresh e)) := by
   unfold spreadLaw
@@ -1242,18 +1240,18 @@ private theorem continuationLaw_eq_map (U : Finset (Site d)) (θ : SpreadWgt d R
       change (volume : Measure unitInterval) = (volume : Measure unitInterval).map id
       rw [Measure.map_id]
 
-private local instance continuationLaw_probability (U : Finset (Site d)) (θ : SpreadWgt d R) :
+instance continuationLaw_probability (U : Finset (Site d)) (θ : SpreadWgt d R) :
     IsProbabilityMeasure (captureContinuationLaw R U (fun _ => 0) θ) := by
   rw [continuationLaw_eq_map]
   have hf : Measurable (fun fresh : SpreadWgt d R => fun e => continueLabel U θ e (fresh e)) :=
     (measurable_continueLabels (θ := fun _ => θ) measurable_const).comp (measurable_prodMk_left (x := θ))
   exact (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
 
-private def continuationMixture (μ : Measure (SpreadWgt d R)) (U : Finset (Site d))
+def continuationMixture (μ : Measure (SpreadWgt d R)) (U : Finset (Site d))
     (θ : SpreadWgt d R → SpreadWgt d R) : Measure (SpreadWgt d R) :=
   (μ.prod (spreadLaw d R)).map (fun p e => continueLabel U (θ p.1) e (p.2 e))
 
-private theorem continuationMixture_apply (μ : Measure (SpreadWgt d R)) (U : Finset (Site d))
+theorem continuationMixture_apply (μ : Measure (SpreadWgt d R)) (U : Finset (Site d))
     {θ : SpreadWgt d R → SpreadWgt d R} (hθ : Measurable θ) {A : Set (SpreadWgt d R)}
     (hA : MeasurableSet A) : (continuationMixture μ U θ).real A =
       ∫ ω, (captureContinuationLaw R U (fun _ => 0) (θ ω)).real A ∂μ := by
@@ -1269,7 +1267,7 @@ private theorem continuationMixture_apply (μ : Measure (SpreadWgt d R)) (U : Fi
   · simp_rw [hMap, Measure.real]
   · exact ae_of_all _ fun _ => measure_lt_top _ _
 
-private theorem integrable_continuation_real (μ : Measure (SpreadWgt d R)) [IsFiniteMeasure μ]
+theorem integrable_continuation_real (μ : Measure (SpreadWgt d R)) [IsFiniteMeasure μ]
     (U : Finset (Site d)) {θ : SpreadWgt d R → SpreadWgt d R} (hθ : Measurable θ)
     {A : Set (SpreadWgt d R)} (hA : MeasurableSet A) :
     Integrable (fun ω => (captureContinuationLaw R U (fun _ => 0) (θ ω)).real A) μ := by
@@ -1284,7 +1282,7 @@ private theorem integrable_continuation_real (μ : Measure (SpreadWgt d R)) [IsF
   exact (integrable_const (1 : ℝ)).mono' hm.aestronglyMeasurable
     (ae_of_all _ fun _ => by rw [Real.norm_of_nonneg measureReal_nonneg]; exact measureReal_le_one)
 
-private theorem continuationLaw_rectangle (U : Finset (Site d)) (θ : SpreadWgt d R)
+theorem continuationLaw_rectangle (U : Finset (Site d)) (θ : SpreadWgt d R)
     (I : Finset (SpreadBond d R)) (B : SpreadBond d R → Set unitInterval)
     (hB : ∀ e ∈ I, MeasurableSet (B e)) :
     (captureContinuationLaw R U (fun _ => 0) θ).real (Set.pi (↑I) B) =
@@ -1301,7 +1299,7 @@ private theorem continuationLaw_rectangle (U : Finset (Site d)) (θ : SpreadWgt 
   rw [continuationLaw_eq_map, map_measureReal_apply hf (.pi I.countable_toSet hB)]
   exact rectangle_real _ I _ (fun e he => hMeas e (hB e he))
 
-private theorem exteriorCluster_stable {ω ω' : SpreadWgt d R} {W : Set (Site d)}
+theorem exteriorCluster_stable {ω ω' : SpreadWgt d R} {W : Set (Site d)}
     (hEq : Set.EqOn ω ω' (cubeBonds R W)) (z : Site d) :
     exteriorCriticalCluster ω W z = exteriorCriticalCluster ω' W z := by
   have hp (u v : Site d) : (u ∈ W ∧ v ∈ W ∧ spreadOpened ω (spreadPc d R : ℝ) u v) ↔
@@ -1318,7 +1316,7 @@ private theorem exteriorCluster_stable {ω ω' : SpreadWgt d R} {W : Set (Site d
     ⟨Relation.ReflTransGen.mono (fun u v => (hp u v).mp) _ _,
       Relation.ReflTransGen.mono (fun u v => (hp u v).mpr) _ _⟩
 
-private theorem frontier_of_union {P₁ P₂ : Finset (Site d)} {Q₁ Q₂ : Set (Site d)}
+theorem frontier_of_union {P₁ P₂ : Finset (Site d)} {Q₁ Q₂ : Set (Site d)}
     (hQ : Disjoint Q₁ Q₂) (h₁ : (P₁ : Set (Site d)) ⊆ Q₁ \ cubeRim R Q₁)
     (h₂ : (P₂ : Set (Site d)) ⊆ Q₂ \ cubeRim R Q₂) (e : SpreadBond d R) :
     prefixFrontier e (P₁ ∪ P₂) ↔ prefixFrontier e P₁ ∨ prefixFrontier e P₂ := by
@@ -1335,39 +1333,39 @@ private theorem frontier_of_union {P₁ P₂ : Finset (Site d)} {Q₁ Q₂ : Set
       exact ⟨⟨u, hu, Finset.mem_union_right _ hu₂⟩,
         ⟨v, hv, fun h => (Finset.mem_union.mp h).elim (fun h₁' => Set.disjoint_left.mp hQ (h₁ h₁').1 hvQ) hv₂⟩⟩
 
-private theorem cubeBonds_disjoint {Q₁ Q₂ : Set (Site d)} (h : Disjoint Q₁ Q₂) :
+theorem cubeBonds_disjoint {Q₁ Q₂ : Set (Site d)} (h : Disjoint Q₁ Q₂) :
     Disjoint (cubeBonds R Q₁) (cubeBonds R Q₂) := by
   refine Set.disjoint_left.mpr fun e he he' => ?_
   obtain ⟨u, hu⟩ : ∃ u, u ∈ e.val := e.val.inductionOn fun u v => ⟨u, Sym2.mem_mk_left u v⟩
   exact Set.disjoint_left.mp h (he u hu) (he' u hu)
 
-private theorem frontiers_in_cube {P : Finset (Site d)} {Q : Set (Site d)}
+theorem frontiers_in_cube {P : Finset (Site d)} {Q : Set (Site d)}
     (hP : (P : Set (Site d)) ⊆ Q \ cubeRim R Q) {e : SpreadBond d R}
     (he : prefixFrontier e P) : e ∈ cubeBonds R Q := by
   obtain ⟨u, hu, huP⟩ := he.1
   exact mem_cubeBonds_of_interior (hP huP) hu
 
-private def contactPairs (R : ℕ) (G K : Finset (Site d)) : Finset (Site d × Site d) :=
+def contactPairs (R : ℕ) (G K : Finset (Site d)) : Finset (Site d × Site d) :=
   (G.product K).filter (fun e => spreadAdj R e.1 e.2)
 
-private theorem mem_contactPairs {G K : Finset (Site d)} {e : Site d × Site d} :
+theorem mem_contactPairs {G K : Finset (Site d)} {e : Site d × Site d} :
     e ∈ contactPairs R G K ↔ e.1 ∈ G ∧ e.2 ∈ K ∧ spreadAdj R e.1 e.2 := by
   rcases e with ⟨a, b⟩
   simp only [contactPairs, Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product, and_assoc]
 
-private def contactBond {G K : Finset (Site d)} (e : contactPairs R G K) : SpreadBond d R :=
+def contactBond {G K : Finset (Site d)} (e : contactPairs R G K) : SpreadBond d R :=
   ⟨s(e.val.1, e.val.2), (mem_contactPairs.mp e.property).2.2⟩
 
-private def contactBonds (R : ℕ) (G K : Finset (Site d)) : Finset (SpreadBond d R) :=
+def contactBonds (R : ℕ) (G K : Finset (Site d)) : Finset (SpreadBond d R) :=
   (contactPairs R G K).attach.image contactBond
 
-private theorem contactBond_across {G K : Finset (Site d)} {e : SpreadBond d R}
+theorem contactBond_across {G K : Finset (Site d)} {e : SpreadBond d R}
     (he : e ∈ contactBonds R G K) : bondAcross e (G : Set (Site d)) (K : Set (Site d)) := by
   obtain ⟨a, _, rfl⟩ := Finset.mem_image.mp he
   have h := mem_contactPairs.mp a.property
   exact ⟨⟨a.val.1, Sym2.mem_mk_left _ _, h.1⟩, ⟨a.val.2, Sym2.mem_mk_right _ _, h.2.1⟩⟩
 
-private theorem contactBonds_card {G K : Finset (Site d)} (hGK : Disjoint G K) :
+theorem contactBonds_card {G K : Finset (Site d)} (hGK : Disjoint G K) :
     (contactBonds R G K).card = (contactPairs R G K).card := by
   unfold contactBonds
   rw [Finset.card_image_of_injective, Finset.card_attach]
@@ -1379,16 +1377,16 @@ private theorem contactBonds_card {G K : Finset (Site d)} (hGK : Disjoint G K) :
   · exact (Finset.disjoint_left.mp hGK (mem_contactPairs.mp a.property).1
       (by rw [he]; exact (mem_contactPairs.mp b.property).2.1)).elim
 
-private theorem markedContactWeight_eq {G K : Finset (Site d)} (hGK : Disjoint G K) (b : ℝ) :
+theorem markedContactWeight_eq {G K : Finset (Site d)} (hGK : Disjoint G K) (b : ℝ) :
     markedContactWeight R G (K : Set (Site d)) b = 1 - (1 - b) ^ (contactBonds R G K).card := by
   have heq : {e : Site d × Site d | e.1 ∈ G ∧ e.2 ∈ (K : Set (Site d)) ∧ spreadAdj R e.1 e.2} =
       (contactPairs R G K : Set (Site d × Site d)) := Set.ext fun _ => mem_contactPairs.symm
   rw [markedContactWeight, heq, Set.ncard_coe_finset, contactBonds_card hGK]
 
-private def markEvent (I : Finset (SpreadBond d R)) (b : unitInterval) : Set (SpreadWgt d R) :=
+def markEvent (I : Finset (SpreadBond d R)) (b : unitInterval) : Set (SpreadWgt d R) :=
   {ω | ∃ e ∈ I, ω e ≤ b}
 
-private theorem markEvent_real (I : Finset (SpreadBond d R)) (b : unitInterval) :
+theorem markEvent_real (I : Finset (SpreadBond d R)) (b : unitInterval) :
     (spreadLaw d R).real (markEvent I b) = 1 - (1 - (b : ℝ)) ^ I.card := by
   have hEq : (markEvent I b)ᶜ = Set.pi (↑I) (fun _ => Ioi b) := by
     ext ω
@@ -1405,38 +1403,38 @@ private theorem markEvent_real (I : Finset (SpreadBond d R)) (b : unitInterval) 
   unfold Measure.real
   linarith
 
-private theorem markEvent_info (I : Finset (SpreadBond d R)) (b : unitInterval) :
+theorem markEvent_info (I : Finset (SpreadBond d R)) (b : unitInterval) :
     MeasurableSet[labelInfo (↑I : Set (SpreadBond d R))] (markEvent I b) := by
   have hEq : (markEvent I b)ᶜ = Set.pi (↑I) (fun _ => Ioi b) := by
     ext ω
     simp [markEvent, Set.mem_pi]
   exact MeasurableSet.of_compl (hEq ▸ rectangle_labelInfo Subset.rfl (fun _ _ => measurableSet_Ioi))
 
-private def historyThreshold (o : Site d) (ℓ : ℝ) (m lambdaP n : ℕ)
+def historyThreshold (o : Site d) (ℓ : ℝ) (m lambdaP n : ℕ)
     (ω : SpreadWgt d R) (e : SpreadBond d R) : unitInterval :=
   recordedThreshold o (completionRecord ω o ℓ m lambdaP) n e
 
-private theorem measurable_historyThreshold (o : Site d) (ℓ : ℝ) (m lambdaP n : ℕ) :
+theorem measurable_historyThreshold (o : Site d) (ℓ : ℝ) (m lambdaP n : ℕ) :
     Measurable (historyThreshold (R := R) o ℓ m lambdaP n) :=
   measurable_pi_iff.mpr fun e => (measurable_recordedThreshold o n e).comp
     (measurable_completionRecord o ℓ m lambdaP)
 
-private def jointThreshold (o₁ o₂ : Site d) (ℓ : ℝ) (m lambdaP n₁ n₂ : ℕ)
+def jointThreshold (o₁ o₂ : Site d) (ℓ : ℝ) (m lambdaP n₁ n₂ : ℕ)
     (ω : SpreadWgt d R) (e : SpreadBond d R) : unitInterval :=
   if e ∈ cubeBonds R (box o₁ ⌊ℓ⌋₊) then historyThreshold o₁ ℓ m lambdaP n₁ ω e
   else historyThreshold o₂ ℓ m lambdaP n₂ ω e
 
-private theorem measurable_jointThreshold (o₁ o₂ : Site d) (ℓ : ℝ) (m lambdaP n₁ n₂ : ℕ) :
+theorem measurable_jointThreshold (o₁ o₂ : Site d) (ℓ : ℝ) (m lambdaP n₁ n₂ : ℕ) :
     Measurable (jointThreshold (R := R) o₁ o₂ ℓ m lambdaP n₁ n₂) := by
   apply measurable_pi_iff.mpr
   intro e
   unfold jointThreshold
   split <;> exact (measurable_pi_apply e).comp (measurable_historyThreshold _ _ _ _ _)
 
-private def affineLabelProbability (s : unitInterval) (B : Set unitInterval) : ℝ :=
+def affineLabelProbability (s : unitInterval) (B : Set unitInterval) : ℝ :=
   (volume : Measure unitInterval).real ((Icc.convexComb s 1) ⁻¹' B)
 
-private theorem measurable_affineLabelProbability {B : Set unitInterval} (hB : MeasurableSet B) :
+theorem measurable_affineLabelProbability {B : Set unitInterval} (hB : MeasurableSet B) :
     Measurable (fun s => affineLabelProbability s B) :=
   (measurable_measure_prodMk_left (ν := (volume : Measure unitInterval))
     ((measurable_affine_label measurable_fst measurable_snd) hB)).ennreal_toReal
@@ -1445,7 +1443,7 @@ private theorem measurable_affineLabelProbability {B : Set unitInterval} (hB : M
 On each stratum the visited sets are fixed, and the thresholds depend on the
 winning labels in the respective records. Finite rectangles factor across the
 two cubes and the remaining bonds. -/
-private theorem two_records_continuation (completedLaw : paperLemCompletedLaw) (mf : MeanField d R)
+theorem two_records_continuation (completedLaw : paperLemCompletedLaw) (mf : MeanField d R)
     {o₁ o₂ : Site d} {ℓ : ℝ} {m lambdaP : ℕ} {η energyBound β : ℝ}
     (hm : 1 ≤ m) (hLambda : 1 ≤ lambdaP) (hℓ : 0 ≤ ℓ) (hη : η ≤ 1)
     (hBoxes : Disjoint (box o₁ ⌊ℓ⌋₊) (box o₂ ⌊ℓ⌋₊))
@@ -1691,16 +1689,16 @@ private theorem two_records_continuation (completedLaw : paperLemCompletedLaw) (
     · simp [g₁, g₂, h₁, h₂]
   · simp [g₁, g₂, h₁]
 
-private def exteriorEvent (U : Finset (Site d)) (z : Site d) (K : Finset (Site d)) : Set (SpreadWgt d R) :=
+def exteriorEvent (U : Finset (Site d)) (z : Site d) (K : Finset (Site d)) : Set (SpreadWgt d R) :=
   {ω | exteriorCriticalCluster ω (U : Set (Site d))ᶜ z = (K : Set (Site d))}
 
-private def openEntrance (P₁ P₂ K : Finset (Site d)) (q : ℝ) : Set (SpreadWgt d R) :=
+def openEntrance (P₁ P₂ K : Finset (Site d)) (q : ℝ) : Set (SpreadWgt d R) :=
   {ω | (∃ e : SpreadBond d R, bondAcross e (P₁ : Set (Site d)) K ∧ (ω e : ℝ) ≤ q) ∧
     (∃ e : SpreadBond d R, bondAcross e (P₂ : Set (Site d)) K ∧ (ω e : ℝ) ≤ q)}
 
 /-- A fresh uniform at most `b` marks a late frontier bond that is open at `q`.
 The two contact tests and the exterior cluster event use disjoint bonds. -/
-private theorem continuation_entrance (P₁ P₂ G₁ G₂ K : Finset (Site d))
+theorem continuation_entrance (P₁ P₂ G₁ G₂ K : Finset (Site d))
     (hG₁ : G₁ ⊆ P₁) (hG₂ : G₂ ⊆ P₂) (hP : Disjoint P₁ P₂)
     (z : Site d) (b : unitInterval) (q : ℝ) (θ : SpreadWgt d R) :
     let U := P₁ ∪ P₂
@@ -1809,7 +1807,7 @@ private theorem continuation_entrance (P₁ P₂ G₁ G₂ K : Finset (Site d))
     ⟨e₂, ⟨⟨u₂, hu₂, hG₂ huG₂⟩, hAcross₂.2⟩,
       hopen e₂ ⟨⟨u₂, hu₂, hGU₂ huG₂⟩, hAcross₂.2⟩ hb₂ (hThreshold _ (Or.inr hAcross₂))⟩⟩
 
-private theorem continuation_frontier_closed (U : Finset (Site d)) (θ : SpreadWgt d R)
+theorem continuation_frontier_closed (U : Finset (Site d)) (θ : SpreadWgt d R)
     (hθ : ∀ e, prefixFrontier e U → spreadPc d R ≤ θ e ∧ θ e < 1) :
     ∀ᵐ ω ∂captureContinuationLaw R U (fun _ => 0) θ, ∀ e, prefixFrontier e U → spreadPc d R < ω e := by
   let f := fun fresh : SpreadWgt d R => fun e => continueLabel U θ e (fresh e)
@@ -1833,25 +1831,25 @@ private theorem continuation_frontier_closed (U : Finset (Site d)) (θ : SpreadW
     exact .forall fun e => measurable_const.imp
       (Measurable.lt measurable_const (measurable_pi_apply e))
 
-private abbrev ExteriorFinset (U : Finset (Site d)) :=
+abbrev ExteriorFinset (U : Finset (Site d)) :=
   {K : Finset (Site d) // K.Nonempty ∧ (K : Set (Site d)) ⊆ (U : Set (Site d))ᶜ}
 
-private def exteriorRepresentative {U : Finset (Site d)} (K : ExteriorFinset U) : K.val :=
+def exteriorRepresentative {U : Finset (Site d)} (K : ExteriorFinset U) : K.val :=
   ⟨K.property.1.choose, K.property.1.choose_spec⟩
 
-private def captureEvent (P₁ P₂ K : Finset (Site d)) (Q₁ Q₂ : Set (Site d)) : Set (SpreadWgt d R) :=
+def captureEvent (P₁ P₂ K : Finset (Site d)) (Q₁ Q₂ : Set (Site d)) : Set (SpreadWgt d R) :=
   {ω | capturedByRim ω P₁ K (cubeRim R Q₁) ∧ capturedByRim ω P₂ K (cubeRim R Q₂)}
 
-private def candidateEvent (P₁ P₂ G₁ G₂ : Finset (Site d)) (Q₁ Q₂ : Set (Site d))
+def candidateEvent (P₁ P₂ G₁ G₂ : Finset (Site d)) (Q₁ Q₂ : Set (Site d))
     (K : ExteriorFinset (P₁ ∪ P₂)) : Set (SpreadWgt d R) :=
   if (contactPairs R G₁ K.val).Nonempty ∧ (contactPairs R G₂ K.val).Nonempty then
     exteriorEvent (P₁ ∪ P₂) (exteriorRepresentative K).val K.val ∩ captureEvent P₁ P₂ K.val Q₁ Q₂
   else ∅
 
-private def captureUnion (P₁ P₂ G₁ G₂ : Finset (Site d)) (Q₁ Q₂ : Set (Site d)) : Set (SpreadWgt d R) :=
+def captureUnion (P₁ P₂ G₁ G₂ : Finset (Site d)) (Q₁ Q₂ : Set (Site d)) : Set (SpreadWgt d R) :=
   ⋃ K : ExteriorFinset (P₁ ∪ P₂), candidateEvent P₁ P₂ G₁ G₂ Q₁ Q₂ K
 
-private theorem measurableSet_candidateEvent (P₁ P₂ G₁ G₂ : Finset (Site d)) (Q₁ Q₂ : Set (Site d))
+theorem measurableSet_candidateEvent (P₁ P₂ G₁ G₂ : Finset (Site d)) (Q₁ Q₂ : Set (Site d))
     (K : ExteriorFinset (P₁ ∪ P₂)) : MeasurableSet (candidateEvent (R := R) P₁ P₂ G₁ G₂ Q₁ Q₂ K) := by
   unfold candidateEvent
   split
@@ -1860,7 +1858,7 @@ private theorem measurableSet_candidateEvent (P₁ P₂ G₁ G₂ : Finset (Site
         (measurable_capturedByRim P₂ K.val (cubeRim R Q₂))).setOf)
   · exact MeasurableSet.empty
 
-private theorem measurableSet_captureUnion {P₁ P₂ G₁ G₂ : Finset (Site d)} {Q₁ Q₂ : Set (Site d)}
+theorem measurableSet_captureUnion {P₁ P₂ G₁ G₂ : Finset (Site d)} {Q₁ Q₂ : Set (Site d)}
     (hQ : Disjoint Q₁ Q₂) (hP₁ : (P₁ : Set (Site d)) ⊆ Q₁) (hP₂ : (P₂ : Set (Site d)) ⊆ Q₂) :
     MeasurableSet[labelInfo (cubeBonds R ((P₁ ∪ P₂ : Finset (Site d)) : Set (Site d)))ᶜ]
       (captureUnion P₁ P₂ G₁ G₂ Q₁ Q₂) := by
@@ -1889,10 +1887,10 @@ private theorem measurableSet_captureUnion {P₁ P₂ G₁ G₂ : Finset (Site d
     exact hK.1
   · simp [candidateEvent, h] at hK
 
-private theorem exteriorFinset_disjoint {U : Finset (Site d)} (K : ExteriorFinset U) : Disjoint K.val U :=
+theorem exteriorFinset_disjoint {U : Finset (Site d)} (K : ExteriorFinset U) : Disjoint K.val U :=
   Finset.disjoint_left.mpr (fun _ hx hu => K.property.2 hx hu)
 
-private theorem candidateEvents_disjoint {P₁ P₂ G₁ G₂ : Finset (Site d)} {Q₁ Q₂ : Set (Site d)}
+theorem candidateEvents_disjoint {P₁ P₂ G₁ G₂ : Finset (Site d)} {Q₁ Q₂ : Set (Site d)}
     (hQ : Disjoint Q₁ Q₂) (hP₁ : (P₁ : Set (Site d)) ⊆ Q₁)
     (hP₂ : (P₂ : Set (Site d)) ⊆ Q₂ \ cubeRim R Q₂) (hG₂ : G₂ ⊆ P₂)
     {ω : SpreadWgt d R} (hClosed : ∀ e, prefixFrontier e (P₁ ∪ P₂) → spreadPc d R < ω e)
@@ -1918,7 +1916,7 @@ private theorem candidateEvents_disjoint {P₁ P₂ G₁ G₂ : Finset (Site d)}
     ((exteriorFinset_disjoint L).symm.mono_left Finset.subset_union_left) (hfull hK.1) (hfull hL.1)
     (hOutside hk.2) (hOutside hl.2) hK.2.1 hL.2.1
 
-private theorem captureUnion_connects {P₁ P₂ G₁ G₂ : Finset (Site d)} {Q₁ Q₂ : Set (Site d)}
+theorem captureUnion_connects {P₁ P₂ G₁ G₂ : Finset (Site d)} {Q₁ Q₂ : Set (Site d)}
     {ω : SpreadWgt d R} {o₁ o₂ : Site d} {n₁ n₂ : ℕ}
     (hω : Function.Injective ω) (hClosed : ∀ e, prefixFrontier e (P₁ ∪ P₂) → spreadPc d R < ω e)
     (hP₁ : ordinaryPrimSites ω {o₁} n₁ = P₁) (hP₂ : ordinaryPrimSites ω {o₂} n₂ = P₂)
@@ -1945,11 +1943,11 @@ private theorem captureUnion_connects {P₁ P₂ G₁ G₂ : Finset (Site d)} {Q
       ((finite_cluster_forest_connected hω hFinite (hFull ▸ (show v ∈ (K.val : Set (Site d)) from hvK))).trans
         (symm (ordinaryPrimSites_connected hω _ _ _ hvS))))
 
-private theorem markedContactWeight_nonneg (G : Finset (Site d)) (K : Set (Site d)) (b : unitInterval) :
+theorem markedContactWeight_nonneg (G : Finset (Site d)) (K : Set (Site d)) (b : unitInterval) :
     0 ≤ markedContactWeight R G K (b : ℝ) := by
   exact sub_nonneg.mpr (pow_le_one₀ (sub_nonneg.mpr b.property.2) (sub_le_self _ b.property.1))
 
-private theorem markedContactWeight_eq_zero {G K : Finset (Site d)} (h : ¬ (contactPairs R G K).Nonempty)
+theorem markedContactWeight_eq_zero {G K : Finset (Site d)} (h : ¬ (contactPairs R G K).Nonempty)
     (b : unitInterval) : markedContactWeight R G (K : Set (Site d)) (b : ℝ) = 0 := by
   have hEmpty : contactPairs R G K = ∅ := Finset.not_nonempty_iff_eq_empty.mp h
   have hEq : {e : Site d × Site d | e.1 ∈ G ∧ e.2 ∈ (K : Set (Site d)) ∧ spreadAdj R e.1 e.2} =
@@ -1958,7 +1956,7 @@ private theorem markedContactWeight_eq_zero {G K : Finset (Site d)} (h : ¬ (con
   rw [hEq, hEmpty, Finset.coe_empty, Set.ncard_empty]
   exact sub_self 1
 
-private theorem sharedMarkedContactWeight_le_sum {U : Finset (Site d)} (G₁ G₂ : Finset (Site d))
+theorem sharedMarkedContactWeight_le_sum {U : Finset (Site d)} (G₁ G₂ : Finset (Site d))
     (b : unitInterval) {ω : SpreadWgt d R}
     (hFinite : ∀ z, (spreadCluster ω (spreadPc d R : ℝ) z).Finite) :
     ENNReal.ofReal (sharedMarkedContactWeight ω (U : Set (Site d))ᶜ G₁ G₂ b) ≤
@@ -2010,7 +2008,7 @@ private theorem sharedMarkedContactWeight_le_sum {U : Finset (Site d)} (G₁ G�
 
 /-- The captured-cluster events are disjoint up to the null event of a critical
 frontier bond. Summing the entrance estimates recovers the ordinary exterior sum. -/
-private theorem captureUnion_lower {P₁ P₂ G₁ G₂ : Finset (Site d)} {Q₁ Q₂ : Set (Site d)}
+theorem captureUnion_lower {P₁ P₂ G₁ G₂ : Finset (Site d)} {Q₁ Q₂ : Set (Site d)}
     (hQ : Disjoint Q₁ Q₂) (hP₁ : (P₁ : Set (Site d)) ⊆ Q₁)
     (hP₂ : (P₂ : Set (Site d)) ⊆ Q₂ \ cubeRim R Q₂) (hP : Disjoint P₁ P₂)
     (hG₁ : G₁ ⊆ P₁) (hG₂ : G₂ ⊆ P₂)
@@ -2092,10 +2090,10 @@ private theorem captureUnion_lower {P₁ P₂ G₁ G₂ : Finset (Site d)} {Q₁
         sharedMarkedContactWeight_le_sum (U := U) G₁ G₂ b hω)) _
     _ ≤ ∑' K, law (A K) := by rw [← ENNReal.tsum_mul_left]; exact ENNReal.tsum_le_tsum hTerm
 
-private def forestEvent (o₁ o₂ : Site d) : Set (SpreadWgt d R) :=
+def forestEvent (o₁ o₂ : Site d) : Set (SpreadWgt d R) :=
   {ω | Relation.ReflTransGen (freeForestEdge ω) o₁ o₂}
 
-private theorem measurableSet_forestEvent (o₁ o₂ : Site d) : MeasurableSet (forestEvent (R := R) o₁ o₂) := by
+theorem measurableSet_forestEvent (o₁ o₂ : Site d) : MeasurableSet (forestEvent (R := R) o₁ o₂) := by
   apply Measurable.setOf
   apply measurable_reachable _ o₁ o₂
   intro a b
@@ -2103,7 +2101,7 @@ private theorem measurableSet_forestEvent (o₁ o₂ : Site d) : MeasurableSet (
     (measurable_const.and ((measurable_spreadWeight u v).le' (measurable_spreadWeight a b))).and
       measurable_const) a b).not
 
-private theorem fixedPath_positive (mf : MeanField d R)
+theorem fixedPath_positive (mf : MeanField d R)
     (hFinite : ∀ᵐ ω ∂spreadLaw d R, ∀ z, (spreadCluster ω (spreadPc d R : ℝ) z).Finite)
     (x : Site d) : 0 < (spreadLaw d R).real (forestEvent 0 x) := by
   have path := spreadAdj_reachable mf.range_pos x
@@ -2129,7 +2127,7 @@ private theorem fixedPath_positive (mf : MeanField d R)
     exact finite_cluster_forest_connected hω (hFin 0) (hI ω hA')
   exact (hA.symm ▸ pow_pos (spreadPc_pos mf) I.card).trans_le hLe
 
-private theorem bounded_forestLower (mf : MeanField d R)
+theorem bounded_forestLower (mf : MeanField d R)
     (hFinite : ∀ᵐ ω ∂spreadLaw d R, ∀ z, (spreadCluster ω (spreadPc d R : ℝ) z).Finite)
     (r₀ : ℕ) : ∃ c : ℝ, 0 < c ∧ ∀ x : Site d, rad x ≤ r₀ →
       c * k 6 x ≤ (spreadLaw d R).real (forestEvent 0 x) := by
@@ -2141,7 +2139,7 @@ private theorem bounded_forestLower (mf : MeanField d R)
   exact (mul_le_of_le_one_right (fixedPath_positive mf hFinite z).le hK).trans
     (hMin x (by simpa [box] using hx))
 
-private theorem real_bound_across_partition {Ω I : Type*} [MeasurableSpace Ω] [Countable I]
+theorem real_bound_across_partition {Ω I : Type*} [MeasurableSpace Ω] [Countable I]
     (μ : Measure Ω) [IsFiniteMeasure μ] {H : I → Set Ω} {A : Set Ω} {c : ℝ}
     (hc : 0 ≤ c) (hH : ∀ i, MeasurableSet (H i)) (hA : MeasurableSet A)
     (hD : Pairwise (fun i j => Disjoint (H i) (H j)))
@@ -2161,7 +2159,7 @@ private theorem real_bound_across_partition {Ω I : Type*} [MeasurableSpace Ω] 
     _ = μ (⋃ i, H i ∩ A) := (measure_iUnion hDi (fun i => (hH i).inter hA)).symm
     _ ≤ μ A := measure_mono (Set.iUnion_subset fun _ => Set.inter_subset_right)
 
-private theorem completionStratum_unique {o : Site d} {ℓ : ℝ} {m lambdaP : ℕ} {η energyBound β : ℝ}
+theorem completionStratum_unique {o : Site d} {ℓ : ℝ} {m lambdaP : ℕ} {η energyBound β : ℝ}
     {ω : SpreadWgt d R} {s t : CompletionShape d}
     (hs : ω ∈ completionStratum o ℓ m lambdaP η energyBound β s)
     (ht : ω ∈ completionStratum o ℓ m lambdaP η energyBound β t) : s = t := by
@@ -2173,7 +2171,7 @@ private theorem completionStratum_unique {o : Site d} {ℓ : ℝ} {m lambdaP : �
   subst P' G'
   rfl
 
-private theorem goodCompletion_eq_iUnion (o : Site d) (ℓ : ℝ) (m lambdaP : ℕ) (η energyBound β : ℝ) :
+theorem goodCompletion_eq_iUnion (o : Site d) (ℓ : ℝ) (m lambdaP : ℕ) (η energyBound β : ℝ) :
     goodCompletion (R := R) o ℓ m lambdaP η energyBound β =
       ⋃ s : CompletionShape d, completionStratum o ℓ m lambdaP η energyBound β s := by
   ext ω
@@ -2185,7 +2183,7 @@ private theorem goodCompletion_eq_iUnion (o : Site d) (ℓ : ℝ) (m lambdaP : �
     obtain ⟨_, hs⟩ := Set.mem_iUnion.mp h
     exact completionStratum_subset_good hs
 
-private theorem completionStratum_softSetBounds {o : Site d} {ℓ : ℝ} {m lambdaP : ℕ}
+theorem completionStratum_softSetBounds {o : Site d} {ℓ : ℝ} {m lambdaP : ℕ}
     {η energyBound β lambdaStar : ℝ} {ω : SpreadWgt d R} {n : ℕ} {P G : Finset (Site d)}
     (h : ω ∈ completionStratum o ℓ m lambdaP η energyBound β (n, P, G))
     (hη : 0 ≤ η) (hLambda : (lambdaP : ℝ) ≤ lambdaStar) (hEnergy : energyBound ≤ lambdaStar) :
@@ -2208,7 +2206,7 @@ private theorem completionStratum_softSetBounds {o : Site d} {ℓ : ℝ} {m lamb
   exact (Nat.cast_le.mpr ((Finset.card_le_card hDel).trans (ht _))).trans
     (Nat.floor_le (mul_nonneg hη (Nat.cast_nonneg _)))
 
-private theorem completionThreshold_bounds {ω : SpreadWgt d R} {o : Site d} {ℓ : ℝ}
+theorem completionThreshold_bounds {ω : SpreadWgt d R} {o : Site d} {ℓ : ℝ}
     {m lambdaP n : ℕ} (hStep : completionStep ω o ℓ m lambdaP = some n)
     (hpc : (spreadPc d R : ℝ) < 1) (hω : ∀ e, ω e < 1) {e : SpreadBond d R}
     (he : prefixFrontier e (ordinaryPrimSites ω {o} n)) :
@@ -2234,7 +2232,7 @@ private theorem completionThreshold_bounds {ω : SpreadWgt d R} {o : Site d} {�
       · norm_num
   exact max_lt (by norm_num) (min_lt_of_right_lt hMax)
 
-private theorem halfCube_capturePrefix {ω : SpreadWgt d R} {o : Site d} {ℓ n : ℕ} {P : Finset (Site d)}
+theorem halfCube_capturePrefix {ω : SpreadWgt d R} {o : Site d} {ℓ n : ℕ} {P : Finset (Site d)}
     (hP : ordinaryPrimSites ω {o} n = P) (hHalf : (P : Set (Site d)) ⊆ box o ⌊(ℓ : ℝ) / 2⌋₊) :
     capturePrefix R P (box o ℓ) (1 / 2 * (ℓ : ℝ)) := by
   have hHalfLe : (⌊(ℓ : ℝ) / 2⌋₊ : ℝ) ≤ (ℓ : ℝ) / 2 := Nat.floor_le (by positivity)
@@ -2248,7 +2246,7 @@ private theorem halfCube_capturePrefix {ω : SpreadWgt d R} {o : Site d} {ℓ n 
     simp only [dist_eq_norm, ← WP2.ModelChecks.rad_eq_norm] at hTriangle
     linarith
 
-private theorem competing_for_two (competing : paperLemCompeting) (mf : MeanField d R)
+theorem competing_for_two (competing : paperLemCompeting) (mf : MeanField d R)
     {Aq : ℝ} (hAq : 0 < Aq) : ∃ ℓ₀ : ℕ, 1 ≤ ℓ₀ ∧ ∃ C : ℝ, 0 < C ∧
     ∀ ℓ : ℕ, ℓ₀ ≤ ℓ → ∀ (o₁ o₂ : Site d) (P₁ P₂ : Finset (Site d)),
     Disjoint (box o₁ ℓ) (box o₂ ℓ) →
@@ -2280,7 +2278,7 @@ private theorem competing_for_two (competing : paperLemCompeting) (mf : MeanFiel
     (hU.symm ▸ hθ) K.val hK (exteriorRepresentative K) q hq hq').2
   simpa [hU, Fin.forall_fin_two, Fin.sum_univ_two, o, P, exteriorEvent, openEntrance, captureEvent] using hBound
 
-private theorem completionSize_comparison {ε : ℝ} (hε : 0 < ε) {r : ℕ}
+theorem completionSize_comparison {ε : ℝ} (hε : 0 < ε) {r : ℕ}
     (hr : 16 * max 1 ⌈2 / ε⌉₊ ≤ r) :
     let ℓ := r / 8
     let m := completionSize ε (ℓ : ℝ)
@@ -2311,7 +2309,7 @@ private theorem completionSize_comparison {ε : ℝ} (hε : 0 < ε) {r : ℕ}
       _ ≤ _ := hFloor
   · exact (Nat.floor_le (by positivity)).trans (by gcongr)
 
-private theorem threshold_scale {m : ℕ} {r cm β : ℝ} (hr : 0 < r) (hcm : 0 < cm) (hβ : 0 ≤ β)
+theorem threshold_scale {m : ℕ} {r cm β : ℝ} (hr : 0 < r) (hcm : 0 < cm) (hβ : 0 ≤ β)
     (hm : cm * r ^ (4 : ℕ) ≤ (m : ℝ)) :
     β / Real.sqrt m ≤ (β / Real.sqrt cm) * r ^ (-2 : ℤ) := by
   have hr' : 0 ≤ r ^ (2 : ℕ) := by positivity
@@ -2322,7 +2320,7 @@ private theorem threshold_scale {m : ℕ} {r cm β : ℝ} (hr : 0 < r) (hcm : 0 
   rw [zpow_neg, ← div_eq_mul_inv, div_div]
   exact div_le_div_of_nonneg_left hβ (mul_pos (Real.sqrt_pos.2 hcm) (by positivity)) h
 
-private theorem forest_power_comparison {d : ℕ} {r m cm : ℝ} (hr : 0 < r) (hcm : 0 < cm)
+theorem forest_power_comparison {d : ℕ} {r m cm : ℝ} (hr : 0 < r) (hcm : 0 < cm)
     (hm : cm * r ^ (4 : ℕ) ≤ m) :
     cm ^ (2 : ℕ) * r ^ (6 - (d : ℝ)) ≤
       (r ^ (-2 : ℤ)) ^ (2 : ℕ) * m ^ (2 : ℕ) * r ^ (2 - (d : ℝ)) := by
@@ -2333,7 +2331,7 @@ private theorem forest_power_comparison {d : ℕ} {r m cm : ℝ} (hr : 0 < r) (h
       field_simp
     _ ≤ _ := by gcongr
 
-private theorem forestLower_large (completedLaw : paperLemCompletedLaw)
+theorem forestLower_large (completedLaw : paperLemCompletedLaw)
     (location : paperLemCompletedLocation) (prefixBound : paperLemCompletedPrefix)
     (twoSoft : paperLemTwoSoftSets) (competing : paperLemCompeting) (mf : MeanField d R)
     (hFinite : ∀ᵐ ω ∂spreadLaw d R, ∀ z, (spreadCluster ω (spreadPc d R : ℝ) z).Finite) :

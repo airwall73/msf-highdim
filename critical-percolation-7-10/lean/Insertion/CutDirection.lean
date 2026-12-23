@@ -1,4 +1,9 @@
-import Insertion.CutCharge
+module
+
+public import Insertion.CutCharge
+
+@[expose] public section
+
 
 /-! M21, lines 1577–1584. Origin and directed moments across one inverse block. -/
 noncomputable section

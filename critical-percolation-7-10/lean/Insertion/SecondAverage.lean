@@ -1,4 +1,9 @@
-import Insertion.SecondShell
+module
+
+public import Insertion.SecondShell
+
+@[expose] public section
+
 
 /-! M17–M19 (1529–1533, 1571–1575). Average the derivative
 before taking its supremum. At a neighbour remove the forbidden

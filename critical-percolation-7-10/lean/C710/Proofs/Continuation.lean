@@ -1,5 +1,10 @@
-import C710.Proofs.ContinuationRows
-import C710.Proofs.HKSBootstrap
+module
+
+public import C710.Proofs.ContinuationRows
+public import C710.Proofs.HKSBootstrap
+
+@[expose] public section
+
 
 /-! Successive first-exit arguments, including a possibly critical right endpoint. -/
 noncomputable section

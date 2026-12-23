@@ -1,4 +1,9 @@
-import Insertion.ArcRare
+module
+
+public import Insertion.ArcRare
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Cap the weighted outer sum using the exact exception set and the cheaper bound elsewhere. -/
 noncomputable section

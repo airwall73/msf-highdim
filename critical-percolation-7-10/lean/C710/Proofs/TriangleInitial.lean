@@ -1,4 +1,9 @@
-import C710.Proofs.GreenOrder
+module
+
+public import C710.Proofs.GreenOrder
+
+@[expose] public section
+
 
 /-! Green resolvents dominate the initial diagrams. -/
 noncomputable section

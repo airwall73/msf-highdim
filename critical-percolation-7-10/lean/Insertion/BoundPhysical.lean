@@ -1,4 +1,9 @@
-import Insertion.BoundMass
+module
+
+public import Insertion.BoundMass
+
+@[expose] public section
+
 
 /-! M14 (1558–1569). The two physical first-order mass estimates. -/
 noncomputable section

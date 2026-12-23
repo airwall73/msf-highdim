@@ -1,5 +1,10 @@
-import Insertion.RapidThird
-import Insertion.RapidPoly
+module
+
+public import Insertion.RapidThird
+public import Insertion.RapidPoly
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Turn the two comparisons with downward-rounded matrix entries into both physical bounds. -/
 noncomputable section

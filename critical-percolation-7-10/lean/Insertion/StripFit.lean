@@ -1,4 +1,9 @@
-import Insertion.StripAdjacent
+module
+
+public import Insertion.StripAdjacent
+
+@[expose] public section
+
 
 /-! M14–M16, lines 1558–1569. Reserve the remaining order-one
 budget after the contribution with cut source zero and endpoint

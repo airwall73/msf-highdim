@@ -1,4 +1,9 @@
-import Insertion.LoopInside
+module
+
+public import Insertion.LoopInside
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. First and centered differences of the step symbol. -/
 noncomputable section

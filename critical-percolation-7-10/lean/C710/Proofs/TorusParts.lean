@@ -1,4 +1,9 @@
-import C710.Proofs.Truncation
+module
+
+public import C710.Proofs.Truncation
+
+@[expose] public section
+
 
 /-! Integration by parts in one coordinate of the normalized torus. -/
 

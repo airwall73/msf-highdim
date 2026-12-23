@@ -1,6 +1,11 @@
-import C710.Proofs.ExponentialDecay
-import C710.Proofs.ParameterContinuity
-import Mathlib.Analysis.Normed.Group.FunctionSeries
+module
+
+public import C710.Proofs.ExponentialDecay
+public import C710.Proofs.ParameterContinuity
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+
+@[expose] public section
+
 
 /-! Polynomially weighted continuity in the counting norm. -/
 noncomputable section

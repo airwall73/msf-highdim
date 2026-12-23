@@ -1,10 +1,15 @@
-import MSF.Highdim.Criterion
-import MSF.Highdim.ProofCompeting
-import MSF.Highdim.ProofCompletedPrefix
-import MSF.Highdim.ProofExactMoment
-import MSF.Highdim.ProofOneSoftSet
-import MSF.Highdim.ProofPrefixTransfer
-import MSF.Highdim.ProofTargetFewEdges
+module
+
+public import MSF.Highdim.Criterion
+public import MSF.Highdim.ProofCompeting
+public import MSF.Highdim.ProofCompletedPrefix
+public import MSF.Highdim.ProofExactMoment
+public import MSF.Highdim.ProofOneSoftSet
+public import MSF.Highdim.ProofPrefixTransfer
+public import MSF.Highdim.ProofTargetFewEdges
+
+@[expose] public section
+
 
 /-! Expected volumes of an invasion and its forest tree (paper lines 152–164). -/
 
@@ -14,20 +19,16 @@ namespace MSF.Highdim
 
 open MeasureTheory Set
 open WP2 (Site box rad)
+open WP2.AbsorbAssembly (count_layer shellCount shellRadius shellRadius_pos)
 open WP2.FaceMass (card_finiteBox finiteBox mem_finiteBox)
 open scoped BigOperators Classical
 
-open private forestAdj invasionSites from MSF.Highdim.StatementsA
-open private measurableSet_invasionSites_mem from MSF.Highdim.ProofPropUpper
-open private measurableSet_forestEvent spreadLaw_probability from MSF.Highdim.ProofForestLower
-open private eventCount integral_filter_card from MSF.Highdim.ProofClusterTests
-open private count_layer shellCount shellRadius shellRadius_pos from MSF.Highdim.Vocabulary
 
 attribute [local instance] spreadLaw_probability
 
 variable {d R : ℕ}
 
-private theorem integral_box_ncard {A : SpreadWgt d R → Set (Site d)}
+theorem integral_box_ncard {A : SpreadWgt d R → Set (Site d)}
     (hA : ∀ x, MeasurableSet {ω | x ∈ A ω}) (n : ℕ) :
     (∫ ω, ((A ω ∩ box 0 n).ncard : ℝ) ∂spreadLaw d R) =
       ∑ x ∈ finiteBox (0 : Site d) n, (spreadLaw d R).real {ω | x ∈ A ω} := by
@@ -40,14 +41,14 @@ private theorem integral_box_ncard {A : SpreadWgt d R → Set (Site d)}
     simp [and_comm]
   simp only [hSet, Set.ncard_coe_finset, eventCount, Set.mem_ofPred_eq]
 
-private theorem rad_le_of_mem_centeredBox {n : ℕ} {x : Site d}
+theorem rad_le_of_mem_centeredBox {n : ℕ} {x : Site d}
     (hx : x ∈ finiteBox 0 n) : rad x ≤ n := by
   have h := (mem_finiteBox ..).mp hx
   change rad (x - 0) ≤ n at h
   simpa only [sub_zero] using h
 
 -- Grouping by `rad x + 1` includes the origin in the same shell estimate.
-private theorem kernel_sum_box_le {j n : ℕ} (hj : 1 ≤ j) (hjd : j ≤ d) :
+theorem kernel_sum_box_le {j n : ℕ} (hj : 1 ≤ j) (hjd : j ≤ d) :
     (∑ x ∈ finiteBox (0 : Site d) n, k j x) ≤ shellCount d * ((n : ℝ) + 1) ^ j := by
   let B := finiteBox (0 : Site d) n
   have hd : 1 ≤ d := hj.trans hjd
@@ -88,7 +89,7 @@ private theorem kernel_sum_box_le {j n : ℕ} (hj : 1 ≤ j) (hjd : j ≤ d) :
       rw [mul_comm ((n : ℝ) + 1), mul_assoc, hPow]
 
 -- The minimum kernel value in the cube and its exact cardinality give the lower bound.
-private theorem kernel_sum_box_ge {j : ℕ} (hjd : j ≤ d) {r : ℝ} (hr : 1 ≤ r) :
+theorem kernel_sum_box_ge {j : ℕ} (hjd : j ≤ d) {r : ℝ} (hr : 1 ≤ r) :
     (2 : ℝ) ^ ((j : ℝ) - d) * r ^ j ≤
       ∑ x ∈ finiteBox (0 : Site d) ⌊r⌋₊, k j x := by
   let n := ⌊r⌋₊
@@ -119,7 +120,7 @@ private theorem kernel_sum_box_ge {j : ℕ} (hjd : j ≤ d) {r : ℝ} (hr : 1 �
     _ = ∑ _x ∈ B, (2 * r) ^ ((j : ℝ) - d) := by rw [Finset.sum_const, nsmul_eq_mul]
     _ ≤ _ := Finset.sum_le_sum hTerm
 
-private theorem volume_comparison {A : SpreadWgt d R → Set (Site d)}
+theorem volume_comparison {A : SpreadWgt d R → Set (Site d)}
     (hA : ∀ x, MeasurableSet {ω | x ∈ A ω}) {j : ℕ} (hj : 1 ≤ j) (hjd : j ≤ d)
     {c C : ℝ} (hc : 0 < c) (hC : 0 < C)
     (bounds : ∀ x, c * k j x ≤ (spreadLaw d R).real {ω | x ∈ A ω} ∧

@@ -1,5 +1,10 @@
-import Insertion.SpreadTests
-import C710.Proofs.Wrap
+module
+
+public import Insertion.SpreadTests
+public import C710.Proofs.Wrap
+
+@[expose] public section
+
 
 /-! S12 and S14, revised lines 441–450 and 491–511. Derive the
 second difference directly from the joint cosine budget for the
@@ -69,7 +74,7 @@ theorem trig (a b t : ℝ) :
   rw [sub_sq,mul_pow,sq_abs] at he
   linarith [hs b]
 
-private theorem dominated {ι : Type} {u v : ι → ℝ} {a b : ℝ}
+theorem dominated {ι : Type} {u v : ι → ℝ} {a b : ℝ}
     (hu : HasSum u a) (hv : HasSum v b) (h : ∀ x, |u x| ≤ v x) : |a| ≤ b := by
   rw [abs_le]
   exact ⟨hasSum_le (fun x => (abs_le.mp (h x)).1) hv.neg hu,
@@ -181,7 +186,7 @@ theorem quotient (h : Admissible S) (hf : Summable f) (he : Eqn S p f)
   unfold Q product L
   linear_combination z S p * stepSymbol S k * heq
 
-private theorem scale {z j N T : ℝ} (hz : 1 ≤ z) (hZ : z ≤ 101/100)
+theorem scale {z j N T : ℝ} (hz : 1 ≤ z) (hZ : z ≤ 101/100)
     (hj : |j| ≤ 1) (hn : 819/1000 ≤ N)
     (ht : 0 < 1-z*(j*N)) (hu : (1-j)*T ≤ 109/100)
     (he : (1+z*j*T)*(1-z*(j*N)) = 1) :
@@ -212,7 +217,7 @@ theorem q_bounds (h : Admissible S) (hne : S.Nonempty)
   exact scale hz hZ (step_abs_le h.finite hne k) hN ht
     (profile_global hp k) heq
 
-private theorem difference {u v w a b c : ℝ} (hu : u*(1-a) = 1)
+theorem difference {u v w a b c : ℝ} (hu : u*(1-a) = 1)
     (hv : v*(1-b) = 1) (hw : w*(1-c) = 1) :
     (u+v)/2-w = (u+v)/2*w*((a+b)/2-c) + u*v*w*((a-b)/2)^2 := by
   have ha : u-w = u*w*(a-c) := by linear_combination w*hu-u*hw
@@ -220,7 +225,7 @@ private theorem difference {u v w a b c : ℝ} (hu : u*(1-a) = 1)
   have hc : u-v = u*v*(a-b) := by linear_combination v*hu-u*hv
   linear_combination ha/2+hb/2+w*(a-b)/4*hc
 
-private theorem upper {u v w r s h k a b c : ℝ}
+theorem upper {u v w r s h k a b c : ℝ}
     (hu : 0 ≤ u ∧ u ≤ 111/100*r) (hv : 0 ≤ v ∧ v ≤ 111/100*s)
     (hw : 0 ≤ w ∧ w ≤ 111/100*h⁻¹)
     (hh : 0 < h) (hk : 0 < k)

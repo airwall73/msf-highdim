@@ -1,4 +1,9 @@
-import Insertion.CutDebit
+module
+
+public import Insertion.CutDebit
+
+@[expose] public section
+
 
 /-! M23L (1584). The denominator at conversion order zero. -/
 noncomputable section

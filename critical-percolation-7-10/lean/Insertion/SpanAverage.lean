@@ -1,4 +1,9 @@
-import Insertion.SpanCost
+module
+
+public import Insertion.SpanCost
+
+@[expose] public section
+
 
 /-! M15–M16, line 1569. Use the bootstrap column W₁,₁ after
 summing directions. The zero displacement uses W₁,₀ at a neighbour. -/

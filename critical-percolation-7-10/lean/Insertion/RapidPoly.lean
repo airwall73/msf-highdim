@@ -1,6 +1,11 @@
-import Insertion.RapidRoot
-import Insertion.RapidDepth
-import Insertion.DownResult
+module
+
+public import Insertion.RapidRoot
+public import Insertion.RapidDepth
+public import Insertion.DownResult
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Check every coefficient of the quadratic estimates used in the integer comparison. -/
 noncomputable section

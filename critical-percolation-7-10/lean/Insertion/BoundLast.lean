@@ -1,4 +1,9 @@
-import Insertion.BoundFold
+module
+
+public import Insertion.BoundFold
+
+@[expose] public section
+
 
 /-! M14–M19 (1558–1575). Sum the terminal common and split
 visits. Keep the source exclusion before opening the attachment. -/

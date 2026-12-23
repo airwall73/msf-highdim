@@ -1,5 +1,10 @@
-import Insertion.PivotalRates
-import Insertion.WalkBridge
+module
+
+public import Insertion.PivotalRates
+public import Insertion.WalkBridge
+
+@[expose] public section
+
 
 /-! N24M, lines 727–738. Young's weighted square inequality on
 each displacement yields the three-line Minkowski bound after
@@ -10,7 +15,7 @@ namespace C710.Continuation
 open Orbit Triangle Diagrams Finset
 open scoped ENNReal
 
-private theorem two_squares (x y : Point) {r : ℝ} (hr : 0 < r) :
+theorem two_squares (x y : Point) {r : ℝ} (hr : 0 < r) :
     euclidean x ^ 2 ≤ (1+r)*euclidean y ^ 2 + (1+r⁻¹)*euclidean (x-y) ^ 2 := by
   simp only [euclidean,Real.sq_sqrt (sum_nonneg fun _ _ => sq_nonneg _),mul_sum,
     ← sum_add_distrib]
@@ -21,7 +26,7 @@ private theorem two_squares (x y : Point) {r : ℝ} (hr : 0 < r) :
   field_simp
   nlinarith [sq_nonneg (r*(y i:ℝ)-((x i:ℝ)-(y i:ℝ)))]
 
-private theorem weighted_conv (f g : PositiveKernel 10) {r : ℝ} (hr : 0 < r) :
+theorem weighted_conv (f g : PositiveKernel 10) {r : ℝ} (hr : 0 < r) :
     radial (conv f g) ≤
     (fun x => ENNReal.ofReal (1+r)*conv (radial f) g x) +
     (fun x => ENNReal.ofReal (1+r⁻¹)*conv f (radial g) x) := by
@@ -35,7 +40,7 @@ private theorem weighted_conv (f g : PositiveKernel 10) {r : ℝ} (hr : 0 < r) :
   rw [add_mul]
   ac_rfl
 
-private theorem radial_J : radial J = J := by
+theorem radial_J : radial J = J := by
   funext x
   by_cases hx : x ∈ nnSteps
   · rw [nnSteps,← Returns.step_image] at hx
@@ -43,7 +48,7 @@ private theorem radial_J : radial J = J := by
     cases b <;> simp [radial,euclidean,Returns.step,Pi.single_apply,apply_ite Int.cast]
   simp [radial,J,positiveStep,stepKernel,hx]
 
-private theorem double_line (T : PositiveKernel 10) :
+theorem double_line (T : PositiveKernel 10) :
     radial (convPow T 2) ≤ fun x => 4*conv (radial T) T x := by
   rw [Spread.pow_two]
   intro x
@@ -51,7 +56,7 @@ private theorem double_line (T : PositiveKernel 10) :
   rw [Pi.add_apply,conv_comm T (radial T),← add_mul]
   norm_num
 
-private theorem split_price (p : unitInterval) (n l : ℕ) (x : Point) {r : ℝ} (hr : 0 < r) :
+theorem split_price (p : unitInterval) (n l : ℕ) (x : Point) {r : ℝ} (hr : 0 < r) :
     markedRate p n l x ≤
       ENNReal.ofReal (1+r) * (4 * W p (n+1) (l+1) x) +
       ENNReal.ofReal (1+r⁻¹) * Prefixes.V p (n+2) (l+1) x := by

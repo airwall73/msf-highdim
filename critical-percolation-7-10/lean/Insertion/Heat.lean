@@ -1,6 +1,11 @@
-import Insertion.OuterGap
-import C710.Proofs.Walk
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+module
+
+public import Insertion.OuterGap
+public import C710.Proofs.Walk
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+
+@[expose] public section
+
 
 /-! A02, lines 859–876. Gamma representation with the normalized torus
 measure. The coefficient is the probability of a Poisson number of

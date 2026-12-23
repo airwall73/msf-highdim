@@ -1,4 +1,9 @@
-import C710.Proofs.OrderBounds
+module
+
+public import C710.Proofs.OrderBounds
+
+@[expose] public section
+
 
 /-! The finite-box limit of the signed pivotal decomposition, §2.2. -/
 

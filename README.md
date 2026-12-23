@@ -24,8 +24,27 @@ Lean formalization in `critical-percolation-7-10/lean/` with the audit record in
 
 `lean/` contains a Lean 4 formalization of the numbered results of the first manuscript's
 2026-12-06 revision; the current 2026-12-23 revision keeps the 2026-12-13 numbering, and
-`lean/README.md` gives the correspondence. Neither formalization contains a `sorry` or an
-`axiom`; both leave cited literature results as explicit hypotheses.
+`lean/README.md` gives the correspondence. Neither proof development contains a `sorry`
+or an `axiom`; both leave cited literature results as explicit hypotheses. The formal
+`Challenge.lean` files contain deliberate `sorry` holes as required for statement isolation.
+
+The public repository carries only manuscripts A and C. The earlier `dimension-ten/`
+manuscript and its files were archived in the private `spanning-minimal` repository and
+removed here. Manuscript C's proof still used 14 transitive `MSF10.*` modules from that
+development; those modules are vendored under `critical-percolation-7-10/lean/MSF10/` so
+the public project builds on its own.
+
+## Palomar Registry preparation
+
+Both Lean projects are being prepared for submission to the
+[Palomar Registry](https://palomar-registry.org). Each project directory contains a
+standalone `Challenge.lean` restricted to Mathlib, a `Solution.lean` importing the
+proof development, a `comparator.json`, and a `formalization.yaml` in the v0.4 format.
+All Lean source files in the repository now use Lean's module system and are below the
+10,000-line limit; the two former oversized certificate files are split into bounded parts.
+The selected project paths for submission are `lean/` and `critical-percolation-7-10/lean/`.
+See [VERIFY.md](VERIFY.md) for local and CI checks. Registration in the registry has not
+yet been requested.
 
 ## Abstract
 
@@ -53,9 +72,9 @@ volume of order $r^4$, and the tree containing the origin has volume of order $r
 | `paper/Makefile` | Build target (`make`) |
 | `critical-percolation-7-10/main.tex` | Source of the critical two-point manuscript |
 | `critical-percolation-7-10/main.pdf` | Compiled manuscript, 30 pages |
-| `critical-percolation-7-10/lean/` | Lean 4 formalization of the four named results |
-| `critical-percolation-7-10/AUDIT.txt` | Audit record of that formalization |
-| `lean/` | Lean 4 formalization of the numbered results of the first manuscript |
+| `critical-percolation-7-10/lean/` | Lean 4 formalization of the four named results, with `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`, and the vendored `MSF10/` subtree |
+| `critical-percolation-7-10/AUDIT.txt` | Historical audit record of the formalization |
+| `lean/` | Lean 4 formalization of the numbered results of the first manuscript, with `Challenge.lean`, `Solution.lean`, `comparator.json`, and `formalization.yaml` |
 | `timestamps/` | RFC 3161 timestamp tokens for the sources and PDFs |
 | `PRIORITY.md` | Hashes, timestamp serials, and verification instructions |
 | `VERIFY.md` | How to check every claim in `PRIORITY.md` yourself |

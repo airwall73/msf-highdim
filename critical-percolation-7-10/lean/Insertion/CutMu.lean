@@ -1,4 +1,9 @@
-import Insertion.CutSingle
+module
+
+public import Insertion.CutSingle
+
+@[expose] public section
+
 
 /-! N29, lines 543 and 749. The root mass equals the manuscript's vacancy normalization. -/
 noncomputable section

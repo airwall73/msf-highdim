@@ -1,4 +1,9 @@
-import C710.Proofs.LowLimit
+module
+
+public import C710.Proofs.LowLimit
+
+@[expose] public section
+
 
 /-! Stability of the triangular quotient recurrence under pointwise convergence. -/
 noncomputable section

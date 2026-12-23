@@ -1,4 +1,9 @@
-import Insertion.CutWitness
+module
+
+public import Insertion.CutWitness
+
+@[expose] public section
+
 
 /-! Ordered disjoint occurrence for repulsive diagrams, lines
 1159–1172 and 1556–1575. The one-bond conditional probability

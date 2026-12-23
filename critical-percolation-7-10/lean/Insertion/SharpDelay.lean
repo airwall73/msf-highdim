@@ -1,4 +1,9 @@
-import Insertion.SharpOrigin
+module
+
+public import Insertion.SharpOrigin
+
+@[expose] public section
+
 
 /-! N25, lines 733–746. Propagate both endpoints through the resolvent recurrence. -/
 noncomputable section

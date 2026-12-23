@@ -1,5 +1,10 @@
-import Insertion.Choices
-import Insertion.Resolvent
+module
+
+public import Insertion.Choices
+public import Insertion.Resolvent
+
+@[expose] public section
+
 
 /-! The q-weight of every stack at one genuine vertex, lines 554, 610. -/
 noncomputable section

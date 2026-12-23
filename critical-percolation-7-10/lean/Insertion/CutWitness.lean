@@ -1,4 +1,9 @@
-import Insertion.CutArms
+module
+
+public import Insertion.CutArms
+
+@[expose] public section
+
 
 /-! C01–C04 and M13–M17. Finite bond witnesses, lines 1159–1172,
 1556–1575. At an exposed bond only one of two disjoint witnesses

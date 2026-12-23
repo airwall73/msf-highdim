@@ -1,5 +1,10 @@
-import Insertion.RapidCycle
-import Insertion.RapidSpread
+module
+
+public import Insertion.RapidCycle
+public import Insertion.RapidSpread
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Induct with the smaller accumulated charge at every update. -/
 noncomputable section

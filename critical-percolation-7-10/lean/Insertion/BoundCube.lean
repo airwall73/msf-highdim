@@ -1,4 +1,9 @@
-import Insertion.BoundAverage
+module
+
+public import Insertion.BoundAverage
+
+@[expose] public section
+
 
 /-! M14–M19 (1558–1575). Closure of a punctured triangle.
 The price at zero uses the odd return interval. -/

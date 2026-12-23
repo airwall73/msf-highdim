@@ -1,4 +1,9 @@
-import Insertion.CutHalf
+module
+
+public import Insertion.CutHalf
+
+@[expose] public section
+
 
 /-! M13 and C21 (1159–1173, 1556). Assign the first bond of a
 simple connection to its direction. The whole remaining path stays

@@ -1,4 +1,9 @@
-import Insertion.CutDisjoint
+module
+
+public import Insertion.CutDisjoint
+
+@[expose] public section
+
 
 /-! M14–M17 (1159–1183, 1558–1575). Search from the endpoint for the
 last pivotal bond. The terminal double connection retains the through

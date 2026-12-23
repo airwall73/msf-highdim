@@ -1,4 +1,9 @@
-import Insertion.CutProfile
+module
+
+public import Insertion.CutProfile
+
+@[expose] public section
+
 
 /-! M22–M23, lines 1577–1584. Attach one or two improved leading terms to a geometric moment estimate. -/
 noncomputable section

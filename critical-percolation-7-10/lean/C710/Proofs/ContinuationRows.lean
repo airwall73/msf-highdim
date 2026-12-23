@@ -1,5 +1,10 @@
-import C710.Proofs.Exit
-import C710.Proofs.Integrated
+module
+
+public import C710.Proofs.Exit
+public import C710.Proofs.Integrated
+
+@[expose] public section
+
 
 /-! Exact rational entries in the two continuation tables. -/
 noncomputable section

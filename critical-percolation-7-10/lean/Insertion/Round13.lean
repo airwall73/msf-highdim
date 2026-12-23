@@ -1,5 +1,10 @@
-import Insertion.LocalProof
-import Insertion.PivotSubstitution
+module
+
+public import Insertion.LocalProof
+public import Insertion.PivotSubstitution
+
+@[expose] public section
+
 
 /-! S12, S14, THM. Lines 57–77, 450–456 and 491–506.
 The positive tests use only decay and disjoint occurrence from

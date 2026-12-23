@@ -1,4 +1,9 @@
-import Insertion.GapRoutes
+module
+
+public import Insertion.GapRoutes
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Cauchy–Schwarz for positive kernels without finiteness conditions. -/
 noncomputable section

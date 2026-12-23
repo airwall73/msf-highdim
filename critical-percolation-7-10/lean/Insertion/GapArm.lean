@@ -1,4 +1,9 @@
-import Insertion.GapLayers
+module
+
+public import Insertion.GapLayers
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Keep the two open terminal arms in the terms that would create a fifth convolution. -/
 noncomputable section

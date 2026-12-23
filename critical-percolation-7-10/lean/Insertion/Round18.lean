@@ -1,5 +1,10 @@
-import Insertion.Round17
-import Insertion.SpanPhysical
+module
+
+public import Insertion.Round17
+public import Insertion.SpanPhysical
+
+@[expose] public section
+
 
 /-! M14–M19 (1558–1575). All first-order columns hold for the
 actual coefficients without any input from the matrix comparison. -/

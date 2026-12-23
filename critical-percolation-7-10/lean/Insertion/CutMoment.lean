@@ -1,5 +1,10 @@
-import Insertion.CutGeometric
-import Insertion.TraceCost
+module
+
+public import Insertion.CutGeometric
+public import Insertion.TraceCost
+
+@[expose] public section
+
 
 /-! N29, lines 749–755, 1577–1592. Pass from displacement traces to a common bracket bound. -/
 noncomputable section

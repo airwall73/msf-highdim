@@ -1,7 +1,12 @@
-import Insertion.CutOrigin
-import Insertion.CutDisjoint
-import Insertion.CutStages
-import Insertion.CutDetour
+module
+
+public import Insertion.CutOrigin
+public import Insertion.CutDisjoint
+public import Insertion.CutStages
+public import Insertion.CutDetour
+
+@[expose] public section
+
 
 /-! M13–M19, lines 1556–1575. At zero use the root double connection
 and one open path. At positive orders four columns suffice. -/

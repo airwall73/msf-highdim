@@ -1,5 +1,10 @@
-import Insertion.Law
-import MSF10.PivotalIdentity
+module
+
+public import Insertion.Law
+public import MSF10.PivotalIdentity
+
+@[expose] public section
+
 
 /-! Transfer the proved rejection bound and derivative inequality to C710.
 The estimates below refer to the actual susceptibility and deleted matrix. -/
@@ -43,7 +48,7 @@ theorem start_lower : 15359/100 < chi pTwo := by
   exact (Bootstrap.nn_sum (he.trans hs)).tsum_le_tsum (Coupling.tau_mono _ he.le)
     (Bootstrap.nn_sum hs)
 
-private theorem power_one (A : MSF10.LatticeMatrix) : MSF10.matrixPow A 1 = A := by
+theorem power_one (A : MSF10.LatticeMatrix) : MSF10.matrixPow A 1 = A := by
   funext x y
   simp [MSF10.matrixPow, MSF10.matrixMul, MSF10.matrixId, ite_mul]
 

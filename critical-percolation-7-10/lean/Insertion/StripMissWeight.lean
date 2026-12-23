@@ -1,5 +1,10 @@
-import Insertion.StripPaired
-import Insertion.StripExtra
+module
+
+public import Insertion.StripPaired
+public import Insertion.StripExtra
+
+@[expose] public section
+
 
 /-! M15–M16 (1569). Price the moment of the histories with distinct
 terminal visits after a zero cut. Sum over both the split vertex

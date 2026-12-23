@@ -1,4 +1,9 @@
-import Insertion.LocalSquare
+module
+
+public import Insertion.LocalSquare
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Convolve the punctured and unpunctured exterior pairs without discarding the translation before the fourth power. -/
 noncomputable section

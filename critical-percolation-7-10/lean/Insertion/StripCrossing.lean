@@ -1,4 +1,9 @@
-import Insertion.StripDistinct
+module
+
+public import Insertion.StripDistinct
+
+@[expose] public section
+
 
 /-! C21 and M14–M17 (1159–1173 and 1558–1575). Without a common
 visit we can mark a vertex on either arm, and the marks differ.

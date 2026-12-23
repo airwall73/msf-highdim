@@ -1,4 +1,9 @@
-import C710.Proofs.TriangleFourier
+module
+
+public import C710.Proofs.TriangleFourier
+
+@[expose] public section
+
 
 /-! An elementary lazy-walk proof of the monotonicity used in NB3. -/
 noncomputable section

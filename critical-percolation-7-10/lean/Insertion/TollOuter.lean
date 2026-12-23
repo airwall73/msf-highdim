@@ -1,4 +1,9 @@
-import Insertion.TollCell
+module
+
+public import Insertion.TollCell
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Mark the line entering the triangle and keep its open part in the translated gap estimate. -/
 noncomputable section

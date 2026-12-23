@@ -1,4 +1,9 @@
-import Insertion.Limits13
+module
+
+public import Insertion.Limits13
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1571–1575. Integer dot products dominate exact matrix multiplication. -/
 namespace C710.NoBLE.Finite

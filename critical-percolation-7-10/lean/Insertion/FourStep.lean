@@ -1,5 +1,10 @@
-import Insertion.Gaussian
-import C710.Proofs.CubeStep
+module
+
+public import Insertion.Gaussian
+public import C710.Proofs.CubeStep
+
+@[expose] public section
+
 
 /-! S07–S08, lines 470–484. Keep the first two returns separate. Use
 the four-step Fourier estimate in the improvement and positive partial
@@ -29,7 +34,7 @@ theorem third_origin (h : Admissible S) :
   rw [hr,Complex.ofReal_re] at he hn
   exact ⟨he,hn⟩
 
-private theorem four_ae (h : Admissible S) (hu : ∀ i, Pi.single i 1 ∈ S) (hd : 2 < d) :
+theorem four_ae (h : Admissible S) (hu : ∀ i, Pi.single i 1 ∈ S) (hd : 2 < d) :
     (fun k => stepSymbol S k ^ 4 * (1-stepSymbol S k)⁻¹) =ᵐ[torusMeasure d]
       fun k => stepSymbol S k ^ 2 * ((1-stepSymbol S k)⁻¹)^1 -
         stepSymbol S k ^ 2 - stepSymbol S k ^ 3 := by

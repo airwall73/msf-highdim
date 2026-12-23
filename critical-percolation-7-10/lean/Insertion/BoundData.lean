@@ -1,4 +1,9 @@
-import Insertion.StripReduction
+module
+
+public import Insertion.StripReduction
+
+@[expose] public section
+
 
 /-! M14–M19, 1558–1575. All the local analytic bounds used below
 come from the already checked starting estimates and row windows. -/

@@ -1,5 +1,10 @@
-import C710.Proofs.SubcriticalMoment
-import C710.Proofs.Walk
+module
+
+public import C710.Proofs.SubcriticalMoment
+public import C710.Proofs.Walk
+
+@[expose] public section
+
 
 /-! Section 3. The regular-frequency versions of the HKS bootstrap functions. -/
 noncomputable section

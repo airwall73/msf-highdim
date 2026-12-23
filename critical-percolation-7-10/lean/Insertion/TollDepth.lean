@@ -1,5 +1,10 @@
-import Insertion.TollBounds
-import Insertion.TollPrices
+module
+
+public import Insertion.TollBounds
+public import Insertion.TollPrices
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Propagate the smaller moment prices into both physical comparisons. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.OrderLimit
+module
+
+public import Insertion.OrderLimit
+
+@[expose] public section
+
 
 /-! N29–N30, INIT and P04. Sufficient spatial tests for the
 NoBLE spectral data, lines 576, 749–755, 784–795 and 1577–1592.
@@ -12,7 +17,7 @@ variable {u v : Orders} {B a S c e : ℝ} {p : unitInterval}
 
 def atom (c : ℝ) (x : Point) := if x = 0 then c else 0
 
-private theorem numerator_bound {N : Point → ℝ} (hs : Summable N) (hc : e < c)
+theorem numerator_bound {N : Point → ℝ} (hs : Summable N) (hc : e < c)
     (hb : ∀ t : Finset Point, ∑ x ∈ t, |N x-atom c x| ≤ e) (k : Frequency 10) :
     0 < (fourier N k).re ∧ |(fourier N k).re| ≤ c+e := by
   have ha : Summable (atom c) := (hasSum_ite_eq (0 : Point) c).summable
@@ -25,7 +30,7 @@ private theorem numerator_bound {N : Point → ℝ} (hs : Summable N) (hc : e < 
   have hp : 0 < (fourier N k).re := by linarith [(abs_le.mp he).1]
   exact ⟨hp,by rw [abs_of_pos hp]; linarith [(abs_le.mp he).2]⟩
 
-private theorem remainder {H : Point → ℝ} (hs : Summable H) (a : ℝ) :
+theorem remainder {H : Point → ℝ} (hs : Summable H) (a : ℝ) :
     let R := fun x => -(H x + a * stepKernel nnSteps x)
     Summable R ∧ ∀ k, 1-(fourier H k).re =
       1+a*stepSymbol nnSteps k+(fourier R k).re := by

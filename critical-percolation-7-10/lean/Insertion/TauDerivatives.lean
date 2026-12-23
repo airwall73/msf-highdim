@@ -1,5 +1,10 @@
-import Insertion.DerivativeBudget
-import Insertion.TraceRemainder
+module
+
+public import Insertion.DerivativeBudget
+public import Insertion.TraceRemainder
+
+@[expose] public section
+
 
 /-! N18–N21, lines 664–689. Substitution for the actual two-point function. -/
 noncomputable section
@@ -16,7 +21,7 @@ def lapPrice (j : Fin 5) (k : Wave) :=
   val (params j).A*density 1 k + val (params j).B*density 2 k*|stepSymbol nnSteps k| +
     val (params j).C*density 2 k
 
-private theorem expand (T U M K a r x y z : ℝ) (hy : y*z = 1) :
+theorem expand (T U M K a r x y z : ℝ) (hy : y*z = 1) :
     (T+M*(K*y)*(a*x+r)+2/5*((T+M*(K*y)*U)*(K*y))*U*z)*(K*y) =
     (T*K+2/5*T*U*K^2)*y + M*K^2*a*y^2*x + (M*K^2*r+2/5*M*U^2*K^3)*y^2 := by
   linear_combination 2/5*U*K^2*y*(T+M*K*y*U)*hy

@@ -1,4 +1,9 @@
-import Insertion.Projection
+module
+
+public import Insertion.Projection
+
+@[expose] public section
+
 
 /-! A03, lines 859–864 and 872–876. Integrate the constant mode only up to T.
 All nonzero grid modes have positive gap. -/

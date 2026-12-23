@@ -1,4 +1,9 @@
-import Insertion.OrbitInversion
+module
+
+public import Insertion.OrbitInversion
+
+@[expose] public section
+
 
 /-! N22, lines 682–705. The V majorant uses the subcritical F₂
 bound. For W the only extra input is the N21 trace multiplier

@@ -1,4 +1,9 @@
-import Insertion.ExactMatrix
+module
+
+public import Insertion.ExactMatrix
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1571–1575. The explicit alternating word sum, with and without index zero. -/
 namespace C710.NoBLE.Finite

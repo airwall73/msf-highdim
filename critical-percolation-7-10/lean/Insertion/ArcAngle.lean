@@ -1,4 +1,9 @@
-import Insertion.ArcWeight
+module
+
+public import Insertion.ArcWeight
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Use the lattice projection and an unweighted estimate together when the translated direction is nonzero. -/
 noncomputable section

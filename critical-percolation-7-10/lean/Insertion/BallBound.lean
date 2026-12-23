@@ -1,5 +1,10 @@
-import Insertion.HeatTail
-import Insertion.ShortTime
+module
+
+public import Insertion.HeatTail
+public import Insertion.ShortTime
+
+@[expose] public section
+
 
 /-! A07, lines 859–882. The finite grid upper bound with all three errors.
 Here d is the dimension of a coordinate fibre and h = n+1. -/

@@ -1,4 +1,9 @@
-import Insertion.CutMoment
+module
+
+public import Insertion.CutMoment
+
+@[expose] public section
+
 
 /-! M21, lines 1577–1584. Cancellation of the cross term in a displacement average. -/
 noncomputable section

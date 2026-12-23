@@ -1,5 +1,10 @@
-import Insertion.ArcArms
-import Insertion.ArcColumn
+module
+
+public import Insertion.ArcArms
+public import Insertion.ArcColumn
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Reassemble the charge of every split line with the improved punctured estimate. -/
 noncomputable section

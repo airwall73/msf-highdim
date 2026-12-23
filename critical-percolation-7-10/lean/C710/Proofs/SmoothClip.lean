@@ -1,5 +1,10 @@
-import C710.Proofs.PeriodicMask
-import C710.Proofs.LowJet
+module
+
+public import C710.Proofs.PeriodicMask
+public import C710.Proofs.LowJet
+
+@[expose] public section
+
 
 /-! Periodic integration by parts for the truncated quotient. -/
 noncomputable section

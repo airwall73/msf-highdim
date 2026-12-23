@@ -1,4 +1,9 @@
-import Insertion.IntegerProduct
+module
+
+public import Insertion.IntegerProduct
+
+@[expose] public section
+
 
 /-! A11, lines 891–896. A one-sided integer division implements the
 outward rounding of a single mode in units of 2^(-60). -/
@@ -18,7 +23,7 @@ def charge (m R h : ℕ) (x : State) :=
   let G := E+c.neg-(c.pos+r)
   bound h E U G
 
-private theorem up_le (n d : ℕ) (hd : 0 < d) : ⌈(n:ℚ)/d⌉₊ ≤ up n d := by
+theorem up_le (n d : ℕ) (hd : 0 < d) : ⌈(n:ℚ)/d⌉₊ ≤ up n d := by
   apply Nat.ceil_le.mpr
   rw [div_le_iff₀ (by exact_mod_cast hd)]
   have hl : n ≤ up n d * d := by
@@ -29,7 +34,7 @@ private theorem up_le (n d : ℕ) (hd : 0 < d) : ⌈(n:ℚ)/d⌉₊ ≤ up n d :
     omega
   exact_mod_cast hl
 
-private theorem bound_le (h E U G : ℕ) {j δ : ℚ} (he : 0 < E) (hj : j+δ < 1)
+theorem bound_le (h E U G : ℕ) {j δ : ℚ} (he : 0 < E) (hj : j+δ < 1)
     (hu : (U:ℚ) = (|j|+δ)*E) (hg : (G:ℚ) = (1-(j+δ))*E) :
     ⌈2^60 * ((|j|+δ)^2 * (1-(j+δ))⁻¹^h)⌉₊ ≤ bound h E U G := by
   have hp : 0 < 1-(j+δ) := sub_pos.mpr hj
@@ -45,7 +50,7 @@ private theorem bound_le (h E U G : ℕ) {j δ : ℚ} (he : 0 < E) (hj : j+δ < 
   field_simp
   ring
 
-private theorem abs_diff (u v : ℕ) :
+theorem abs_diff (u v : ℕ) :
     (((u-v)+(v-u):ℕ):ℚ) = |(u:ℚ)-v| := by
   rcases le_total u v with h|h
   · rw [Nat.sub_eq_zero_of_le h,zero_add,Nat.cast_sub h,abs_sub_comm,

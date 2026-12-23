@@ -1,5 +1,10 @@
-import Insertion.MeanBare
-import Insertion.MeanRise
+module
+
+public import Insertion.MeanBare
+public import Insertion.MeanRise
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Average after deleting the zero term
 in each of the first three powers. -/

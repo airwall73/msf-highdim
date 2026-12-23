@@ -1,5 +1,10 @@
-import Insertion.Defect
-import Insertion.ParitySum
+module
+
+public import Insertion.Defect
+public import Insertion.ParitySum
+
+@[expose] public section
+
 
 /-! S12 and S14. The signed bounds use one expansion with positive
 order estimates. Uniqueness transfers the absolute budget to every
@@ -12,7 +17,7 @@ open scoped ENNReal
 
 variable {d : ℕ} {S : Set (Site d)} {p : unitInterval} {f g : Site d → ℝ}
 
-private theorem profile_bound {z j T N M : ℝ}
+theorem profile_bound {z j T N M : ℝ}
     (hz : 1 ≤ z) (hj : j ≤ 1) (ht : 0 ≤ T) (hn : 993/1000 ≤ N)
     (hm : z*M < 1) (hv : N-M ≤ 678/10000*(1-j)) (he : T*(1-z*(j*N)) = N) :
     (1-j)*T ≤ 1074/1000 := by

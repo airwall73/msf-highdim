@@ -1,4 +1,9 @@
-import Insertion.LoopGreen
+module
+
+public import Insertion.LoopGreen
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Control the unmarked and return kernels by the common walk inputs. -/
 noncomputable section

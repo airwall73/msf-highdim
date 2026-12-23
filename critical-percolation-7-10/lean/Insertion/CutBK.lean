@@ -1,4 +1,9 @@
-import Insertion.CutWitnessLaw
+module
+
+public import Insertion.CutWitnessLaw
+
+@[expose] public section
+
 
 /-! C01–C04 and M13–M17 (1159–1172, 1556–1575). BK for arbitrary
 families of finite witnesses at the parameters used by the six boxes.

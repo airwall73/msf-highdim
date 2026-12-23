@@ -1,5 +1,10 @@
-import Insertion.ChainLeibniz
-import Insertion.SecondShell
+module
+
+public import Insertion.ChainLeibniz
+public import Insertion.SecondShell
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1205 and 1571–1575). Price the four ways
 to split a leg by first summing the two arms at fixed gap. -/

@@ -1,4 +1,9 @@
-import Insertion.LocalRates
+module
+
+public import Insertion.LocalRates
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Check the six transition indices, then use the monotone normalized envelope. -/
 noncomputable section

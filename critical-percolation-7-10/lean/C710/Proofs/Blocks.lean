@@ -1,4 +1,9 @@
-import C710.Proofs.Marked
+module
+
+public import C710.Proofs.Marked
+
+@[expose] public section
+
 
 /-! The ordinary unweighted BCHSS blocks in §2.2. -/
 

@@ -1,5 +1,10 @@
-import C710.Proofs.CutChain
-import C710.Proofs.Routes
+module
+
+public import C710.Proofs.CutChain
+public import C710.Proofs.Routes
+
+@[expose] public section
+
 
 /-! A common indexing set for terms before and after the route marks. -/
 

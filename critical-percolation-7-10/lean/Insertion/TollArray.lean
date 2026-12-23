@@ -1,6 +1,11 @@
-import Insertion.TollSplit
-import Insertion.TollOuter
-import Insertion.TollInner
+module
+
+public import Insertion.TollSplit
+public import Insertion.TollOuter
+public import Insertion.TollInner
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Apply the exterior bound to each position of the mark before summing the internal displacements. -/
 noncomputable section

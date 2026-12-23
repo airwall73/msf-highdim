@@ -1,4 +1,9 @@
-import Insertion.DirectedChecks
+module
+
+public import Insertion.DirectedChecks
+
+@[expose] public section
+
 
 /-! N29, line 749. Spatial kernels for the two finite FH equations and the inverse series. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.TollPair
+module
+
+public import Insertion.TollPair
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Separate endpoint marks on the split lines. All internal displacements of a remaining mark are nonzero. -/
 noncomputable section

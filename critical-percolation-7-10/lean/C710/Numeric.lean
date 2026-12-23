@@ -1,5 +1,10 @@
-import C710.Statements
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import C710.Statements
+public import Mathlib.LinearAlgebra.Matrix.Notation
+
+@[expose] public section
+
 
 /-! Exact parameters for the paper's numerical certificates. -/
 

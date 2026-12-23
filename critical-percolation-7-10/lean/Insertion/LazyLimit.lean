@@ -1,4 +1,9 @@
-import Insertion.WalkDrop
+module
+
+public import Insertion.WalkDrop
+
+@[expose] public section
+
 
 /-! Lines 450–456, 491–501. Lazy approximants in position space.
 The least nonnegative walk sum is bounded by the monotone limit
@@ -48,7 +53,7 @@ theorem partial_mode (h : Admissible S) (n : ℕ) (l : Frequency d) :
     push_cast
     ring
 
-private theorem average_pos {f : Site d → ℝ} (h : Admissible S) (hp : ∀ x, 0 ≤ f x)
+theorem average_pos {f : Site d → ℝ} (h : Admissible S) (hp : ∀ x, 0 ≤ f x)
     (x : Site d) : 0 ≤ average S f x := by
   rw [average_sum h.finite]
   exact mul_nonneg (by positivity) (sum_nonneg fun _ _ => hp _)
@@ -92,7 +97,7 @@ theorem step_limit (h : Admissible S) {f : ℕ → PositiveKernel d} {g : Positi
   exact tendsto_finsetSum _ fun _ _ =>
     ENNReal.Tendsto.const_mul (ht _) (.inr ENNReal.ofReal_ne_top)
 
-private theorem recurrence (h : Admissible S) (n : ℕ) (x : Site d) :
+theorem recurrence (h : Admissible S) (n : ℕ) (x : Site d) :
     trunc S n x + (atom d x + conv (positiveStep S) (trunc S n) x) =
       trunc S (n+1) x + trunc S (n+1) x := by
   have ht := partial_pos h n

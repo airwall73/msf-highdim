@@ -1,4 +1,9 @@
-import Insertion.OrbitPrices
+module
+
+public import Insertion.OrbitPrices
+
+@[expose] public section
+
 
 /-! N22–N24I and P11–P15, lines 682–738 and 769–792.
 One can use the product-rule price or certify Minkowski by

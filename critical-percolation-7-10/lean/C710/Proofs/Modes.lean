@@ -1,6 +1,11 @@
-import C710.Proofs.Endpoints
-import C710.Proofs.Weights
-import Mathlib.Algebra.QuadraticDiscriminant
+module
+
+public import C710.Proofs.Endpoints
+public import C710.Proofs.Weights
+public import Mathlib.Algebra.QuadraticDiscriminant
+
+@[expose] public section
+
 
 /-! Inversion bounds in §4.3 using the normalized torus measure. -/
 

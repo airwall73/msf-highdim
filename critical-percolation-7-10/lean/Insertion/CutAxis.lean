@@ -1,4 +1,9 @@
-import Insertion.CutDiagrams
+module
+
+public import Insertion.CutDiagrams
+
+@[expose] public section
+
 
 /-! M14–M19, lines 1558–1577. One directed set of diagram comparisons suffices. -/
 noncomputable section

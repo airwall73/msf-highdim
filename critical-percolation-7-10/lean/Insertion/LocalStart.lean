@@ -1,4 +1,9 @@
-import Insertion.LocalRates
+module
+
+public import Insertion.LocalRates
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Place the first weighted step inside each initial vector. The three prices are kept separate. -/
 noncomputable section

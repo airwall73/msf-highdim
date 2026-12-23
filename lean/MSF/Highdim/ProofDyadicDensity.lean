@@ -1,5 +1,10 @@
-import MSF.Highdim.StatementsB
-import MSF.Highdim.Vocabulary
+module
+
+public import MSF.Highdim.StatementsB
+public import MSF.Highdim.Vocabulary
+
+@[expose] public section
+
 
 /-! Result 26. The bin bounds telescope, and the two estimates of result 25
 control the fixed-level arrivals and the varying-radius face averages. -/
@@ -8,28 +13,25 @@ namespace MSF.Highdim
 
 open Filter MeasureTheory
 open WP2 (Site rad box)
+open WP2.FaceMass (kernel_three_halves_rows)
 open WP2.FaceMass (finiteBox mem_finiteBox card_finiteBox)
 open scoped BigOperators Topology
 
-open private dyadicExplorationBounds preContactRadius V_b_subset_domain
-  weakExitLaw_isProbabilityMeasure from MSF.Highdim.StatementsB
-open private rootMass from MSF.Highdim.StatementsA
-open private kernel_three_halves_rows from MSF.Highdim.Vocabulary
 
-private noncomputable def dyadicLevel (bStar : ℝ) (n : ℕ) : ℝ := bStar / 2 ^ n
+noncomputable def dyadicLevel (bStar : ℝ) (n : ℕ) : ℝ := bStar / 2 ^ n
 
-private theorem dyadicLevel_double (bStar : ℝ) (n : ℕ) :
+theorem dyadicLevel_double (bStar : ℝ) (n : ℕ) :
     2 * dyadicLevel bStar (n + 1) = dyadicLevel bStar n := by
   simp only [dyadicLevel, pow_succ, ← div_div]
   ring
 
-private theorem dyadicLevel_positive {bStar : ℝ} (hbStar : 0 < bStar) (n : ℕ) :
+theorem dyadicLevel_positive {bStar : ℝ} (hbStar : 0 < bStar) (n : ℕ) :
     0 < dyadicLevel bStar n := div_pos hbStar (by positivity)
 
-private theorem dyadicLevel_le {bStar : ℝ} (hbStar : 0 ≤ bStar) (n : ℕ) :
+theorem dyadicLevel_le {bStar : ℝ} (hbStar : 0 ≤ bStar) (n : ℕ) :
     dyadicLevel bStar n ≤ bStar := div_le_self hbStar (one_le_pow₀ (by norm_num))
 
-private theorem dyadicWeights_hasSum (bStar : ℝ) :
+theorem dyadicWeights_hasSum (bStar : ℝ) :
     HasSum (fun n : ℕ => dyadicLevel bStar (n + 1)) bStar := by
   convert hasSum_geometric_two.mul_left (bStar / 2) using 1
   · funext n
@@ -37,7 +39,7 @@ private theorem dyadicWeights_hasSum (bStar : ℝ) :
     ring
   · ring
 
-private theorem weightedPrefix_summable {d R : ℕ} {D : Finset (Site d)} (o : D)
+theorem weightedPrefix_summable {d R : ℕ} {D : Finset (Site d)} (o : D)
     {bStar : ℝ} (hbStar : 0 < bStar) (x : Site d) :
     Summable (fun n : ℕ => dyadicLevel bStar (n + 1) * f_b R o (dyadicLevel bStar (n + 1)) x) := by
   let : IsProbabilityMeasure (weakExitLaw R D) := weakExitLaw_isProbabilityMeasure D
@@ -45,17 +47,17 @@ private theorem weightedPrefix_summable {d R : ℕ} {D : Finset (Site d)} (o : D
     (fun n => mul_nonneg (dyadicLevel_positive hbStar (n + 1)).le measureReal_nonneg)
     (fun n => mul_le_of_le_one_right (dyadicLevel_positive hbStar (n + 1)).le measureReal_le_one)
 
-private theorem prefix_off_domain {d R : ℕ} {D : Finset (Site d)} (o : D)
+theorem prefix_off_domain {d R : ℕ} {D : Finset (Site d)} (o : D)
     (b : ℝ) {z : Site d} (hz : z ∉ D) : f_b R o b z = 0 := by
   have hEmpty : {ω : WeakExitWgt R D | z ∈ V_b ω o b} = ∅ :=
     Set.eq_empty_iff_forall_notMem.mpr fun ω h => hz (V_b_subset_domain ω o b h)
   simp [f_b, hEmpty]
 
-private theorem arrival_off_domain {d R : ℕ} {D : Finset (Site d)} (o : D)
+theorem arrival_off_domain {d R : ℕ} {D : Finset (Site d)} (o : D)
     (b : ℝ) {z : Site d} (hz : z ∉ D) : a_b R o b z = 0 := by
   simp [a_b, hz]
 
-private theorem density_le_cutoff {d R : ℕ} {D : Finset (Site d)} (o : D)
+theorem density_le_cutoff {d R : ℕ} {D : Finset (Site d)} (o : D)
     {bStar : ℝ} (hbStar : 0 < bStar) (x : Site d) : F_D R o bStar x ≤ bStar := by
   let : IsProbabilityMeasure (weakExitLaw R D) := weakExitLaw_isProbabilityMeasure D
   calc
@@ -64,28 +66,28 @@ private theorem density_le_cutoff {d R : ℕ} {D : Finset (Site d)} (o : D)
       (dyadicWeights_hasSum bStar).summable
     _ = bStar := (dyadicWeights_hasSum bStar).tsum_eq
 
-private theorem conv_eq_sum_of_support {d : ℕ} {S : Finset (Site d)} (kernel g : Site d → ℝ)
+theorem conv_eq_sum_of_support {d : ℕ} {S : Finset (Site d)} (kernel g : Site d → ℝ)
     (hSupport : ∀ z ∉ S, kernel z = 0) (x : Site d) :
     conv kernel g x = ∑ z ∈ S, g (x - z) * kernel z :=
   tsum_eq_sum (fun z hz => by rw [hSupport z hz, mul_zero])
 
-private theorem conv_tsum_at_source {d : ℕ} (kernel g : Site d → ℝ) (x : Site d) :
+theorem conv_tsum_at_source {d : ℕ} (kernel g : Site d → ℝ) (x : Site d) :
     conv kernel g x = ∑' z, g z * kernel (x - z) := by
   unfold conv WP2.latticeConv
   simpa only [Equiv.subLeft_apply, sub_sub_cancel] using
     ((Equiv.subLeft x).tsum_eq (fun z => g (x - z) * kernel z)).symm
 
-private theorem conv_eq_sum_at_source {d : ℕ} {S : Finset (Site d)}
+theorem conv_eq_sum_at_source {d : ℕ} {S : Finset (Site d)}
     (kernel g : Site d → ℝ) (hSupport : ∀ z ∉ S, g z = 0) (x : Site d) :
     conv kernel g x = ∑ z ∈ S, g z * kernel (x - z) := by
   rw [conv_tsum_at_source]
   exact tsum_eq_sum (fun z hz => by rw [hSupport z hz, zero_mul])
 
-private theorem rad_triangle {d : ℕ} (x y z : Site d) :
+theorem rad_triangle {d : ℕ} (x y z : Site d) :
     (rad (x - z) : ℝ) ≤ (rad (x - y) : ℝ) + rad (y - z) := by
   simpa only [WP2.ModelChecks.rad_eq_norm, dist_eq_norm] using dist_triangle x y z
 
-private theorem rad_le_of_spreadAdj {d R : ℕ} {x y : Site d} (h : spreadAdj R x y) :
+theorem rad_le_of_spreadAdj {d R : ℕ} {x y : Site d} (h : spreadAdj R x y) :
     rad (x - y) ≤ R := by
   rw [WP2.ModelChecks.rad_le_iff]
   intro i
@@ -93,11 +95,11 @@ private theorem rad_le_of_spreadAdj {d R : ℕ} {x y : Site d} (h : spreadAdj R 
     (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
   exact hCoord.trans h.2
 
-private theorem oneR_nonneg {d : ℕ} (R : ℕ) (z : Site d) : 0 ≤ oneR R z := by
+theorem oneR_nonneg {d : ℕ} (R : ℕ) (z : Site d) : 0 ≤ oneR R z := by
   unfold oneR
   split <;> norm_num
 
-private theorem oneR_support {d R : ℕ} (z : Site d) (hz : z ∉ finiteBox 0 R) :
+theorem oneR_support {d R : ℕ} (z : Site d) (hz : z ∉ finiteBox 0 R) :
     oneR R z = 0 := by
   have h : ¬ spreadAdj R 0 z := by
     intro hAdj
@@ -106,7 +108,7 @@ private theorem oneR_support {d R : ℕ} (z : Site d) (hz : z ∉ finiteBox 0 R)
   simp [oneR, h]
 
 /-- The bin bound telescopes from the fixed level to every dyadic level (lines 2330–2344). -/
-private theorem dyadicArrival_le {d R : ℕ} {armMax c_cube absorbCoeff C : ℝ}
+theorem dyadicArrival_le {d R : ℕ} {armMax c_cube absorbCoeff C : ℝ}
     (cut : Cutoffs d R armMax c_cube absorbCoeff) (hC : 0 ≤ C)
     (exploration : dyadicExplorationBounds d R c_cube C) {D : Finset (Site d)}
     (o : D) (n : ℕ) (y : Site d) :
@@ -137,18 +139,18 @@ private theorem dyadicArrival_le {d R : ℕ} {armMax c_cube absorbCoeff C : ℝ}
       _ = _ := (Finset.mul_sum ..).symm
   exact sub_le_iff_le_add'.mp (hTelescoped.trans (mul_le_mul_of_nonneg_left hPartial hC))
 
-private theorem box_indicator_support {d r : ℕ} (g : Site d → ℝ) (z : Site d)
+theorem box_indicator_support {d r : ℕ} (g : Site d → ℝ) (z : Site d)
     (hz : z ∉ finiteBox 0 r) : (box 0 r).indicator g z = 0 :=
   Set.indicator_of_notMem (fun h => hz ((mem_finiteBox _ _ _).mpr h)) _
 
-private theorem K_nonneg {d : ℕ} (ℓ : ℕ) (z : Site d) : 0 ≤ K_ℓ ℓ z := by
+theorem K_nonneg {d : ℕ} (ℓ : ℕ) (z : Site d) : 0 ≤ K_ℓ ℓ z := by
   unfold K_ℓ
   exact Set.indicator_nonneg (fun _ _ => Real.rpow_nonneg (by positivity) _) _
 
-private theorem phi_nonneg {d : ℕ} (ℓ : ℕ) (z : Site d) : 0 ≤ φ_ℓ ℓ z :=
+theorem phi_nonneg {d : ℕ} (ℓ : ℕ) (z : Site d) : 0 ≤ φ_ℓ ℓ z :=
   Set.indicator_nonneg (fun _ _ => Real.rpow_nonneg (by positivity) _) _
 
-private theorem mem_weakPrimVisited_iff {d R : ℕ} {D : Finset (Site d)}
+theorem mem_weakPrimVisited_iff {d R : ℕ} {D : Finset (Site d)}
     (ω : WeakExitWgt R D) (o : D) (z : Site d) (n : ℕ) :
     z ∈ weakPrimVisited ω o n ↔ ∃ i ≤ n, weakPrimAt ω o i = some z := by
   classical
@@ -172,7 +174,7 @@ private theorem mem_weakPrimVisited_iff {d R : ℕ} {D : Finset (Site d)}
       | none => weakPrimVisited ω o n) ↔ _
     cases hEdge : weakPrimEdge ω o n <;> simp [hEdge, weakPrimAt, ih, eq_comm]
 
-private theorem weakPrimEdge_minimizes {d R : ℕ} {D : Finset (Site d)}
+theorem weakPrimEdge_minimizes {d R : ℕ} {D : Finset (Site d)}
     {ω : WeakExitWgt R D} {o : D} {n : ℕ} {e : Site d × Site d}
     (hEdge : weakPrimEdge ω o n = some e) :
     let seen := weakPrimVisited ω o n
@@ -189,7 +191,7 @@ private theorem weakPrimEdge_minimizes {d R : ℕ} {D : Finset (Site d)}
   next => contradiction
 
 /-- An edge above the contact level has its parent strictly before first contact. -/
-private theorem parent_mem_preContact {d R : ℕ} {D : Finset (Site d)}
+theorem parent_mem_preContact {d R : ℕ} {D : Finset (Site d)}
     {ω : WeakExitWgt R D} {o : D} {b : ℝ} {n : ℕ} {u z : Site d}
     (hEdge : weakPrimEdge ω o n = some (u, z))
     (hHeavy : (spreadPc d R : ℝ) + b < spreadWeight (weakExitExtend ω) u z) :
@@ -215,7 +217,7 @@ private theorem parent_mem_preContact {d R : ℕ} {D : Finset (Site d)}
   exact ⟨i, hAt, fun j hj x hx => hDisjoint x
     ((mem_weakPrimVisited_iff ω o x n).mpr ⟨j, hj.trans hi, hx⟩)⟩
 
-private theorem arrival_le_radius_tail {d R : ℕ} {D : Finset (Site d)} (o : D)
+theorem arrival_le_radius_tail {d R : ℕ} {D : Finset (Site d)} (o : D)
     (b : ℝ) (z : Site d) : a_b R o b z ≤ (weakExitLaw R D).real
       {ω | max 0 ((rad (z - o.val) : ℝ) - R) ≤ (preContactRadius ω o b : ℝ)} := by
   classical
@@ -232,10 +234,10 @@ private theorem arrival_le_radius_tail {d R : ℕ} {D : Finset (Site d)} (o : D)
   change max 0 ((rad (z - o.val) : ℝ) - R) ≤ (preContactRadius ω o b : ℝ)
   exact max_le (by positivity) (by linarith only [rad_triangle z u o.val, hStep', hSup'])
 
-private theorem kernel_two_pos {d : ℕ} (z : Site d) : 0 < k 2 z :=
+theorem kernel_two_pos {d : ℕ} (z : Site d) : 0 < k 2 z :=
   Real.rpow_pos_of_pos (by positivity) _
 
-private theorem kernel_product_le {d : ℕ} (hd : (2 : ℝ) ≤ d) (x z o : Site d) :
+theorem kernel_product_le {d : ℕ} (hd : (2 : ℝ) ≤ d) (x z o : Site d) :
     k 2 (x - z) * k 2 (z - o) ≤ k 2 (x - o) := by
   have hBase : 1 + (rad (x - o) : ℝ) ≤
       (1 + (rad (x - z) : ℝ)) * (1 + (rad (z - o) : ℝ)) := by
@@ -246,7 +248,7 @@ private theorem kernel_product_le {d : ℕ} (hd : (2 : ℝ) ≤ d) (x z o : Site
     (Real.rpow_le_rpow_of_nonpos (by positivity) hBase (sub_nonpos.mpr hd))
 
 /-- The fixed-level convolution in lines 2345–2350, from the radius probability. -/
-private theorem fixedLevelArrival_convolution_le {d R : ℕ} (mf : MeanField d R)
+theorem fixedLevelArrival_convolution_le {d R : ℕ} (mf : MeanField d R)
     {armMax c_cube absorbCoeff : ℝ} (cut : Cutoffs d R armMax c_cube absorbCoeff)
     (moment : paperPropExactMoment) (radius : paperPropPrefixRadius) :
     ∃ C : ℝ, 0 < C ∧ ∀ (D : Finset (Site d)) (o : D) (x : Site d),
@@ -312,7 +314,7 @@ private theorem fixedLevelArrival_convolution_le {d R : ℕ} (mf : MeanField d R
       mul_le_mul_of_nonneg_left (hRows D o.val) (mul_nonneg hM.le (kernel_two_pos _).le)
     _ = _ := by ring
 
-private theorem truncatedSource_le {d R : ℕ} {D : Finset (Site d)} (o : D)
+theorem truncatedSource_le {d R : ℕ} {D : Finset (Site d)} (o : D)
     (bStar C : ℝ) (x : Site d) (ℓ : ℕ)
     (hArrival : conv (k 2) (a_b R o bStar) x ≤ C * k 2 (x - o.val)) :
     conv (K_ℓ ℓ) (rootMass o.val + a_b R o bStar) x ≤ (1 + C) * k 2 (x - o.val) := by
@@ -338,7 +340,7 @@ private theorem truncatedSource_le {d R : ℕ} {D : Finset (Site d)} (o : D)
     _ ≤ _ := by linarith only [hArrival]
 
 /-- Restrict the face average to the tail subset. Radius zero gives the total mass. -/
-private theorem face_le_prefix_tail {d R : ℕ} {D : Finset (Site d)} (o : D)
+theorem face_le_prefix_tail {d R : ℕ} {D : Finset (Site d)} (o : D)
     (b r : ℝ) (x : Site d) (ℓ : ℕ)
     (hFar : ∀ z : Site d, rad (x - z) ≤ 3 * ℓ → r ≤ (rad (z - o.val) : ℝ)) :
     conv (φ_ℓ ℓ) (f_b R o b) x ≤ (ℓ : ℝ) ^ (-(d : ℝ)) *
@@ -373,7 +375,7 @@ private theorem face_le_prefix_tail {d R : ℕ} {D : Finset (Site d)} (o : D)
   · rw [Set.indicator_of_notMem hz]
     exact Real.rpow_nonneg (by positivity) _
 
-private theorem conv_shifted_majorant {d : ℕ} {S : Finset (Site d)}
+theorem conv_shifted_majorant {d : ℕ} {S : Finset (Site d)}
     {kernel g f : Site d → ℝ} (hSupport : ∀ z ∉ S, kernel z = 0) (hKernel : ∀ z, 0 ≤ kernel z)
     {A : ℝ} {o : Site d} (hMajor : ∀ y, f y ≤ A * g (y - o)) (x : Site d) :
     conv kernel f x ≤ A * conv kernel g (x - o) := by
@@ -384,7 +386,7 @@ private theorem conv_shifted_majorant {d : ℕ} {S : Finset (Site d)}
 
 /-- The bin and truncated-kernel bounds absorb the arrival feedback for an
 admissible sequence of radii with a small weighted square sum. -/
-private theorem dyadicDensity_arrival_absorption {d R : ℕ} {armMax c_cube C C_trunc : ℝ}
+theorem dyadicDensity_arrival_absorption {d R : ℕ} {armMax c_cube C C_trunc : ℝ}
     (cut : Cutoffs d R armMax c_cube (C ^ (2 : ℕ) * C_trunc * (2 * (R : ℝ) + 2) ^ (2 : ℕ)))
     (hC : 0 ≤ C) (exploration : dyadicExplorationBounds d R c_cube C)
     (truncated : ∀ ℓ : ℕ, 2 * R + 2 ≤ ℓ → ∀ x : Site d,
@@ -451,7 +453,7 @@ private theorem dyadicDensity_arrival_absorption {d R : ℕ} {armMax c_cube C C_
       add_le_add le_rfl (mul_le_mul_of_nonneg_right hSmall (mul_nonneg hA hKernel))
     _ = _ := by ring
 
-private theorem shifted_series {g : ℕ → ℝ} (hg : Summable g) (hg₀ : ∀ n, 0 ≤ g n) :
+theorem shifted_series {g : ℕ → ℝ} (hg : Summable g) (hg₀ : ∀ n, 0 ≤ g n) :
     ∃ J : ℝ, 0 < J ∧ ∀ m : ℕ,
       Summable (fun n : ℕ => g ((n : ℤ) - m).natAbs) ∧
       (∑' n : ℕ, g ((n : ℤ) - m).natAbs) ≤ J := by
@@ -469,7 +471,7 @@ private theorem shifted_series {g : ℕ → ℝ} (hg : Summable g) (hg₀ : ∀ 
   exact ⟨hSum, (hSum.tsum_le_tsum_of_inj shift hInj (fun j _ => hg₀ j.natAbs)
     (fun _ => le_rfl) hInt).trans (le_add_of_nonneg_right zero_le_one)⟩
 
-private theorem dyadicScale_add {bStar : ℝ} (hStar : 0 < bStar) (n j : ℕ) :
+theorem dyadicScale_add {bStar : ℝ} (hStar : 0 < bStar) (n j : ℕ) :
     Real.sqrt (dyadicLevel bStar (n + j + 1)) =
       Real.sqrt (dyadicLevel bStar (n + 1)) * (Real.sqrt 2)⁻¹ ^ j := by
   induction j with
@@ -480,7 +482,7 @@ private theorem dyadicScale_add {bStar : ℝ} (hStar : 0 < bStar) (n j : ℕ) :
       linarith only [dyadicLevel_double bStar (n + j + 1)]
     rw [h, Real.sqrt_div (dyadicLevel_positive hStar _).le, ih, pow_succ, div_eq_mul_inv, mul_assoc]
 
-private theorem exists_dyadicCenter {bStar t : ℝ} (hbStar : 0 < bStar) (ht : 0 < t)
+theorem exists_dyadicCenter {bStar t : ℝ} (hbStar : 0 < bStar) (ht : 0 < t)
     (hLarge : 1 < bStar * t ^ (2 : ℕ)) :
     ∃ m : ℕ, Real.sqrt (dyadicLevel bStar (m + 1)) * t ≤ 1 ∧
       1 / 2 ≤ Real.sqrt (dyadicLevel bStar (m + 1)) * t := by
@@ -505,7 +507,7 @@ private theorem exists_dyadicCenter {bStar t : ℝ} (hbStar : 0 < bStar) (ht : 0
   rw [← dyadicLevel_double bStar m] at hPrev
   exact (by nlinarith only [hPrev] : (1 / 2 : ℝ) ^ (2 : ℕ) ≤ b m * t ^ (2 : ℕ))
 
-private theorem dyadicRadius_bounds {L : ℕ} (hL : 1 ≤ L) {α s η : ℝ} (hα : 0 < α)
+theorem dyadicRadius_bounds {L : ℕ} (hL : 1 ≤ L) {α s η : ℝ} (hα : 0 < α)
     (hs : 0 < s) (hη : 0 < η) :
     let ℓ := max L ⌊α / (s * η)⌋₊
     L ≤ ℓ ∧ s * (ℓ : ℝ) ≤ max (s * L) (α / η) ∧
@@ -529,7 +531,7 @@ private theorem dyadicRadius_bounds {L : ℕ} (hL : 1 ≤ L) {α s η : ℝ} (h�
     rw [div_mul_eq_mul_div, div_mul_eq_mul_div]
     exact (le_div_iff₀ hα).mpr (by linarith only [hα'])
 
-private theorem weightedFace_le {d R : ℕ} {D : Finset (Site d)} (o : D) (x : Site d)
+theorem weightedFace_le {d R : ℕ} {D : Finset (Site d)} (o : D) (x : Site d)
     (hd : 2 ≤ d) {b α η V : ℝ} {ℓ : ℕ} (hb : 0 < b) (hV : 0 ≤ V)
     (hRadius : (ℓ : ℝ)⁻¹ ≤ (2 / α) * (Real.sqrt b * η))
     (hMass : conv (φ_ℓ ℓ) (f_b R o b) x ≤ (ℓ : ℝ) ^ (-(d : ℝ)) * (b ^ (-2 : ℤ) * V)) :
@@ -552,7 +554,7 @@ private theorem weightedFace_le {d R : ℕ} {D : Finset (Site d)} (o : D) (x : S
       ring
     _ = _ := by rw [hCancel]
 
-private theorem kernel_two_eq_inv_pow {d : ℕ} (hd : 2 ≤ d) (z : Site d) :
+theorem kernel_two_eq_inv_pow {d : ℕ} (hd : 2 ≤ d) (z : Site d) :
     k 2 z = ((1 + (rad z : ℝ))⁻¹) ^ (d - 2) := by
   have hExponent : (2 : ℝ) - d = -((d - 2 : ℕ) : ℝ) := by rw [Nat.cast_sub hd]; ring
   rw [k, hExponent, Real.rpow_neg (by positivity), Real.rpow_natCast, inv_pow]
@@ -560,7 +562,7 @@ private theorem kernel_two_eq_inv_pow {d : ℕ} (hd : 2 ≤ d) (z : Site d) :
 set_option maxHeartbeats 1200000 in
 /-- At large distances the manuscript's radii give both the small weighted
 square sum and the decay of the weighted face averages (lines 2353–2410). -/
-private theorem dyadicRadii_and_faces {d R : ℕ} (mf : MeanField d R)
+theorem dyadicRadii_and_faces {d R : ℕ} (mf : MeanField d R)
     {armMax c_cube C C_trunc : ℝ} (hc : 0 < c_cube) (hC : 0 < C) (hTrunc : 0 < C_trunc)
     (cut : Cutoffs d R armMax c_cube (C ^ (2 : ℕ) * C_trunc * (2 * (R : ℝ) + 2) ^ (2 : ℕ)))
     (moment : paperPropExactMoment) (radius : paperPropPrefixRadius) :
@@ -802,7 +804,7 @@ private theorem dyadicRadii_and_faces {d R : ℕ} (mf : MeanField d R)
 /-- Applying the face kernel to the proposed pointwise envelope grows it by at
 least a factor of four at distance at least `ℓ`. The envelope alone cannot give
 a small factor for the face term. -/
-private theorem faceKernel_lower_of_far {d ℓ : ℕ} (hd : 2 ≤ d) (hℓ : 0 < ℓ)
+theorem faceKernel_lower_of_far {d ℓ : ℕ} (hd : 2 ≤ d) (hℓ : 0 < ℓ)
     (x : Site d) (hx : ℓ ≤ rad x) : 4 * k 2 x ≤ conv (φ_ℓ ℓ) (k 2) x := by
   let exponent : ℝ := 2 - (d : ℝ)
   let scale : ℝ := (ℓ : ℝ) ^ (-(d : ℝ))

@@ -1,4 +1,9 @@
-import Insertion.StripResidual
+module
+
+public import Insertion.StripResidual
+
+@[expose] public section
+
 
 /-! M14–M16 (1558–1569). Only histories with a nonzero first cut,
 different terminal visits or a deleted initial bond remain to be

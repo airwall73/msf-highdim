@@ -1,4 +1,9 @@
-import Insertion.ArcWeight
+module
+
+public import Insertion.ArcWeight
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). At an intermediate mark reflect the two possible shorter displacements together. Treat the unpunctured endpoint as a separate atom. -/
 noncomputable section

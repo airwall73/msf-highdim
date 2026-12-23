@@ -1,4 +1,9 @@
-import Insertion.CutSign
+module
+
+public import Insertion.CutSign
+
+@[expose] public section
+
 
 /-! M13, M20, M23L (1556, 1577–1584). Identify the atom removed
 from the directed coefficient and control its residual mass. -/

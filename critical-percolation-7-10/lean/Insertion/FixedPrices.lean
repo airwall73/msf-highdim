@@ -1,4 +1,9 @@
-import Insertion.FixedBox
+module
+
+public import Insertion.FixedBox
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Exact small-set thresholds for the original two profiles. -/
 noncomputable section

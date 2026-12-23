@@ -1,5 +1,10 @@
-import Insertion.ArcSplit
-import Insertion.ArcFlat
+module
+
+public import Insertion.ArcSplit
+public import Insertion.ArcFlat
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Assemble the three contributions on the active set for each direction. -/
 noncomputable section

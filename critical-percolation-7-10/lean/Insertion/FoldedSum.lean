@@ -1,5 +1,10 @@
-import Insertion.RationalGrid
-import Insertion.Census
+module
+
+public import Insertion.RationalGrid
+public import Insertion.Census
+
+@[expose] public section
+
 
 /-! A08–A11, lines 886–896. Passage from the rational sum on the
 entire grid to the weighted sum over the half-alphabet. -/
@@ -12,7 +17,7 @@ variable {P : ℕ} [NeZero P]
 
 def signs (t i : ℕ) := if i = 0 ∨ i = t then 1 else 2
 
-private theorem fold_neg (k j : ℕ) (hk : k ≤ P) :
+theorem fold_neg (k j : ℕ) (hk : k ≤ P) :
     fold P ((P-k)*j) = fold P (k*j) := by
   let z : ZMod P := ↑(k*j)
   have he : (((P-k)*j:ℕ) : ZMod P) = -z := by
@@ -25,13 +30,13 @@ private theorem fold_neg (k j : ℕ) (hk : k ≤ P) :
   have : NeZero z := ⟨hz⟩
   rw [ZMod.val_neg_of_ne_zero, Nat.sub_sub_self (ZMod.val_lt z).le, min_comm]
 
-private theorem factor_neg (R : ℕ) (w : ℕ → ℕ) (k : ℕ) (hk : k ≤ P) :
+theorem factor_neg (R : ℕ) (w : ℕ → ℕ) (k : ℕ) (hk : k ≤ P) :
     factor R P w (P-k) = factor R P w k := by
   unfold factor entry
   simp_rw [fun j => fold_neg k j hk]
 
 omit [NeZero P] in
-private theorem mirrored {t : ℕ} (f : ℕ → ℕ) (he : P = 2*(t+1))
+theorem mirrored {t : ℕ} (f : ℕ → ℕ) (he : P = 2*(t+1))
     (hf : ∀ k ≤ P, f (P-k) = f k) :
     ∑ k ∈ range P, f k = ∑ k ∈ range (t+1+1), signs (t+1) k * f k := by
   have hP : P = t+1+1 + t := by omega
@@ -53,7 +58,7 @@ private theorem mirrored {t : ℕ} (f : ℕ → ℕ) (he : P = 2*(t+1))
     show signs (t+1) (t+1) = 1 by simp [signs]]
   ring
 
-private theorem sum_factor (f : ℚ[X] → ℕ) (R : ℕ) (w : ℕ → ℕ) {t : ℕ} (he : P = 2*(t+1)) :
+theorem sum_factor (f : ℚ[X] → ℕ) (R : ℕ) (w : ℕ → ℕ) {t : ℕ} (he : P = 2*(t+1)) :
     ∑ z : ZMod P, f (factor R P w z.val) =
       ∑ k ∈ range (t+1+1), signs (t+1) k * f (factor R P w k) := by
   refine Eq.trans ?_ (mirrored (fun k => f (factor R P w k)) he
@@ -64,7 +69,7 @@ private theorem sum_factor (f : ℚ[X] → ℕ) (R : ℕ) (w : ℕ → ℕ) {t :
   · exact fun k hk => ⟨k,mem_univ _, by rw [ZMod.val_natCast,Nat.mod_eq_of_lt (mem_range.mp hk)]⟩
   · exact fun _ _ => rfl
 
-private theorem all_words (R : ℕ) (w : ℕ → ℕ) (f : ℚ[X] → ℕ) {t : ℕ} (he : P = 2*(t+1))
+theorem all_words (R : ℕ) (w : ℕ → ℕ) (f : ℚ[X] → ℕ) {t : ℕ} (he : P = 2*(t+1))
     (d : ℕ) (p : ℚ[X]) :
     ∑ x : Node d P, f (p * product R w x) =
       Census.words (factor R P w) (signs (t+1)) f (t+1) d p := by

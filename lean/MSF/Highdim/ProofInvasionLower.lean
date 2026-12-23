@@ -1,4 +1,9 @@
-import MSF.Highdim.ProofForestLower
+module
+
+public import MSF.Highdim.ProofForestLower
+
+@[expose] public section
+
 
 /-! The invasion two-point lower bound from a single completed history. -/
 
@@ -10,41 +15,21 @@ open MeasureTheory ProbabilityTheory Set
 open WP2 (Site box rad)
 open scoped BigOperators Classical
 
-open private bondAcross captureContinuationLaw capturePrefix capturedByRim
-  completionRecordInfo completionSize completionStep
-  completionThreshold cubeRim exteriorCriticalCluster markedContactWeight ordinaryPrimNext
-  ordinaryPrimSites prefixFrontier from MSF.Highdim.StatementsB
-open private box_finite CompletionShape completionSize_comparison completionStratum
-  completionStratum_record completionStratum_softSetBounds completionStratum_unique
-  completionThreshold_bounds contactBond_across contactBonds continuationLaw_eq_map
-  continuationLaw_probability continuationLaw_rectangle continuationMixture
-  continuationMixture_apply continuation_frontier_closed continueLabel cubeBonds
-  eq_measure_on_labels exteriorCluster_eq_full exteriorCluster_stable exteriorEvent
-  goodCompletion goodCompletion_eq_iUnion halfCube_capturePrefix historyThreshold
-  integrable_continuation_real labelInfo labelInfo_le markEvent markEvent_info markEvent_real
-  markedContactWeight_eq markedContactWeight_nonneg measurableSet_completionStratum
-  measurableSet_exteriorCluster_eq measurableSet_labelInfo measurable_continueLabels
-  measurable_historyThreshold measurable_ordinaryPrimSites_from ordinaryPrimNext_congr
-  ordinaryPrimNext_exists ordinaryPrimNext_minimizes ordinaryPrimSites_add ordinaryPrimSites_mono
-  path_crosses real_bound_across_partition recordedThreshold_eq rectangle_real
-  spreadAdj_reachable spreadLaw_coordinate_ae spreadLaw_probability spreadLaw_real_inter
-  spreadOpened_symm spreadPc_lt_one spreadPc_pos spreadWeight_eq_label threshold_scale
-  from MSF.Highdim.ProofForestLower
 
 attribute [local instance] spreadLaw_probability continuationLaw_probability
 
 variable {d R : ℕ}
 
-private def invasionEvent (P : Finset (Site d)) (x : Site d) : Set (SpreadWgt d R) :=
+def invasionEvent (P : Finset (Site d)) (x : Site d) : Set (SpreadWgt d R) :=
   {ω | ∃ n, x ∈ ordinaryPrimSites ω P n}
 
-private theorem measurableSet_invasionEvent (P : Finset (Site d)) (x : Site d) :
+theorem measurableSet_invasionEvent (P : Finset (Site d)) (x : Site d) :
     MeasurableSet (invasionEvent (R := R) P x) := by
   exact (Measurable.exists fun n =>
     (measurable_of_countable (fun S : Finset (Site d) => x ∈ S)).comp
       (measurable_ordinaryPrimSites_from P n)).setOf
 
-private theorem invasionEvent_exterior (P : Finset (Site d)) (x : Site d) :
+theorem invasionEvent_exterior (P : Finset (Site d)) (x : Site d) :
     MeasurableSet[labelInfo (cubeBonds R (P : Set (Site d)))ᶜ] (invasionEvent P x) := by
   refine measurableSet_labelInfo (measurableSet_invasionEvent P x) (fun ω ω' hEq h => ?_)
   have hSites (n : ℕ) : ordinaryPrimSites ω P n = ordinaryPrimSites ω' P n := by
@@ -65,7 +50,7 @@ private theorem invasionEvent_exterior (P : Finset (Site d)) (x : Site d) :
 
 /-- An open path to an unvisited target forces the next edge to be open.
 In a finite set closed under open edges, this forces a visit to the target. -/
-private theorem invasion_reaches_open_path {ω : SpreadWgt d R} {P S : Finset (Site d)}
+theorem invasion_reaches_open_path {ω : SpreadWgt d R} {P S : Finset (Site d)}
     {p : ℝ} {y x : Site d} (hy : y ∈ P) (hPath : x ∈ spreadCluster ω p y) (hP : P ⊆ S)
     (hClosed : ∀ u ∈ S, ∀ v, spreadOpened ω p u v → v ∈ S) : ω ∈ invasionEvent P x := by
   by_contra hn
@@ -92,7 +77,7 @@ private theorem invasion_reaches_open_path {ω : SpreadWgt d R} {P S : Finset (S
 /-- The entry edge into a new critical cluster is above the critical level.
 At entry the previous sites have a closed frontier, so the invasion exhausts
 the finite cluster using critical edges before another edge above that level. -/
-private theorem invasion_exhausts_cluster {ω : SpreadWgt d R} {P K : Finset (Site d)}
+theorem invasion_exhausts_cluster {ω : SpreadWgt d R} {P K : Finset (Site d)}
     {x : Site d} {p : ℝ} (hCluster : spreadCluster ω p x = (K : Set (Site d)))
     (hDis : Disjoint P K) (hHit : ∃ n, (ordinaryPrimSites ω P n ∩ K).Nonempty) :
     ω ∈ invasionEvent P x := by
@@ -150,12 +135,12 @@ private theorem invasion_exhausts_cluster {ω : SpreadWgt d R} {P K : Finset (Si
     obtain ⟨j, hj⟩ := hReach
     exact ⟨n + 1 + j, by rwa [ordinaryPrimSites_add, hNext]⟩
 
-private def singleEntrance (P K : Finset (Site d)) (q : ℝ) : Set (SpreadWgt d R) :=
+def singleEntrance (P K : Finset (Site d)) (q : ℝ) : Set (SpreadWgt d R) :=
   {ω | ∃ e : SpreadBond d R, bondAcross e (P : Set (Site d)) K ∧ (ω e : ℝ) ≤ q}
 
 /-- Mark the late contact bonds with fresh uniforms at most `b`. The marks
 are independent of the exterior cluster, and every marked bond is open at `q`. -/
-private theorem single_continuation_entrance {P G K : Finset (Site d)}
+theorem single_continuation_entrance {P G K : Finset (Site d)}
     (hG : G ⊆ P) (hK : (K : Set (Site d)) ⊆ (P : Set (Site d))ᶜ)
     (x : Site d) (b : unitInterval) (q : ℝ) (θ : SpreadWgt d R)
     (hThreshold : ∀ e : SpreadBond d R, bondAcross e (G : Set (Site d)) K → (θ e : ℝ) + (b : ℝ) ≤ q) :
@@ -214,7 +199,7 @@ private theorem single_continuation_entrance {P G K : Finset (Site d)}
     have hProd := mul_nonneg (fresh e).property.1 (θ e).property.1
     linarith [hThreshold e hAcross]
 
-private theorem competing_for_one (competing : paperLemCompeting) (mf : MeanField d R)
+theorem competing_for_one (competing : paperLemCompeting) (mf : MeanField d R)
     {Aq : ℝ} (hAq : 0 < Aq) : ∃ ℓ₀ : ℕ, 1 ≤ ℓ₀ ∧ ∃ C : ℝ, 0 < C ∧
     ∀ ℓ : ℕ, ℓ₀ ≤ ℓ → ∀ (o : Site d) (P : Finset (Site d)),
       capturePrefix R P (box o ℓ) (1 / 2 * (ℓ : ℝ)) →
@@ -238,7 +223,7 @@ private theorem competing_for_one (competing : paperLemCompeting) (mf : MeanFiel
 
 /-- Sum over the possible finite exterior clusters of `x` under the original
 product law. Their entrance and capture events give a lower bound on a visit. -/
-private theorem single_continuation_lower {P G : Finset (Site d)} {x : Site d}
+theorem single_continuation_lower {P G : Finset (Site d)} {x : Site d}
     (hx : x ∉ P) (hG : G ⊆ P)
     (hFinite : ∀ᵐ ω ∂spreadLaw d R, ∀ z, (spreadCluster ω (spreadPc d R : ℝ) z).Finite)
     (θ : SpreadWgt d R) (b : unitInterval) (q a L : ℝ) (ha : 0 ≤ a)
@@ -329,7 +314,7 @@ private theorem single_continuation_lower {P G : Finset (Site d)} {x : Site d}
 
 /-- Extend the completed-record law from finite rectangles to the exterior
 event that the continuation from the visited set reaches `x`. -/
-private theorem single_record_continuation (completedLaw : paperLemCompletedLaw) (mf : MeanField d R)
+theorem single_record_continuation (completedLaw : paperLemCompletedLaw) (mf : MeanField d R)
     {o : Site d} {ℓ : ℝ} {m lambdaP n : ℕ} {P G : Finset (Site d)} {η energyBound β : ℝ}
     (hm : 1 ≤ m) (hLambda : 1 ≤ lambdaP) (hℓ : 0 ≤ ℓ) (hη : η ≤ 1)
     {A : Set (SpreadWgt d R)} (hA : MeasurableSet[labelInfo (cubeBonds R (P : Set (Site d)))ᶜ] A) :
@@ -394,7 +379,7 @@ private theorem single_record_continuation (completedLaw : paperLemCompletedLaw)
       simp only [continueLabel, ite_eq_right hExt, ite_eq_right hFront, hZero, Icc.convexComb_zero_one]
   rw [map_measureReal_apply (Icc.continuous_convexComb _ _).measurable (hB e he), hLabel]
 
-private theorem fixed_path_invasion_positive (mf : MeanField d R)
+theorem fixed_path_invasion_positive (mf : MeanField d R)
     (hFinite : ∀ᵐ ω ∂spreadLaw d R, ∀ z, (spreadCluster ω (spreadPc d R : ℝ) z).Finite)
     (x : Site d) : 0 < (spreadLaw d R).real (invasionEvent {0} x) := by
   have path := spreadAdj_reachable mf.range_pos x
@@ -424,7 +409,7 @@ private theorem fixed_path_invasion_positive (mf : MeanField d R)
     exact (hFin 0).mem_toFinset.mpr (((hFin 0).mem_toFinset.mp hu).tail huv)
   exact (hA.symm ▸ pow_pos (spreadPc_pos mf) I.card).trans_le hLe
 
-private theorem bounded_invasionLower (mf : MeanField d R)
+theorem bounded_invasionLower (mf : MeanField d R)
     (hFinite : ∀ᵐ ω ∂spreadLaw d R, ∀ z, (spreadCluster ω (spreadPc d R : ℝ) z).Finite)
     (r₀ : ℕ) : ∃ c : ℝ, 0 < c ∧ ∀ x : Site d, rad x ≤ r₀ →
       c * k 4 x ≤ (spreadLaw d R).real (invasionEvent {0} x) := by
@@ -437,7 +422,7 @@ private theorem bounded_invasionLower (mf : MeanField d R)
     (sub_nonpos.mpr hDim)
   exact (mul_le_of_le_one_right hz.le hK).trans (hMin x (by simpa [box] using hx))
 
-private theorem invasion_power_comparison {d : ℕ} {r m cm : ℝ} (hr : 0 < r)
+theorem invasion_power_comparison {d : ℕ} {r m cm : ℝ} (hr : 0 < r)
     (hm : cm * r ^ (4 : ℕ) ≤ m) :
     cm * r ^ (4 - (d : ℝ)) ≤ r ^ (-2 : ℤ) * m * r ^ (2 - (d : ℝ)) := by
   calc
@@ -447,7 +432,7 @@ private theorem invasion_power_comparison {d : ℕ} {r m cm : ℝ} (hr : 0 < r)
       field_simp
     _ ≤ _ := by gcongr
 
-private theorem invasionLower_large (completedLaw : paperLemCompletedLaw)
+theorem invasionLower_large (completedLaw : paperLemCompletedLaw)
     (location : paperLemCompletedLocation) (prefixBound : paperLemCompletedPrefix)
     (oneSoft : paperLemOneSoftSet) (competing : paperLemCompeting) (mf : MeanField d R)
     (hFinite : ∀ᵐ ω ∂spreadLaw d R, ∀ z, (spreadCluster ω (spreadPc d R : ℝ) z).Finite) :

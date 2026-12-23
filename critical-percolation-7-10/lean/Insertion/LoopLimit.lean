@@ -1,4 +1,9 @@
-import Insertion.LoopStart
+module
+
+public import Insertion.LoopStart
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Monotone limits in both initial estimates. -/
 noncomputable section

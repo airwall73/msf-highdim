@@ -1,4 +1,9 @@
-import Insertion.CutNode
+module
+
+public import Insertion.CutNode
+
+@[expose] public section
+
 
 /-! N29, lines 749 and 1577–1584. Lattice symmetries act on both directions and deleted bond configurations. -/
 noncomputable section

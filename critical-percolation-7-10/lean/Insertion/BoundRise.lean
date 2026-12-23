@@ -1,4 +1,9 @@
-import Insertion.BoundPowers
+module
+
+public import Insertion.BoundPowers
+
+@[expose] public section
+
 
 /-! M14–M19, lines 1558–1575. Move one punctured leg at a time
 and retain the step in every other leg of the product rule. -/

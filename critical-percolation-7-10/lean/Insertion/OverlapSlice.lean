@@ -1,4 +1,9 @@
-import Insertion.OverlapZero
+module
+
+public import Insertion.OverlapZero
+
+@[expose] public section
+
 
 /-! M14, lines 1558–1569. The part of the order-one stopped event
 obtained by cutting a unit square at the initial vertex. -/

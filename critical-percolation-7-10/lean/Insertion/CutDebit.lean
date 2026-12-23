@@ -1,4 +1,9 @@
-import Insertion.CutFactors
+module
+
+public import Insertion.CutFactors
+
+@[expose] public section
+
 
 /-! M23L, line 1584. Reindexing the shifted leading term on an
 arbitrary finite set, with all square endpoints in the comparison. -/

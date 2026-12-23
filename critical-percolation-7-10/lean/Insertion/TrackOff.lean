@@ -1,4 +1,9 @@
-import Insertion.TrackAxis
+module
+
+public import Insertion.TrackAxis
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Bound the contribution from the component parallel to the incoming edge. -/
 noncomputable section

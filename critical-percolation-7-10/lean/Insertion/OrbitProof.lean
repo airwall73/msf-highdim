@@ -1,6 +1,11 @@
-import Insertion.SharpDelay
-import Insertion.OrbitTransfer
-import Insertion.DerivativeBudget
+module
+
+public import Insertion.SharpDelay
+public import Insertion.OrbitTransfer
+public import Insertion.DerivativeBudget
+
+@[expose] public section
+
 
 /-! N25–N28, P04 and P11–P15. Exact rational orbit prices
 for all six slots, lines 691–705, 733–746, 769–792. -/

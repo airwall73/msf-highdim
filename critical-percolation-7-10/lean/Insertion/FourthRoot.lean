@@ -1,4 +1,9 @@
-import Insertion.FourthStart
+module
+
+public import Insertion.FourthStart
+
+@[expose] public section
+
 
 /-! M17–M19, 1571–1575. Iterate the sharper off-diagonal
 bound at the starting point and price the root at order four. -/

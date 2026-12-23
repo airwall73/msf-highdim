@@ -1,6 +1,11 @@
-import MSF.Highdim.ProofReferenceExits
-import MSF.Highdim.ProofClusterTests
-import MSF.Highdim.Vocabulary
+module
+
+public import MSF.Highdim.ProofReferenceExits
+public import MSF.Highdim.ProofClusterTests
+public import MSF.Highdim.Vocabulary
+
+@[expose] public section
+
 /-! Differential and fixed-set escape bounds (result 13, manuscript lines 1599–1660). -/
 
 noncomputable section
@@ -11,21 +16,6 @@ open Filter MeasureTheory ProbabilityTheory Set
 open WP2 (Site)
 open scoped BigOperators Classical ENNReal Topology
 
-open private capExponent connectedIn deletedTarget deletedTargetEdgeCount edgesBetween
-  fewDeletedEdgesProb referenceBondParam referenceConnection weakEscapeFailure
-  from MSF.Highdim.StatementsA
-open private measurable_weakWeight weakExitLaw_isProbabilityMeasure from MSF.Highdim.StatementsB
-open private cubeBonds labelInfo labelInfo_le markEvent markEvent_info markEvent_real measurable_reachable
-  measurableSet_labelInfo measurable_spreadOpened spreadLaw_probability spreadLaw_real_inter
-  spreadWeight_eq_label from MSF.Highdim.ProofForestLower
-open private last_departure from MSF.Highdim.ProofLocal
-open private mem_ports ports from MSF.Highdim.ProofTwoSoftSets
-open private cap_positive from MSF.Highdim.ProofSoftFarHit
-open private finite_referenceExits referenceParam_bounds from MSF.Highdim.ProofReferenceExits
-open private bond_mem_nearby nearbyBonds from MSF.Highdim.ProofClusterTests
-open private incidentEdge from MSF.Highdim.ProofPropPoint
-open private measurable_weakLabels resampleLabels weakLabels weakLabels_map weakLabels_weight weakThreshold_edge
-  from MSF.Highdim.ProofPropUpper
 
 attribute [local instance] spreadLaw_probability weakExitLaw_isProbabilityMeasure
 
@@ -33,41 +23,41 @@ section FiniteProduct
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-private def configWeight (p : ι → ℝ) (σ : ι → Bool) : ℝ :=
+def configWeight (p : ι → ℝ) (σ : ι → Bool) : ℝ :=
   ∏ i, if σ i then p i else 1 - p i
 
-private def configProb (p : ι → ℝ) (A : Set (ι → Bool)) : ℝ :=
+def configProb (p : ι → ℝ) (A : Set (ι → Bool)) : ℝ :=
   ∑ σ, if σ ∈ A then configWeight p σ else 0
 
-private def otherWeight (p : ι → ℝ) (σ : ι → Bool) (i : ι) : ℝ :=
+def otherWeight (p : ι → ℝ) (σ : ι → Bool) (i : ι) : ℝ :=
   ∏ j ∈ Finset.univ.erase i, if σ j then p j else 1 - p j
 
-private theorem configWeight_split (p : ι → ℝ) (σ : ι → Bool) (i : ι) :
+theorem configWeight_split (p : ι → ℝ) (σ : ι → Bool) (i : ι) :
     configWeight p σ = (if σ i then p i else 1 - p i) * otherWeight p σ i :=
   (Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i)).symm
 
-private def flipConfig (i : ι) : (ι → Bool) ≃ (ι → Bool) where
+def flipConfig (i : ι) : (ι → Bool) ≃ (ι → Bool) where
   toFun σ := Function.update σ i (!σ i)
   invFun σ := Function.update σ i (!σ i)
   left_inv σ := by simp
   right_inv σ := by simp
 
-private theorem otherWeight_flip (p : ι → ℝ) (i : ι) (σ : ι → Bool) :
+theorem otherWeight_flip (p : ι → ℝ) (i : ι) (σ : ι → Bool) :
     otherWeight p (flipConfig i σ) i = otherWeight p σ i := by
   apply Finset.prod_congr rfl
   intro j hj
   simp [flipConfig, Function.update_of_ne (Finset.ne_of_mem_erase hj)]
 
-private def closedPivotal (A : Set (ι → Bool)) (i : ι) : Set (ι → Bool) :=
+def closedPivotal (A : Set (ι → Bool)) (i : ι) : Set (ι → Bool) :=
   {σ | σ ∉ A ∧ Function.update σ i true ∈ A}
 
-private def pivotalWeight (p : ι → ℝ) (A : Set (ι → Bool)) (i : ι) : ℝ :=
+def pivotalWeight (p : ι → ℝ) (A : Set (ι → Bool)) (i : ι) : ℝ :=
   ∑ σ, if σ ∈ closedPivotal A i then otherWeight p σ i else 0
 
-private def signedWeight (p : ι → ℝ) (A : Set (ι → Bool)) (i : ι) (σ : ι → Bool) : ℝ :=
+def signedWeight (p : ι → ℝ) (A : Set (ι → Bool)) (i : ι) (σ : ι → Bool) : ℝ :=
   if σ ∈ A then otherWeight p σ i * (if σ i then 1 else -1) else 0
 
-private theorem sum_signedWeight (p : ι → ℝ) {A : Set (ι → Bool)} (hA : IsUpperSet A)
+theorem sum_signedWeight (p : ι → ℝ) {A : Set (ι → Bool)} (hA : IsUpperSet A)
     (i : ι) : (∑ σ, signedWeight p A i σ) = pivotalWeight p A i := by
   let pos (σ : ι → Bool) := if σ ∈ A ∧ σ i = true then otherWeight p σ i else 0
   let neg (σ : ι → Bool) := if σ ∈ A ∧ σ i = false then otherWeight p σ i else 0
@@ -94,7 +84,7 @@ private theorem sum_signedWeight (p : ι → ℝ) {A : Set (ι → Bool)} (hA : 
     simp [pos, neg, hbit, hs, closedPivotal, hup]
 
 /-- Russo's formula with a separate derivative for each bond parameter (lines 1616–1626). -/
-private theorem hasDerivAt_configProb {p : ℝ → ι → ℝ} {r : ι → ℝ} {s : ℝ}
+theorem hasDerivAt_configProb {p : ℝ → ι → ℝ} {r : ι → ℝ} {s : ℝ}
     {A : Set (ι → Bool)} (hA : IsUpperSet A)
     (hp : ∀ i, HasDerivAt (fun t => p t i) (r i) s) :
     HasDerivAt (fun t => configProb (p t) A) (∑ i, r i * pivotalWeight (p s) A i) s := by
@@ -116,7 +106,7 @@ private theorem hasDerivAt_configProb {p : ℝ → ι → ℝ} {r : ι → ℝ} 
   rw [Finset.sum_comm] at h
   simpa only [configProb, ← Finset.mul_sum, sum_signedWeight (p s) hA] using h
 
-private theorem configProb_pivotal_le (p : ι → ℝ) (hp : ∀ i, p i ∈ Icc (0 : ℝ) 1)
+theorem configProb_pivotal_le (p : ι → ℝ) (hp : ∀ i, p i ∈ Icc (0 : ℝ) 1)
     (A : Set (ι → Bool)) (i : ι) :
     configProb p (closedPivotal A i) ≤ pivotalWeight p A i := by
   apply Finset.sum_le_sum
@@ -143,10 +133,10 @@ local instance weakEscapeIncidentFintype : Fintype (IncidentBond R D) :=
     intro e f h
     exact Subtype.ext (Subtype.ext (congrArg (fun a : ↥(nearbyBonds R D) => a.val) h)))
 
-private def uniformConfig (p : IncidentBond R D → ℝ) (ω : SpreadWgt d R) :
+def uniformConfig (p : IncidentBond R D → ℝ) (ω : SpreadWgt d R) :
     IncidentBond R D → Bool := fun i => decide ((ω i.val : ℝ) ≤ p i)
 
-private theorem measurable_uniformConfig (p : IncidentBond R D → ℝ) : Measurable (uniformConfig p) := by
+theorem measurable_uniformConfig (p : IncidentBond R D → ℝ) : Measurable (uniformConfig p) := by
   apply Measurable.of_eval
   intro i
   apply measurable_to_bool
@@ -155,7 +145,7 @@ private theorem measurable_uniformConfig (p : IncidentBond R D → ℝ) : Measur
   exact measurableSet_le (continuous_subtype_val.measurable.comp (measurable_pi_apply i.val))
     measurable_const
 
-private theorem uniformConfig_probability (p : IncidentBond R D → ℝ)
+theorem uniformConfig_probability (p : IncidentBond R D → ℝ)
     (hp : ∀ i, p i ∈ Icc (0 : ℝ) 1) (A : Set (IncidentBond R D → Bool)) :
     (spreadLaw d R).real (uniformConfig p ⁻¹' A) = configProb p A := by
   let q : IncidentBond R D → unitInterval := fun i => ⟨p i, hp i⟩
@@ -183,28 +173,28 @@ private theorem uniformConfig_probability (p : IncidentBond R D → ℝ)
       simp only [← hatom, sum_measureReal_singleton, Set.Finite.coe_toFinset]
     _ = _ := by rw [hset, Finset.sum_filter, configProb]
 
-private def escapeParam (D U : Finset (Site d)) (b s : ℝ) (x y : Site d) : ℝ :=
+def escapeParam (D U : Finset (Site d)) (b s : ℝ) (x y : Site d) : ℝ :=
   if x ∈ U ∧ y ∈ U then 0
   else if x ∈ U ∨ y ∈ U then b + s
   else if x ∈ D ∧ y ∈ D then (spreadPc d R : ℝ) + s
   else s / (1 - (spreadPc d R : ℝ))
 
-private def escapeEdge (D U : Finset (Site d)) (b s : ℝ) (ω : SpreadWgt d R) (x y : Site d) : Prop :=
+def escapeEdge (D U : Finset (Site d)) (b s : ℝ) (ω : SpreadWgt d R) (x y : Site d) : Prop :=
   spreadOpened ω (escapeParam (R := R) D U b s x y) x y
 
-private def incidentParam (U : Finset (Site d)) (b s : ℝ) (i : IncidentBond R D) : ℝ :=
+def incidentParam (U : Finset (Site d)) (b s : ℝ) (i : IncidentBond R D) : ℝ :=
   if ∀ x ∈ i.val.val, x ∈ U then 0
   else if ∃ x ∈ i.val.val, x ∈ U then b + s
   else if ∀ x ∈ i.val.val, x ∈ D then (spreadPc d R : ℝ) + s
   else s / (1 - (spreadPc d R : ℝ))
 
-private def incidentRate (U : Finset (Site d)) (i : IncidentBond R D) : ℝ :=
+def incidentRate (U : Finset (Site d)) (i : IncidentBond R D) : ℝ :=
   if ∀ x ∈ i.val.val, x ∈ U then 0
   else if ∃ x ∈ i.val.val, x ∈ U then 1
   else if ∀ x ∈ i.val.val, x ∈ D then 1
   else 1 / (1 - (spreadPc d R : ℝ))
 
-private theorem forall_ends {x y : Site d} (P : Site d → Prop) :
+theorem forall_ends {x y : Site d} (P : Site d → Prop) :
     (∀ z ∈ s(x, y), P z) ↔ P x ∧ P y := by
   constructor
   · intro h
@@ -212,7 +202,7 @@ private theorem forall_ends {x y : Site d} (P : Site d → Prop) :
   · rintro ⟨hx, hy⟩ z hz
     rcases Sym2.mem_iff.mp hz with rfl | rfl <;> assumption
 
-private theorem exists_ends {x y : Site d} (P : Site d → Prop) :
+theorem exists_ends {x y : Site d} (P : Site d → Prop) :
     (∃ z ∈ s(x, y), P z) ↔ P x ∨ P y := by
   constructor
   · rintro ⟨z, hz, hP⟩
@@ -223,11 +213,11 @@ private theorem exists_ends {x y : Site d} (P : Site d → Prop) :
     · exact ⟨x, Sym2.mem_mk_left .., hx⟩
     · exact ⟨y, Sym2.mem_mk_right .., hy⟩
 
-private theorem incidentParam_edge (b s : ℝ) {x y : Site d} (hx : x ∈ D) (ha : spreadAdj R x y) :
+theorem incidentParam_edge (b s : ℝ) {x y : Site d} (hx : x ∈ D) (ha : spreadAdj R x y) :
     incidentParam U b s (incidentEdge hx ha) = escapeParam (R := R) D U b s x y := by
   simp only [incidentParam, escapeParam, incidentEdge, forall_ends, exists_ends]
 
-private theorem incidentParam_mem {b s : ℝ} (hb : 0 < b)
+theorem incidentParam_mem {b s : ℝ} (hb : 0 < b)
     (hbPc : 3 * b / 2 < (spreadPc d R : ℝ)) (hTop : (spreadPc d R : ℝ) + 2 * b < 1)
     (hs : s ∈ Icc 0 (b / 2)) (i : IncidentBond R D) : incidentParam U b s i ∈ Icc 0 1 := by
   have hpc := (spreadPc d R).property.1
@@ -240,7 +230,7 @@ private theorem incidentParam_mem {b s : ℝ} (hb : 0 < b)
   · exact ⟨by linarith, by linarith⟩
   · exact ⟨div_nonneg hs₀ hDen.le, (div_le_one hDen).mpr (by linarith)⟩
 
-private theorem incidentParam_deriv (U : Finset (Site d)) (b s : ℝ) (i : IncidentBond R D) :
+theorem incidentParam_deriv (U : Finset (Site d)) (b s : ℝ) (i : IncidentBond R D) :
     HasDerivAt (fun t => incidentParam U b t i) (incidentRate U i) s := by
   by_cases hInside : ∀ x ∈ i.val.val, x ∈ U
   · simpa only [incidentParam, incidentRate, ite_eq_left hInside] using hasDerivAt_const s (0 : ℝ)
@@ -254,7 +244,7 @@ private theorem incidentParam_deriv (U : Finset (Site d)) (b s : ℝ) (i : Incid
       ite_eq_right hDomain, one_div] using
       (hasDerivAt_id' s).div_const (1 - (spreadPc d R : ℝ))
 
-private theorem incidentRate_ge_one (hpc : (spreadPc d R : ℝ) < 1) {i : IncidentBond R D}
+theorem incidentRate_ge_one (hpc : (spreadPc d R : ℝ) < 1) {i : IncidentBond R D}
     (hOutside : ¬ ∀ x ∈ i.val.val, x ∈ U) : 1 ≤ incidentRate U i := by
   unfold incidentRate
   rw [ite_eq_right hOutside]
@@ -263,36 +253,36 @@ private theorem incidentRate_ge_one (hpc : (spreadPc d R : ℝ) < 1) {i : Incide
   · rfl
   · exact (le_div_iff₀ (sub_pos.mpr hpc)).mpr (by linarith [(spreadPc d R).property.1])
 
-private theorem incidentRate_nonneg (hpc : (spreadPc d R : ℝ) < 1) (i : IncidentBond R D) :
+theorem incidentRate_nonneg (hpc : (spreadPc d R : ℝ) < 1) (i : IncidentBond R D) :
     0 ≤ incidentRate U i := by
   by_cases h : ∀ x ∈ i.val.val, x ∈ U
   · simp only [incidentRate, ite_eq_left h, le_rfl]
   · exact zero_le_one.trans (incidentRate_ge_one hpc h)
 
-private def reachesExterior (D : Finset (Site d)) (edge : Site d → Site d → Prop) (x : Site d) : Prop :=
+def reachesExterior (D : Finset (Site d)) (edge : Site d → Site d → Prop) (x : Site d) : Prop :=
   ∃ y ∉ D, Relation.ReflTransGen (fun a t => a ∈ D ∧ edge a t) x y
 
-private theorem reachesExterior_mono {edge edge' : Site d → Site d → Prop} {x : Site d}
+theorem reachesExterior_mono {edge edge' : Site d → Site d → Prop} {x : Site d}
     (h : ∀ a t, a ∈ D → edge a t → edge' a t) :
     reachesExterior D edge x → reachesExterior D edge' x := by
   rintro ⟨y, hy, hp⟩
   exact ⟨y, hy, hp.mono (fun a t he => ⟨he.1, h a t he.1 he.2⟩) x y⟩
 
-private theorem measurable_reachesExterior {Ω : Type*} [MeasurableSpace Ω]
+theorem measurable_reachesExterior {Ω : Type*} [MeasurableSpace Ω]
     {edge : Ω → Site d → Site d → Prop} (he : ∀ x y, Measurable (fun ω => edge ω x y))
     (x : Site d) : Measurable (fun ω => reachesExterior D (edge ω) x) :=
   .exists fun y => measurable_const.and (measurable_reachable
     (fun a t => measurable_const.and (he a t)) x y)
 
-private def configEdge (σ : IncidentBond R D → Bool) (x y : Site d) : Prop :=
+def configEdge (σ : IncidentBond R D → Bool) (x y : Site d) : Prop :=
   ∃ i : IncidentBond R D, i.val.val = s(x, y) ∧ σ i = true
 
-private theorem configEdge_mono {σ τ : IncidentBond R D → Bool} (h : σ ≤ τ) {x y : Site d} :
+theorem configEdge_mono {σ τ : IncidentBond R D → Bool} (h : σ ≤ τ) {x y : Site d} :
     configEdge σ x y → configEdge τ x y := by
   rintro ⟨i, he, hi⟩
   exact ⟨i, he, le_antisymm le_top (hi ▸ h i)⟩
 
-private theorem configEdge_uniform (b s : ℝ) (ω : SpreadWgt d R) {x y : Site d} (hx : x ∈ D) :
+theorem configEdge_uniform (b s : ℝ) (ω : SpreadWgt d R) {x y : Site d} (hx : x ∈ D) :
     configEdge (uniformConfig (incidentParam U b s) ω : IncidentBond R D → Bool) x y ↔
       escapeEdge D U b s ω x y := by
   have aux (ha : spreadAdj R x y) :
@@ -311,21 +301,21 @@ private theorem configEdge_uniform (b s : ℝ) (ω : SpreadWgt d R) {x y : Site 
   · intro h
     exact ⟨incidentEdge hx h.1, rfl, (aux h.1).mpr h.2⟩
 
-private def escapeEvent (R : ℕ) (D U : Finset (Site d)) : Set (IncidentBond R D → Bool) :=
+def escapeEvent (R : ℕ) (D U : Finset (Site d)) : Set (IncidentBond R D → Bool) :=
   {σ | ∃ u ∈ U, reachesExterior D (configEdge σ) u}
 
-private theorem escapeEvent_upper : IsUpperSet (escapeEvent R D U) := by
+theorem escapeEvent_upper : IsUpperSet (escapeEvent R D U) := by
   rintro σ τ hστ ⟨u, hu, hPath⟩
   exact ⟨u, hu, reachesExterior_mono (fun _ _ _ => configEdge_mono hστ) hPath⟩
 
-private theorem mem_escapeEvent_uniform (b s : ℝ) (ω : SpreadWgt d R) :
+theorem mem_escapeEvent_uniform (b s : ℝ) (ω : SpreadWgt d R) :
     uniformConfig (incidentParam (R := R) (D := D) U b s) ω ∈ escapeEvent R D U ↔
       ∃ u ∈ U, reachesExterior D (escapeEdge D U b s ω) u := by
   constructor <;> rintro ⟨u, hu, hp⟩
   · exact ⟨u, hu, reachesExterior_mono (fun _ _ hx => (configEdge_uniform b s ω hx).mp) hp⟩
   · exact ⟨u, hu, reachesExterior_mono (fun _ _ hx => (configEdge_uniform b s ω hx).mpr) hp⟩
 
-private theorem weakEscapeFailure_eq_one_sub (b s : ℝ)
+theorem weakEscapeFailure_eq_one_sub (b s : ℝ)
     (hp : ∀ i : IncidentBond R D, incidentParam U b s i ∈ Icc 0 1) :
     weakEscapeFailure R D U b s = 1 - configProb (incidentParam U b s) (escapeEvent R D U) := by
   change (spreadLaw d R).real {ω | ¬ ∃ u ∈ U, reachesExterior D (escapeEdge D U b s ω) u} = _
@@ -335,16 +325,16 @@ private theorem weakEscapeFailure_eq_one_sub (b s : ℝ)
   ext ω
   exact not_congr (mem_escapeEvent_uniform b s ω).symm
 
-private def unreachedSlice {Ω : Type*} (D : Finset (Site d)) (edge : Ω → Site d → Site d → Prop)
+def unreachedSlice {Ω : Type*} (D : Finset (Site d)) (edge : Ω → Site d → Site d → Prop)
     (W : Finset (Site d)) : Set Ω :=
   {ω | ∀ x : Site d, x ∉ W ↔ reachesExterior D (edge ω) x}
 
-private theorem measurable_unreachedSlice {Ω : Type*} [MeasurableSpace Ω]
+theorem measurable_unreachedSlice {Ω : Type*} [MeasurableSpace Ω]
     {edge : Ω → Site d → Site d → Prop} (he : ∀ x y, Measurable (fun ω => edge ω x y)) :
     MeasurableSet (unreachedSlice D edge W) :=
   (Measurable.forall fun x => measurable_const.iff (measurable_reachesExterior he x)).setOf
 
-private theorem path_restrict {V : Type*} {edge : V → V → Prop} {A : Set V} {x y : V}
+theorem path_restrict {V : Type*} {edge : V → V → Prop} {A : Set V} {x y : V}
     (hp : Relation.ReflTransGen edge x y) (hy : y ∈ A)
     (hstep : ∀ a t, edge a t → t ∈ A → a ∈ A) :
     x ∈ A ∧ Relation.ReflTransGen (fun a t => a ∈ A ∧ t ∈ A ∧ edge a t) x y := by
@@ -354,7 +344,7 @@ private theorem path_restrict {V : Type*} {edge : V → V → Prop} {A : Set V} 
     have ha := hstep a t he hy
     exact ⟨(ih ha).1, (ih ha).2.tail ⟨ha, hy, he⟩⟩
 
-private theorem unreachedSlice_stable {Ω : Type*} {edge : Ω → Site d → Site d → Prop}
+theorem unreachedSlice_stable {Ω : Type*} {edge : Ω → Site d → Site d → Prop}
     (hWD : W ⊆ D) {ω η : Ω} (hω : ω ∈ unreachedSlice D edge W)
     (hEq : ∀ a t, a ∉ W ∨ t ∉ W → (edge ω a t ↔ edge η a t)) :
     η ∈ unreachedSlice D edge W := by
@@ -373,7 +363,7 @@ private theorem unreachedSlice_stable {Ω : Type*} {edge : Ω → Site d → Sit
     exact (path_restrict (A := (W : Set (Site d))ᶜ) hp (fun hyW => hy (hWD hyW))
       (fun a t he ht => hclosed a t he.1 ht ((hEq a t (Or.inr ht)).mpr he.2))).1
 
-private theorem escapeSlice_info (b s : ℝ) (hWD : W ⊆ D) :
+theorem escapeSlice_info (b s : ℝ) (hWD : W ⊆ D) :
     MeasurableSet[labelInfo (cubeBonds R (W : Set (Site d)))ᶜ]
       (unreachedSlice D (escapeEdge D U b s) W) := by
   apply measurableSet_labelInfo (measurable_unreachedSlice fun a t => measurable_spreadOpened _ a t)
@@ -387,7 +377,7 @@ private theorem escapeSlice_info (b s : ℝ) (hWD : W ⊆ D) :
       (fun hn => hn (he t (Sym2.mem_mk_right ..)))
   rw [spreadWeight_eq_label ω ha, spreadWeight_eq_label η ha, hEq he]
 
-private theorem reference_inside_info (b : ℝ) (u : Site d) :
+theorem reference_inside_info (b : ℝ) (u : Site d) :
     MeasurableSet[labelInfo (cubeBonds R (W : Set (Site d)))]
       {ω | ∃ x ∈ U, connectedIn (W : Set (Site d))
         (fun a t => spreadOpened ω (referenceBondParam R U b a t) a t) x u} := by
@@ -403,10 +393,10 @@ private theorem reference_inside_info (b : ℝ) (u : Site d) :
       (forall_ends (· ∈ (W : Set (Site d)))).mpr ⟨ha, ht⟩
     exact ⟨ha, ht, hadj, by rwa [spreadWeight_eq_label η hadj, ← hEq he, ← spreadWeight_eq_label ω hadj]⟩
 
-private def orientedBond {A B : Set (Site d)} (e : edgesBetween R A B) : SpreadBond d R :=
+def orientedBond {A B : Set (Site d)} (e : edgesBetween R A B) : SpreadBond d R :=
   ⟨s(e.val.1, e.val.2), e.property.2.2⟩
 
-private theorem orientedBond_injective {A B : Set (Site d)} (hAB : Disjoint A B) :
+theorem orientedBond_injective {A B : Set (Site d)} (hAB : Disjoint A B) :
     Function.Injective (orientedBond (R := R) (A := A) (B := B)) := by
   intro e f h
   apply Subtype.ext
@@ -414,14 +404,14 @@ private theorem orientedBond_injective {A B : Set (Site d)} (hAB : Disjoint A B)
   · exact hEq
   · exact (Set.disjoint_left.mp hAB e.property.1 (by rw [hEq]; exact f.property.2.1)).elim
 
-private def cutIndex (hWD : W ⊆ D) (e : edgesBetween R (W : Set (Site d)) (W : Set (Site d))ᶜ) :
+def cutIndex (hWD : W ⊆ D) (e : edgesBetween R (W : Set (Site d)) (W : Set (Site d))ᶜ) :
     IncidentBond R D := incidentEdge (hWD e.property.1) e.property.2.2
 
-private theorem cutIndex_injective (hWD : W ⊆ D) : Function.Injective (cutIndex (R := R) hWD) :=
+theorem cutIndex_injective (hWD : W ⊆ D) : Function.Injective (cutIndex (R := R) hWD) :=
   fun _ _ h => orientedBond_injective disjoint_compl_right (congrArg Subtype.val h)
 
 /-- An inside reference path makes its exit bond pivotal on the slice (lines 1629–1638). -/
-private theorem reference_inside_pivotal (b s : ℝ) (hs : 0 ≤ s) (hUW : U ⊆ W) (hWD : W ⊆ D)
+theorem reference_inside_pivotal (b s : ℝ) (hs : 0 ≤ s) (hUW : U ⊆ W) (hWD : W ⊆ D)
     (e : edgesBetween R (W : Set (Site d)) (W : Set (Site d))ᶜ) {ω : SpreadWgt d R}
     (hω : ω ∈ unreachedSlice D (escapeEdge D U b s) W)
     (hConn : ∃ x ∈ U, connectedIn (W : Set (Site d))
@@ -454,7 +444,7 @@ private theorem reference_inside_pivotal (b s : ℝ) (hs : 0 ≤ s) (hUW : U ⊆
     obtain ⟨y, hy, hPath⟩ := hSuffix
     exact ⟨x, hx, y, hy, (hInside.tail ⟨hWD e.property.1, hEdge⟩).trans hPath⟩
 
-private theorem unreached_partition {Ω : Type*} {edge : Ω → Site d → Site d → Prop} (hUD : U ⊆ D) :
+theorem unreached_partition {Ω : Type*} {edge : Ω → Site d → Site d → Prop} (hUD : U ⊆ D) :
     (⋃ W ∈ D.powerset.filter (U ⊆ ·), unreachedSlice D edge W) =
       {ω | ¬ ∃ u ∈ U, reachesExterior D (edge ω) u} := by
   ext ω
@@ -473,7 +463,7 @@ private theorem unreached_partition {Ω : Type*} {edge : Ω → Site d → Site 
     · simp [W, hx]
     · exact ⟨fun _ => ⟨x, hx, .refl⟩, fun _ h => hx (Finset.filter_subset _ _ h)⟩
 
-private theorem unreachedSlice_disjoint {Ω : Type*} {edge : Ω → Site d → Site d → Prop}
+theorem unreachedSlice_disjoint {Ω : Type*} {edge : Ω → Site d → Site d → Prop}
     (S : Finset (Finset (Site d))) : (S : Set (Finset (Site d))).PairwiseDisjoint
       (unreachedSlice D edge) := by
   intro W _ V _ hne
@@ -482,7 +472,7 @@ private theorem unreachedSlice_disjoint {Ω : Type*} {edge : Ω → Site d → S
   exact not_iff_not.mp ((hW x).trans (hV x).symm)
 
 /-- Average the exit flux over the unreached sets in a failed configuration (lines 1638–1640). -/
-private theorem flux_le_pivotal_sum {b s a : ℝ} (hb : 0 < b) (hbPc : b ≤ (spreadPc d R : ℝ))
+theorem flux_le_pivotal_sum {b s a : ℝ} (hb : 0 < b) (hbPc : b ≤ (spreadPc d R : ℝ))
     (hpc : (spreadPc d R : ℝ) < 1) (hs : 0 ≤ s) (hUD : U ⊆ D)
     (hFlux : ∀ W : Finset (Site d), U ⊆ W → W ⊆ D →
       a ≤ ∑' e : edgesBetween R (W : Set (Site d)) (W : Set (Site d))ᶜ,
@@ -537,7 +527,7 @@ private theorem flux_le_pivotal_sum {b s a : ℝ} (hb : 0 < b) (hbPc : b ≤ (sp
       simp only [Finset.mul_sum]
     _ ≤ _ := Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hP i) (incidentRate_nonneg hpc i)
 
-private theorem weakEscapeFailure_continuousOn {b : ℝ} (hb : 0 < b)
+theorem weakEscapeFailure_continuousOn {b : ℝ} (hb : 0 < b)
     (hbPc : 3 * b / 2 < (spreadPc d R : ℝ)) (hTop : (spreadPc d R : ℝ) + 2 * b < 1) :
     ContinuousOn (weakEscapeFailure R D U b) (Icc 0 (b / 2)) := by
   let A := escapeEvent R D U
@@ -548,7 +538,7 @@ private theorem weakEscapeFailure_continuousOn {b : ℝ} (hb : 0 < b)
   intro s hs
   exact weakEscapeFailure_eq_one_sub b s (incidentParam_mem hb hbPc hTop hs)
 
-private theorem weakEscapeFailure_differential {b a : ℝ} (hb : 0 < b)
+theorem weakEscapeFailure_differential {b a : ℝ} (hb : 0 < b)
     (hbPc : 3 * b / 2 < (spreadPc d R : ℝ)) (hTop : (spreadPc d R : ℝ) + 2 * b < 1) (hUD : U ⊆ D)
     (hFlux : ∀ W : Finset (Site d), U ⊆ W → W ⊆ D →
       a ≤ ∑' e : edgesBetween R (W : Set (Site d)) (W : Set (Site d))ᶜ,
@@ -573,10 +563,10 @@ private theorem weakEscapeFailure_differential {b a : ℝ} (hb : 0 < b)
     rw [uniformConfig_probability _ hp]
     exact configProb_pivotal_le (p s) hp A i
 
-private def deletedEdge (U : Finset (Site d)) (edge : Site d → Site d → Prop) (x y : Site d) : Prop :=
+def deletedEdge (U : Finset (Site d)) (edge : Site d → Site d → Prop) (x y : Site d) : Prop :=
   x ∉ U ∧ y ∉ U ∧ edge x y
 
-private theorem outside_seed_of_deleted_reach {edge : Site d → Site d → Prop} {x : Site d}
+theorem outside_seed_of_deleted_reach {edge : Site d → Site d → Prop} {x : Site d}
     (hUD : U ⊆ D) (h : reachesExterior D (deletedEdge U edge) x) : x ∉ U := by
   intro hx
   obtain ⟨y, hy, hp⟩ := h
@@ -584,14 +574,14 @@ private theorem outside_seed_of_deleted_reach {edge : Site d → Site d → Prop
   · exact hy (he ▸ hUD hx)
   · exact hStep.2.1 hx
 
-private theorem deleted_partition {Ω : Type*} {edge : Ω → Site d → Site d → Prop} (hUD : U ⊆ D) :
+theorem deleted_partition {Ω : Type*} {edge : Ω → Site d → Site d → Prop} (hUD : U ⊆ D) :
     (⋃ W ∈ D.powerset.filter (U ⊆ ·), unreachedSlice D (fun ω => deletedEdge U (edge ω)) W) = univ := by
   rw [unreached_partition hUD]
   ext ω
   exact iff_true_intro fun ⟨x, hx, h⟩ => outside_seed_of_deleted_reach hUD h hx
 
 /-- Take the last departure from `U` on a stopped path (lines 1645–1647). -/
-private theorem reaches_from_seed_iff {edge : Site d → Site d → Prop} (hUD : U ⊆ D) :
+theorem reaches_from_seed_iff {edge : Site d → Site d → Prop} (hUD : U ⊆ D) :
     (∃ u ∈ U, reachesExterior D edge u) ↔
       ∃ u ∈ U, ∃ v, edge u v ∧ reachesExterior D (deletedEdge U edge) v := by
   constructor
@@ -606,7 +596,7 @@ private theorem reaches_from_seed_iff {edge : Site d → Site d → Prop} (hUD :
   · rintro ⟨u, hu, v, huv, y, hy, hp⟩
     exact ⟨u, hu, y, hy, (hp.mono (fun _ _ h => ⟨h.1, h.2.2.2⟩) v y).head ⟨hUD hu, huv⟩⟩
 
-private theorem deletedTarget_eq (hUD : U ⊆ D) (ω : WeakExitWgt R D) (s : ℝ) :
+theorem deletedTarget_eq (hUD : U ⊆ D) (ω : WeakExitWgt R D) (s : ℝ) :
     deletedTarget ω U s = {x | reachesExterior D
       (deletedEdge U (spreadOpened (weakExitExtend ω) ((spreadPc d R : ℝ) + s))) x} := by
   ext x
@@ -619,7 +609,7 @@ private theorem deletedTarget_eq (hUD : U ⊆ D) (ω : WeakExitWgt R D) (s : ℝ
     · exact Or.inr ⟨hx, outside_seed_of_deleted_reach hUD h, h⟩
     · exact Or.inl hx
 
-private theorem weakLabels_open_iff (ω : SpreadWgt d R) (b s : ℝ) (hpc : (spreadPc d R : ℝ) < 1)
+theorem weakLabels_open_iff (ω : SpreadWgt d R) (b s : ℝ) (hpc : (spreadPc d R : ℝ) < 1)
     {x y : Site d} (hx : x ∈ D) (hxU : x ∉ U) (hyU : y ∉ U) :
     spreadOpened (weakExitExtend (weakLabels D ω)) ((spreadPc d R : ℝ) + s) x y ↔
       escapeEdge D U b s ω x y := by
@@ -636,7 +626,7 @@ private theorem weakLabels_open_iff (ω : SpreadWgt d R) (b s : ℝ) (hpc : (spr
     rw [le_div_iff₀ (sub_pos.mpr hpc)]
     constructor <;> intro h <;> linarith only [h]
 
-private theorem deleted_reach_weakLabels (ω : SpreadWgt d R) (b s : ℝ) (hpc : (spreadPc d R : ℝ) < 1)
+theorem deleted_reach_weakLabels (ω : SpreadWgt d R) (b s : ℝ) (hpc : (spreadPc d R : ℝ) < 1)
     (x : Site d) :
     reachesExterior D (deletedEdge U (spreadOpened (weakExitExtend (weakLabels D ω))
       ((spreadPc d R : ℝ) + s))) x ↔ reachesExterior D (deletedEdge U (escapeEdge D U b s ω)) x := by
@@ -644,17 +634,17 @@ private theorem deleted_reach_weakLabels (ω : SpreadWgt d R) (b s : ℝ) (hpc :
   · exact fun _ _ ha h => ⟨h.1, h.2.1, (weakLabels_open_iff ω b s hpc ha h.1 h.2.1).mp h.2.2⟩
   · exact fun _ _ ha h => ⟨h.1, h.2.1, (weakLabels_open_iff ω b s hpc ha h.1 h.2.1).mpr h.2.2⟩
 
-private def deletedWeakSlice (D U : Finset (Site d)) (b : ℝ) (W : Finset (Site d)) : Set (WeakExitWgt R D) :=
+def deletedWeakSlice (D U : Finset (Site d)) (b : ℝ) (W : Finset (Site d)) : Set (WeakExitWgt R D) :=
   unreachedSlice D (fun ω => deletedEdge U (spreadOpened (weakExitExtend ω) ((spreadPc d R : ℝ) + b / 2))) W
 
-private theorem measurable_deletedWeakSlice (b : ℝ) : MeasurableSet (deletedWeakSlice (R := R) D U b W) :=
+theorem measurable_deletedWeakSlice (b : ℝ) : MeasurableSet (deletedWeakSlice (R := R) D U b W) :=
   measurable_unreachedSlice fun a t => measurable_const.and (measurable_const.and
     (measurable_const.and ((measurable_weakWeight a t).le' measurable_const)))
 
-private def deletedUniformSlice (D U : Finset (Site d)) (b : ℝ) (W : Finset (Site d)) : Set (SpreadWgt d R) :=
+def deletedUniformSlice (D U : Finset (Site d)) (b : ℝ) (W : Finset (Site d)) : Set (SpreadWgt d R) :=
   unreachedSlice D (fun ω => deletedEdge U (escapeEdge D U b (b / 2) ω)) W
 
-private theorem deletedUniformSlice_info (b : ℝ) :
+theorem deletedUniformSlice_info (b : ℝ) :
     MeasurableSet[labelInfo (cubeBonds R (U : Set (Site d))ᶜ)] (deletedUniformSlice (R := R) D U b W) := by
   apply measurableSet_labelInfo
   · exact measurable_unreachedSlice fun a t => measurable_const.and (measurable_const.and
@@ -669,7 +659,7 @@ private theorem deletedUniformSlice_info (b : ℝ) :
     exact (hω x).trans ⟨reachesExterior_mono fun a t _ => (hEdge a t).mp,
       reachesExterior_mono fun a t _ => (hEdge a t).mpr⟩
 
-private theorem deletedSlice_probability (b : ℝ) (hpc : (spreadPc d R : ℝ) < 1) :
+theorem deletedSlice_probability (b : ℝ) (hpc : (spreadPc d R : ℝ) < 1) :
     (weakExitLaw R D).real (deletedWeakSlice D U b W) =
       (spreadLaw d R).real (deletedUniformSlice D U b W) := by
   rw [← weakLabels_map D, map_measureReal_apply (measurable_weakLabels D) (measurable_deletedWeakSlice b)]
@@ -677,13 +667,13 @@ private theorem deletedSlice_probability (b : ℝ) (hpc : (spreadPc d R : ℝ) <
   ext ω
   exact forall_congr' fun x => iff_congr Iff.rfl (deleted_reach_weakLabels ω b (b / 2) hpc x)
 
-private def endpointBond (e : ports R U (W : Set (Site d))ᶜ) : SpreadBond d R :=
+def endpointBond (e : ports R U (W : Set (Site d))ᶜ) : SpreadBond d R :=
   orientedBond (A := (U : Set (Site d))) (B := (W : Set (Site d))ᶜ) ⟨e.val, mem_ports.mp e.property⟩
 
-private def endpointBonds (R : ℕ) (U W : Finset (Site d)) : Finset (SpreadBond d R) :=
+def endpointBonds (R : ℕ) (U W : Finset (Site d)) : Finset (SpreadBond d R) :=
   (ports R U (W : Set (Site d))ᶜ).attach.image endpointBond
 
-private theorem mem_endpointBonds {e : SpreadBond d R} : e ∈ endpointBonds R U W ↔
+theorem mem_endpointBonds {e : SpreadBond d R} : e ∈ endpointBonds R U W ↔
     ∃ u ∈ U, ∃ v ∉ W, ∃ ha : spreadAdj R u v, e = ⟨s(u, v), ha⟩ := by
   constructor
   · rintro he
@@ -693,7 +683,7 @@ private theorem mem_endpointBonds {e : SpreadBond d R} : e ∈ endpointBonds R U
   · rintro ⟨u, hu, v, hv, ha, rfl⟩
     exact Finset.mem_image.mpr ⟨⟨(u, v), mem_ports.mpr ⟨hu, hv, ha⟩⟩, Finset.mem_attach _ _, rfl⟩
 
-private theorem endpointBonds_card (hUW : U ⊆ W) :
+theorem endpointBonds_card (hUW : U ⊆ W) :
     (endpointBonds R U W).card = (edgesBetween R (U : Set (Site d)) (W : Set (Site d))ᶜ).ncard := by
   have hSet : edgesBetween R (U : Set (Site d)) (W : Set (Site d))ᶜ =
       ↑(ports R U (W : Set (Site d))ᶜ) := Set.ext fun _ => mem_ports.symm
@@ -705,7 +695,7 @@ private theorem endpointBonds_card (hUW : U ⊆ W) :
     (orientedBond_injective hDis h))
 
 /-- The labels on the candidate edges are independent of the deleted target (lines 1642–1649). -/
-private theorem endpoint_slice_failure (b : ℝ) (hUD : U ⊆ D) (hUW : U ⊆ W)
+theorem endpoint_slice_failure (b : ℝ) (hUD : U ⊆ D) (hUW : U ⊆ W)
     (q : unitInterval) (hq : (q : ℝ) = 3 * b / 2) :
     (spreadLaw d R).real (deletedUniformSlice D U b W ∩
       {ω | ¬ ∃ u ∈ U, reachesExterior D (escapeEdge D U b (b / 2) ω) u}) =
@@ -742,7 +732,7 @@ private theorem endpoint_slice_failure (b : ℝ) (hUD : U ⊆ D) (hUW : U ⊆ W)
   rw [hEq, spreadLaw_real_inter hDis (deletedUniformSlice_info b) hInfo.compl, measureReal_compl hMeas,
     probReal_univ, markEvent_real, hq, sub_sub_cancel]
 
-private theorem endpoint_moment_split (hUD : U ⊆ D) (b q : ℝ) :
+theorem endpoint_moment_split (hUD : U ⊆ D) (b q : ℝ) :
     (fun ω : WeakExitWgt R D => q ^ deletedTargetEdgeCount ω U b) =
       fun ω => ∑ W ∈ D.powerset.filter (U ⊆ ·),
         (deletedWeakSlice D U b W).indicator (fun _ => q ^ (endpointBonds R U W).card) ω := by
@@ -759,12 +749,12 @@ private theorem endpoint_moment_split (hUD : U ⊆ D) (b q : ℝ) :
   exact Set.indicator_of_notMem
     (fun h => Set.disjoint_left.mp (unreachedSlice_disjoint S hV hW hne) h hω) _
 
-private theorem integrable_endpoint_moment (hUD : U ⊆ D) (b q : ℝ) :
+theorem integrable_endpoint_moment (hUD : U ⊆ D) (b q : ℝ) :
     Integrable (fun ω => q ^ deletedTargetEdgeCount ω U b) (weakExitLaw R D) := by
   rw [endpoint_moment_split hUD b q]
   exact integrable_finsetSum _ fun _ _ => (integrable_const _).indicator (measurable_deletedWeakSlice b)
 
-private theorem weakEscapeFailure_endpoint (hUD : U ⊆ D) {b : ℝ} (hb : 0 < b)
+theorem weakEscapeFailure_endpoint (hUD : U ⊆ D) {b : ℝ} (hb : 0 < b)
     (hbPc : 3 * b / 2 < (spreadPc d R : ℝ)) (hpc : (spreadPc d R : ℝ) < 1) :
     (∫ ω, (1 - 3 * b / 2) ^ deletedTargetEdgeCount ω U b ∂weakExitLaw R D) =
       weakEscapeFailure R D U b (b / 2) := by
@@ -801,7 +791,7 @@ private theorem weakEscapeFailure_endpoint (hUD : U ⊆ D) {b : ℝ} (hb : 0 < b
       exact h.symm
 
 /-- Integrate the differential inequality with the integrating factor `exp (a * s)`. -/
-private theorem exponential_bound {f : ℝ → ℝ} {a t : ℝ} (ht : 0 ≤ t)
+theorem exponential_bound {f : ℝ → ℝ} {a t : ℝ} (ht : 0 ≤ t)
     (hc : ContinuousOn f (Icc 0 t)) (h0 : f 0 ≤ 1)
     (h : ∀ s ∈ Ioo 0 t, ∃ v : ℝ, HasDerivAt f v s ∧ a * f s ≤ -v) :
     f t ≤ Real.exp (-(a * t)) := by
@@ -828,7 +818,7 @@ private theorem exponential_bound {f : ℝ → ℝ} {a t : ℝ} (ht : 0 ≤ t)
     (le_div_iff₀ (Real.exp_pos _)).mpr (by rw [mul_comm]; exact hEnd.trans h0)
   simpa only [one_div, Real.exp_neg] using hDiv
 
-private theorem fewDeletedEdges_bound (hUD : U ⊆ D) {b rate : ℝ} (hb : 0 < b)
+theorem fewDeletedEdges_bound (hUD : U ⊆ D) {b rate : ℝ} (hb : 0 < b)
     (hhalf : (1 / 2 : ℝ) ≤ 1 - 3 * b / 2)
     (hMoment : (∫ ω, (1 - 3 * b / 2) ^ deletedTargetEdgeCount ω U b ∂weakExitLaw R D) ≤ Real.exp (-rate))
     (m : ℕ) : fewDeletedEdgesProb R D U b m ≤ Real.exp (3 * b * (m : ℝ) - rate) := by

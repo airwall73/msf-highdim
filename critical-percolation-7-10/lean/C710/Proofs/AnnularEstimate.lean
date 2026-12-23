@@ -1,5 +1,10 @@
-import C710.Proofs.EndpointStep
-import C710.Proofs.Wrap
+module
+
+public import C710.Proofs.EndpointStep
+public import C710.Proofs.Wrap
+
+@[expose] public section
+
 
 /-! Turning the weighted L¹ bound into the annular little-o. -/
 noncomputable section

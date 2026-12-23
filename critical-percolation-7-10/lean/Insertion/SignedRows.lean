@@ -1,6 +1,11 @@
-import C710.Proofs.NearestFourier
-import C710.Proofs.Quotient
-import C710.Proofs.Modes
+module
+
+public import C710.Proofs.NearestFourier
+public import C710.Proofs.Quotient
+public import C710.Proofs.Modes
+
+@[expose] public section
+
 
 /-! N16, N29, N30 and P04, revision 9df3e54 lines 664–677, 749–755
 and 789–792. A single signed estimate gives both the normalized ceiling
@@ -23,7 +28,7 @@ structure Signed (p : unitInterval) (N H : Site 10 → ℝ) (D M : ℝ) : Prop w
     (∀ k ∈ torusBox 10, 1-(fourier H k).re = C+a*stepSymbol nnSteps k+R k) ∧
     ∀ k ∈ torusBox 10, s*(1-stepSymbol nnSteps k) ≤ R 0-R k
 
-private theorem origin_mem : (0 : Frequency 10) ∈ torusBox 10 :=
+theorem origin_mem : (0 : Frequency 10) ∈ torusBox 10 :=
   ⟨fun _ => neg_nonpos.mpr Real.pi_pos.le, fun _ => Real.pi_pos.le⟩
 
 theorem Signed.ceiling (h : Signed p N H D M) : F2 p ≤ M/(alpha*D) := by

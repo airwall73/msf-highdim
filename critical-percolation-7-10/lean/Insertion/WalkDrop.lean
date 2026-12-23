@@ -1,4 +1,9 @@
-import Insertion.InsideLoss
+module
+
+public import Insertion.InsideLoss
+
+@[expose] public section
+
 
 /-! S12 and S14 at z = 1 (lines 450–456, 491–501).
 A supporting line to each lazy walk polynomial controls its
@@ -9,7 +14,7 @@ open MeasureTheory Finset Filter Torus Numeric Criterion Symbol
 
 variable {d : ℕ} {S : Set (Site d)}
 
-private theorem poly_mono (h : Admissible S) (hn : S.Nonempty)
+theorem poly_mono (h : Admissible S) (hn : S.Nonempty)
     {a b : Frequency d} (ha : 0 < 1-stepSymbol S a)
     (hle : stepSymbol S a ≤ stepSymbol S b) (n : ℕ) :
     approx S n a ≤ approx S n b := by
@@ -22,7 +27,7 @@ private theorem poly_mono (h : Admissible S) (hn : S.Nonempty)
     linarith [mul_le_mul_of_nonneg_right hle hy,
       mul_le_mul_of_nonneg_left ih (by linarith : 0 ≤ 1+stepSymbol S b)]
 
-private theorem support (h : Admissible S) (hn : S.Nonempty)
+theorem support (h : Admissible S) (hn : S.Nonempty)
     (l : Frequency d) (hl : 0 < 1-stepSymbol S l) (n : ℕ) :
     ∃ r : ℝ, 0 ≤ r ∧ r ≤ green S l ^ 2 ∧ ∀ a, 0 < 1-stepSymbol S a →
       approx S n l - approx S n a ≤ r * (stepSymbol S l - stepSymbol S a) := by
@@ -46,7 +51,7 @@ private theorem support (h : Admissible S) (hn : S.Nonempty)
     rw [approx,approx]
     linarith [mul_le_mul_of_nonneg_left (hh a hx) ha]
 
-private theorem step_drop (h : Admissible S) (hn : S.Nonempty) (k l : Frequency d) :
+theorem step_drop (h : Admissible S) (hn : S.Nonempty) (k l : Frequency d) :
     drop (stepSymbol S) k l ≤ 1-stepSymbol S k := by
   have hs : Summable (stepKernel S) := by
     apply summable_of_ne_finset_zero (s := h.finite.toFinset)

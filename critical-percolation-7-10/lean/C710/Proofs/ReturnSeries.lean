@@ -1,4 +1,9 @@
-import C710.Proofs.ReturnFlow
+module
+
+public import C710.Proofs.ReturnFlow
+
+@[expose] public section
+
 
 /-! Positive resolvent remainders for the moment tests at the origin. -/
 noncomputable section

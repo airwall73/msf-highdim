@@ -1,4 +1,9 @@
-import C710.Proofs.TreeNorms
+module
+
+public import C710.Proofs.TreeNorms
+
+@[expose] public section
+
 
 /-! Uniform translated sums on the seven pieces. -/
 

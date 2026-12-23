@@ -1,8 +1,13 @@
-import MSF.Highdim.ProofCountCap
-import MSF.Highdim.ProofExploration
-import MSF.Highdim.ProofTargetDensity
-import MSF.Highdim.Vocabulary
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import MSF.Highdim.ProofCountCap
+public import MSF.Highdim.ProofExploration
+public import MSF.Highdim.ProofTargetDensity
+public import MSF.Highdim.Vocabulary
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
+
 
 /-! Result 30 of the manuscript, the marked common-cluster lower bound. -/
 
@@ -12,50 +17,39 @@ namespace MSF.Highdim
 
 open Filter MeasureTheory Set
 open WP2 (Site box rad)
+open WP2.AbsorbAssembly (shellCount)
 open WP2.FaceMass (finiteBox mem_finiteBox)
 open scoped BigOperators Classical ENNReal Topology
 
-open private pathInSet exteriorCriticalCluster softSetBounds markedContactWeight
-  sharedMarkedContactWeight from MSF.Highdim.StatementsB
-open private measurable_reachable measurable_spreadOpened spreadOpened_symm
-  spreadLaw_probability spreadWeight_eq_label from MSF.Highdim.ProofForestLower
-open private kernel_sub_comm reachable_translate spreadAdj_translate spreadWeight_translate translateBond
-  translateBond_injective translateLabels from MSF.Highdim.ProofPropUpper
-open private disjointOpen disjointOpen_le openBonds mem_openBonds openBonds_config
-  openBonds_mono openLabel measurable_openLabel bondConfig from MSF.Highdim.ProofTargetDensity
-open private rad_le_of_spreadAdj rad_triangle from MSF.Highdim.ProofDyadicDensity
-open private rad_sub_rev from MSF.Highdim.ProofExploration
-open private kernel_scale kernel_two_conv_finite from MSF.Highdim.ProofPropPoint
-open private shellCount from MSF.Highdim.Vocabulary
 
 attribute [local instance] spreadLaw_probability
 
 variable {d R : ℕ}
 
-private abbrev Critical (ω : SpreadWgt d R) := spreadOpened ω (spreadPc d R : ℝ)
-private abbrev BondTest (d R : ℕ) := Finset (SpreadBond d R) → Prop
+abbrev Critical (ω : SpreadWgt d R) := spreadOpened ω (spreadPc d R : ℝ)
+abbrev BondTest (d R : ℕ) := Finset (SpreadBond d R) → Prop
 
-private def openedBonds (ω : SpreadWgt d R) (F : Finset (SpreadBond d R)) : Prop :=
+def openedBonds (ω : SpreadWgt d R) (F : Finset (SpreadBond d R)) : Prop :=
   ∀ e ∈ F, (ω e : ℝ) ≤ (spreadPc d R : ℝ)
 
-private def witnessEvent (P : BondTest d R) : Set (SpreadWgt d R) :=
+def witnessEvent (P : BondTest d R) : Set (SpreadWgt d R) :=
   {ω | ∃ F, openedBonds ω F ∧ P F}
 
-private def apart (P Q : BondTest d R) : BondTest d R :=
+def apart (P Q : BondTest d R) : BondTest d R :=
   fun F => ∃ I J, I ⊆ F ∧ J ⊆ F ∧ Disjoint I J ∧ P I ∧ Q J
 
-private theorem apart_mono (P Q : BondTest d R) : Monotone (apart P Q) := by
+theorem apart_mono (P Q : BondTest d R) : Monotone (apart P Q) := by
   rintro F F' h ⟨I, J, hi, hj, hd, hp, hq⟩
   exact ⟨I, J, hi.trans h, hj.trans h, hd, hp, hq⟩
 
-private theorem witness_apart {P Q : BondTest d R} {ω : SpreadWgt d R}
+theorem witness_apart {P Q : BondTest d R} {ω : SpreadWgt d R}
     {I J : Finset (SpreadBond d R)} (hi : openedBonds ω I) (hj : openedBonds ω J)
     (hd : Disjoint I J) (hp : P I) (hq : Q J) : ω ∈ witnessEvent (apart P Q) := by
   refine ⟨I ∪ J, ?_, I, J, Finset.subset_union_left, Finset.subset_union_right, hd, hp, hq⟩
   intro e he
   exact (Finset.mem_union.mp he).elim (hi e) (hj e)
 
-private theorem witness_apart_three {P Q S : BondTest d R} {ω : SpreadWgt d R}
+theorem witness_apart_three {P Q S : BondTest d R} {ω : SpreadWgt d R}
     {I J K : Finset (SpreadBond d R)} (hi : openedBonds ω I) (hj : openedBonds ω J)
     (hk : openedBonds ω K) (hij : Disjoint I J) (hik : Disjoint I K) (hjk : Disjoint J K)
     (hp : P I) (hq : Q J) (hs : S K) : ω ∈ witnessEvent (apart P (apart Q S)) :=
@@ -63,16 +57,16 @@ private theorem witness_apart_three {P Q S : BondTest d R} {ω : SpreadWgt d R}
     (Finset.disjoint_union_right.mpr ⟨hij, hik⟩) hp
     ⟨J, K, Finset.subset_union_left, Finset.subset_union_right, hjk, hq, hs⟩
 
-private def bondMarginal (d R : ℕ) : Measure Bool :=
+def bondMarginal (d R : ℕ) : Measure Bool :=
   (volume : Measure unitInterval).map (openLabel (spreadPc d R : ℝ))
 
-private instance bondMarginal_probability : IsProbabilityMeasure (bondMarginal d R) :=
+instance bondMarginal_probability : IsProbabilityMeasure (bondMarginal d R) :=
   by unfold bondMarginal; infer_instance
 
-private def cutoffConfig (F : Finset (SpreadBond d R)) (ω : SpreadWgt d R) : F → Bool :=
+def cutoffConfig (F : Finset (SpreadBond d R)) (ω : SpreadWgt d R) : F → Bool :=
   fun e => openLabel (spreadPc d R : ℝ) (ω e.val)
 
-private theorem cutoffConfig_real (F : Finset (SpreadBond d R)) (E : Set (F → Bool)) :
+theorem cutoffConfig_real (F : Finset (SpreadBond d R)) (E : Set (F → Bool)) :
     (spreadLaw d R).real (cutoffConfig F ⁻¹' E) =
       (Measure.pi (fun _ : F => bondMarginal d R)).real E := by
   let project : SpreadWgt d R → F → unitInterval := fun ω e => ω e.val
@@ -90,14 +84,14 @@ private theorem cutoffConfig_real (F : Finset (SpreadBond d R)) (E : Set (F → 
   rw [Measure.infinitePi_map_pi _ (fun _ => measurable_openLabel _), Measure.infinitePi_eq_pi]
   rfl
 
-private def cutoffEvent (F : Finset (SpreadBond d R)) (P : BondTest d R) : Set (F → Bool) :=
+def cutoffEvent (F : Finset (SpreadBond d R)) (P : BondTest d R) : Set (F → Bool) :=
   {σ | P ((openBonds σ).map (Function.Embedding.subtype _))}
 
-private theorem cutoffEvent_upper (F : Finset (SpreadBond d R)) {P : BondTest d R}
+theorem cutoffEvent_upper (F : Finset (SpreadBond d R)) {P : BondTest d R}
     (hP : Monotone P) : IsUpperSet (cutoffEvent F P) :=
   fun _ _ h hp => hP (Finset.map_subset_map.mpr (openBonds_mono h)) hp
 
-private theorem preimage_cutoffEvent (F : Finset (SpreadBond d R)) {P : BondTest d R}
+theorem preimage_cutoffEvent (F : Finset (SpreadBond d R)) {P : BondTest d R}
     (hP : Monotone P) : cutoffConfig F ⁻¹' cutoffEvent F P =
       {ω | ∃ I ⊆ F, openedBonds ω I ∧ P I} := by
   ext ω
@@ -109,7 +103,7 @@ private theorem preimage_cutoffEvent (F : Finset (SpreadBond d R)) {P : BondTest
   exact ⟨fun hp => ⟨O, fun e he => (hO e |>.mp he).1, fun e he => (hO e |>.mp he).2, hp⟩,
     fun ⟨I, hi, ho, hp⟩ => hP (fun e he => (hO e).mpr ⟨hi he, ho e he⟩) hp⟩
 
-private theorem cutoff_apart_subset (F : Finset (SpreadBond d R)) {P Q : BondTest d R} :
+theorem cutoff_apart_subset (F : Finset (SpreadBond d R)) {P Q : BondTest d R} :
     cutoffEvent F (apart P Q) ⊆ disjointOpen (cutoffEvent F P) (cutoffEvent F Q) := by
   intro σ hσ
   obtain ⟨I, J, hi, hj, hd, hp, hq⟩ := hσ
@@ -133,7 +127,7 @@ private theorem cutoff_apart_subset (F : Finset (SpreadBond d R)) {P Q : BondTes
     rwa [openBonds_config, hmap hj]
 
 /-- BK for increasing events certified by finite sets of open bonds. -/
-private theorem witness_bk {P Q : BondTest d R} (hP : Monotone P) (hQ : Monotone Q) :
+theorem witness_bk {P Q : BondTest d R} (hP : Monotone P) (hQ : Monotone Q) :
     (spreadLaw d R).real (witnessEvent (apart P Q)) ≤
       (spreadLaw d R).real (witnessEvent P) * (spreadLaw d R).real (witnessEvent Q) := by
   let μ := spreadLaw d R
@@ -173,32 +167,32 @@ private theorem witness_bk {P Q : BondTest d R} (hP : Monotone P) (hQ : Monotone
       exact ENNReal.ofReal_le_ofReal (hbound F)
   exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hle).trans_eq (ENNReal.toReal_ofReal ha)
 
-private def certified (W : Set (Site d)) (x y : Site d) : BondTest d R :=
+def certified (W : Set (Site d)) (x y : Site d) : BondTest d R :=
   fun F => pathInSet W (fun u v => ∃ e ∈ F, e.val = s(u, v)) x y
 
-private theorem certified_mono (W : Set (Site d)) (x y : Site d) :
+theorem certified_mono (W : Set (Site d)) (x y : Site d) :
     Monotone (certified (R := R) W x y) := by
   rintro F F' h ⟨hx, hy, hxy⟩
   exact ⟨hx, hy, Relation.ReflTransGen.mono
     (fun _ _ ⟨hu, hv, e, he, heuv⟩ => ⟨hu, hv, e, h he, heuv⟩) _ _ hxy⟩
 
-private def connectionEvent (W : Set (Site d)) (x y : Site d) : Set (SpreadWgt d R) :=
+def connectionEvent (W : Set (Site d)) (x y : Site d) : Set (SpreadWgt d R) :=
   {ω | pathInSet W (Critical ω) x y}
 
-private abbrev connectionProb (R : ℕ) (W : Set (Site d)) (x y : Site d) : ℝ :=
+abbrev connectionProb (R : ℕ) (W : Set (Site d)) (x y : Site d) : ℝ :=
   (spreadLaw d R).real (connectionEvent W x y)
 
-private theorem measurable_connectionEvent (W : Set (Site d)) (x y : Site d) :
+theorem measurable_connectionEvent (W : Set (Site d)) (x y : Site d) :
     MeasurableSet (connectionEvent (R := R) W x y) :=
   (measurable_const.and (measurable_const.and (measurable_reachable
     (fun u v => measurable_const.and (measurable_const.and (measurable_spreadOpened _ u v))) x y))).setOf
 
-private def connectionGraph (ω : SpreadWgt d R) (W : Set (Site d)) : SimpleGraph (Site d) where
+def connectionGraph (ω : SpreadWgt d R) (W : Set (Site d)) : SimpleGraph (Site d) where
   Adj u v := u ∈ W ∧ v ∈ W ∧ Critical ω u v
   symm := ⟨fun _ _ h => ⟨h.2.1, h.1, spreadOpened_symm h.2.2⟩⟩
   loopless := ⟨fun u h => (spreadGraph d R).loopless.irrefl u h.2.2.1⟩
 
-private theorem simpleConnection {ω : SpreadWgt d R} {W : Set (Site d)} {x y : Site d}
+theorem simpleConnection {ω : SpreadWgt d R} {W : Set (Site d)} {x y : Site d}
     (h : ω ∈ connectionEvent W x y) :
     ∃ p : (connectionGraph ω W).Walk x y, p.IsPath ∧ ∀ i ≤ p.length, p.getVert i ∈ W := by
   have hr := ((connectionGraph ω W).reachable_iff_reflTransGen x y).mpr h.2.2
@@ -209,22 +203,22 @@ private theorem simpleConnection {ω : SpreadWgt d R} {W : Set (Site d)} {x y : 
   · rw [p.val.getVert_of_length_le (by omega)]
     exact h.2.1
 
-private def bondAt {ω : SpreadWgt d R} {W : Set (Site d)} {x y : Site d}
+def bondAt {ω : SpreadWgt d R} {W : Set (Site d)} {x y : Site d}
     (p : (connectionGraph ω W).Walk x y) (i : Fin p.length) : SpreadBond d R :=
   ⟨s(p.getVert i, p.getVert (i + 1 : ℕ)), (p.adj_getVert_succ i.isLt).2.2.1⟩
 
-private def segmentBonds {ω : SpreadWgt d R} {W : Set (Site d)} {x y : Site d}
+def segmentBonds {ω : SpreadWgt d R} {W : Set (Site d)} {x y : Site d}
     (p : (connectionGraph ω W).Walk x y) (a b : ℕ) : Finset (SpreadBond d R) :=
   (Finset.univ.filter fun i : Fin p.length => a ≤ (i : ℕ) ∧ (i : ℕ) < b).image (bondAt p)
 
-private theorem segment_open {ω : SpreadWgt d R} {W : Set (Site d)} {x y : Site d}
+theorem segment_open {ω : SpreadWgt d R} {W : Set (Site d)} {x y : Site d}
     (p : (connectionGraph ω W).Walk x y) (a b : ℕ) : openedBonds ω (segmentBonds p a b) := by
   intro e he
   obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp he
   exact (spreadWeight_eq_label ω (p.adj_getVert_succ i.isLt).2.2.1) ▸
     (p.adj_getVert_succ i.isLt).2.2.2
 
-private theorem segment_certified {ω : SpreadWgt d R} {W D : Set (Site d)} {x y : Site d}
+theorem segment_certified {ω : SpreadWgt d R} {W D : Set (Site d)} {x y : Site d}
     (p : (connectionGraph ω W).Walk x y) {a b : ℕ} (hab : a ≤ b) (hb : b ≤ p.length)
     (hD : ∀ i, a ≤ i → i ≤ b → p.getVert i ∈ D) :
     certified D (p.getVert a) (p.getVert b) (segmentBonds p a b) := by
@@ -241,7 +235,7 @@ private theorem segment_certified {ω : SpreadWgt d R} {W D : Set (Site d)} {x y
     | succ i hai ih => exact (ih (by omega)).tail (hi i hai (by omega))
   exact hpath b hab le_rfl
 
-private theorem segment_disjoint {ω : SpreadWgt d R} {W : Set (Site d)} {x y : Site d}
+theorem segment_disjoint {ω : SpreadWgt d R} {W : Set (Site d)} {x y : Site d}
     {p : (connectionGraph ω W).Walk x y} (hp : p.IsPath) {a b c e : ℕ} (hbc : b ≤ c) :
     Disjoint (segmentBonds p a b) (segmentBonds p c e) := by
   apply Finset.disjoint_left.mpr
@@ -258,7 +252,7 @@ private theorem segment_disjoint {ω : SpreadWgt d R} {W : Set (Site d)} {x y : 
   · exact (by omega : (j : ℕ) + 1 ≠ (i : ℕ))
       (hp.getVert_injOn (by exact hjL) hiL.le he.2)
 
-private theorem witness_certified (W : Set (Site d)) (x y : Site d) :
+theorem witness_certified (W : Set (Site d)) (x y : Site d) :
     witnessEvent (certified (R := R) W x y) = connectionEvent W x y := by
   ext ω
   constructor
@@ -278,13 +272,13 @@ private theorem witness_certified (W : Set (Site d)) (x y : Site d) :
     simpa only [SimpleGraph.Walk.getVert_zero, SimpleGraph.Walk.getVert_length] using
       segment_certified p (Nat.zero_le _) le_rfl (fun i _ hi => hp i hi)
 
-private theorem connection_bk (W D : Set (Site d)) (u v x y : Site d) :
+theorem connection_bk (W D : Set (Site d)) (u v x y : Site d) :
     (spreadLaw d R).real (witnessEvent (apart (certified W u v) (certified D x y))) ≤
       connectionProb R W u v * connectionProb R D x y := by
   simpa only [witness_certified] using
     witness_bk (certified_mono (R := R) W u v) (certified_mono (R := R) D x y)
 
-private theorem connection_bk_three (A B C : Set (Site d)) (u v x y z w : Site d) :
+theorem connection_bk_three (A B C : Set (Site d)) (u v x y z w : Site d) :
     (spreadLaw d R).real (witnessEvent (apart (certified A u v)
       (apart (certified B x y) (certified C z w)))) ≤
       connectionProb R A u v * (connectionProb R B x y * connectionProb R C z w) := by
@@ -293,7 +287,7 @@ private theorem connection_bk_three (A B C : Set (Site d)) (u v x y z w : Site d
   rw [witness_certified]
   exact mul_le_mul_of_nonneg_left (connection_bk B C x y z w) measureReal_nonneg
 
-private theorem fullConnection (x y : Site d) :
+theorem fullConnection (x y : Site d) :
     connectionProb R univ x y = t_c R (y - x) := by
   let E : Set (SpreadWgt d R) := {ω | y - x ∈ spreadCluster ω (spreadPc d R : ℝ) 0}
   have hE : MeasurableSet E := (measurable_reachable (measurable_spreadOpened _) _ _).setOf
@@ -314,23 +308,23 @@ private theorem fullConnection (x y : Site d) :
   rw [← hPre, ← map_measureReal_apply hm hE, hMap]
   rfl
 
-private theorem connection_symm {ω : SpreadWgt d R} {W : Set (Site d)} {x y : Site d}
+theorem connection_symm {ω : SpreadWgt d R} {W : Set (Site d)} {x y : Site d}
     (h : ω ∈ connectionEvent W x y) : ω ∈ connectionEvent W y x :=
   ⟨h.2.1, h.1, ((connectionGraph ω W).reachable_iff_reflTransGen y x).mp
     (((connectionGraph ω W).reachable_iff_reflTransGen x y).mpr h.2.2).symm⟩
 
-private theorem connection_trans {ω : SpreadWgt d R} {W : Set (Site d)} {x y z : Site d}
+theorem connection_trans {ω : SpreadWgt d R} {W : Set (Site d)} {x y z : Site d}
     (h : ω ∈ connectionEvent W x y) (h' : ω ∈ connectionEvent W y z) :
     ω ∈ connectionEvent W x z :=
   ⟨h.1, h'.2.1, h.2.2.trans h'.2.2⟩
 
-private def contactCandidates (R : ℕ) (G : Finset (Site d)) : Finset (Site d × Site d) :=
+def contactCandidates (R : ℕ) (G : Finset (Site d)) : Finset (Site d × Site d) :=
   (G.product (finiteBox 0 R)).image fun (u, v) => (u, u + v)
 
-private def ports (R : ℕ) (G : Finset (Site d)) (W : Set (Site d)) : Finset (Site d × Site d) :=
+def ports (R : ℕ) (G : Finset (Site d)) (W : Set (Site d)) : Finset (Site d × Site d) :=
   (contactCandidates R G).filter fun e => e.2 ∈ W ∧ spreadAdj R e.1 e.2
 
-private theorem mem_ports {G : Finset (Site d)} {W : Set (Site d)} {e : Site d × Site d} :
+theorem mem_ports {G : Finset (Site d)} {W : Set (Site d)} {e : Site d × Site d} :
     e ∈ ports R G W ↔ e.1 ∈ G ∧ e.2 ∈ W ∧ spreadAdj R e.1 e.2 := by
   constructor
   · intro he
@@ -345,22 +339,22 @@ private theorem mem_ports {G : Finset (Site d)} {W : Set (Site d)} {e : Site d �
     exact Finset.mem_filter.mpr ⟨Finset.mem_image.mpr ⟨(e.1, e.2 - e.1),
       Finset.mem_product.mpr ⟨hu, hr⟩, Prod.ext rfl (by simp)⟩, hw, ha⟩
 
-private def earlyPart (U₁ U₂ G₁ G₂ : Finset (Site d)) := (U₁ \ G₁) ∪ (U₂ \ G₂)
+def earlyPart (U₁ U₂ G₁ G₂ : Finset (Site d)) := (U₁ \ G₁) ∪ (U₂ \ G₂)
 
-private def exterior (U₁ U₂ : Finset (Site d)) : Set (Site d) :=
+def exterior (U₁ U₂ : Finset (Site d)) : Set (Site d) :=
   ((U₁ ∪ U₂ : Finset (Site d)) : Set (Site d))ᶜ
 
-private def throughSite (R : ℕ) (u a v : Site d) : Set (SpreadWgt d R) :=
+def throughSite (R : ℕ) (u a v : Site d) : Set (SpreadWgt d R) :=
   witnessEvent (apart (certified univ u a) (certified univ a v))
 
-private def throughPorts (R : ℕ) (W : Set (Site d)) (u v : Site d)
+def throughPorts (R : ℕ) (W : Set (Site d)) (u v : Site d)
     (e f : Site d × Site d) : Set (SpreadWgt d R) :=
   witnessEvent (apart (certified univ u e.1) (apart (certified W e.2 f.2) (certified univ f.1 v)))
 
 /-- Split a simple path at an early site or at its last exit and following entrance.
 For the two-port bound the BK witnesses use the three intervening paths, so the
 upper bound can drop the probabilities of the two crossing bonds. -/
-private theorem connection_cover {U₁ U₂ G₁ G₂ : Finset (Site d)} {x y : Site d}
+theorem connection_cover {U₁ U₂ G₁ G₂ : Finset (Site d)} {x y : Site d}
     (h₁ : G₁ ⊆ U₁) (h₂ : G₂ ⊆ U₂) (hx : x ∈ G₁) (hy : y ∈ G₂)
     (hdis : Disjoint U₁ U₂) (hsep : ∀ u ∈ U₁, ∀ v ∈ U₂, ¬ spreadAdj R u v)
     {ω : SpreadWgt d R} (hω : ω ∈ connectionEvent univ x y) :
@@ -433,7 +427,7 @@ private theorem connection_cover {U₁ U₂ G₁ G₂ : Finset (Site d)} {x y : 
       (segment_open p l p.length) (segment_disjoint hp (by omega))
       (segment_disjoint hp (by omega)) (segment_disjoint hp (by omega)) hc₁ hc₂ hc₃
 
-private theorem connection_cost {U₁ U₂ G₁ G₂ : Finset (Site d)} {x y : Site d}
+theorem connection_cost {U₁ U₂ G₁ G₂ : Finset (Site d)} {x y : Site d}
     (h₁ : G₁ ⊆ U₁) (h₂ : G₂ ⊆ U₂) (hx : x ∈ G₁) (hy : y ∈ G₂)
     (hdis : Disjoint U₁ U₂) (hsep : ∀ u ∈ U₁, ∀ v ∈ U₂, ¬ spreadAdj R u v) :
     let W := exterior U₁ U₂
@@ -458,11 +452,11 @@ private theorem connection_cost {U₁ U₂ G₁ G₂ : Finset (Site d)} {x y : S
     exact (measureReal_biUnion_finset_le (ports R G₂ W) _).trans
       (Finset.sum_le_sum fun f _ => connection_bk_three univ W univ x e.1 e.2 f.2 f.1 y)
 
-private def throughJunction (R : ℕ) (x y z a : Site d) : Set (SpreadWgt d R) :=
+def throughJunction (R : ℕ) (x y z a : Site d) : Set (SpreadWgt d R) :=
   witnessEvent (apart (certified univ x a) (apart (certified univ a y) (certified univ a z)))
 
 /-- The third path starts at the last common vertex of the two original paths. -/
-private theorem junction_cover {W : Set (Site d)} {x y z : Site d} {ω : SpreadWgt d R}
+theorem junction_cover {W : Set (Site d)} {x y z : Site d} {ω : SpreadWgt d R}
     (hxy : ω ∈ connectionEvent W x y) (hxz : ω ∈ connectionEvent W x z) :
     ∃ a, ω ∈ throughJunction R x y z a := by
   obtain ⟨p, hp, _⟩ := simpleConnection hxy
@@ -500,10 +494,10 @@ private theorem junction_cover {W : Set (Site d)} {x y z : Site d} {ω : SpreadW
     (by simpa only [SimpleGraph.Walk.getVert_length] using hc₂)
     (by simpa only [SimpleGraph.Walk.getVert_length] using hc₃)
 
-private theorem kernel_nonnegative (j : ℝ) (x : Site d) : 0 ≤ k j x :=
+theorem kernel_nonnegative (j : ℝ) (x : Site d) : 0 ≤ k j x :=
   Real.rpow_nonneg (by positivity) _
 
-private theorem bulk_bounds (mf : MeanField d R) : ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
+theorem bulk_bounds (mf : MeanField d R) : ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
     (∀ x y : Site d, c * k 2 (x - y) ≤ connectionProb R univ x y) ∧
     ∀ x y : Site d, connectionProb R univ x y ≤ C * k 2 (x - y) := by
   obtain ⟨c, C, hc, hC, h⟩ := mf.bounds
@@ -512,10 +506,10 @@ private theorem bulk_bounds (mf : MeanField d R) : ∃ c C : ℝ, 0 < c ∧ 0 < 
   · exact (h _).1
   · exact (h _).2
 
-private def capacityCoefficient (d : ℕ) (L : ℝ) := (2 : ℝ) ^ (2 - (d : ℝ)) / (32 * L)
+def capacityCoefficient (d : ℕ) (L : ℝ) := (2 : ℝ) ^ (2 - (d : ℝ)) / (32 * L)
 
 /-- The low-potential sites retain a fixed fraction of the original mass (2102–2109). -/
-private theorem potential_weights (mf : MeanField d R) {U G : Finset (Site d)} {L η m : ℝ}
+theorem potential_weights (mf : MeanField d R) {U G : Finset (Site d)} {L η m : ℝ}
     (hL : 1 ≤ L) (hη : η ≤ 1 / 4) (hm : 0 < m) (hG : softSetBounds G U L η m) :
     ∃ T ⊆ G, ∃ μ : T → ℝ, (∀ u, 0 ≤ μ u) ∧
       (∀ z : Site d, (∑ u : T, μ u * k 2 (z - u.val)) ≤ 1) ∧
@@ -573,7 +567,7 @@ private theorem potential_weights (mf : MeanField d R) {U G : Finset (Site d)} {
       _ ≤ (U.card : ℝ) := by exact_mod_cast Finset.card_le_card (hTG.trans hGU)
       _ ≤ L * m := hU'
 
-private theorem box_distance {o₁ o₂ u v : Site d} {r : ℝ} (hr : 1 ≤ r)
+theorem box_distance {o₁ o₂ u v : Site d} {r : ℝ} (hr : 1 ≤ r)
     (hc : (rad (o₁ - o₂) : ℝ) = r) (hu : u ∈ box o₁ ⌊r / 10⌋₊)
     (hv : v ∈ box o₂ ⌊r / 10⌋₊) :
     r / 2 ≤ (rad (u - v) : ℝ) ∧ 1 + (rad (u - v) : ℝ) ≤ 3 * r := by
@@ -586,16 +580,16 @@ private theorem box_distance {o₁ o₂ u v : Site d} {r : ℝ} (hr : 1 ≤ r)
   · linarith only [hc, hU', hV, rad_triangle o₁ u o₂, rad_triangle u v o₂]
   · linarith only [hc, hr, hU, hV', rad_triangle u o₁ v, rad_triangle o₁ o₂ v]
 
-private def separationFactor (d : ℕ) : ℝ := (2 : ℝ) ^ ((d : ℝ) - 2)
+def separationFactor (d : ℕ) : ℝ := (2 : ℝ) ^ ((d : ℝ) - 2)
 
-private theorem kernel_far (hd : (2 : ℝ) ≤ d) {r : ℝ} (hr : 0 < r) {x : Site d}
+theorem kernel_far (hd : (2 : ℝ) ≤ d) {r : ℝ} (hr : 0 < r) {x : Site d}
     (h : r / 2 ≤ (rad x : ℝ)) : k 2 x ≤ separationFactor d * r ^ (2 - (d : ℝ)) :=
   kernel_scale hd hr zero_lt_two (by linarith only [h] : r ≤ 2 * (1 + (rad x : ℝ)))
 
-private abbrev pairMass (R : ℕ) (W : Set (Site d)) (G₁ G₂ : Finset (Site d)) : ℝ :=
+abbrev pairMass (R : ℕ) (W : Set (Site d)) (G₁ G₂ : Finset (Site d)) : ℝ :=
   ∑ e ∈ ports R G₁ W, ∑ f ∈ ports R G₂ W, connectionProb R W e.2 f.2
 
-private theorem weighted_sum_swap {ι κ ζ : Type*} [Fintype ι] [Fintype κ] (S : Finset ζ)
+theorem weighted_sum_swap {ι κ ζ : Type*} [Fintype ι] [Fintype κ] (S : Finset ζ)
     (μ : ι → ℝ) (ν : κ → ℝ) (F : ι → ζ → ℝ) (G : κ → ζ → ℝ) (H : ζ → ℝ) :
     (∑ u : ι, ∑ v : κ, (μ u * ν v) * ∑ a ∈ S, F u a * (H a * G v a)) =
       ∑ a ∈ S, (∑ u : ι, μ u * F u a) * (∑ v : κ, ν v * G v a) * H a := by
@@ -614,14 +608,14 @@ private theorem weighted_sum_swap {ι κ ζ : Type*} [Fintype ι] [Fintype κ] (
     _ = (∑ u : ι, μ u * F u a) * ((∑ v : κ, ν v * G v a) * H a) := (Finset.sum_mul ..).symm
     _ = _ := by ring
 
-private theorem full_symm (R : ℕ) (u v : Site d) :
+theorem full_symm (R : ℕ) (u v : Site d) :
     connectionProb R univ u v = connectionProb R univ v u := by
   exact congrArg (spreadLaw d R).real (Set.ext fun _ => ⟨connection_symm, connection_symm⟩)
 
-private def bulkPotential (R : ℕ) {T : Finset (Site d)} (μ : T → ℝ) (z : Site d) : ℝ :=
+def bulkPotential (R : ℕ) {T : Finset (Site d)} (μ : T → ℝ) (z : Site d) : ℝ :=
   ∑ u : T, μ u * connectionProb R univ z u.val
 
-private theorem bulkPotential_bound {T : Finset (Site d)} {μ : T → ℝ}
+theorem bulkPotential_bound {T : Finset (Site d)} {μ : T → ℝ}
     (hμ : ∀ u, 0 ≤ μ u) {C M : ℝ}
     (hBulk : ∀ x y : Site d, connectionProb R univ x y ≤ C * k 2 (x - y))
     (hC : 0 ≤ C) (z : Site d) (hM : (∑ u : T, μ u * k 2 (z - u.val)) ≤ M) :
@@ -631,7 +625,7 @@ private theorem bulkPotential_bound {T : Finset (Site d)} {μ : T → ℝ}
       (∑ u : T, μ u * (C * k 2 (z - u.val))) = C * ∑ u : T, μ u * k 2 (z - u.val)).le.trans
     (mul_le_mul_of_nonneg_left hM hC)
 
-private theorem bulkPotential_far {T : Finset (Site d)} {μ : T → ℝ}
+theorem bulkPotential_far {T : Finset (Site d)} {μ : T → ℝ}
     {C M r : ℝ} (hμ : ∀ u, 0 ≤ μ u) (hC : 0 ≤ C)
     (hBulk : ∀ x y : Site d, connectionProb R univ x y ≤ C * k 2 (x - y))
     (hd : (2 : ℝ) ≤ d) (hr : 0 < r) (z : Site d) (hM : (∑ u : T, μ u) ≤ M)
@@ -644,7 +638,7 @@ private theorem bulkPotential_far {T : Finset (Site d)} {μ : T → ℝ}
   exact mul_le_mul_of_nonneg_right hM (by unfold separationFactor; positivity)
 
 /-- The first moment of the two contact counts, before truncation (2111–2138). -/
-private theorem firstMoment (mf : MeanField d R) {L : ℝ} (hL : 1 ≤ L) :
+theorem firstMoment (mf : MeanField d R) {L : ℝ} (hL : 1 ≤ L) :
     ∃ η₀ : ℝ, 0 < η₀ ∧ ∃ c : ℝ, 0 < c ∧
       ∀ {η r m : ℝ} {o₁ o₂ : Site d} {U₁ U₂ G₁ G₂ : Finset (Site d)},
         η ≤ η₀ → 1 ≤ r → 2 * (R : ℝ) < r → (rad (o₁ - o₂) : ℝ) = r → 0 < m →
@@ -779,10 +773,10 @@ private theorem firstMoment (mf : MeanField d R) {L : ℝ} (hL : 1 ≤ L) :
   rw [show (lower / (2 * C ^ 2)) * m ^ 2 * scale = (lower / 2 * m ^ 2 * scale) / C ^ 2 by ring]
   exact (div_le_iff₀ (by positivity)).mpr (by linarith only [hmain])
 
-private def junctionKernel (x y z a : Site d) : ℝ :=
+def junctionKernel (x y z a : Site d) : ℝ :=
   k 2 (a - x) * (k 2 (a - y) * k 2 (a - z))
 
-private theorem kernel_product_sum (hd : 6 < d) : ∃ K : ℝ, 0 < K ∧
+theorem kernel_product_sum (hd : 6 < d) : ∃ K : ℝ, 0 < K ∧
     ∀ (x y : Site d) (S : Finset (Site d)),
       (∑ a ∈ S, k 2 (a - x) * k 2 (a - y)) ≤ K * k 4 (x - y) := by
   obtain ⟨K, hK, h⟩ := kernel_two_conv_finite hd
@@ -792,7 +786,7 @@ private theorem kernel_product_sum (hd : 6 < d) : ∃ K : ℝ, 0 < K ∧
   simp only [sub_sub_sub_cancel_right, kernel_sub_comm 2 y, kernel_sub_comm 4 y x] at h'
   exact h'
 
-private theorem junction_summable (hd : 6 < d) (x y z : Site d) :
+theorem junction_summable (hd : 6 < d) (x y z : Site d) :
     Summable (junctionKernel x y z) := by
   obtain ⟨K, _, hK⟩ := kernel_product_sum hd
   have hd' : (2 : ℝ) ≤ d := by exact_mod_cast (show 2 ≤ d by omega)
@@ -812,7 +806,7 @@ private theorem junction_summable (hd : 6 < d) (x y z : Site d) :
     _ = _ := mul_one _
 
 /-- The three-point diagram on the spread-out graph (2146–2148). -/
-private theorem triplet_bound {C : ℝ} (hC : 0 < C) (hd : 6 < d)
+theorem triplet_bound {C : ℝ} (hC : 0 < C) (hd : 6 < d)
     (hBulk : ∀ u v : Site d, connectionProb R univ u v ≤ C * k 2 (u - v))
     (W : Set (Site d)) (x y z : Site d) :
     (spreadLaw d R).real (connectionEvent W x y ∩ connectionEvent W x z) ≤
@@ -846,27 +840,27 @@ private theorem triplet_bound {C : ℝ} (hC : 0 < C) (hd : 6 < d)
   exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hle).trans_eq
     (ENNReal.toReal_ofReal (tsum_nonneg hf))
 
-private def countingPotential (G : Finset (Site d)) (a : Site d) : ℝ :=
+def countingPotential (G : Finset (Site d)) (a : Site d) : ℝ :=
   ∑ u ∈ G, k 2 (a - u)
 
-private theorem countingPotential_nonnegative (G : Finset (Site d)) (a : Site d) :
+theorem countingPotential_nonnegative (G : Finset (Site d)) (a : Site d) :
     0 ≤ countingPotential G a := Finset.sum_nonneg fun _ _ => kernel_nonnegative _ _
 
-private def portPotential (R : ℕ) (G : Finset (Site d)) (W : Set (Site d)) (a : Site d) : ℝ :=
+def portPotential (R : ℕ) (G : Finset (Site d)) (W : Set (Site d)) (a : Site d) : ℝ :=
   ∑ e ∈ ports R G W, k 2 (a - e.2)
 
-private theorem portPotential_nonnegative (R : ℕ) (G : Finset (Site d)) (W : Set (Site d))
+theorem portPotential_nonnegative (R : ℕ) (G : Finset (Site d)) (W : Set (Site d))
     (a : Site d) : 0 ≤ portPotential R G W a := Finset.sum_nonneg fun _ _ => kernel_nonnegative _ _
 
-private def rangeFactor (d R : ℕ) : ℝ :=
+def rangeFactor (d R : ℕ) : ℝ :=
   ((finiteBox (0 : Site d) R).card : ℝ) * (1 + (R : ℝ)) ^ ((d : ℝ) - 2)
 
-private theorem rangeFactor_pos (d R : ℕ) : 0 < rangeFactor d R := by
+theorem rangeFactor_pos (d R : ℕ) : 0 < rangeFactor d R := by
   have h : 0 ∈ finiteBox (0 : Site d) R := (mem_finiteBox ..).mpr (by
     simp [box, WP2.rad])
   exact mul_pos (Nat.cast_pos.mpr (Finset.card_pos.mpr ⟨0, h⟩)) (by positivity)
 
-private theorem portPotential_bound (hd : (2 : ℝ) ≤ d) (G : Finset (Site d))
+theorem portPotential_bound (hd : (2 : ℝ) ≤ d) (G : Finset (Site d))
     (W : Set (Site d)) (a : Site d) :
     portPotential R G W a ≤ rangeFactor d R * countingPotential G a := by
   let A := (1 + (R : ℝ)) ^ ((d : ℝ) - 2)
@@ -897,11 +891,11 @@ private theorem portPotential_bound (hd : (2 : ℝ) ≤ d) (G : Finset (Site d))
       simp only [Finset.sum_const, nsmul_eq_mul, ← mul_assoc, ← Finset.mul_sum]
       rfl
 
-private abbrev tripleMass (R : ℕ) (W : Set (Site d)) (G₁ G₂ : Finset (Site d)) : ℝ :=
+abbrev tripleMass (R : ℕ) (W : Set (Site d)) (G₁ G₂ : Finset (Site d)) : ℝ :=
   ∑ e ∈ ports R G₁ W, ∑ f ∈ ports R G₁ W, ∑ g ∈ ports R G₂ W,
     (spreadLaw d R).real (connectionEvent W e.2 f.2 ∩ connectionEvent W e.2 g.2)
 
-private theorem tripleMass_diagram (mf : MeanField d R) : ∃ K : ℝ, 0 < K ∧
+theorem tripleMass_diagram (mf : MeanField d R) : ∃ K : ℝ, 0 < K ∧
     ∀ (W : Set (Site d)) (G₁ G₂ : Finset (Site d)) (B : ℝ),
       (∀ S : Finset (Site d), (∑ a ∈ S, (countingPotential G₁ a) ^ 2 * countingPotential G₂ a) ≤ B) →
       tripleMass R W G₁ G₂ ≤ K * B := by
@@ -962,9 +956,9 @@ private theorem tripleMass_diagram (mf : MeanField d R) : ∃ K : ℝ, 0 < K ∧
             (Finset.mul_sum ..).symm
           _ ≤ _ := mul_le_mul_of_nonneg_left (hB S) (by positivity)
 
-private def energyPower (d : ℕ) : ℝ := 2 / ((d : ℝ) - 2)
+def energyPower (d : ℕ) : ℝ := 2 / ((d : ℝ) - 2)
 
-private theorem energy_four_le {G : Finset (Site d)} (hd : 6 < d) {L m : ℝ}
+theorem energy_four_le {G : Finset (Site d)} (hd : 6 < d) {L m : ℝ}
     (hm : 0 < m) (hCard : (G.card : ℝ) ≤ L * m) (hE : energy 2 G ≤ L * m) :
     energy 4 G ≤ (L + L ^ 2) * m * m ^ energyPower d := by
   let s := m ^ (1 / ((d : ℝ) - 2))
@@ -1016,7 +1010,7 @@ private theorem energy_four_le {G : Finset (Site d)} (hd : 6 < d) {L m : ℝ}
         _ = m ^ energyPower d * (L * m) + L ^ 2 * m * (m * m ^ (energyPower d - 1)) := by ring
         _ = _ := by rw [hM]; ring
 
-private theorem countingPotential_square {K : ℝ} (hK : ∀ (x y : Site d) (S : Finset (Site d)),
+theorem countingPotential_square {K : ℝ} (hK : ∀ (x y : Site d) (S : Finset (Site d)),
       (∑ a ∈ S, k 2 (a - x) * k 2 (a - y)) ≤ K * k 4 (x - y))
     (G S : Finset (Site d)) : (∑ a ∈ S, (countingPotential G a) ^ 2) ≤ K * energy 4 G := by
   calc
@@ -1029,9 +1023,9 @@ private theorem countingPotential_square {K : ℝ} (hK : ∀ (x y : Site d) (S :
       Finset.sum_le_sum fun u _ => Finset.sum_le_sum fun v _ => hK u v S
     _ = _ := by simp only [energy, Finset.mul_sum]
 
-private def farFactor (d : ℕ) : ℝ := (5 : ℝ) ^ ((d : ℝ) - 2)
+def farFactor (d : ℕ) : ℝ := (5 : ℝ) ^ ((d : ℝ) - 2)
 
-private theorem countingPotential_far (hd : (2 : ℝ) ≤ d) {r M : ℝ} (hr : 0 < r)
+theorem countingPotential_far (hd : (2 : ℝ) ≤ d) {r M : ℝ} (hr : 0 < r)
     (G : Finset (Site d)) (a : Site d) (hM : (G.card : ℝ) ≤ M)
     (hFar : ∀ u ∈ G, r / 5 ≤ (rad (a - u) : ℝ)) :
     countingPotential G a ≤ farFactor d * M * r ^ (2 - (d : ℝ)) := by
@@ -1047,7 +1041,7 @@ private theorem countingPotential_far (hd : (2 : ℝ) ≤ d) {r M : ℝ} (hr : 0
         _ = _ := by ring
 
 /-- The two regions of the junction sum use the energy and the local row bound, respectively. -/
-private theorem mixedPotential_bound (hd : 6 < d) {L : ℝ} (hL : 1 ≤ L) :
+theorem mixedPotential_bound (hd : 6 < d) {L : ℝ} (hL : 1 ≤ L) :
     ∃ D : ℝ, 0 < D ∧ ∀ {n : ℕ} {m : ℝ} {o₁ o₂ : Site d} {G₁ G₂ : Finset (Site d)},
       1 ≤ n → rad (o₁ - o₂) = n → 0 < m →
       let r := (n : ℝ)
@@ -1144,19 +1138,19 @@ private theorem mixedPotential_bound (hd : 6 < d) {L : ℝ} (hL : 1 ≤ L) :
   have h₄ : 0 ≤ D₂ * m ^ 2 * scale * m ^ energyPower d := by positivity
   linarith only [h₃, h₄]
 
-private abbrev Clusters (ω : SpreadWgt d R) (W : Set (Site d)) :=
+abbrev Clusters (ω : SpreadWgt d R) (W : Set (Site d)) :=
   ↥(Set.range fun x : W => exteriorCriticalCluster ω W x.val)
 
-private def clusterOf (ω : SpreadWgt d R) (W : Set (Site d)) (x : W) : Clusters ω W :=
+def clusterOf (ω : SpreadWgt d R) (W : Set (Site d)) (x : W) : Clusters ω W :=
   ⟨exteriorCriticalCluster ω W x.val, ⟨x, rfl⟩⟩
 
-private theorem cluster_subset {ω : SpreadWgt d R} {W : Set (Site d)} (K : Clusters ω W) :
+theorem cluster_subset {ω : SpreadWgt d R} {W : Set (Site d)} (K : Clusters ω W) :
     K.val ⊆ W := by
   obtain ⟨x, hx⟩ := K.property
   rw [← hx]
   exact fun _ h => h.2.1
 
-private theorem clusterOf_eq_iff {ω : SpreadWgt d R} {W : Set (Site d)}
+theorem clusterOf_eq_iff {ω : SpreadWgt d R} {W : Set (Site d)}
     (x : W) (K : Clusters ω W) : clusterOf ω W x = K ↔ x.val ∈ K.val := by
   obtain ⟨y, hy⟩ := K.property
   change exteriorCriticalCluster ω W y.val = K.val at hy
@@ -1172,15 +1166,15 @@ private theorem clusterOf_eq_iff {ω : SpreadWgt d R} {W : Set (Site d)}
     rw [← hy]
     exact Set.ext fun _ => ⟨connection_trans h₀, connection_trans (connection_symm h₀)⟩
 
-private abbrev Port (R : ℕ) (G : Finset (Site d)) (W : Set (Site d)) := ↥(ports R G W)
+abbrev Port (R : ℕ) (G : Finset (Site d)) (W : Set (Site d)) := ↥(ports R G W)
 
-private def portSite {G : Finset (Site d)} {W : Set (Site d)} (e : Port R G W) : W :=
+def portSite {G : Finset (Site d)} {W : Set (Site d)} (e : Port R G W) : W :=
   ⟨e.val.2, (mem_ports.mp e.property).2.1⟩
 
-private def clusterCount (R : ℕ) (G : Finset (Site d)) (W K : Set (Site d)) : ℕ :=
+def clusterCount (R : ℕ) (G : Finset (Site d)) (W K : Set (Site d)) : ℕ :=
   ((ports R G W).filter fun e => e.2 ∈ K).card
 
-private theorem clusterCount_eq {G : Finset (Site d)} {W K : Set (Site d)} (hK : K ⊆ W) :
+theorem clusterCount_eq {G : Finset (Site d)} {W K : Set (Site d)} (hK : K ⊆ W) :
     clusterCount R G W K = {e : Site d × Site d | e.1 ∈ G ∧ e.2 ∈ K ∧ spreadAdj R e.1 e.2}.ncard := by
   have h : (((ports R G W).filter fun e => e.2 ∈ K) : Set (Site d × Site d)) =
       {e | e.1 ∈ G ∧ e.2 ∈ K ∧ spreadAdj R e.1 e.2} := by
@@ -1190,42 +1184,42 @@ private theorem clusterCount_eq {G : Finset (Site d)} {W K : Set (Site d)} (hK :
   rw [← h, Set.ncard_coe_finset]
   rfl
 
-private def countAt (R : ℕ) (G : Finset (Site d)) (W : Set (Site d)) (x : Site d)
+def countAt (R : ℕ) (G : Finset (Site d)) (W : Set (Site d)) (x : Site d)
     (ω : SpreadWgt d R) : ℕ := clusterCount R G W (exteriorCriticalCluster ω W x)
 
-private theorem countAt_eq_sum (G : Finset (Site d)) (W : Set (Site d)) (x : Site d)
+theorem countAt_eq_sum (G : Finset (Site d)) (W : Set (Site d)) (x : Site d)
     (ω : SpreadWgt d R) : countAt R G W x ω =
       ∑ e ∈ ports R G W, if ω ∈ connectionEvent W x e.2 then 1 else 0 := by
   simp only [countAt, clusterCount, Finset.card_eq_sum_ones, Finset.sum_filter]
   rfl
 
-private theorem measurable_countAt (G : Finset (Site d)) (W : Set (Site d)) (x : Site d) :
+theorem measurable_countAt (G : Finset (Site d)) (W : Set (Site d)) (x : Site d) :
     Measurable (countAt R G W x) := by
   change Measurable (fun ω => countAt R G W x ω)
   simp_rw [countAt_eq_sum]
   exact Finset.measurable_fun_sum _ fun e _ =>
     measurable_const.ite (measurable_connectionEvent W x e.2) measurable_const
 
-private def markPerContact (q : ℝ) (n : ℕ) : ℝ := (1 - (1 - q) ^ n) / (n : ℝ)
+def markPerContact (q : ℝ) (n : ℕ) : ℝ := (1 - (1 - q) ^ n) / (n : ℝ)
 
-private theorem card_mul_markPerContact (q : ℝ) (n : ℕ) :
+theorem card_mul_markPerContact (q : ℝ) (n : ℕ) :
     (n : ℝ) * markPerContact q n = 1 - (1 - q) ^ n := by
   cases n with
   | zero => simp [markPerContact]
   | succ n => rw [markPerContact, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr (Nat.succ_ne_zero _))]
 
-private def pairObservable (R : ℕ) (W : Set (Site d)) (G₁ G₂ : Finset (Site d))
+def pairObservable (R : ℕ) (W : Set (Site d)) (G₁ G₂ : Finset (Site d))
     (f : ℕ → ℕ → ℝ) (ω : SpreadWgt d R) : ℝ :=
   ∑ e : Port R G₁ W, ∑ g : Port R G₂ W, (connectionEvent W e.val.2 g.val.2).indicator
     (fun ω => f (countAt R G₁ W e.val.2 ω) (countAt R G₂ W g.val.2 ω)) ω
 
-private theorem card_cluster_ports {G : Finset (Site d)} {W K : Set (Site d)} :
+theorem card_cluster_ports {G : Finset (Site d)} {W K : Set (Site d)} :
     (Finset.univ.filter (fun e : Port R G W => e.val.2 ∈ K)).card = clusterCount R G W K := by
   simp only [clusterCount, Finset.card_eq_sum_ones, Finset.sum_filter]
   exact Finset.sum_coe_sort (ports R G W) (fun e => if e.2 ∈ K then 1 else 0)
 
 /-- Only the finitely many clusters incident to both port sets occur in the sum. -/
-private theorem shared_eq_pairs (W : Set (Site d)) (G₁ G₂ : Finset (Site d)) (q : ℝ)
+theorem shared_eq_pairs (W : Set (Site d)) (G₁ G₂ : Finset (Site d)) (q : ℝ)
     (ω : SpreadWgt d R) : sharedMarkedContactWeight ω W G₁ G₂ q =
       pairObservable R W G₁ G₂ (fun n l => markPerContact q n * markPerContact q l) ω := by
   let P : Finset (Port R G₁ W × Port R G₂ W) :=
@@ -1296,7 +1290,7 @@ private theorem shared_eq_pairs (W : Set (Site d)) (G₁ G₂ : Finset (Site d))
     _ = _ := by
       simp only [P, Finset.sum_filter, Fintype.sum_prod_type, pairObservable, indicator, score]
 
-private theorem integrable_portTerm (W : Set (Site d)) (G₁ G₂ : Finset (Site d))
+theorem integrable_portTerm (W : Set (Site d)) (G₁ G₂ : Finset (Site d))
     (f : ℕ → ℕ → ℝ) (x y : Site d) :
     Integrable ((connectionEvent W x y).indicator fun ω =>
       f (countAt R G₁ W x ω) (countAt R G₂ W y ω)) (spreadLaw d R) := by
@@ -1317,7 +1311,7 @@ private theorem integrable_portTerm (W : Set (Site d)) (G₁ G₂ : Finset (Site
     (Finset.single_le_sum (f := fun n => ∑ l ∈ M₂, |f n l|)
       (fun n _ => Finset.sum_nonneg fun l _ => abs_nonneg _) hn)
 
-private theorem integral_pairObservable (W : Set (Site d)) (G₁ G₂ : Finset (Site d))
+theorem integral_pairObservable (W : Set (Site d)) (G₁ G₂ : Finset (Site d))
     (f : ℕ → ℕ → ℝ) :
     (∫ ω, pairObservable R W G₁ G₂ f ω ∂spreadLaw d R) =
       ∑ e : Port R G₁ W, ∑ g : Port R G₂ W,
@@ -1327,11 +1321,11 @@ private theorem integral_pairObservable (W : Set (Site d)) (G₁ G₂ : Finset (
   rw [integral_finsetSum _ (fun e _ => integrable_finsetSum _ fun g _ => integrable_portTerm ..)]
   exact Finset.sum_congr rfl fun e _ => integral_finsetSum _ (fun g _ => integrable_portTerm ..)
 
-private theorem integrable_pairObservable (W : Set (Site d)) (G₁ G₂ : Finset (Site d))
+theorem integrable_pairObservable (W : Set (Site d)) (G₁ G₂ : Finset (Site d))
     (f : ℕ → ℕ → ℝ) : Integrable (pairObservable R W G₁ G₂ f) (spreadLaw d R) :=
   integrable_finsetSum _ fun _e _ => integrable_finsetSum _ fun _g _ => integrable_portTerm ..
 
-private theorem integral_observable_one (W : Set (Site d)) (G₁ G₂ : Finset (Site d)) :
+theorem integral_observable_one (W : Set (Site d)) (G₁ G₂ : Finset (Site d)) :
     (∫ ω, pairObservable R W G₁ G₂ (fun _ _ => 1) ω ∂spreadLaw d R) = pairMass R W G₁ G₂ := by
   rw [integral_pairObservable]
   simp_rw [integral_indicator_const _ (measurable_connectionEvent ..), smul_eq_mul, mul_one]
@@ -1339,7 +1333,7 @@ private theorem integral_observable_one (W : Set (Site d)) (G₁ G₂ : Finset (
   exact Finset.sum_congr rfl fun e _ => Finset.sum_coe_sort (ports R G₂ W)
     (fun g => connectionProb R W e.2 g.2)
 
-private theorem integral_observable_left (W : Set (Site d)) (G₁ G₂ : Finset (Site d)) :
+theorem integral_observable_left (W : Set (Site d)) (G₁ G₂ : Finset (Site d)) :
     (∫ ω, pairObservable R W G₁ G₂ (fun n _ => (n : ℝ)) ω ∂spreadLaw d R) = tripleMass R W G₁ G₂ := by
   rw [integral_pairObservable]
   have h (x y : Site d) :
@@ -1364,7 +1358,7 @@ private theorem integral_observable_left (W : Set (Site d)) (G₁ G₂ : Finset 
   exact Finset.sum_congr rfl fun f _ => Finset.sum_coe_sort (ports R G₂ W)
     (fun g => (spreadLaw d R).real (connectionEvent W e.2 f.2 ∩ connectionEvent W e.2 g.2))
 
-private theorem observable_flip (W : Set (Site d)) (G₁ G₂ : Finset (Site d))
+theorem observable_flip (W : Set (Site d)) (G₁ G₂ : Finset (Site d))
     (f : ℕ → ℕ → ℝ) (ω : SpreadWgt d R) :
     pairObservable R W G₁ G₂ f ω = pairObservable R W G₂ G₁ (fun n l => f l n) ω := by
   unfold pairObservable
@@ -1374,23 +1368,23 @@ private theorem observable_flip (W : Set (Site d)) (G₁ G₂ : Finset (Site d))
     Set.ext fun _ => ⟨connection_symm, connection_symm⟩
   rw [h]
 
-private theorem integral_observable_right (W : Set (Site d)) (G₁ G₂ : Finset (Site d)) :
+theorem integral_observable_right (W : Set (Site d)) (G₁ G₂ : Finset (Site d)) :
     (∫ ω, pairObservable R W G₁ G₂ (fun _ l => (l : ℝ)) ω ∂spreadLaw d R) = tripleMass R W G₂ G₁ := by
   simp_rw [observable_flip (R := R) W G₁ G₂ (fun _ l => (l : ℝ))]
   exact integral_observable_left W G₂ G₁
 
-private theorem port_count_positive (G : Finset (Site d)) (W : Set (Site d)) (e : Port R G W)
+theorem port_count_positive (G : Finset (Site d)) (W : Set (Site d)) (e : Port R G W)
     (ω : SpreadWgt d R) : 0 < countAt R G W e.val.2 ω := by
   apply Finset.card_pos.mpr
   have he := (mem_ports.mp e.property).2.1
   refine ⟨e.val, Finset.mem_filter.mpr ⟨e.property, he, he, .refl⟩⟩
 
-private theorem markPerContact_nonneg {q : ℝ} (hq : 0 ≤ q) (hq' : q ≤ 1) (n : ℕ) :
+theorem markPerContact_nonneg {q : ℝ} (hq : 0 ≤ q) (hq' : q ≤ 1) (n : ℕ) :
     0 ≤ markPerContact q n := by
   apply div_nonneg _ (Nat.cast_nonneg n)
   exact sub_nonneg.mpr (pow_le_one₀ (sub_nonneg.mpr hq') (sub_le_self _ hq))
 
-private theorem markPerContact_lower {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b)
+theorem markPerContact_lower {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b)
     (hab : a * b ≤ 1) {n : ℕ} (hn : 0 < n) (h : b * (n : ℝ) ≤ 1) :
     a * b / (1 + a) ≤ markPerContact (a * b) n := by
   let q := a * b
@@ -1420,7 +1414,7 @@ private theorem markPerContact_lower {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b)
     _ ≤ _ := sub_le_sub_left hPow _
 
 /-- The marked mean is bounded below by the first moment minus the large-count loss (2171–2183). -/
-private theorem marked_integral_ge (W : Set (Site d)) (G₁ G₂ : Finset (Site d))
+theorem marked_integral_ge (W : Set (Site d)) (G₁ G₂ : Finset (Site d))
     {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (hab : a * b ≤ 1) :
     ((a / (1 + a)) ^ 2 * b ^ 2) *
       (pairMass R W G₁ G₂ - b * (tripleMass R W G₁ G₂ + tripleMass R W G₂ G₁)) ≤
@@ -1495,7 +1489,7 @@ private theorem marked_integral_ge (W : Set (Site d)) (G₁ G₂ : Finset (Site 
   rw [hExpectation] at hInt
   exact hInt
 
-private theorem scaled_loss_small {d : ℕ} (hd : 6 < d) {M ε : ℝ} (hM : 0 < M) (hε : 0 < ε) :
+theorem scaled_loss_small {d : ℕ} (hd : 6 < d) {M ε : ℝ} (hM : 0 < M) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 ≤ n → ∀ m : ℝ, 0 < m → m ≤ M * (n : ℝ) ^ (4 : ℕ) →
       let r := (n : ℝ)
       r ^ (-2 : ℤ) * (m ^ energyPower d + m * r ^ (4 - (d : ℝ))) ≤ ε := by

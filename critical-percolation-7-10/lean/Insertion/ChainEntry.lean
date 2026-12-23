@@ -1,4 +1,9 @@
-import Insertion.ChainQuote
+module
+
+public import Insertion.ChainQuote
+
+@[expose] public section
+
 
 /-! M17–M19 (1571–1575). The initial link at zero uses only
 the deleted connection. All other initial root sources can be

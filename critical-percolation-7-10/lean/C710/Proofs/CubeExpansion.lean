@@ -1,4 +1,9 @@
-import C710.Proofs.CubeBinomial
+module
+
+public import C710.Proofs.CubeBinomial
+
+@[expose] public section
+
 
 /-! Justification of the cube series by dominated convergence. -/
 noncomputable section

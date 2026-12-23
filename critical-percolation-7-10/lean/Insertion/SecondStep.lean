@@ -1,5 +1,10 @@
-import Insertion.SecondData
-import Insertion.SecondPast
+module
+
+public import Insertion.SecondData
+public import Insertion.SecondPast
+
+@[expose] public section
+
 
 /-! M17–M19, 1571–1575. All three response bounds and the
 four-row recurrence on elementary factors. -/

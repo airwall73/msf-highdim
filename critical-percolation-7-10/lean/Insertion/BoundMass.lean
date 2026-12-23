@@ -1,4 +1,9 @@
-import Insertion.BoundBatch
+module
+
+public import Insertion.BoundBatch
+
+@[expose] public section
+
 
 /-! M14, paper lines 1558–1569. Numerical domination of both
 first-order mass remainders by their exact rational reserves. -/

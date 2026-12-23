@@ -1,4 +1,9 @@
-import Insertion.BothEnds
+module
+
+public import Insertion.BothEnds
+
+@[expose] public section
+
 
 /-! S12 and S14, lines 176–195, 450–456, 477–506. The first
 finite row for the ordinary BCHSS coefficients, including its

@@ -1,4 +1,9 @@
-import C710.Proofs.CubeTail
+module
+
+public import C710.Proofs.CubeTail
+
+@[expose] public section
+
 
 /-! An elementary supersolution of the central trinomial recurrence. -/
 noncomputable section
@@ -11,7 +16,7 @@ variable {d j : ℕ}
 
 open Real
 
-private theorem cross {x : ℝ} (hx : 4 ≤ x) :
+theorem cross {x : ℝ} (hx : 4 ≤ x) :
     2*(x+1)*(2*x+5)*sqrt (2*x+1)*sqrt (2*x+3) ≤ 16+50*x+36*x^2+8*x^3 := by
   have hx' : 0 < x := by linarith
   apply (sq_le_sq₀ (by positivity) (by positivity)).mp

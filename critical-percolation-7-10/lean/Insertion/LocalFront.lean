@@ -1,5 +1,10 @@
-import Insertion.LocalDepth
-import Insertion.LocalBounds
+module
+
+public import Insertion.LocalDepth
+public import Insertion.LocalBounds
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Apply the affine bounds separately at both entrances to obtain a shorter exact finite cut. -/
 noncomputable section

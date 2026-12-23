@@ -1,5 +1,10 @@
-import Insertion.LocalDrive
-import Insertion.LocalStart
+module
+
+public import Insertion.LocalDrive
+public import Insertion.LocalStart
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Propagate the three distinct weighted bounds through the original energy recurrence. -/
 noncomputable section

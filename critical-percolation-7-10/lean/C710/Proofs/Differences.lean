@@ -1,4 +1,9 @@
-import C710.Proofs.CriticalTransform
+module
+
+public import C710.Proofs.CriticalTransform
+
+@[expose] public section
+
 
 /-! Parseval for real summable coefficients and the multiplier in §2.1. -/
 

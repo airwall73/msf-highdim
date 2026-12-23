@@ -1,6 +1,11 @@
-import Insertion.SpatialExpansion
-import Insertion.DirectedRows
-import Insertion.OrbitProof
+module
+
+public import Insertion.SpatialExpansion
+public import Insertion.DirectedRows
+public import Insertion.OrbitProof
+
+@[expose] public section
+
 
 /-! INIT and P04, lines 576, 664–677, 749–755, 769–795 and 1571–1592. -/
 noncomputable section

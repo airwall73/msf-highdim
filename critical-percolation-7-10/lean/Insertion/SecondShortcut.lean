@@ -1,5 +1,10 @@
-import Insertion.SecondRows
-import Insertion.SecondLeg
+module
+
+public import Insertion.SecondRows
+public import Insertion.SecondLeg
+
+@[expose] public section
+
 
 /-! M17–M19 (1156–1173, 1529–1533). If the visit is next to
 the source, the vertex deletion excludes a two-bond shortcut.

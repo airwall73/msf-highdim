@@ -1,5 +1,10 @@
-import C710.Proofs.StartingPoint
-import Mathlib.Analysis.Calculus.Deriv.Inv
+module
+
+public import C710.Proofs.StartingPoint
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+
+@[expose] public section
+
 
 /-! Integrating the deleted-edge estimates on the subcritical interval in §4.2. -/
 

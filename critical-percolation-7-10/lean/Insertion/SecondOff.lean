@@ -1,6 +1,11 @@
-import Insertion.SecondShortcut
-import Insertion.ThirdPower
-import Insertion.SecondAdd
+module
+
+public import Insertion.SecondShortcut
+public import Insertion.ThirdPower
+public import Insertion.SecondAdd
+
+@[expose] public section
+
 
 /-! M17–M19, 1571–1575. Apply all four incoming row bounds
 away from the new source. -/

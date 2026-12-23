@@ -1,4 +1,9 @@
-import C710.Proofs.Walk
+module
+
+public import C710.Proofs.Walk
+
+@[expose] public section
+
 
 /-! The two marked steps of §3, including the cube comparison at z = 1. -/
 
@@ -77,7 +82,7 @@ theorem bootstrap (h : Admissible S) (hu : ∀ i, Pi.single i 1 ∈ S) (hd : 2 <
   intro x
   simpa only [Spread.pow_one, _root_.pow_one] using unscaled (n := 1) hd h hu hr x
 
-private theorem cube_units (i : Fin d) : Pi.single i 1 ∈ cubeSteps d := by
+theorem cube_units (i : Fin d) : Pi.single i 1 ∈ cubeSteps d := by
   refine ⟨fun he => by simpa using congrFun he i, fun j => ?_⟩
   by_cases hj : j = i <;> simp [hj]
 

@@ -1,4 +1,9 @@
-import Insertion.RouteSquare
+module
+
+public import Insertion.RouteSquare
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Split a marked link at its entering vertex. -/
 noncomputable section

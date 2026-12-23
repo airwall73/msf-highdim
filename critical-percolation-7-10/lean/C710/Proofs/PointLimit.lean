@@ -1,4 +1,9 @@
-import C710.Proofs.EndpointSequence
+module
+
+public import C710.Proofs.EndpointSequence
+
+@[expose] public section
+
 
 /-! Passage to the punctured quotient jets and their pointwise majorant. -/
 noncomputable section

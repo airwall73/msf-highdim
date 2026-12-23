@@ -1,4 +1,9 @@
-import Insertion.MarkedStart
+module
+
+public import Insertion.MarkedStart
+
+@[expose] public section
+
 
 /-! S12–S14, lines 450–456 and 477–506. Bounds entering the ordinary
 BCHSS diagrams. In the supremum of the smeared line, sites outside
@@ -31,7 +36,7 @@ namespace Stage
 variable (hs : Stage S p)
 include hs
 
-private theorem marked_price {m : ℕ} {b : ℝ} (hm : 1 ≤ m) (hu : m ≤ 3)
+theorem marked_price {m : ℕ} {b : ℝ} (hm : 1 ≤ m) (hu : m ≤ 3)
     (hb : (101/100)^2 * (109/100)^m * walkIntegral S m ≤ b) (x : Site d) :
     let A := fun y => ENNReal.ofReal (z S p) * positiveStep S y
     conv A (conv A (convPow (positiveTau S p) m)) x ≤ ENNReal.ofReal b :=

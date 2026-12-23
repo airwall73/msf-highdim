@@ -1,4 +1,9 @@
-import C710.Proofs.SlopeBound
+module
+
+public import C710.Proofs.SlopeBound
+
+@[expose] public section
+
 
 /-! The two limit operations in the weak derivative argument of §2.4. -/
 

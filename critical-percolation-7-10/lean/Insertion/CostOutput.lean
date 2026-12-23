@@ -1,5 +1,10 @@
-import Insertion.CostDecay
-import Insertion.CostRates
+module
+
+public import Insertion.CostDecay
+public import Insertion.CostRates
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Uniform exponential upper bounds for the second moments after normalizing by depth. -/
 noncomputable section

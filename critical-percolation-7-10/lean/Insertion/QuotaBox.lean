@@ -1,4 +1,9 @@
-import Insertion.QuotaCheck
+module
+
+public import Insertion.QuotaCheck
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). A single finite set suffices for testing both price profiles, including both marked sums. -/
 noncomputable section

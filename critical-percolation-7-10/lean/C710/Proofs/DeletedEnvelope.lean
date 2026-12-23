@@ -1,4 +1,9 @@
-import C710.Proofs.Susceptibility
+module
+
+public import C710.Proofs.Susceptibility
+
+@[expose] public section
+
 
 /-! Use an affine upper bound for the actual deleted triple in the interval test. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.OverlapLaw
+module
+
+public import Insertion.OverlapLaw
+
+@[expose] public section
+
 
 /-! M13–M16 (1556–1569). Ordered unit squares, their distinct endpoints
 and the elementary two-path lower estimate at lace order zero. -/

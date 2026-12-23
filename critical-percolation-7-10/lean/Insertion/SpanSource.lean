@@ -1,4 +1,9 @@
-import Insertion.SpanValues
+module
+
+public import Insertion.SpanValues
+
+@[expose] public section
+
 
 /-! M15–M16, line 1569. Charge the visit at the source and at the
 base of the double line. Translate the latter before removing zero. -/

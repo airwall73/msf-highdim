@@ -1,4 +1,9 @@
-import Insertion.MeanClean
+module
+
+public import Insertion.MeanClean
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Control the binomial corrections by rational
 coefficients before bounding the individual positions. -/

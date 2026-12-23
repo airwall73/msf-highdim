@@ -1,5 +1,10 @@
-import C710.Proofs.HKSFunctions
-import C710.Proofs.GeneratingWalk
+module
+
+public import C710.Proofs.HKSFunctions
+public import C710.Proofs.GeneratingWalk
+
+@[expose] public section
+
 
 /-! Section 3. Weighted continuity up to the missing frequencies of the HKS quotient. -/
 noncomputable section

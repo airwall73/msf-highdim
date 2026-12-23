@@ -1,4 +1,9 @@
-import C710.Proofs.ReturnUpper
+module
+
+public import C710.Proofs.ReturnUpper
+
+@[expose] public section
+
 
 /-! Exact degree-five numerators for the tail, in the variable t = n − 128. -/
 noncomputable section

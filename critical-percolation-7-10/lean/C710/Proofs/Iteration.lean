@@ -1,6 +1,11 @@
-import C710.Proofs.CriticalEquation
-import C710.Proofs.Deconvolution
-import C710.Proofs.FourierDecay
+module
+
+public import C710.Proofs.CriticalEquation
+public import C710.Proofs.Deconvolution
+public import C710.Proofs.FourierDecay
+
+@[expose] public section
+
 
 /-! Iteration of §2.4 with a single limit kernel. -/
 

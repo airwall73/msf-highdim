@@ -1,6 +1,11 @@
-import C710.Proofs.SecondFourier
-import C710.Proofs.InteriorBounds
-import C710.Proofs.Torus
+module
+
+public import C710.Proofs.SecondFourier
+public import C710.Proofs.InteriorBounds
+public import C710.Proofs.Torus
+
+@[expose] public section
+
 
 /-! Section 3. From uniform directional cosine bounds to absolute second moments. -/
 noncomputable section

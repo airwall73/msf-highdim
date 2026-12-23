@@ -1,5 +1,10 @@
-import C710.Proofs.Slabs
-import C710.Proofs.UniformSup
+module
+
+public import C710.Proofs.Slabs
+public import C710.Proofs.UniformSup
+
+@[expose] public section
+
 
 /-! S13. From subcritical summability and the BK slab estimate to a
 second moment without assuming a rate of exponential decay. -/

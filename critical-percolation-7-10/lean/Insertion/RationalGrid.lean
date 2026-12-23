@@ -1,5 +1,10 @@
-import Insertion.NodeError
-import Mathlib.Algebra.Polynomial.Eval.Coeff
+module
+
+public import Insertion.NodeError
+public import Mathlib.Algebra.Polynomial.Eval.Coeff
+
+@[expose] public section
+
 
 /-! A11, lines 886–896. The remaining sums use rational polynomials and
 ceilings of rational numbers. Each nonzero mode is rounded up before
@@ -29,7 +34,7 @@ noncomputable def totalCost (d R P m h : ℕ) [NeZero P] (w : ℕ → ℕ) : ℕ
   ∑ x ∈ nodes d P, rounded m R h (product R w x)
 
 omit [NeZero P] in
-private theorem factor_map (R : ℕ) (w : ℕ → ℕ) (x : Node d P) (i : Fin d) :
+theorem factor_map (R : ℕ) (w : ℕ → ℕ) (x : Node d P) (i : Fin d) :
     (factor R P w (x i).val).map (algebraMap ℚ ℂ) = polynomial R (sample w x i) := by
   simp [factor, polynomial, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_sum,
     Polynomial.map_pow, sample, decode, Complex.ofReal_div]

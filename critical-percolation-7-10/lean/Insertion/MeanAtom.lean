@@ -1,4 +1,9 @@
-import Insertion.MeanFourth
+module
+
+public import Insertion.MeanFourth
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The starting majorant is positive at
 the origin. Delete this atom before forming any products. -/

@@ -1,6 +1,11 @@
-import C710.Proofs.EndpointStep
-import C710.Proofs.InteriorDecay
-import C710.Proofs.Geometry
+module
+
+public import C710.Proofs.EndpointStep
+public import C710.Proofs.InteriorDecay
+public import C710.Proofs.Geometry
+
+@[expose] public section
+
 
 /-! Historical statement of Lemma 2.3, superseded by revision 9df3e54.
 The interior and nonzero endpoint estimates serve both editions. -/

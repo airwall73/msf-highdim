@@ -1,4 +1,9 @@
-import Insertion.BoundData
+module
+
+public import Insertion.BoundData
+
+@[expose] public section
+
 
 /-! M14, C04, 1058–1073 and 1558–1569. At p₂ a nonconstant
 connection costs α J G. Keep this prescribed step at every leg. -/

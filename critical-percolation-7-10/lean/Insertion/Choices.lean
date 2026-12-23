@@ -1,4 +1,9 @@
-import Insertion.Greedy
+module
+
+public import Insertion.Greedy
+
+@[expose] public section
+
 
 /-! Count first and subsequent squares for the actual histories of §4.1. -/
 noncomputable section

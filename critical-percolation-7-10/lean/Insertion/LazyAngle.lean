@@ -1,4 +1,9 @@
-import Insertion.WalkAngle
+module
+
+public import Insertion.WalkAngle
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. A uniform second-difference estimate for the lazy polynomials. -/
 noncomputable section

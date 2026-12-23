@@ -1,5 +1,10 @@
-import Insertion.ArcFork
-import Insertion.ArcAngle
+module
+
+public import Insertion.ArcFork
+public import Insertion.ArcAngle
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). For unequal endpoints use the punctured arch and the sharper projection on every noncoincident direction. -/
 noncomputable section

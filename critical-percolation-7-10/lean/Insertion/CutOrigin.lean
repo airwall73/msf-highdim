@@ -1,4 +1,9 @@
-import Insertion.CutDirectedZero
+module
+
+public import Insertion.CutDirectedZero
+
+@[expose] public section
+
 
 /-! M16–M19, lines 1569 and 1571–1575. Recover the origin moment
 from the shifted moment and the directed mass, at every positive order. -/

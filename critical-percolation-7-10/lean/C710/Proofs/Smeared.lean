@@ -1,5 +1,10 @@
-import C710.Proofs.Norms
-import C710.Proofs.Symbol
+module
+
+public import C710.Proofs.Norms
+public import C710.Proofs.Symbol
+
+@[expose] public section
+
 
 /-! Uniform estimates for the two types of line in §2.1. -/
 
@@ -11,7 +16,7 @@ open scoped ENNReal
 
 variable {d : ℕ} {S : Set (Site d)} {T : Site d → ℝ}
 
-private theorem sum_power {x y q : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hq : 0 ≤ q) :
+theorem sum_power {x y q : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hq : 0 ≤ q) :
     (x + y) ^ q ≤ 2 ^ q * (x ^ q + y ^ q) := by
   have he : x + y ≤ 2 * max x y := by linarith [le_max_left x y, le_max_right x y]
   refine (Real.rpow_le_rpow (add_nonneg hx hy) he hq).trans ?_
@@ -23,7 +28,7 @@ private theorem sum_power {x y q : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hq : 0 �
   · rw [max_eq_left h]
     exact le_add_of_nonneg_right (by positivity)
 
-private theorem shifted_weight (x y : Site d) : bracket x ≤ bracket y * bracket (x - y) := by
+theorem shifted_weight (x y : Site d) : bracket x ≤ bracket y * bracket (x - y) := by
   have he := norm_add_le (x - y) y
   rw [sub_add_cancel] at he
   unfold bracket

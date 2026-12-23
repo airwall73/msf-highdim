@@ -1,4 +1,9 @@
-import Insertion.LoopLimit
+module
+
+public import Insertion.LoopLimit
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. The three nonzero displacements and the full identified price. -/
 noncomputable section

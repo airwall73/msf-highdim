@@ -1,4 +1,9 @@
-import Insertion.TwoStepShift
+module
+
+public import Insertion.TwoStepShift
+
+@[expose] public section
+
 
 /-! S12 and S14, lines 450–456, 491–501.
 Split the cosine loss between a step and the remaining connection. -/

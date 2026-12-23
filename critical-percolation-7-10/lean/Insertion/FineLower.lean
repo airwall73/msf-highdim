@@ -1,4 +1,9 @@
-import Insertion.FineRate
+module
+
+public import Insertion.FineRate
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Comparison of linear times geometric growth to the certified positive subrow. -/
 noncomputable section

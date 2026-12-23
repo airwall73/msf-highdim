@@ -1,5 +1,10 @@
-import Insertion.HKSStage
-import Insertion.BoxOrders
+module
+
+public import Insertion.HKSStage
+public import Insertion.BoxOrders
+
+@[expose] public section
+
 
 /-! S12 and S14, lines 176–195 and 450–506. Charge the terminal
 pair by keeping the two legs on its right as a bubble. This uses

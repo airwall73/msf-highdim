@@ -1,4 +1,9 @@
-import Insertion.MatrixContraction
+module
+
+public import Insertion.MatrixContraction
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1571–1575. The omitted-order bound on each exact matrix recurrence. -/
 namespace C710.NoBLE.Finite

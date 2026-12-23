@@ -1,7 +1,12 @@
-import C710.Proofs.Approach
-import C710.Proofs.Averaging
-import C710.Proofs.Ladder
-import C710.Proofs.Criterion
+module
+
+public import C710.Proofs.Approach
+public import C710.Proofs.Averaging
+public import C710.Proofs.Ladder
+public import C710.Proofs.Criterion
+
+@[expose] public section
+
 
 /-! The reduced set of hypotheses for Proposition 1.2 after the §2.3 passage. -/
 

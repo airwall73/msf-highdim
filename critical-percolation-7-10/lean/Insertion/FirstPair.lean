@@ -1,5 +1,10 @@
-import Insertion.PositiveTests
-import C710.Proofs.PivotalMeasure
+module
+
+public import Insertion.PositiveTests
+public import C710.Proofs.PivotalMeasure
+
+@[expose] public section
+
 
 /-! S12 and S14 (lines 450–456 and 491–506). Order zero of the
 positive estimates. Extract the two different first edges *before*
@@ -12,7 +17,7 @@ open scoped ENNReal
 
 variable {d : ℕ} {S : Set (Site d)} {p : unitInterval} {x a b : Site d}
 
-private theorem depart {x y : Site d} {ω : Configuration d}
+theorem depart {x y : Site d} {ω : Configuration d}
     (hn : x ≠ y) (hc : ω ∈ connection x y) :
     ∃ v, s(x,v) ∈ ω ∧ x ≠ v ∧ ∀ b, ω \ {s(x,b)} ∈ connection v y := by
   obtain ⟨w, hw⟩ := (show (openGraph ω).Reachable x y from hc).exists_isPath
@@ -31,13 +36,13 @@ private theorem depart {x y : Site d} {ω : Configuration d}
     subst e
     exact hw.1 (w.fst_mem_support_of_mem_edges he)
 
-private abbrev coord (e : Sym2 (Site d)) : MeasurableSpace (Labels d) :=
+abbrev coord (e : Sym2 (Site d)) : MeasurableSpace (Labels d) :=
   MeasurableSpace.comap (fun u : Labels d => u e) inferInstance
 
-private theorem coord_le (e : Sym2 (Site d)) : coord e ≤ MeasurableSpace.pi :=
+theorem coord_le (e : Sym2 (Site d)) : coord e ≤ MeasurableSpace.pi :=
   measurable_iff_comap_le.mp (measurable_pi_apply e)
 
-private theorem single (p : unitInterval) (e : Sym2 (Site d)) (E : Set (Labels d))
+theorem single (p : unitInterval) (e : Sym2 (Site d)) (E : Set (Labels d))
     (hE : MeasurableSet[⨆ b ∈ ({e} : Configuration d)ᶜ, coord b] E) :
     uniforms d ({u | u e < p} ∩ E) = ENNReal.ofReal (p : ℝ) * uniforms d E := by
   have hi : iIndep (fun b : Sym2 (Site d) => coord b) (uniforms d) :=
@@ -62,7 +67,7 @@ def rest (S : Set (Site d)) (p : unitInterval) (x a b : Site d) : Set (Labels d)
 def event (S : Set (Site d)) (p : unitInterval) (x a b : Site d) : Set (Labels d) :=
   {u | u s(0,a) < p} ∩ ({u | u s(0,b) < p} ∩ rest S p x a b)
 
-private theorem measurable_rest {e : Sym2 (Site d)}
+theorem measurable_rest {e : Sym2 (Site d)}
     (he : e ∈ ({s(0,a),s(0,b)} : Configuration d)) :
     MeasurableSet[⨆ r ∈ ({e} : Configuration d)ᶜ, coord r] (rest S p x a b) := by
   classical
@@ -115,7 +120,7 @@ theorem extracted (h : Admissible S) (hb : ConnectionBK S p) (hne : a ≠ b) (x 
   refine (mul_le_mul_right (mul_le_mul_right hu' _) _).trans_eq ?_
   ac_rfl
 
-private theorem decompose (h : Admissible S) (hx : x ≠ 0) {u : Labels d}
+theorem decompose (h : Admissible S) (hx : x ≠ 0) {u : Labels d}
     (hu : atLevel S p u ∈ separated 0 x 0 x) :
     ∃ a b, a ∈ S ∧ b ∈ S ∧ a ≠ b ∧ u ∈ event S p x a b := by
   classical
@@ -147,14 +152,14 @@ private theorem decompose (h : Admissible S) (hx : x ≠ 0) {u : Labels d}
   · simpa [coe_erase] using ha' a
   · simpa [coe_erase] using hb' b
 
-private theorem exchange {u : Labels d} (hu : u ∈ event S p x a b) :
+theorem exchange {u : Labels d} (hu : u ∈ event S p x a b) :
     u ∈ event S p x b a := by
   obtain ⟨ha,hb,A,B,hd,hs,ht,hu',hv⟩ := hu
   refine ⟨hb,ha,B,A,hd.symm,?_,?_,hv,hu'⟩
   · rwa [Set.pair_comm]
   · rwa [Set.pair_comm]
 
-private theorem ordered (w : Site d → ℝ≥0∞) (i : Site d → ℕ) :
+theorem ordered (w : Site d → ℝ≥0∞) (i : Site d → ℕ) :
     2 * (∑' a, ∑' b, if i a < i b then w a * w b else 0) ≤ (∑' a, w a)^2 := by
   rw [two_mul,sq]
   conv_lhs => rhs; rw [ENNReal.tsum_comm]

@@ -1,5 +1,10 @@
-import C710.Proofs.PuncturedBound
-import C710.Proofs.SquareStart
+module
+
+public import C710.Proofs.PuncturedBound
+public import C710.Proofs.SquareStart
+
+@[expose] public section
+
 
 /-! Punctured walks and the deleted triple at the bootstrap start. -/
 noncomputable section

@@ -1,5 +1,10 @@
-import C710.Proofs.Deletion
-import C710.Proofs.Squares
+module
+
+public import C710.Proofs.Deletion
+public import C710.Proofs.Squares
+
+@[expose] public section
+
 
 /-! Symmetry of the unrestricted convolution in §4.2. -/
 
@@ -29,7 +34,7 @@ theorem conv_invariant (a : Site d ≃+ Site d) {f g : PositiveKernel d}
   change f (a y) * g (a x - a y) = f y * g (x - y)
   rw [hf, ← map_sub, hg]
 
-private theorem axes (x y : Site 10) (hx : x ∈ nnSteps) (hy : y ∈ nnSteps) :
+theorem axes (x y : Site 10) (hx : x ∈ nnSteps) (hy : y ∈ nnSteps) :
     ∃ a : Site 10 ≃+ Site 10, a x = y ∧ ∀ z, a z ∈ nnSteps ↔ z ∈ nnSteps := by
   obtain ⟨⟨i, s⟩, _, rfl⟩ := axis_bijection.surjOn hx
   obtain ⟨⟨j, t⟩, _, rfl⟩ := axis_bijection.surjOn hy
@@ -57,7 +62,7 @@ private theorem axes (x y : Site 10) (hx : x ∈ nnSteps) (hy : y ∈ nnSteps) :
   cases s <;> cases t <;> simp [r, signedPerm, ε, vector, Pi.single_apply, he] <;>
     split <;> simp
 
-private theorem same_at_neighbours (p : unitInterval) {x y : Site 10}
+theorem same_at_neighbours (p : unitInterval) {x y : Site 10}
     (hx : x ∈ nnSteps) (hy : y ∈ nnSteps) :
     conv (positiveStep nnSteps) (convPow (positiveTau nnSteps p) 4) x =
     conv (positiveStep nnSteps) (convPow (positiveTau nnSteps p) 4) y := by

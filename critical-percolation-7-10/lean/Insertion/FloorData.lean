@@ -1,4 +1,9 @@
-import Insertion.StripShift
+module
+
+public import Insertion.StripShift
+
+@[expose] public section
+
 
 /-! M17–M19 (1571–1575). Lower bounds on the four certified
 allowances at each individual order. Two rational row vectors

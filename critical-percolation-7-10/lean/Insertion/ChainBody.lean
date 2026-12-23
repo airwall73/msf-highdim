@@ -1,5 +1,10 @@
-import Insertion.ChainCommon
-import Insertion.ChainSplit
+module
+
+public import Insertion.ChainCommon
+public import Insertion.ChainSplit
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1205, 1571–1575). Combine the common and
 distinct arm charges at each incoming node. Keep the half factor

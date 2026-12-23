@@ -1,4 +1,9 @@
-import Insertion.SpatialPrices
+module
+
+public import Insertion.SpatialPrices
+
+@[expose] public section
+
 
 /-! M17, M18. Positive matrix bounds in the order estimate (lines 1571–1575). -/
 noncomputable section

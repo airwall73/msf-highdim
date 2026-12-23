@@ -1,5 +1,10 @@
-import Insertion.LocalExit
-import Insertion.LocalShell
+module
+
+public import Insertion.LocalExit
+public import Insertion.LocalShell
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Keep the fourth convolution inside the direction average for the exterior translations. -/
 noncomputable section

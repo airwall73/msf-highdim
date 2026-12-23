@@ -1,4 +1,9 @@
-import C710.Proofs.ShellLimit
+module
+
+public import C710.Proofs.ShellLimit
+
+@[expose] public section
+
 
 /-! Extension of weak coordinate identities across the origin. -/
 

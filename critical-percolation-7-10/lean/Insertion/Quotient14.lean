@@ -1,4 +1,9 @@
-import Insertion.Twice
+module
+
+public import Insertion.Twice
+
+@[expose] public section
+
 
 /-! N21, lines 678–689. Differentiate the product identity on the whole frequency space. -/
 noncomputable section

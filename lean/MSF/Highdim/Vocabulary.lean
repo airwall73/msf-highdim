@@ -1,5 +1,10 @@
-import Mathlib
-import MSF.ModelChecks
+module
+
+public import Mathlib
+public import MSF.ModelChecks
+
+@[expose] public section
+
 
 /-! This file contains a verbatim subset of the older library's vocabulary, copied
 so that this repository stands alone. The supporting lemmas are also copied verbatim. -/
@@ -229,7 +234,7 @@ theorem card_finiteBox {d : ℕ} (x : Site d) (r : ℕ) :
 
 
 /-- Copied verbatim from the older development (FaceMass), for result 26. -/
-private theorem kernel_three_halves_rows {d : ℕ} (hd : 6 < d) :
+theorem kernel_three_halves_rows {d : ℕ} (hd : 6 < d) :
     ∃ J : ℝ, 0 < J ∧ ∀ (S : Finset (Site d)) (z : Site d),
       ∑ x ∈ S, k (z-x) ^ (3/2 : ℝ) ≤ J := by
   have hd' : 0 < (d : ℝ) := by exact_mod_cast (by omega : 0 < d)
@@ -374,17 +379,17 @@ open scoped Classical BigOperators ENNReal Topology
 variable {d : ℕ}
 
 -- Copied from MSF/AbsorbAssembly.lean.
-private def shellRadius (x : Site d) : ℕ := rad x + 1
+def shellRadius (x : Site d) : ℕ := rad x + 1
 
 -- Copied from MSF/AbsorbAssembly.lean.
-private def shellCount (d : ℕ) : ℝ := (2 * d * 2^(d-1) : ℕ)
+def shellCount (d : ℕ) : ℝ := (2 * d * 2^(d-1) : ℕ)
 
 -- Copied from MSF/AbsorbAssembly.lean.
-private theorem shellRadius_pos (x : Site d) : 0 < shellRadius x := Nat.succ_pos _
+theorem shellRadius_pos (x : Site d) : 0 < shellRadius x := Nat.succ_pos _
 
 -- Copied from MSF/AbsorbAssembly.lean.
 open PrefixCore (boxSites) in
-private theorem count_layer (hd : 1 ≤ d) (S : Finset (Site d)) (t : ℕ) (ht : 0 < t) :
+theorem count_layer (hd : 1 ≤ d) (S : Finset (Site d)) (t : ℕ) (ht : 0 < t) :
     ((S.filter (fun z => shellRadius z = t)).card : ℝ) ≤ shellCount d * (t : ℝ)^(d-1) := by
   classical
   have memB (z : Site d) (j : ℕ) : z ∈ boxSites d j ↔ rad z ≤ j := by
@@ -443,7 +448,7 @@ theorem le_upperCut (c q : unitInterval) : c ≤ upperCut c q := by
   linarith [mul_nonneg (sub_nonneg.mpr c.2.2) q.2.1]
 
 -- Copied from MSF/Sprinkling.lean.
-private theorem mul_le_critical (c q : unitInterval) : c * q ≤ c := by
+theorem mul_le_critical (c q : unitInterval) : c * q ≤ c := by
   change (c : ℝ) * q ≤ c
   nlinarith [mul_nonneg c.2.1 (sub_nonneg.mpr q.2.2)]
 
@@ -478,14 +483,14 @@ theorem measurable_bits (c q : unitInterval) :
 
 -- Copied from MSF/Sprinkling.lean.
 /-- In critical/candidate order the four preimages are intervals of the label space. -/
-private def bitCell (c q : unitInterval) : Bool → Bool → Set unitInterval
+def bitCell (c q : unitInterval) : Bool → Bool → Set unitInterval
   | false, false => Ioi (upperCut c q)
   | false, true  => Ioc c (upperCut c q)
   | true, false  => Ioc (c * q) c
   | true, true   => Iic (c * q)
 
 -- Copied from MSF/Sprinkling.lean.
-private theorem bits_preimage_singleton (c q : unitInterval) (a s : Bool) :
+theorem bits_preimage_singleton (c q : unitInterval) (a s : Bool) :
     (fun u => (criticalBit c u, sprinkleBit c q u)) ⁻¹' {(a,s)} = bitCell c q a s := by
   ext u
   have h₁ := mul_le_critical c q

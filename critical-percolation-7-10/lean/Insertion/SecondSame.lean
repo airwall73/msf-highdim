@@ -1,4 +1,9 @@
-import Insertion.SecondLeg
+module
+
+public import Insertion.SecondLeg
+
+@[expose] public section
+
 
 /-! M17–M19, 1571–1575. For an arrival at the new source,
 retain both deletions on the first row. In the quadratic row

@@ -1,4 +1,9 @@
-import C710.Proofs.PlacementData
+module
+
+public import C710.Proofs.PlacementData
+
+@[expose] public section
+
 
 /-! Coordinate bookkeeping for the marks in §2.2. A tag is a layer and
 a port, never a pair of lattice sites. -/

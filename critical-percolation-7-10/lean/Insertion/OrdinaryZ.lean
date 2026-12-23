@@ -1,4 +1,9 @@
-import Insertion.OrdinaryMass
+module
+
+public import Insertion.OrdinaryMass
+
+@[expose] public section
+
 
 /-! S12 and S14, lines 450–456, 491–506. The absolute mass and
 the first bootstrap test follow for the ordinary expansion before

@@ -1,5 +1,10 @@
-import Insertion.CutTranslate
-import Insertion.CutMu
+module
+
+public import Insertion.CutTranslate
+public import Insertion.CutMu
+
+@[expose] public section
+
 
 /-! N29, line 749, FH (3.19)–(3.25). Keep the previous deleted vertex in the next through set. -/
 noncomputable section

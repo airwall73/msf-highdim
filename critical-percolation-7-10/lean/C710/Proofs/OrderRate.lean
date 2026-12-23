@@ -1,4 +1,9 @@
-import C710.Proofs.AllPlacements
+module
+
+public import C710.Proofs.AllPlacements
+
+@[expose] public section
+
 
 /-! Polynomial loss in the order variable in §2.2. -/
 

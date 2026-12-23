@@ -160,3 +160,53 @@ Expect a `directory` field equal to
 The snapshot `39f19ef1b3cc88b021782d9f1d8bab7c9036cad1` holds
 `refs/tags/verify-v0.2.0` as a release object, so the signed tag is preserved in the
 archive even if the GitHub repository is later changed or deleted.
+
+## 9. Palomar mechanical checks
+
+The [Palomar Registry](https://palomar-registry.org/) requires every regular `.lean`
+source in the submitted repository to use Lean's module system, to stay below 10,000
+physical lines, and to have a small Challenge whose transitive imports are restricted to
+Mathlib and permitted libraries. The selected project directories are `lean/` for
+manuscript A and `critical-percolation-7-10/lean/` for manuscript C.
+
+The public repository includes a copy of the Palomar source-rule scanner:
+
+```bash
+python3 scripts/check-lean-sources.py
+```
+
+A full manual comparator check, on Linux with bubblewrap installed, is:
+
+```bash
+cd lean
+lake exe cache get
+lake build
+lake comparator --config comparator.json --paranoid
+
+cd ../critical-percolation-7-10/lean
+lake exe cache get
+lake build
+lake comparator --config comparator.json --paranoid
+```
+
+The comparator builds the Challenge and the Solution separately, checks that the named
+declarations have the same names and types, and restricts the proof to `propext`,
+`Quot.sound`, and `Classical.choice`. The machine-readable metadata for both projects is
+in `lean/formalization.yaml` and `critical-percolation-7-10/lean/formalization.yaml`;
+the challenge declarations live in the corresponding `Challenge.lean` files. The GitHub
+Actions workflow in `.github/workflows/palomar-ci.yml` repeats these checks.
+
+Comparator equality is equality of elaborated `ConstantInfo`, not merely of pretty-printed
+statement text. Three harmless definitional changes keep the A statement definitions identical
+when elaborated in the standalone challenge: the product-measure binder is named `_bond`;
+`fullPrimVisited` is written as an explicit `Nat.rec` (with its `rfl` use in `Skeleton`
+adjusted); and `StatementsA.palomarTwoR` gives the real numeral `2` an explicit global numeral
+instance so its proof term does not depend on declaration-local auxiliary names. In the
+vendored `MSF10.PolygonBudget`, several `rfl`/`simp` calls were adjusted to explicit
+`List.scanl` simplification now that imported definitions are module-protected. None of these
+changes alters a mathematical statement.
+
+The historical `PRIORITY.md` entries below version 0.5.0 describe `dimension-ten/`, which
+has been archived privately and removed from this public tree. Its earlier timestamp
+tokens remain in `timestamps/` as historical records. The 14 transitive `MSF10.*` modules
+needed by manuscript C are vendored in `critical-percolation-7-10/lean/MSF10/`.

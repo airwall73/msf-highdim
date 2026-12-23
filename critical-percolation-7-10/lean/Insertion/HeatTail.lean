@@ -1,4 +1,9 @@
-import Insertion.Gaussian
+module
+
+public import Insertion.Gaussian
+
+@[expose] public section
+
 
 /-! A06, lines 863–864. Integrate the Gaussian and exponential bounds
 on the unbounded time interval. -/

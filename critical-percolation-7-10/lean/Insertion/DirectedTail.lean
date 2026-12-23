@@ -1,4 +1,9 @@
-import Insertion.DirectedBlocks
+module
+
+public import Insertion.DirectedBlocks
+
+@[expose] public section
+
 
 /-! N29, lines 749–750, 1577–1584. The geometric conversion uses the
 absolute row sum of Π. Its price is q = 20 p I / (1−μ). -/

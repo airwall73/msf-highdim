@@ -1,5 +1,10 @@
-import C710.Proofs.BoxKernel
-import C710.Proofs.Reduction
+module
+
+public import C710.Proofs.BoxKernel
+public import C710.Proofs.Reduction
+
+@[expose] public section
+
 
 /-! Integrating the subcritical infrared majorant against a finite tent. -/
 

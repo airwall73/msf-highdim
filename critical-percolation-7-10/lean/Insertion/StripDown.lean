@@ -1,4 +1,9 @@
-import Insertion.StripSquare
+module
+
+public import Insertion.StripSquare
+
+@[expose] public section
+
 
 /-! M13 (1556). At most one of the two signs of a coordinate can
 lead to the inner shell. Every such step reduces squared length. -/

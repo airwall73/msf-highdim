@@ -1,4 +1,9 @@
-import C710.Proofs.ReturnRemainder
+module
+
+public import C710.Proofs.ReturnRemainder
+
+@[expose] public section
+
 
 /-! The recurrence transposed against a time-dependent function of the support size. -/
 noncomputable section

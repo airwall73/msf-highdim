@@ -1,4 +1,9 @@
-import Insertion.CutBK
+module
+
+public import Insertion.CutBK
+
+@[expose] public section
+
 
 /-! C21, lines 1159–1173. Keep the exact ordered repulsive event.
 The mark can be any one fixed bond for each direction. -/

@@ -1,4 +1,9 @@
-import C710.Proofs.PeakCharge
+module
+
+public import C710.Proofs.PeakCharge
+
+@[expose] public section
+
 
 /-! Scaling the inner ball for D03 using the integrable T03 profile. -/
 

@@ -1,4 +1,9 @@
-import C710.Proofs.LazyShape
+module
+
+public import C710.Proofs.LazyShape
+
+@[expose] public section
+
 
 /-! Monotone spatial coefficients from aperiodic Fourier approximations. -/
 noncomputable section

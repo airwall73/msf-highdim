@@ -1,11 +1,16 @@
-import MSF.Highdim.ProofCompeting
-import MSF.Highdim.ProofCompletedPrefix
-import MSF.Highdim.ProofExactMoment
-import MSF.Highdim.ProofInvasionLower
-import MSF.Highdim.ProofOneSoftSet
-import MSF.Highdim.ProofPrefixTransfer
-import MSF.Highdim.ProofTargetFewEdges
-import MSF.Highdim.ProofUnusedLabels
+module
+
+public import MSF.Highdim.ProofCompeting
+public import MSF.Highdim.ProofCompletedPrefix
+public import MSF.Highdim.ProofExactMoment
+public import MSF.Highdim.ProofInvasionLower
+public import MSF.Highdim.ProofOneSoftSet
+public import MSF.Highdim.ProofPrefixTransfer
+public import MSF.Highdim.ProofTargetFewEdges
+public import MSF.Highdim.ProofUnusedLabels
+
+@[expose] public section
+
 
 /-! The high-dimensional criterion and the main theorem from the literature inputs. -/
 

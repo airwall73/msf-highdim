@@ -1,4 +1,9 @@
-import C710.Proofs.JetLimit
+module
+
+public import C710.Proofs.JetLimit
+
+@[expose] public section
+
 
 /-! Stability of scaled quotient jets on bounded sets with a fixed gap. -/
 noncomputable section

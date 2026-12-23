@@ -1,4 +1,9 @@
-import Insertion.SpatialExpansion
+module
+
+public import Insertion.SpatialExpansion
+
+@[expose] public section
+
 
 /-! N29, lines 749 and 1577–1584. Absolute mass calculus for the spatial conversion series. -/
 noncomputable section

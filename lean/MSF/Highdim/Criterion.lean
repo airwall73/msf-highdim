@@ -1,7 +1,12 @@
-import MSF.Highdim.ProofForestLower
-import MSF.Highdim.ProofInvasionLower
-import MSF.Highdim.ProofPropUpper
-import MSF.Highdim.Skeleton
+module
+
+public import MSF.Highdim.ProofForestLower
+public import MSF.Highdim.ProofInvasionLower
+public import MSF.Highdim.ProofPropUpper
+public import MSF.Highdim.Skeleton
+
+@[expose] public section
+
 
 /-! Compose the proved bounds into the criterion and the main theorem. -/
 

@@ -1,4 +1,9 @@
-import Insertion.Payment
+module
+
+public import Insertion.Payment
+
+@[expose] public section
+
 
 /-! N09, R10. Finite open paths and the nonbacktracking walk majorant. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.ExactParity
+module
+
+public import Insertion.ExactParity
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1571–1575. Direct contraction for the concrete rows and columns. -/
 namespace C710.NoBLE.Finite

@@ -1,5 +1,10 @@
-import C710.Proofs.Numeric
-import Mathlib.Data.Sym.Card
+module
+
+public import C710.Proofs.Numeric
+public import Mathlib.Data.Sym.Card
+
+@[expose] public section
+
 
 /-! The two allocations of extra length in Appendix C. -/
 
@@ -13,7 +18,7 @@ variable {k n : ℕ}
 /-- C09, lines 1090–1097. Extra lengths on the k ordered legs. -/
 abbrev Extras (k n : ℕ) := {r : Fin k → ℕ // ∑ i, r i = n}
 
-private theorem multiplicity (r : Fin k → ℕ) (j : Fin k) :
+theorem multiplicity (r : Fin k → ℕ) (j : Fin k) :
     Multiset.count j (∑ i, Multiset.replicate (r i) i) = r j := by
   have he (s : Finset (Fin k)) :
       Multiset.count j (∑ i ∈ s, Multiset.replicate (r i) i) =

@@ -1,6 +1,11 @@
-import MSF.Highdim.StatementsB
-import MSF.Highdim.Vocabulary
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import MSF.Highdim.StatementsB
+public import MSF.Highdim.Vocabulary
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
+
 
 /-! Few flagged cubes along a connected set, Lemma 20 of the manuscript. -/
 
@@ -14,14 +19,13 @@ open WP2.FaceMass (finiteBox mem_finiteBox card_finiteBox)
 open WP2.ModelChecks (rad_le_iff rad_eq_norm)
 open scoped BigOperators Classical Topology
 
-open private gridCube gridOrigin labelsInBox pathInSet from MSF.Highdim.StatementsB
 
 variable {d R : ℕ}
 
-private def gridIndex (r : ℕ) (z : Site d) : Site d := fun j => z j / (r : ℤ)
+def gridIndexFlagged (r : ℕ) (z : Site d) : Site d := fun j => z j / (r : ℤ)
 
-private theorem gridIndex_eq_of_mem_cube {r : ℕ} (hr : 0 < r) {i z : Site d}
-    (hz : z ∈ gridCube r i) : gridIndex r z = i := by
+theorem gridIndex_eq_of_mem_cube {r : ℕ} (hr : 0 < r) {i z : Site d}
+    (hz : z ∈ gridCube r i) : gridIndexFlagged r z = i := by
   funext j
   have hr' : (0 : ℤ) < r := by exact_mod_cast hr
   obtain ⟨hl, hu⟩ := hz j
@@ -30,12 +34,12 @@ private theorem gridIndex_eq_of_mem_cube {r : ℕ} (hr : 0 < r) {i z : Site d}
   exact le_antisymm ((Int.ediv_le_iff_le_mul hr').mpr (by rwa [mul_comm]))
     (Int.le_ediv_of_mul_le hr' (by rwa [mul_comm]))
 
-private theorem rad_triangle (x y z : Site d) : rad (x - z) ≤ rad (x - y) + rad (y - z) := by
+theorem rad_triangleFlagged (x y z : Site d) : rad (x - z) ≤ rad (x - y) + rad (y - z) := by
   exact_mod_cast (show (rad (x - z) : ℝ) ≤ (rad (x - y) : ℝ) + (rad (y - z) : ℝ) by
     simpa only [rad_eq_norm, dist_eq_norm] using dist_triangle x y z)
 
-private theorem rad_grid_rounding {s : ℕ} (hs : 0 < s) (z : Site d) :
-    rad (z - gridOrigin s (gridIndex s z)) ≤ s := by
+theorem rad_grid_rounding {s : ℕ} (hs : 0 < s) (z : Site d) :
+    rad (z - gridOrigin s (gridIndexFlagged s z)) ≤ s := by
   rw [rad_le_iff]
   intro j
   change (z j - (s : ℤ) * (z j / (s : ℤ))).natAbs ≤ s
@@ -45,8 +49,8 @@ private theorem rad_grid_rounding {s : ℕ} (hs : 0 < s) (z : Site d) :
   have hLt := Int.emod_lt_of_pos (z j) hs'
   omega
 
-private theorem rad_gridIndex_le {s L : ℕ} (hs : 0 < s) {x y : Site d}
-    (h : rad (x - y) ≤ s * L) : rad (gridIndex s x - gridIndex s y) ≤ L := by
+theorem rad_gridIndex_le {s L : ℕ} (hs : 0 < s) {x y : Site d}
+    (h : rad (x - y) ≤ s * L) : rad (gridIndexFlagged s x - gridIndexFlagged s y) ≤ L := by
   rw [rad_le_iff] at h ⊢
   intro j
   have hs' : (0 : ℤ) < s := by exact_mod_cast hs
@@ -61,7 +65,7 @@ private theorem rad_gridIndex_le {s L : ℕ} (hs : 0 < s) {x y : Site d}
   change (x j / (s : ℤ) - y j / (s : ℤ)).natAbs ≤ L
   omega
 
-private theorem rad_le_of_adj {x y : Site d} (h : (spreadGraph d R).Adj x y) :
+theorem rad_le_of_adjFlagged {x y : Site d} (h : (spreadGraph d R).Adj x y) :
     rad (x - y) ≤ R := by
   rw [rad_le_iff]
   intro j
@@ -71,7 +75,7 @@ private theorem rad_le_of_adj {x y : Site d} (h : (spreadGraph d R).Adj x y) :
 
 /- A walk through the connected set, as in manuscript lines 1975–1976. -/
 
-private theorem exists_short_walk (U : Finset (Site d)) {o : Site d} (ho : o ∈ U)
+theorem exists_short_walk (U : Finset (Site d)) {o : Site d} (ho : o ∈ U)
     (hConnected : ∀ z ∈ U, pathInSet (U : Set (Site d)) (spreadAdj R) o z) :
     ∃ p : (spreadGraph d R).Walk o o, p.length + 2 ≤ 2 * U.card ∧ ∀ z ∈ U, z ∈ p.support := by
   let G := spreadGraph d R
@@ -126,52 +130,52 @@ private theorem exists_short_walk (U : Finset (Site d)) {o : Site d} (ho : o ∈
   exact extend _ {o} .nil rfl (Finset.singleton_subset_iff.mpr ho) (by simp)
     (by simp) (by simp)
 
-private theorem walk_displacement {x y : Site d} (p : (spreadGraph d R).Walk x y)
+theorem walk_displacement {x y : Site d} (p : (spreadGraph d R).Walk x y)
     {s t : ℕ} (hst : s ≤ t) : rad (p.getVert t - p.getVert s) ≤ (t - s) * R := by
   induction t, hst using Nat.le_induction with
   | base => simp [rad]
   | succ t hst ih =>
     have hStep : rad (p.getVert (t + 1) - p.getVert t) ≤ R := by
       by_cases ht : t < p.length
-      · exact rad_le_of_adj (p.adj_getVert_succ ht).symm
+      · exact rad_le_of_adjFlagged (p.adj_getVert_succ ht).symm
       · rw [p.getVert_of_length_le (by omega : p.length ≤ t + 1),
           p.getVert_of_length_le (Nat.le_of_not_gt ht)]
         simp [rad]
-    refine (rad_triangle ..).trans ((Nat.add_le_add hStep ih).trans_eq ?_)
+    refine (rad_triangleFlagged ..).trans ((Nat.add_le_add hStep ih).trans_eq ?_)
     rw [show t + 1 - s = (t - s) + 1 by omega, Nat.add_mul, Nat.one_mul, Nat.add_comm]
 
 /- Divide the walk into time blocks. Their coarser grid locations have bounded increments,
 and each location gives a finite box of candidate cube indices. -/
 
-private abbrev BlockSteps (d k : ℕ) := Fin k → ↥(finiteBox (0 : Site d) 1)
+abbrev BlockSteps (d k : ℕ) := Fin k → ↥(finiteBox (0 : Site d) 1)
 
-private def blockLocation {k : ℕ} (start : Site d) (steps : BlockSteps d k) (j : ℕ) : Site d :=
+def blockLocation {k : ℕ} (start : Site d) (steps : BlockSteps d k) (j : ℕ) : Site d :=
   start + ∑ t ∈ Finset.range j, if ht : t < k then (steps ⟨t, ht⟩).val else 0
 
-private def coveredIndices (r s : ℕ) (start : Site d) {k : ℕ} (steps : BlockSteps d k) :
+def coveredIndices (r s : ℕ) (start : Site d) {k : ℕ} (steps : BlockSteps d k) :
     Finset (Site d) :=
   Finset.univ.biUnion fun j : Fin k =>
-    finiteBox (gridIndex r (gridOrigin s (blockLocation start steps j))) (2 * s)
+    finiteBox (gridIndexFlagged r (gridOrigin s (blockLocation start steps j))) (2 * s)
 
-private theorem card_coveredIndices (r s : ℕ) (o : Site d) {k : ℕ} (steps : BlockSteps d k) :
+theorem card_coveredIndices (r s : ℕ) (o : Site d) {k : ℕ} (steps : BlockSteps d k) :
     (coveredIndices r s o steps).card ≤ k * (4 * s + 1) ^ d := by
   refine (Finset.card_biUnion_le).trans_eq ?_
   simp only [card_finiteBox, Finset.sum_const, Finset.card_univ, Fintype.card_fin, Nat.nsmul_eq_mul]
   ring
 
-private theorem exists_cover (U : Finset (Site d)) {o : Site d} (ho : o ∈ U)
+theorem exists_cover (U : Finset (Site d)) {o : Site d} (ho : o ∈ U)
     (hConnected : ∀ z ∈ U, pathInSet (U : Set (Site d)) (spreadAdj R) o z)
     {r b k : ℕ} (hr : 0 < r) (hb : 0 < b) (hTime : 2 * U.card ≤ k * b) :
     let s := b * (R + 1)
     ∃ steps : BlockSteps d k, ∀ z ∈ U,
-      gridIndex r z ∈ coveredIndices r s (gridIndex s o) steps := by
+      gridIndexFlagged r z ∈ coveredIndices r s (gridIndexFlagged s o) steps := by
   dsimp only
   let s := b * (R + 1)
   change ∃ steps : BlockSteps d k, ∀ z ∈ U,
-    gridIndex r z ∈ coveredIndices r s (gridIndex s o) steps
+    gridIndexFlagged r z ∈ coveredIndices r s (gridIndexFlagged s o) steps
   have hs : 0 < s := Nat.mul_pos hb (Nat.succ_pos _)
   obtain ⟨p, hpLength, hpVisit⟩ := exists_short_walk U ho hConnected
-  let loc (j : ℕ) := gridIndex s (p.getVert (j * b))
+  let loc (j : ℕ) := gridIndexFlagged s (p.getVert (j * b))
   have hLen : ∀ j : ℕ, rad (loc (j + 1) - loc j) ≤ 1 := by
     intro j
     apply rad_gridIndex_le hs
@@ -181,13 +185,13 @@ private theorem exists_cover (U : Finset (Site d)) {o : Site d} (ho : o ∈ U)
     simpa only [hEq, mul_one, s] using h.trans (Nat.mul_le_mul_left b (Nat.le_succ R))
   let steps : BlockSteps d k := fun j => ⟨loc (j + 1) - loc j,
     (mem_finiteBox ..).mpr (by simpa [box] using hLen j)⟩
-  have hLoc (j : ℕ) (hj : j ≤ k) : blockLocation (gridIndex s o) steps j = loc j := by
+  have hLoc (j : ℕ) (hj : j ≤ k) : blockLocation (gridIndexFlagged s o) steps j = loc j := by
     induction j with
     | zero => simp [blockLocation, loc]
     | succ j ih =>
       have hj' : j < k := by omega
       simp only [blockLocation, Finset.sum_range_succ, dite_eq_left hj', ← add_assoc]
-      change blockLocation (gridIndex s o) steps j + (loc (j + 1) - loc j) = _
+      change blockLocation (gridIndexFlagged s o) steps j + (loc (j + 1) - loc j) = _
       rw [ih (by omega)]
       abel
   refine ⟨steps, fun z hz => ?_⟩
@@ -208,7 +212,7 @@ private theorem exists_cover (U : Finset (Site d)) {o : Site d} (ho : o ∈ U)
       (Nat.mul_le_mul hOffset (Nat.le_succ R))
   have hRound := rad_grid_rounding hs x
   have hBox : rad (z - gridOrigin s (loc j)) ≤ 2 * s :=
-    (rad_triangle z x _).trans (by rw [two_mul]; exact Nat.add_le_add hDist hRound)
+    (rad_triangleFlagged z x _).trans (by rw [two_mul]; exact Nat.add_le_add hDist hRound)
   apply Finset.mem_biUnion.mpr
   refine ⟨⟨j, hj⟩, Finset.mem_univ _, (mem_finiteBox ..).mpr ?_⟩
   rw [hLoc j hj.le]
@@ -216,15 +220,15 @@ private theorem exists_cover (U : Finset (Site d)) {o : Site d} (ho : o ∈ U)
 
 /- Same-colour flags use disjoint bond coordinates, as in manuscript lines 1969–1972. -/
 
-private def colorModulus (C : ℝ) (d r : ℕ) : ℕ := ⌈3 * C * (r : ℝ) ^ (d - 1)⌉₊ + 1
+def colorModulus (C : ℝ) (d r : ℕ) : ℕ := ⌈3 * C * (r : ℝ) ^ (d - 1)⌉₊ + 1
 
-private def cubeColor {m : ℕ} (hm : 0 < m) (i : Site d) : Fin d → Fin m := fun j =>
+def cubeColor {m : ℕ} (hm : 0 < m) (i : Site d) : Fin d → Fin m := fun j =>
   ⟨(i j % (m : ℤ)).toNat, by
     have hm' : (0 : ℤ) < m := by exact_mod_cast hm
     have := Int.emod_lt_of_pos (i j) hm'
     omega⟩
 
-private theorem disjoint_boxes_of_color_eq {m r L : ℕ} (hm : 0 < m) (hSep : 2 * L < r * m)
+theorem disjoint_boxes_of_color_eq {m r L : ℕ} (hm : 0 < m) (hSep : 2 * L < r * m)
     {i j : Site d} (hij : i ≠ j) (hColor : cubeColor hm i = cubeColor hm j) :
     Disjoint (box (gridOrigin r i) L) (box (gridOrigin r j) L) := by
   obtain ⟨q, hq⟩ : ∃ q : Fin d, i q ≠ j q := by
@@ -245,14 +249,14 @@ private theorem disjoint_boxes_of_color_eq {m r L : ℕ} (hm : 0 < m) (hSep : 2 
   have hRev : rad (gridOrigin r j - z) = rad (z - gridOrigin r j) := by
     apply Nat.cast_injective (R := ℝ)
     rw [rad_eq_norm, rad_eq_norm, norm_sub_rev]
-  have hUpper := rad_triangle (gridOrigin r j) z (gridOrigin r i)
+  have hUpper := rad_triangleFlagged (gridOrigin r j) z (gridOrigin r i)
   rw [hRev] at hUpper
   have hCoord := (rad_le_iff _ _).mp (hUpper.trans (Nat.add_le_add hj hi)) q
   change ((r : ℤ) * j q - (r : ℤ) * i q).natAbs ≤ L + L at hCoord
   rw [← mul_sub, Int.natAbs_mul, Int.natAbs_natCast] at hCoord
   exact (not_le_of_gt hSep) ((Nat.mul_le_mul_left r hLower).trans (by rwa [two_mul]))
 
-private theorem color_scale {C : ℝ} (hC : 0 < C) {r : ℕ} (hr : 1 ≤ (r : ℝ))
+theorem color_scale {C : ℝ} (hC : 0 < C) {r : ℕ} (hr : 1 ≤ (r : ℝ))
     (hd : 1 ≤ d) :
     let m := colorModulus C d r
     2 * ⌊C * (r : ℝ) ^ d⌋₊ < r * m ∧
@@ -288,16 +292,16 @@ private theorem color_scale {C : ℝ} (hC : 0 < C) {r : ℕ} (hr : 1 ≤ (r : �
       _ = (3 * C + 2) ^ d * (r : ℝ) ^ ((d - 1) * d : ℕ) := by rw [mul_pow, ← pow_mul]
       _ = _ := by rw [← Real.rpow_natCast (r : ℝ) ((d - 1) * d), hdCast]
 
-private abbrev bondsIn (R : ℕ) (B : Set (Site d)) : Set (SpreadBond d R) :=
+abbrev bondsIn (R : ℕ) (B : Set (Site d)) : Set (SpreadBond d R) :=
   {e | ∀ z ∈ e.val, z ∈ B}
 
-private abbrev bondInfo (e : SpreadBond d R) : MeasurableSpace (SpreadWgt d R) :=
+abbrev bondInfo (e : SpreadBond d R) : MeasurableSpace (SpreadWgt d R) :=
   MeasurableSpace.comap (fun ω : SpreadWgt d R => ω e) inferInstance
 
-private abbrev labelsOn (E : Set (SpreadBond d R)) : MeasurableSpace (SpreadWgt d R) :=
+abbrev labelsOn (E : Set (SpreadBond d R)) : MeasurableSpace (SpreadWgt d R) :=
   ⨆ e ∈ E, bondInfo e
 
-private theorem flag_inter_probability (marginal : SpreadBond d R → ProbabilityMeasure unitInterval)
+theorem flag_inter_probability (marginal : SpreadBond d R → ProbabilityMeasure unitInterval)
     (B : Site d → Set (Site d)) (flag : Site d → Set (SpreadWgt d R))
     (hMeas : ∀ i, MeasurableSet[labelsInBox R (B i)] (flag i)) (I : Finset (Site d))
     (hDisjoint : (I : Set (Site d)).PairwiseDisjoint B) :
@@ -342,7 +346,7 @@ private theorem flag_inter_probability (marginal : SpreadBond d R → Probabilit
 
 /- Binomial counting for the union bound at manuscript lines 1984–1990. -/
 
-private theorem choose_le_exp_mul_pow {M k L : ℕ} (hM : M ≤ k * L) :
+theorem choose_le_exp_mul_pow {M k L : ℕ} (hM : M ≤ k * L) :
     (M.choose k : ℝ) ≤ (Real.exp 1 * (L : ℝ)) ^ k := by
   have hM' : (M : ℝ) ≤ (k : ℝ) * (L : ℝ) := by exact_mod_cast hM
   calc
@@ -354,11 +358,11 @@ private theorem choose_le_exp_mul_pow {M k L : ℕ} (hM : M ≤ k * L) :
         (by positivity)
     _ = _ := by rw [← mul_one (k : ℝ), Real.exp_nat_mul, mul_pow]
 
-private def monochromaticSubsets {ι κ : Type*} [DecidableEq ι] (color : ι → κ)
+def monochromaticSubsets {ι κ : Type*} [DecidableEq ι] (color : ι → κ)
     (S : Finset ι) (k : ℕ) : Finset (Finset ι) :=
   (S.powersetCard k).filter (fun I => ∀ i ∈ I, ∀ j ∈ I, color i = color j)
 
-private theorem measure_flagged_subsets_le {ι κ Ω : Type*} [DecidableEq ι] [MeasurableSpace Ω]
+theorem measure_flagged_subsets_le {ι κ Ω : Type*} [DecidableEq ι] [MeasurableSpace Ω]
     (μ : Measure Ω) [IsFiniteMeasure μ] (color : ι → κ) (flag : ι → Set Ω)
     (S : Finset ι) {k L : ℕ} {p : ℝ} (hS : S.card ≤ k * L) (hp : 0 ≤ p)
     (hInter : ∀ I : Finset ι, (∀ i ∈ I, ∀ j ∈ I, color i = color j) →
@@ -381,7 +385,7 @@ private theorem measure_flagged_subsets_le {ι κ Ω : Type*} [DecidableEq ι] [
       rw [mul_pow]
       exact mul_le_mul_of_nonneg_right (choose_le_exp_mul_pow hS) (pow_nonneg hp _)
 
-private theorem eventually_small_flag_bound (A a : ℝ) {c : ℝ} (hc : 0 < c) :
+theorem eventually_small_flag_bound (A a : ℝ) {c : ℝ} (hc : 0 < c) :
     ∀ᶠ r : ℕ in atTop,
       A * (r : ℝ) ^ a * Real.exp (-c * (r : ℝ) ^ (1 / 4 : ℝ)) ≤ Real.exp (-1) := by
   have hTop : Tendsto (fun r : ℕ => (r : ℝ) ^ (1 / 4 : ℝ)) atTop atTop :=
@@ -503,7 +507,7 @@ theorem flaggedCubes_proved : paperLemFlaggedCubes := by
     exact (Finset.prod_le_prod₀ (fun _ _ => measureReal_nonneg) (fun i _ => hProb i)).trans_eq
       (Finset.prod_const p)
 
-  let candidates (steps : BlockSteps d k) := coveredIndices r s (gridIndex s o) steps
+  let candidates (steps : BlockSteps d k) := coveredIndices r s (gridIndexFlagged s o) steps
   let E (steps : BlockSteps d k) :=
     ⋃ I ∈ monochromaticSubsets color (candidates steps) k, ⋂ i ∈ I, flag i
   let bad : Set (SpreadWgt d R) := {ω | ∃ U : Finset (Site d), U.card = n ∧ o ∈ U ∧
@@ -515,7 +519,7 @@ theorem flaggedCubes_proved : paperLemFlaggedCubes := by
     intro ω hω
     obtain ⟨U, hCard, ho, hConnected, hFlagged⟩ := hω
     obtain ⟨steps, hTrace⟩ := exists_cover U ho hConnected hrNat hb (by rwa [hCard])
-    let F := (U.image (gridIndex r)).filter (fun i => ω ∈ flag i)
+    let F := (U.image (gridIndexFlagged r)).filter (fun i => ω ∈ flag i)
     have hSub : {i | ω ∈ flag i ∧ ∃ z ∈ U, z ∈ gridCube r i} ⊆ (F : Set (Site d)) := by
       rintro i ⟨hi, z, hz, hCube⟩
       exact Finset.mem_filter.mpr ⟨Finset.mem_image.mpr ⟨z, hz, gridIndex_eq_of_mem_cube hrNat hCube⟩, hi⟩
@@ -551,7 +555,7 @@ theorem flaggedCubes_proved : paperLemFlaggedCubes := by
     _ ≤ ∑ _steps : BlockSteps d k, (Real.exp 1 * (L : ℝ) * p) ^ k :=
       Finset.sum_le_sum fun steps _ =>
         measure_flagged_subsets_le μ color flag (candidates steps)
-          (card_coveredIndices r s (gridIndex s o) steps) hp hInter
+          (card_coveredIndices r s (gridIndexFlagged s o) steps) hp hInter
     _ = ((3 : ℝ) ^ d * (Real.exp 1 * (L : ℝ) * p)) ^ k := by
       simp only [BlockSteps, Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin,
         Fintype.card_coe, card_finiteBox, nsmul_eq_mul, Nat.cast_pow, mul_pow]

@@ -1,5 +1,10 @@
-import Insertion.CutCenter
-import Insertion.CutExact
+module
+
+public import Insertion.CutCenter
+public import Insertion.CutExact
+
+@[expose] public section
+
 
 /-! M21–M24 (1577–1592). Split off the point mass in the left
 factor of the conversion product. All estimates here are spatial. -/

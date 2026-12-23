@@ -1,4 +1,9 @@
-import Insertion.ArcSquare
+module
+
+public import Insertion.ArcSquare
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Sum the exceptional displacements as a single site and one translated set of directions. -/
 noncomputable section

@@ -1,5 +1,10 @@
-import C710.Proofs.Diagrams
-import C710.Proofs.Symbol
+module
+
+public import C710.Proofs.Diagrams
+public import C710.Proofs.Symbol
+
+@[expose] public section
+
 
 /-! Spread-out diagram estimates in §3, lines 513–520. -/
 

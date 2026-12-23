@@ -1,4 +1,9 @@
-import Insertion.RouteFront
+module
+
+public import Insertion.RouteFront
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. The two marked square terms have the same upper bound. -/
 noncomputable section

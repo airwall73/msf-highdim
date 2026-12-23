@@ -1,5 +1,10 @@
-import C710.Proofs.Wrap
-import C710.Proofs.Directional
+module
+
+public import C710.Proofs.Wrap
+public import C710.Proofs.Directional
+
+@[expose] public section
+
 
 /-! A smooth periodic cutoff and the actual quotient on all of frequency space. -/
 noncomputable section

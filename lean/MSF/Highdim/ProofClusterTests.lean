@@ -1,6 +1,11 @@
-import MSF.Highdim.ProofExploration
-import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.Probability.Independence.Integration
+module
+
+public import MSF.Highdim.ProofExploration
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.Probability.Independence.Integration
+
+@[expose] public section
+
 
 /-! Counts and diameters of tested clusters, Lemma 24 of the manuscript. -/
 
@@ -13,22 +18,6 @@ open WP2 (Site box rad)
 open WP2.FaceMass (finiteBox mem_finiteBox card_finiteBox)
 open scoped BigOperators Classical
 
-open private connectedIn innerBoundary from MSF.Highdim.StatementsA
-open private explorationCutoffBounds heavyInteriorCount interiorWinningEdges measurable_reflTransGen
-  measurable_weakPrimAt measurable_weakWeight preContactMoment testedClusterDiameter
-  V_b_subset_domain weakExitLaw_isProbabilityMeasure from MSF.Highdim.StatementsB
-open private conv_eq_sum_at_source mem_weakPrimVisited_iff parent_mem_preContact prefix_off_domain
-  rad_le_of_spreadAdj rad_triangle weakPrimEdge_minimizes from MSF.Highdim.ProofDyadicDensity
-open private cubeBonds measurable_spreadOpened path_crosses spreadLaw_probability
-  spreadOpened_symm spreadPc_pos spreadWeight_eq_label from MSF.Highdim.ProofForestLower
-open private incidentEdge spreadPc_lt_one_of_meanField weakExit_map_eval weakMarginal weakMarginal_probability
-  weakWeight_incident from MSF.Highdim.ProofPropPoint
-open private measurable_weakLabels resampleLabels resampleLabels_ae_injective weakLabels weakLabels_map
-  weakLabels_weight weakThreshold weakThreshold_edge from MSF.Highdim.ProofPropUpper
-open private arrival at_not_mem_priorSites at_succ_iff at_time_unique connection connection_congr heavy_mem_arrival
-  entersAt entersAt_prior_subset entersAt_visit history_congr measurable_arrival measurable_connection
-  measurable_contact measurable_visited measurable_winner oneR_apply_sub priorSites rad_sub_rev visited_mono
-  visit_has_entrance weakExit_real_inter weakWeight_eq_of_eqOn from MSF.Highdim.ProofExploration
 
 attribute [local instance] spreadLaw_probability weakExitLaw_isProbabilityMeasure weakMarginal_probability
 
@@ -36,10 +25,10 @@ local instance clusterTestsOptionMeasurable {α : Type*} : MeasurableSpace (Opti
 
 variable {d R : ℕ} {D : Finset (Site d)}
 
-private def nearbyBonds (R : ℕ) (P : Finset (Site d)) : Finset (Sym2 (Site d)) :=
+def nearbyBonds (R : ℕ) (P : Finset (Site d)) : Finset (Sym2 (Site d)) :=
   (P.product (finiteBox 0 R)).image fun (u, a) => s(u, u + a)
 
-private theorem bond_mem_nearby {P : Finset (Site d)} {e : SpreadBond d R}
+theorem bond_mem_nearby {P : Finset (Site d)} {e : SpreadBond d R}
     {x : Site d} (hx : x ∈ e.val) (hP : x ∈ P) : e.val ∈ nearbyBonds R P := by
   obtain ⟨y, hy⟩ := Sym2.mem_iff_exists.mp hx
   have ha : spreadAdj R x y := by
@@ -61,17 +50,17 @@ local instance clusterTestsIncidentFintype : Fintype (IncidentBond R D) :=
     intro e f h
     exact Subtype.ext (Subtype.ext (congrArg (fun a : ↥(nearbyBonds R D) => a.val) h)))
 
-private def touches (P : Finset (Site d)) (e : SpreadBond d R) : Prop :=
+def touches (P : Finset (Site d)) (e : SpreadBond d R) : Prop :=
   ∃ x ∈ e.val, x ∈ P
 
-private def inspectedBonds (R : ℕ) (D P : Finset (Site d)) : Finset (IncidentBond R D) :=
+def inspectedBonds (R : ℕ) (D P : Finset (Site d)) : Finset (IncidentBond R D) :=
   Finset.univ.filter fun e => touches P e.val
 
-private theorem mem_inspectedBonds (P : Finset (Site d)) (e : IncidentBond R D) :
+theorem mem_inspectedBonds (P : Finset (Site d)) (e : IncidentBond R D) :
     e ∈ inspectedBonds R D P ↔ touches P e.val := by
   simp [inspectedBonds]
 
-private theorem inspectedBonds_card_le (P : Finset (Site d)) :
+theorem inspectedBonds_card_le (P : Finset (Site d)) :
     (inspectedBonds R D P).card ≤ (2 * R + 1) ^ d * P.card := by
   calc
     _ ≤ (nearbyBonds R P).card := Finset.card_le_card_of_injOn (fun e => e.val.val)
@@ -84,7 +73,7 @@ private theorem inspectedBonds_card_le (P : Finset (Site d)) :
       refine Finset.card_image_le.trans_eq ?_
       rw [Finset.product_eq_sprod, Finset.card_product, card_finiteBox, mul_comm]
 
-private theorem visited_card_le (ω : WeakExitWgt R D) (o : D) (n : ℕ) :
+theorem visited_card_le (ω : WeakExitWgt R D) (o : D) (n : ℕ) :
     (weakPrimVisited ω o n).card ≤ n + 1 := by
   induction n with
   | zero => simp [weakPrimVisited]
@@ -96,7 +85,7 @@ private theorem visited_card_le (ω : WeakExitWgt R D) (o : D) (n : ℕ) :
     · exact (Finset.card_insert_le _ _).trans (Nat.add_le_add_right ih 1)
     · omega
 
-private theorem weights_eq_of_touches {ω η : WeakExitWgt R D} {P : Finset (Site d)}
+theorem weights_eq_of_touches {ω η : WeakExitWgt R D} {P : Finset (Site d)}
     (h : EqOn ω η {e | touches P e.val})
     {x y : Site d} (hx : x ∈ P) (ha : spreadAdj R x y) :
     spreadWeight (weakExitExtend ω) x y = spreadWeight (weakExitExtend η) x y := by
@@ -105,17 +94,17 @@ private theorem weights_eq_of_touches {ω η : WeakExitWgt R D} {P : Finset (Sit
   · exact congrArg Subtype.val (h ⟨x, Sym2.mem_mk_left x y, hx⟩)
   · rfl
 
-private def inspected (o : D) (n : ℕ) (e : IncidentBond R D) : Set (WeakExitWgt R D) :=
+def inspected (o : D) (n : ℕ) (e : IncidentBond R D) : Set (WeakExitWgt R D) :=
   {ω | touches (weakPrimVisited ω o n) e.val}
 
-private theorem measurable_inspected (o : D) (n : ℕ) (e : IncidentBond R D) :
+theorem measurable_inspected (o : D) (n : ℕ) (e : IncidentBond R D) :
     MeasurableSet (inspected o n e) :=
   ((measurable_of_countable (fun P : Finset (Site d) => touches P e.val)).comp
     (measurable_visited o n)).setOf
 
 /-- The event of reaching either endpoint by visit `n + 1` is determined
 before the label on the bond can enter a comparison (lines 2188–2191). -/
-private theorem inspected_stable {ω η : WeakExitWgt R D} (o : D) (n : ℕ) (e : IncidentBond R D)
+theorem inspected_stable {ω η : WeakExitWgt R D} (o : D) (n : ℕ) (e : IncidentBond R D)
     (h : EqOn ω η {f | f.val ∈ ({e.val} : Set (SpreadBond d R))ᶜ})
     (hω : ω ∈ inspected o n e) : η ∈ inspected o n e := by
   induction n with
@@ -140,10 +129,10 @@ private theorem inspected_stable {ω η : WeakExitWgt R D} (o : D) (n : ℕ) (e 
     change touches (weakPrimVisited η o (n + 1)) e.val
     exact hNext ▸ hω
 
-private def eventCount {ι Ω : Type*} (I : Finset ι) (E : ι → Set Ω) (ω : Ω) : ℕ :=
+def eventCount {ι Ω : Type*} (I : Finset ι) (E : ι → Set Ω) (ω : Ω) : ℕ :=
   (I.filter fun i => ω ∈ E i).card
 
-private theorem integral_filter_card {ι Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+theorem integral_filter_card {ι Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsFiniteMeasure μ] (I : Finset ι) (E : ι → Set Ω) (hE : ∀ i ∈ I, MeasurableSet (E i)) :
     (∫ ω, (eventCount I E ω : ℝ) ∂μ) = ∑ i ∈ I, μ.real (E i) := by
   have hInt i (hi : i ∈ I) :
@@ -157,7 +146,7 @@ private theorem integral_filter_card {ι Ω : Type*} [MeasurableSpace Ω] {μ : 
       rw [integral_finsetSum I hInt]
       exact Finset.sum_congr rfl fun i hi => integral_indicator_one (hE i hi)
 
-private theorem integrable_filter_card {ι Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+theorem integrable_filter_card {ι Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsFiniteMeasure μ] (I : Finset ι) (E : ι → Set Ω) (hE : ∀ i ∈ I, MeasurableSet (E i)) :
     Integrable (fun ω => (eventCount I E ω : ℝ)) μ := by
   have hInt i (hi : i ∈ I) : Integrable ((E i).indicator (fun _ => (1 : ℝ))) μ :=
@@ -166,7 +155,7 @@ private theorem integrable_filter_card {ι Ω : Type*} [MeasurableSpace Ω] {μ 
   funext ω
   simp only [eventCount, Set.indicator, Finset.sum_boole]
 
-private theorem vertex_mass_eq (o : D) (b : ℝ) :
+theorem vertex_mass_eq (o : D) (b : ℝ) :
     ∑ z ∈ D, f_b R o b z = preContactMoment R o b 1 := by
   unfold preContactMoment f_b
   simp only [pow_one]
@@ -183,7 +172,7 @@ private theorem vertex_mass_eq (o : D) (b : ℝ) :
       (.forall fun i => measurable_const.imp (.forall fun x =>
         ((measurable_weakPrimAt o i).eq_const (some x)).imp (measurable_contact b x).not))).setOf
 
-private theorem sum_nearby_le (o : D) (b : ℝ) :
+theorem sum_nearby_le (o : D) (b : ℝ) :
     ∑ z ∈ D, conv (oneR R) (f_b R o b) z ≤
       ((2 * R + 1) ^ d : ℕ) * preContactMoment R o b 1 := by
   simp_rw [conv_eq_sum_at_source _ _ (fun _ h => prefix_off_domain o b h),
@@ -199,7 +188,7 @@ private theorem sum_nearby_le (o : D) (b : ℝ) :
     rw [rad_sub_rev]
     exact rad_le_of_spreadAdj (Finset.mem_filter.mp hz).2)).trans_eq (card_finiteBox u R)
 
-private theorem arrival_le_nearby (o : D) (b : ℝ) (z : Site d) :
+theorem arrival_le_nearby (o : D) (b : ℝ) (z : Site d) :
     a_b R o b z ≤ conv (oneR R) (f_b R o b) z := by
   rw [conv_eq_sum_at_source _ _ (fun _ h => prefix_off_domain o b h)]
   simp_rw [oneR_apply_sub, mul_ite, mul_one, mul_zero]
@@ -212,7 +201,7 @@ private theorem arrival_le_nearby (o : D) (b : ℝ) (z : Site d) :
 
 /-- The dyadic sum over arrival bins, using the first moment of Proposition 22
 at lines 2178–2180 and the parent bound above the last bin at lines 2181–2185. -/
-private theorem high_arrivals (mf : MeanField d R) {h : ℝ} (hh : 0 < h)
+theorem high_arrivals (mf : MeanField d R) {h : ℝ} (hh : 0 < h)
     (hTop : (spreadPc d R : ℝ) + 2 * h < 1)
     (moment : ∃ M : ℝ, 0 < M ∧ ∀ (D : Finset (Site d)) (o : D) (b : ℝ),
       0 < b → b ≤ h → preContactMoment R o b 1 ≤ M / b ^ (2 : ℕ)) :
@@ -278,35 +267,35 @@ private theorem high_arrivals (mf : MeanField d R) {h : ℝ} (hh : 0 < h)
   obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (h / u) (show (1 : ℝ) < 2 by norm_num)
   exact hIter n u hu (by linarith only [huH, hh]) ((div_le_iff₀ hu).mp hn.le)
 
-private def prefixHeavy (o : D) (m : ℕ) (q : ℝ) (z : Site d) : Set (WeakExitWgt R D) :=
+def prefixHeavy (o : D) (m : ℕ) (q : ℝ) (z : Site d) : Set (WeakExitWgt R D) :=
   {ω | ∃ j, j + 1 < m ∧ ∃ u, weakPrimEdge ω o j = some (u, z) ∧
     q < spreadWeight (weakExitExtend ω) u z}
 
-private theorem measurable_prefixHeavy (o : D) (m : ℕ) (q : ℝ) (z : Site d) :
+theorem measurable_prefixHeavy (o : D) (m : ℕ) (q : ℝ) (z : Site d) :
     MeasurableSet (prefixHeavy (R := R) o m q z) :=
   (Measurable.exists fun j => measurable_const.and (.exists fun u =>
     ((measurable_winner o j).eq_const (some (u, z))).and
       (measurable_const.lt (measurable_weakWeight u z)))).setOf
 
-private def heavyWinners (ω : WeakExitWgt R D) (o : D) (m : ℕ) (q : ℝ) :
+def heavyWinners (ω : WeakExitWgt R D) (o : D) (m : ℕ) (q : ℝ) :
     Finset (Site d × Site d) :=
   (D.product D).filter fun e =>
     e ∈ interiorWinningEdges ω o m ∧ q < spreadWeight (weakExitExtend ω) e.1 e.2
 
-private theorem mem_heavyWinners {ω : WeakExitWgt R D} {o : D} {m : ℕ} {q : ℝ}
+theorem mem_heavyWinners {ω : WeakExitWgt R D} {o : D} {m : ℕ} {q : ℝ}
     {e : Site d × Site d} :
     e ∈ heavyWinners ω o m q ↔
       e ∈ interiorWinningEdges ω o m ∧ q < spreadWeight (weakExitExtend ω) e.1 e.2 := by
   simp only [heavyWinners, Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product]
   exact and_iff_right_of_imp fun he => ⟨he.1.1, he.1.2.1⟩
 
-private theorem heavyWinners_card (ω : WeakExitWgt R D) (o : D) (m : ℕ) (q : ℝ) :
+theorem heavyWinners_card (ω : WeakExitWgt R D) (o : D) (m : ℕ) (q : ℝ) :
     (heavyWinners ω o m q).card = heavyInteriorCount ω o m q := by
   rw [← Set.ncard_coe_finset, heavyInteriorCount]
   congr 1
   exact Set.ext fun _ => mem_heavyWinners
 
-private theorem winning_snd_injective {ω : WeakExitWgt R D} {o : D}
+theorem winning_snd_injective {ω : WeakExitWgt R D} {o : D}
     {j k : ℕ} {e f : Site d × Site d} (he : weakPrimEdge ω o j = some e)
     (hf : weakPrimEdge ω o k = some f) (h : e.2 = f.2) : e = f := by
   have hej : weakPrimAt ω o (j + 1) = some e.2 := by simp [weakPrimAt, he]
@@ -315,7 +304,7 @@ private theorem winning_snd_injective {ω : WeakExitWgt R D} {o : D}
   have hjk : j = k := by omega
   exact Option.some.inj (he.symm.trans (hjk ▸ hf))
 
-private theorem winning_bond_injective {ω : WeakExitWgt R D} {o : D}
+theorem winning_bond_injective {ω : WeakExitWgt R D} {o : D}
     {j k : ℕ} {e f : Site d × Site d} (he : weakPrimEdge ω o j = some e)
     (hf : weakPrimEdge ω o k = some f) (h : s(e.1, e.2) = s(f.1, f.2)) : e = f := by
   rcases Sym2.eq_iff.mp h with ⟨ha, hb⟩ | ⟨ha, hb⟩
@@ -326,7 +315,7 @@ private theorem winning_bond_injective {ω : WeakExitWgt R D} {o : D}
   · exact (hWin'.2.2.1 (ha ▸ visited_mono ω o hjk hWin.2.1)).elim
   · exact (hWin.2.2.1 (hb.symm ▸ visited_mono ω o (le_of_not_ge hjk) hWin'.2.1)).elim
 
-private theorem prefixHeavy_card (ω : WeakExitWgt R D) (o : D) (m : ℕ) (q : ℝ) :
+theorem prefixHeavy_card (ω : WeakExitWgt R D) (o : D) (m : ℕ) (q : ℝ) :
     (D.filter fun z => ω ∈ prefixHeavy o m q z).card = heavyInteriorCount ω o m q := by
   have hImage : (heavyWinners ω o m q).image Prod.snd = D.filter (fun z => ω ∈ prefixHeavy o m q z) := by
     ext z
@@ -346,12 +335,12 @@ private theorem prefixHeavy_card (ω : WeakExitWgt R D) (o : D) (m : ℕ) (q : �
   obtain ⟨_, _, k, _, hk⟩ := (mem_heavyWinners.mp hf).1
   exact winning_snd_injective hj hk h
 
-private theorem weakMarginal_interior {e : IncidentBond R D}
+theorem weakMarginal_interior {e : IncidentBond R D}
     (he : e.val ∈ cubeBonds R (D : Set (Site d))) : weakMarginal e = volume := by
   unfold weakMarginal
   exact ite_eq_right fun ⟨x, hx, hOut⟩ => hOut (he x hx)
 
-private theorem band_inter (o : D) (n : ℕ) (e : IncidentBond R D)
+theorem band_inter (o : D) (n : ℕ) (e : IncidentBond R D)
     (he : e.val ∈ cubeBonds R (D : Set (Site d))) {a b : unitInterval} (hab : a ≤ b) :
     (weakExitLaw R D).real (inspected o n e ∩ (fun ω => ω e) ⁻¹' Ioc a b) =
       (weakExitLaw R D).real (inspected o n e) * ((b : ℝ) - a) := by
@@ -366,14 +355,14 @@ private theorem band_inter (o : D) (n : ℕ) (e : IncidentBond R D)
     show (volume : Measure unitInterval).real (Ioc a b) = (b : ℝ) - a by
       rw [Measure.real, unitInterval.volume_Ioc, ENNReal.toReal_ofReal (sub_nonneg.mpr hab)]]
 
-private theorem heavy_count_integrable (o : D) (m : ℕ) (q : ℝ) :
+theorem heavy_count_integrable (o : D) (m : ℕ) (q : ℝ) :
     Integrable (fun ω => (heavyInteriorCount ω o m q : ℝ)) (weakExitLaw R D) := by
   simpa only [eventCount, prefixHeavy_card] using
     integrable_filter_card D (prefixHeavy (R := R) o m q) (fun z _ => measurable_prefixHeavy o m q z)
 
 /-- The finite prefix only pays for fresh interior labels in the tested band
 and for arrivals above that band (lines 2187–2196). -/
-private theorem prefix_count_le (o : D) (m : ℕ) (hm : 1 ≤ m) {v u : ℝ}
+theorem prefix_count_le (o : D) (m : ℕ) (hm : 1 ≤ m) {v u : ℝ}
     (hv : 0 ≤ v) (hvPc : v ≤ (spreadPc d R : ℝ) / 2) (hu : 0 < u)
     (hTop : (spreadPc d R : ℝ) + u ≤ 1) :
     (∫ ω, (1 + (heavyInteriorCount ω o m ((spreadPc d R : ℝ) - v) : ℝ)) ∂weakExitLaw R D) ≤
@@ -473,7 +462,7 @@ private theorem prefix_count_le (o : D) (m : ℕ) (hm : 1 ≤ m) {v u : ℝ}
     integral_filter_card D (arrival o u) (fun z _ => measurable_arrival o u z)] at hHeavy
   simpa only [add_assoc] using add_le_add_right (hHeavy.trans (add_le_add_left hL _)) 1
 
-private theorem expected_count (mf : MeanField d R) (moments : paperPropExactMoment) :
+theorem expected_count (mf : MeanField d R) (moments : paperPropExactMoment) :
     ∃ C : ℝ, 0 < C ∧ ∀ (D : Finset (Site d)) (o : D) (m : ℕ), 1 ≤ m →
       ∀ v : ℝ, 0 ≤ v → v ≤ (spreadPc d R : ℝ) / 2 →
         (∫ ω, (1 + (heavyInteriorCount ω o m ((spreadPc d R : ℝ) - v) : ℝ))
@@ -532,11 +521,11 @@ private theorem expected_count (mf : MeanField d R) (moments : paperPropExactMom
       rw [add_mul, add_mul, one_mul, add_comm t (v * (m : ℝ))] at *
       exact add_le_add (add_le_add hScale le_rfl) (mul_le_mul_of_nonneg_left hScale (by positivity))
 
-private def testedStep (ω : WeakExitWgt R D) (o : D) (m : ℕ) (q : ℝ) (x y : Site d) : Prop :=
+def testedStep (ω : WeakExitWgt R D) (o : D) (m : ℕ) (q : ℝ) (x y : Site d) : Prop :=
   ((x, y) ∈ interiorWinningEdges ω o m ∨ (y, x) ∈ interiorWinningEdges ω o m) ∧
     spreadOpened (weakExitExtend ω) q x y
 
-private theorem step_endpoints {ω : WeakExitWgt R D} {o : D} {m : ℕ} {q : ℝ} {x y : Site d}
+theorem step_endpoints {ω : WeakExitWgt R D} {o : D} {m : ℕ} {q : ℝ} {x y : Site d}
     (h : testedStep ω o m q x y) :
     (x ∈ D ∧ ∃ n < m, weakPrimAt ω o n = some x) ∧
       (y ∈ D ∧ ∃ n < m, weakPrimAt ω o n = some y) := by
@@ -548,7 +537,7 @@ private theorem step_endpoints {ω : WeakExitWgt R D} {o : D} {m : ℕ} {q : ℝ
     exact ⟨⟨hu, i, by omega, hAt⟩, ⟨hv, j + 1, hj, at_succ_iff.mpr ⟨u, he⟩⟩⟩
   exact h.1.elim endpoints fun h' => (endpoints h').symm
 
-private theorem path_endpoints {ω : WeakExitWgt R D} {o : D} {m : ℕ} {q : ℝ} {x y : Site d}
+theorem path_endpoints {ω : WeakExitWgt R D} {o : D} {m : ℕ} {q : ℝ} {x y : Site d}
     (path : Relation.ReflTransGen (testedStep ω o m q) x y) :
     x = y ∨ (x ∈ D ∧ ∃ n < m, weakPrimAt ω o n = some x) ∧
       (y ∈ D ∧ ∃ n < m, weakPrimAt ω o n = some y) := by
@@ -560,7 +549,7 @@ private theorem path_endpoints {ω : WeakExitWgt R D} {o : D} {m : ℕ} {q : ℝ
 
 /-- A heavy winning edge rules out any open path from earlier visits to
 the new entrance, since such a path would cross the current frontier. -/
-private theorem open_entrances_agree {ω : WeakExitWgt R D} {o : D} {q : ℝ}
+theorem open_entrances_agree {ω : WeakExitWgt R D} {o : D} {q : ℝ}
     {x y : Site d} {i j : ℕ} (hi : entersAt ω o q (D : Set (Site d)) x i)
     (hj : entersAt ω o q (D : Set (Site d)) y j)
     (path : Relation.ReflTransGen (spreadOpened (weakExitExtend ω) q) x y) :
@@ -583,11 +572,11 @@ private theorem open_entrances_agree {ω : WeakExitWgt R D} {o : D} {q : ℝ}
   have hij : i = j := le_antisymm (noLater hj hi (symm path)) (noLater hi hj path)
   exact ⟨Option.some.inj ((entersAt_visit hi).symm.trans (hij ▸ entersAt_visit hj)), hij⟩
 
-private def prefixEntranceRecord (o : D) (m : ℕ) (q : ℝ) (z : Site d) (P : Finset (Site d)) :
+def prefixEntranceRecord (o : D) (m : ℕ) (q : ℝ) (z : Site d) (P : Finset (Site d)) :
     Set (WeakExitWgt R D) :=
   {ω | ∃ n < m, priorSites ω o n = P ∧ entersAt ω o q (D : Set (Site d)) z n}
 
-private theorem measurable_prefixEntranceRecord (o : D) (m : ℕ) (q : ℝ)
+theorem measurable_prefixEntranceRecord (o : D) (m : ℕ) (q : ℝ)
     (z : Site d) (P : Finset (Site d)) :
     MeasurableSet (prefixEntranceRecord (R := R) o m q z P) := by
   refine (Measurable.exists fun n => measurable_const.and ?_).setOf
@@ -600,7 +589,7 @@ private theorem measurable_prefixEntranceRecord (o : D) (m : ℕ) (q : ℝ)
       ((measurable_winner o n).eq_const (some (u, z))).and
         (measurable_const.or (measurable_const.lt (measurable_weakWeight u z))))
 
-private theorem prefixEntranceRecord_stable {ω η : WeakExitWgt R D} {o : D}
+theorem prefixEntranceRecord_stable {ω η : WeakExitWgt R D} {o : D}
     {m : ℕ} {q : ℝ} {z : Site d} {P : Finset (Site d)} (hP : P ⊆ D)
     (hEq : EqOn ω η {e | e.val ∈ (cubeBonds R ((D : Set (Site d)) \ (P : Set (Site d))))ᶜ})
     (h : ω ∈ prefixEntranceRecord o m q z P) : η ∈ prefixEntranceRecord o m q z P := by
@@ -620,16 +609,16 @@ private theorem prefixEntranceRecord_stable {ω η : WeakExitWgt R D} {o : D}
     exact ⟨hVisits.symm.trans hSeen, u, hEdge.symm.trans hu,
       hHeavy.imp_right ((hWeight u hWin.2.1 z hWin.2.2.2) ▸ ·)⟩
 
-private def restrictedArm (A : Set (Site d)) (q : ℝ) (z : Site d) (r : ℝ) :
+def restrictedArm (A : Set (Site d)) (q : ℝ) (z : Site d) (r : ℝ) :
     Set (WeakExitWgt R D) :=
   {ω | ∃ y, r ≤ (rad (y - z) : ℝ) ∧ ω ∈ connection A q z y}
 
-private theorem measurable_restrictedArm (A : Set (Site d)) (q : ℝ) (z : Site d) (r : ℝ) :
+theorem measurable_restrictedArm (A : Set (Site d)) (q : ℝ) (z : Site d) (r : ℝ) :
     MeasurableSet (restrictedArm (R := R) (D := D) A q z r) :=
   (Measurable.exists fun y => measurable_const.and
     (measurableSet_setOfPred.mp (measurable_connection A q z y))).setOf
 
-private theorem one_arm_of_inputs (inputs : paperLemPercolationInputs) (mf : MeanField d R) :
+theorem one_arm_of_inputs (inputs : paperLemPercolationInputs) (mf : MeanField d R) :
     ∃ c : ℝ, 0 < c ∧ ∃ C : ℝ, 0 < C ∧ ∀ (D : Finset (Site d))
       (A : Set (Site d)), A ⊆ (D : Set (Site d)) → ∀ (z : Site d) (v s : ℝ),
       0 ≤ v → v ≤ (spreadPc d R : ℝ) / 2 → 2 ≤ s →
@@ -688,7 +677,7 @@ private theorem one_arm_of_inputs (inputs : paperLemPercolationInputs) (mf : Mea
     exact (le_div_iff₀ (by positivity : 0 < s ^ (2 : ℕ) *
       Real.exp ((c / 4) * s * Real.sqrt v))).mpr (by simpa only [one_mul] using hMul)
 
-private theorem diameter_has_test {ω : WeakExitWgt R D} {o : D} {m : ℕ} {q s : ℝ}
+theorem diameter_has_test {ω : WeakExitWgt R D} {o : D} {m : ℕ} {q s : ℝ}
     (hs : 0 < s) (h : testedClusterDiameter ω o m q s) :
     ∃ z ∈ D, ∃ P : ↥D.powerset, ω ∈ prefixEntranceRecord o m q z P.val ∧
       ω ∈ restrictedArm ((D : Set (Site d)) \ (P.val : Set (Site d))) q z (s / 2) := by
@@ -719,7 +708,7 @@ private theorem diameter_has_test {ω : WeakExitWgt R D} {o : D} {m : ℕ} {q s 
   rw [rad_sub_rev z y] at hTriangle
   exact ⟨y, by linarith only [hDist, hTriangle, lt_of_not_ge hFar], hY⟩
 
-private theorem diameter_probability_le (o : D) (m : ℕ) (q s : ℝ) (hs : 0 < s) {a : ℝ}
+theorem diameter_probability_le (o : D) (m : ℕ) (q s : ℝ) (hs : 0 < s) {a : ℝ}
     (ha : 0 ≤ a)
     (hArm : ∀ (A : Set (Site d)), A ⊆ (D : Set (Site d)) → ∀ z : Site d,
       (weakExitLaw R D).real (restrictedArm A q z (s / 2)) ≤ a) :
@@ -821,7 +810,7 @@ section TiltLikelihood
 open ProbabilityTheory
 open scoped ENNReal
 
-private theorem pi_density {ι : Type*} [Fintype ι] (μ : ι → Measure unitInterval)
+theorem pi_density {ι : Type*} [Fintype ι] (μ : ι → Measure unitInterval)
     [∀ i, IsProbabilityMeasure (μ i)] (f : ι → unitInterval → ℝ≥0∞) (hf : ∀ i, Measurable (f i))
     [∀ i, IsProbabilityMeasure ((μ i).withDensity (f i))] :
     (Measure.pi fun i => (μ i).withDensity (f i)) =
@@ -848,7 +837,7 @@ private theorem pi_density {ι : Type*} [Fintype ι] (μ : ι → Measure unitIn
   rw [← lintegral_map ((hf i).indicator (hB i)) (measurable_pi_apply i),
     Measure.infinitePi_map_eval, lintegral_indicator (hB i), ← withDensity_apply _ (hB i)]
 
-private theorem density_cauchy_schwarz {Ω : Type*} [MeasurableSpace Ω]
+theorem density_cauchy_schwarz {Ω : Type*} [MeasurableSpace Ω]
     (μ κ : Measure Ω) [IsProbabilityMeasure κ] (E : Set Ω) (hE : MeasurableSet E)
     (f : Ω → ℝ≥0∞) (hf : Measurable f) {z : ℝ} (hz : 0 ≤ z)
     (hSecond : (∫⁻ x in E, f x ^ (2 : ℕ) ∂μ) = ENNReal.ofReal z * κ E)
@@ -865,7 +854,7 @@ private theorem density_cauchy_schwarz {Ω : Type*} [MeasurableSpace Ω]
   simpa only [Measure.real, ENNReal.toReal_mul, ← ENNReal.toReal_rpow,
     ENNReal.toReal_ofReal hz, Real.sqrt_eq_rpow, one_div] using hReal
 
-private theorem measurable_record_projection {ι : Type*} (S : Finset ι)
+theorem measurable_record_projection {ι : Type*} (S : Finset ι)
     {E : Set (ι → unitInterval)} (hE : MeasurableSet E)
     (hStable : ∀ ⦃ω η⦄, EqOn ω η (S : Set ι) → ω ∈ E → η ∈ E) :
     ∃ E' : Set (S → unitInterval), MeasurableSet E' ∧ E = S.restrict ⁻¹' E' := by
@@ -887,11 +876,11 @@ private theorem measurable_record_projection {ι : Type*} (S : Finset ι)
     rfl
   exact ⟨hStable hAgree, hStable hAgree.symm⟩
 
-private def squaredRatio {ι : Type*} (r : ι → unitInterval → ℝ≥0∞) (z : ι → ℝ)
+def squaredRatio {ι : Type*} (r : ι → unitInterval → ℝ≥0∞) (z : ι → ℝ)
     (i : ι) (x : unitInterval) : ℝ≥0∞ :=
   (ENNReal.ofReal (z i))⁻¹ * r i x ^ (2 : ℕ)
 
-private theorem squared_law_probability {ι : Type*} (ν : ι → Measure unitInterval)
+theorem squared_law_probability {ι : Type*} (ν : ι → Measure unitInterval)
     (r : ι → unitInterval → ℝ≥0∞) (hr : ∀ i, Measurable (r i))
     (z : ι → ℝ) (hz : ∀ i, 0 < z i)
     (hMoment : ∀ i, (∫⁻ x, r i x ^ (2 : ℕ) ∂ν i) = ENNReal.ofReal (z i)) (i : ι) :
@@ -904,7 +893,7 @@ private theorem squared_law_probability {ι : Type*} (ν : ι → Measure unitIn
 /-- On a fixed record cylinder, only the queried coordinates contribute to
 the likelihood. Its unnormalized second moment is the cylinder mass under
 the product of the normalized squared marginal densities (lines 2222–2231). -/
-private theorem cylinder_likelihood {ι : Type*} (ν₀ ν : ι → Measure unitInterval)
+theorem cylinder_likelihood {ι : Type*} (ν₀ ν : ι → Measure unitInterval)
     [∀ i, IsProbabilityMeasure (ν₀ i)] [∀ i, IsProbabilityMeasure (ν i)]
     (r : ι → unitInterval → ℝ≥0∞) (hr : ∀ i, Measurable (r i))
     (hRatio : ∀ i, (ν i).withDensity (r i) = ν₀ i)
@@ -954,7 +943,7 @@ private theorem cylinder_likelihood {ι : Type*} (ν₀ ν : ι → Measure unit
 
 /-- The inspection records partition the event. A second Cauchy–Schwarz
 across the records uses at most one unit of mass of the squared law. -/
-private theorem record_likelihood {ι J : Type*} [Fintype J] (ν₀ ν : ι → Measure unitInterval)
+theorem record_likelihood {ι J : Type*} [Fintype J] (ν₀ ν : ι → Measure unitInterval)
     [∀ i, IsProbabilityMeasure (ν₀ i)] [∀ i, IsProbabilityMeasure (ν i)]
     (r : ι → unitInterval → ℝ≥0∞) (hr : ∀ i, Measurable (r i))
     (hRatio : ∀ i, (ν i).withDensity (r i) = ν₀ i)
@@ -1011,7 +1000,7 @@ section TiltTransport
 
 open scoped ENNReal
 
-private def levelMap (p q : unitInterval) (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
+def levelMap (p q : unitInterval) (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
     (x : unitInterval) : unitInterval := by
   by_cases h : x ≤ p
   · exact ⟨(q : ℝ) * ((x : ℝ) / p), mul_nonneg q.property.1 (div_nonneg x.property.1 hp.le),
@@ -1024,20 +1013,20 @@ private def levelMap (p q : unitInterval) (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ
     exact ⟨(q : ℝ) + (1 - q) * (((x : ℝ) - p) / (1 - p)),
       add_nonneg q.property.1 (mul_nonneg hq ht), by linarith only [mul_le_of_le_one_right hq ht₁]⟩
 
-private theorem levelMap_low {p q x : unitInterval} {hp : 0 < (p : ℝ)} {hp₁ : (p : ℝ) < 1}
+theorem levelMap_low {p q x : unitInterval} {hp : 0 < (p : ℝ)} {hp₁ : (p : ℝ) < 1}
     (h : x ≤ p) : (levelMap p q hp hp₁ x : ℝ) = (q : ℝ) * ((x : ℝ) / p) := by
   simp [levelMap, h]
 
-private theorem levelMap_high {p q x : unitInterval} {hp : 0 < (p : ℝ)} {hp₁ : (p : ℝ) < 1}
+theorem levelMap_high {p q x : unitInterval} {hp : 0 < (p : ℝ)} {hp₁ : (p : ℝ) < 1}
     (h : p < x) : (levelMap p q hp hp₁ x : ℝ) = (q : ℝ) + (1 - q) * (((x : ℝ) - p) / (1 - p)) := by
   simp [levelMap, h.not_ge]
 
-private theorem levelMap_at {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1) :
+theorem levelMap_at {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1) :
     levelMap p q hp hp₁ p = q := by
   apply Subtype.ext
   rw [levelMap_low le_rfl, div_self hp.ne', mul_one]
 
-private theorem levelMap_strictMono {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
+theorem levelMap_strictMono {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
     (hq : 0 < (q : ℝ)) (hq₁ : (q : ℝ) < 1) : StrictMono (levelMap p q hp hp₁) := by
   intro x y hxy
   change (levelMap p q hp hp₁ x : ℝ) < (levelMap p q hp hp₁ y : ℝ)
@@ -1054,7 +1043,7 @@ private theorem levelMap_strictMono {p q : unitInterval} (hp : 0 < (p : ℝ)) (h
   exact add_lt_add_right (mul_lt_mul_of_pos_left
     (div_lt_div_of_pos_right (sub_lt_sub_right hxy' (p : ℝ)) (sub_pos.mpr hp₁)) (sub_pos.mpr hq₁)) _
 
-private theorem levelMap_le_self {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
+theorem levelMap_le_self {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
     (hqp : q ≤ p) (x : unitInterval) : levelMap p q hp hp₁ x ≤ x := by
   change (levelMap p q hp hp₁ x : ℝ) ≤ (x : ℝ)
   by_cases hx : x ≤ p
@@ -1072,7 +1061,7 @@ private theorem levelMap_le_self {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp�
       nlinarith only [mul_nonneg (sub_nonneg.mpr h) (sub_nonneg.mpr ha)]
     _ = _ := by dsimp [a]; field_simp [sub_ne_zero.mpr hp₁.ne']; ring
 
-private theorem levelMap_surjective {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
+theorem levelMap_surjective {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
     (hq : 0 < (q : ℝ)) (hq₁ : (q : ℝ) < 1) : Function.Surjective (levelMap p q hp hp₁) := by
   intro y
   let x := levelMap q p hq hq₁ y
@@ -1088,14 +1077,14 @@ private theorem levelMap_surjective {p q : unitInterval} (hp : 0 < (p : ℝ)) (h
     field_simp [sub_ne_zero.mpr hp₁.ne', sub_ne_zero.mpr hq₁.ne']
     ring
 
-private def intervalDensity (p : unitInterval) (low high : ℝ≥0∞) (x : unitInterval) : ℝ≥0∞ :=
+def intervalDensity (p : unitInterval) (low high : ℝ≥0∞) (x : unitInterval) : ℝ≥0∞ :=
   if x ≤ p then low else high
 
-private theorem measurable_intervalDensity (p : unitInterval) (a b : ℝ≥0∞) :
+theorem measurable_intervalDensity (p : unitInterval) (a b : ℝ≥0∞) :
     Measurable (intervalDensity p a b) :=
   Measurable.ite measurableSet_Iic measurable_const measurable_const
 
-private theorem intervalDensity_Iic (p x : unitInterval) (a b : ℝ≥0∞) :
+theorem intervalDensity_Iic (p x : unitInterval) (a b : ℝ≥0∞) :
     ((volume : Measure unitInterval).withDensity (intervalDensity p a b)) (Iic x) =
       a * ENNReal.ofReal (min p x : unitInterval) + b * ENNReal.ofReal ((x : ℝ) - p) := by
   have hLow : Iic p ∩ Iic x = Iic (min p x) := by ext u; simp
@@ -1106,11 +1095,11 @@ private theorem intervalDensity_Iic (p x : unitInterval) (a b : ℝ≥0∞) :
     Measure.restrict_apply measurableSet_Iic, Measure.restrict_apply measurableSet_Iic.compl,
     hLow, hHigh, unitInterval.volume_Iic, unitInterval.volume_Ioc]
 
-private def tiltedMarginal (p q : unitInterval) : Measure unitInterval :=
+def tiltedMarginal (p q : unitInterval) : Measure unitInterval :=
   (volume : Measure unitInterval).withDensity
     (intervalDensity p (ENNReal.ofReal ((q : ℝ) / p)) (ENNReal.ofReal ((1 - q) / (1 - p))))
 
-private theorem tiltedMarginal_Iic {p q : unitInterval} (hp : 0 < (p : ℝ))
+theorem tiltedMarginal_Iic {p q : unitInterval} (hp : 0 < (p : ℝ))
     (hp₁ : (p : ℝ) < 1) (x : unitInterval) :
     tiltedMarginal p q (Iic x) = ENNReal.ofReal (levelMap p q hp hp₁ x) := by
   rw [tiltedMarginal, intervalDensity_Iic]
@@ -1127,7 +1116,7 @@ private theorem tiltedMarginal_Iic {p q : unitInterval} (hp : 0 < (p : ℝ))
   congr 1
   field_simp
 
-private theorem tiltedMarginal_probability {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1) :
+theorem tiltedMarginal_probability {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1) :
     IsProbabilityMeasure (tiltedMarginal p q) := by
   refine ⟨?_⟩
   have hOne : Iic (1 : unitInterval) = univ := eq_univ_of_forall fun x => x.property.2
@@ -1136,7 +1125,7 @@ private theorem tiltedMarginal_probability {p q : unitInterval} (hp : 0 < (p : �
   rw [div_self (sub_ne_zero.mpr hp₁.ne'), mul_one,
     show (q : ℝ) + (1 - q) = 1 by ring, ENNReal.ofReal_one]
 
-private theorem tiltedMarginal_map {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
+theorem tiltedMarginal_map {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
     (hq : 0 < (q : ℝ)) (hq₁ : (q : ℝ) < 1) :
     (tiltedMarginal p q).map (levelMap p q hp hp₁) = volume := by
   let : IsProbabilityMeasure (tiltedMarginal p q) := tiltedMarginal_probability hp hp₁
@@ -1150,15 +1139,15 @@ private theorem tiltedMarginal_map {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp
   rw [Measure.map_apply hMono.monotone.measurable measurableSet_Iic, hPre,
     tiltedMarginal_Iic hp hp₁, unitInterval.volume_Iic]
 
-private def interiorRatio (p q : unitInterval) : unitInterval → ℝ≥0∞ :=
+def interiorRatio (p q : unitInterval) : unitInterval → ℝ≥0∞ :=
   intervalDensity p (ENNReal.ofReal ((p : ℝ) / q)) (ENNReal.ofReal ((1 - p) / (1 - q)))
 
-private theorem measurable_interiorRatio (p q : unitInterval) : Measurable (interiorRatio p q) :=
+theorem measurable_interiorRatio (p q : unitInterval) : Measurable (interiorRatio p q) :=
   measurable_intervalDensity ..
 
-private def tiltSecondMoment (p q : ℝ) : ℝ := 1 + (p - q) ^ (2 : ℕ) / (q * (1 - q))
+def tiltSecondMoment (p q : ℝ) : ℝ := 1 + (p - q) ^ (2 : ℕ) / (q * (1 - q))
 
-private theorem interiorRatio_cancel {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
+theorem interiorRatio_cancel {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
     (hq : 0 < (q : ℝ)) (hq₁ : (q : ℝ) < 1) (x : unitInterval) :
     intervalDensity p (ENNReal.ofReal ((q : ℝ) / p)) (ENNReal.ofReal ((1 - q) / (1 - p))) x *
       interiorRatio p q x = 1 := by
@@ -1170,13 +1159,13 @@ private theorem interiorRatio_cancel {p q : unitInterval} (hp : 0 < (p : ℝ)) (
   rw [show (1 - (q : ℝ)) / (1 - p) * ((1 - p) / (1 - q)) = 1 by
     field_simp [sub_ne_zero.mpr hp₁.ne', sub_ne_zero.mpr hq₁.ne'], ENNReal.ofReal_one]
 
-private theorem interiorRatio_density {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
+theorem interiorRatio_density {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
     (hq : 0 < (q : ℝ)) (hq₁ : (q : ℝ) < 1) :
     (tiltedMarginal p q).withDensity (interiorRatio p q) = volume := by
   rw [tiltedMarginal, ← withDensity_mul _ (measurable_intervalDensity ..) (measurable_interiorRatio p q)]
   rw [show _ * interiorRatio p q = 1 from funext (interiorRatio_cancel hp hp₁ hq hq₁), withDensity_one]
 
-private theorem interiorRatio_second {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
+theorem interiorRatio_second {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
     (hq : 0 < (q : ℝ)) (hq₁ : (q : ℝ) < 1) :
     (∫⁻ x, interiorRatio p q x ^ (2 : ℕ) ∂tiltedMarginal p q) =
       ENNReal.ofReal (tiltSecondMoment p q) := by
@@ -1207,7 +1196,7 @@ section TiltPrim
 
 open scoped ENNReal
 
-private theorem measurable_diameter (o : D) (m : ℕ) (p s : ℝ) :
+theorem measurable_diameter (o : D) (m : ℕ) (p s : ℝ) :
     MeasurableSet {ω : WeakExitWgt R D | testedClusterDiameter ω o m p s} := by
   have hEdge (x y : Site d) :
       Measurable (fun ω : WeakExitWgt R D => (x, y) ∈ interiorWinningEdges ω o m) :=
@@ -1218,7 +1207,7 @@ private theorem measurable_diameter (o : D) (m : ℕ) (p s : ℝ) :
   exact (Measurable.exists fun x => .exists fun y => measurable_const.and
     (measurable_reflTransGen hStep x y)).setOf
 
-private theorem visited_in_neighborhood (ω : WeakExitWgt R D) (o : D) (n : ℕ) :
+theorem visited_in_neighborhood (ω : WeakExitWgt R D) (o : D) (n : ℕ) :
     weakPrimVisited ω o n ⊆ D.biUnion (fun x => finiteBox x R) := by
   induction n with
   | zero =>
@@ -1250,7 +1239,7 @@ private theorem visited_in_neighborhood (ω : WeakExitWgt R D) (o : D) (n : ℕ)
           exact rad_le_of_spreadAdj hWin.2.2.2)⟩
       · exact ih hOld
 
-private theorem diameter_record_stable (o : D) (m : ℕ) (p s : ℝ) {P : Finset (Site d)}
+theorem diameter_record_stable (o : D) (m : ℕ) (p s : ℝ) {P : Finset (Site d)}
     {ω η : WeakExitWgt R D} (hAgree : EqOn ω η (inspectedBonds R D P : Set (IncidentBond R D)))
     (hP : weakPrimVisited ω o (m - 1) = P) (hTest : testedClusterDiameter ω o m p s) :
     weakPrimVisited η o (m - 1) = P ∧ testedClusterDiameter η o m p s := by
@@ -1271,7 +1260,7 @@ private theorem diameter_record_stable (o : D) (m : ℕ) (p s : ℝ) {P : Finset
   have hu : u ∈ P := hP ▸ (mem_weakPrimVisited_iff ω o u (m - 1)).mpr ⟨n, by omega, hAt⟩
   exact ⟨h.1.imp (hEdge u v) (hEdge v u), h.2.1, (hWeights hu h.2.1) ▸ h.2.2⟩
 
-private theorem tested_record_likelihood (o : D) (m : ℕ) (hm : 1 ≤ m) (p s : ℝ)
+theorem tested_record_likelihood (o : D) (m : ℕ) (hm : 1 ≤ m) (p s : ℝ)
     (ν : IncidentBond R D → Measure unitInterval) [∀ e, IsProbabilityMeasure (ν e)]
     (r : IncidentBond R D → unitInterval → ℝ≥0∞) (hr : ∀ e, Measurable (r e))
     (hRatio : ∀ e, (ν e).withDensity (r e) = weakMarginal e)
@@ -1309,19 +1298,19 @@ private theorem tested_record_likelihood (o : D) (m : ℕ) (hm : 1 ≤ m) (p s :
   rw [hRecords] at hBound
   exact hBound
 
-private theorem endpoints_in_cube {x y : Site d} (hx : x ∈ D) (hy : y ∈ D)
+theorem endpoints_in_cube {x y : Site d} (hx : x ∈ D) (hy : y ∈ D)
     (ha : spreadAdj R x y) : (⟨s(x, y), ha⟩ : SpreadBond d R) ∈ cubeBonds R (D : Set (Site d)) := by
   intro u hu
   rcases Sym2.mem_iff.mp hu with rfl | rfl
   · exact hx
   · exact hy
 
-private theorem measurable_weakExit_injective :
+theorem measurable_weakExit_injective :
     MeasurableSet {ω : WeakExitWgt R D | Function.Injective ω} :=
   (Measurable.forall fun e => .forall fun f =>
     ((measurable_pi_apply e).eq (measurable_pi_apply f)).imp measurable_const).setOf
 
-private theorem weakExit_ae_injective (mf : MeanField d R) (D : Finset (Site d)) :
+theorem weakExit_ae_injective (mf : MeanField d R) (D : Finset (Site d)) :
     ∀ᵐ ω ∂weakExitLaw R D, Function.Injective ω := by
   rw [← weakLabels_map D, ae_map_iff (measurable_weakLabels D).aemeasurable measurable_weakExit_injective]
   have hTop (e : SpreadBond d R) : (weakThreshold (D : Set (Site d)) e : ℝ) < 1 := by
@@ -1332,7 +1321,7 @@ private theorem weakExit_ae_injective (mf : MeanField d R) (D : Finset (Site d))
   filter_upwards [resampleLabels_ae_injective (weakThreshold (D : Set (Site d))) hTop] with ω h
   exact fun _ _ he => Subtype.ext (h he)
 
-private theorem interior_next_transfer {ω η : WeakExitWgt R D} {o : D} {n : ℕ} {e : Site d × Site d}
+theorem interior_next_transfer {ω η : WeakExitWgt R D} {o : D} {n : ℕ} {e : Site d × Site d}
     (f : unitInterval → unitInterval) (hf : Monotone f) (hInj : Function.Injective η)
     (hOrder : ∀ i, f (ω i) ≤ η i)
     (hInside : ∀ i : IncidentBond R D, i.val ∈ cubeBonds R (D : Set (Site d)) → η i = f (ω i))
@@ -1375,7 +1364,7 @@ private theorem interior_next_transfer {ω η : WeakExitWgt R D} {o : D} {n : �
   rw [dite_eq_left hExists]
   exact congrArg some heq.symm
 
-private theorem interior_winner_transfer {ω η : WeakExitWgt R D} {o : D}
+theorem interior_winner_transfer {ω η : WeakExitWgt R D} {o : D}
     (f : unitInterval → unitInterval) (hf : Monotone f) (hInj : Function.Injective η)
     (hOrder : ∀ i, f (ω i) ≤ η i)
     (hInside : ∀ i : IncidentBond R D, i.val ∈ cubeBonds R (D : Set (Site d)) → η i = f (ω i))
@@ -1414,7 +1403,7 @@ private theorem interior_winner_transfer {ω η : WeakExitWgt R D} {o : D}
 /-- Lines 2214–2220 use the same increasing map on comparisons and then
 raise the exit labels back to their original values. Every interior winner
 up to exit survives this operation. -/
-private theorem diameter_transfer {ω η : WeakExitWgt R D} (o : D) (m : ℕ) {s : ℝ}
+theorem diameter_transfer {ω η : WeakExitWgt R D} (o : D) (m : ℕ) {s : ℝ}
     (f : unitInterval → unitInterval) (hf : Monotone f) (hInj : Function.Injective η)
     (hOrder : ∀ i, f (ω i) ≤ η i)
     (hInside : ∀ i : IncidentBond R D, i.val ∈ cubeBonds R (D : Set (Site d)) → η i = f (ω i))
@@ -1441,7 +1430,7 @@ section Tilt
 
 open scoped ENNReal
 
-private theorem tilt_probability_le (mf : MeanField d R) (o : D) (m : ℕ) (hm : 1 ≤ m)
+theorem tilt_probability_le (mf : MeanField d R) (o : D) (m : ℕ) (hm : 1 ≤ m)
     {p q : unitInterval} (hp : 0 < (p : ℝ)) (hp₁ : (p : ℝ) < 1)
     (hq : 0 < (q : ℝ)) (hq₁ : (q : ℝ) < 1) (hqp : q ≤ p) (s : ℝ) :
     (weakExitLaw R D).real {ω | testedClusterDiameter ω o m p s} ≤

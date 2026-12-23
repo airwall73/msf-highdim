@@ -1,4 +1,9 @@
-import C710.Proofs.GaussianLine
+module
+
+public import C710.Proofs.GaussianLine
+
+@[expose] public section
+
 
 /-! Gaussian majorization and its Fourier bound on the centred torus in §2.1. -/
 

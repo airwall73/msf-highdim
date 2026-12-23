@@ -1,6 +1,11 @@
-import Insertion.StripEnvelope
-import Insertion.StripBalance
-import Insertion.StripKernelOrder
+module
+
+public import Insertion.StripEnvelope
+public import Insertion.StripBalance
+public import Insertion.StripKernelOrder
+
+@[expose] public section
+
 
 /-! M14–M19, 1558–1575. Price the two residual first orders and
 all four higher-order columns by products of connections. All limits

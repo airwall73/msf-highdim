@@ -1,4 +1,9 @@
-import C710.Proofs.FiniteLace
+module
+
+public import C710.Proofs.FiniteLace
+
+@[expose] public section
+
 
 /-! Compactness in finite volume at fixed order and fixed subcritical p. -/
 

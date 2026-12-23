@@ -1,4 +1,9 @@
-import C710.Proofs.Approximation
+module
+
+public import C710.Proofs.Approximation
+
+@[expose] public section
+
 
 /-! Interior branch of the deconvolution lemma. -/
 

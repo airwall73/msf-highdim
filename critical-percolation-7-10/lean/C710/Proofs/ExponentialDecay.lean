@@ -1,6 +1,11 @@
-import C710.Vendor.Percolation.Sharpness
-import C710.Proofs.MaxScale
-import C710.Proofs.FirstExit
+module
+
+public import C710.Vendor.Percolation.Sharpness
+public import C710.Proofs.MaxScale
+public import C710.Proofs.FirstExit
+
+@[expose] public section
+
 
 /-! E01. Transfer the finite-box sharpness theorem to the exact C710 graph. -/
 noncomputable section

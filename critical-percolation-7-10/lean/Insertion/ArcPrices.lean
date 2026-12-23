@@ -1,4 +1,9 @@
-import Insertion.ArcEnd
+module
+
+public import Insertion.ArcEnd
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Initial and second weighted prices at the two entrances and at the previous site. -/
 noncomputable section

@@ -1,5 +1,10 @@
-import C710.Proofs.PartsMode
-import C710.Proofs.MaxScale
+module
+
+public import C710.Proofs.PartsMode
+public import C710.Proofs.MaxScale
+
+@[expose] public section
+
 
 /-! Estimates on modes with the exact power of the cutoff scale. -/
 

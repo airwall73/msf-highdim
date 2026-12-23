@@ -1,4 +1,9 @@
-import Insertion.StripCrossing
+module
+
+public import Insertion.StripCrossing
+
+@[expose] public section
+
 
 /-! C21, M14–M17 (1159–1173 and 1558–1575). Each unshared
 terminal configuration occurs at least twice in the marked sum. -/

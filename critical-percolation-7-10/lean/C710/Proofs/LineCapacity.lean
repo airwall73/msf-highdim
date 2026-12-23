@@ -1,5 +1,10 @@
-import C710.Proofs.LadderTests
-import C710.Proofs.PiecePacking
+module
+
+public import C710.Proofs.LadderTests
+public import C710.Proofs.PiecePacking
+
+@[expose] public section
+
 
 /-! The capacities of the ordinary, marked and test factors in §2.2. -/
 

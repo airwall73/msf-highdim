@@ -1,4 +1,9 @@
-import Insertion.GapLines
+module
+
+public import Insertion.GapLines
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Two orientations of a single link and their column masses. -/
 noncomputable section

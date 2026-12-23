@@ -1,4 +1,9 @@
-import Insertion.MeanFactors
+module
+
+public import Insertion.MeanFactors
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The first iterate is an upper eigenvector for
 all six transitions. Both entrance bounds leave strict slack. -/

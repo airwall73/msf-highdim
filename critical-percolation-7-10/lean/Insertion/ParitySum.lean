@@ -1,4 +1,9 @@
-import Insertion.ParityCosts
+module
+
+public import Insertion.ParityCosts
+
+@[expose] public section
+
 
 /-! Lines 450–456 and 491–506. Sum the positive diagram bounds by
 parity. Keep both odd budgets for the two lower bootstrap functions. -/
@@ -28,12 +33,12 @@ structure Orders (S : Set (Site d)) (a : ℕ → Site d → ℝ) : Prop where
   even : ∀ n, Row S (a (2*(n+1))) (Cost.C^2*Cost.r*Cost.ρ*(Cost.ρ^2)^n) (Cost.evenCost n)
   odd : ∀ n, Row S (a (2*(n+1)+1)) (Cost.C^2*Cost.r*Cost.ρ^2*(Cost.ρ^2)^n) (Cost.oddCost n)
 
-private theorem Row.mono {b v c u : ℝ} (h : Admissible S) (hne : S.Nonempty)
+theorem Row.mono {b v c u : ℝ} (h : Admissible S) (hne : S.Nonempty)
     (hr : Row S f b v) (hb : b ≤ c) (hv : v ≤ u) : Row S f c u :=
   ⟨fun s => (hr.mass s).trans hb,fun k hk s => (hr.loss k hk s).trans
     (mul_le_mul_of_nonneg_right hv (sub_nonneg.mpr (abs_le.mp (step_abs_le h.finite hne k)).2))⟩
 
-private theorem cap {g : ℕ → ℝ} {c t : ℝ} (hs : Summable g)
+theorem cap {g : ℕ → ℝ} {c t : ℝ} (hs : Summable g)
     (h₀ : g 0 ≤ c) (ht : ∀ n : ℕ, g (n+1) ≤ t*(1/500)^n) :
     ∑' n, g n ≤ c+t*(500/499) := by
   have hg := hasSum_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1/500) (by norm_num)
@@ -43,7 +48,7 @@ private theorem cap {g : ℕ → ℝ} {c t : ℝ} (hs : Summable g)
   rw [(hg.mul_left t).tsum_eq]
   norm_num
 
-private theorem combine {b v c u : ℝ} (hn : ∀ n x, 0 ≤ a n x)
+theorem combine {b v c u : ℝ} (hn : ∀ n x, 0 ≤ a n x)
     (h₀ : Row S (a 0) b v) (hr : ∀ n : ℕ, Row S (a (n+1)) (c*(1/500)^n) (u*(1/500)^n)) :
     (∀ x, Summable fun n => a n x) ∧
     Row S (fun x => ∑' n, a n x) (b+c*(500/499)) (v+u*(500/499)) := by

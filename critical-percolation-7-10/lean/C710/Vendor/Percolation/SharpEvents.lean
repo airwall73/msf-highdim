@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright 2026 Anthropic, PBC. Apache-2.0. See LICENSE and NOTICE.
 Selected and modified from tomhutchcroft/near-critical-diffusivity,
@@ -12,12 +14,15 @@ BondPercolationSymmetry.lean.
 C710 adaptation for E01 (paper line 543). Uses the shared bond law,
 local namespaces, trimmed dependencies and Lean 4.35.0-rc2.
 -/
-import C710.Vendor.Percolation.SharpBase
-import Mathlib.Data.Set.Card
-import Mathlib.Logic.Function.DependsOn
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
-import Mathlib.Order.UpperLower.Basic
-import Mathlib.Logic.Relation
+public import C710.Vendor.Percolation.SharpBase
+public import Mathlib.Data.Set.Card
+public import Mathlib.Logic.Function.DependsOn
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+public import Mathlib.Order.UpperLower.Basic
+public import Mathlib.Logic.Relation
+
+@[expose] public section
+
 
 namespace C710.Percolation
 

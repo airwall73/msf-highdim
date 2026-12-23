@@ -1,5 +1,10 @@
-import C710.Proofs.MaskBounds
-import C710.Proofs.SmoothClip
+module
+
+public import C710.Proofs.MaskBounds
+public import C710.Proofs.SmoothClip
+
+@[expose] public section
+
 
 /-! Quantitative quotient rule for the actual periodic truncation. -/
 

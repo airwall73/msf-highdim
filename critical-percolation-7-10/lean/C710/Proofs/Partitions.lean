@@ -1,4 +1,9 @@
-import C710.Proofs.Packing
+module
+
+public import C710.Proofs.Packing
+
+@[expose] public section
+
 
 /-! Exhaustion of unlabelled partitions for the capacity certificates in §2.2. -/
 

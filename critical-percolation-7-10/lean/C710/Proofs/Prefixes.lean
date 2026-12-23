@@ -1,6 +1,11 @@
-import C710.Proofs.IntegralRecursion
-import C710.Proofs.StartingPoint
-import C710.Proofs.CubeStep
+module
+
+public import C710.Proofs.IntegralRecursion
+public import C710.Proofs.StartingPoint
+public import C710.Proofs.CubeStep
+
+@[expose] public section
+
 
 /-! Spatial substitutions and rotations before applying the Fourier bounds in Appendix C. -/
 

@@ -1,5 +1,10 @@
-import Insertion.Round16
-import Insertion.ClearCut
+module
+
+public import Insertion.Round16
+public import Insertion.ClearCut
+
+@[expose] public section
+
 
 /-! THM (57–77). The stopped-event estimates at 1159–1533 and 1556–1575
 are proved in the imported comparison modules. The explicit arguments

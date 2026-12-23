@@ -1,5 +1,10 @@
-import C710.Proofs.QuotientBound
-import C710.Proofs.InteriorDecay
+module
+
+public import C710.Proofs.QuotientBound
+public import C710.Proofs.InteriorDecay
+
+@[expose] public section
+
 
 /-! Interior quotient estimate with all derivative bounds discharged. -/
 

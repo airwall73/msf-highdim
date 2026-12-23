@@ -1,4 +1,9 @@
-import Insertion.BoundRise
+module
+
+public import Insertion.BoundRise
+
+@[expose] public section
+
 
 /-! M14–M19, lines 1558–1575. Two punctured lines, with a
 sharper value one step from zero. -/

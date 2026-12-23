@@ -1,4 +1,9 @@
-import C710.Proofs.OuterError
+module
+
+public import C710.Proofs.OuterError
+
+@[expose] public section
+
 
 /-! The little-o gain in D03, by applying the shell estimate to
 arbitrarily large fixed multiples of the spatial tail. -/

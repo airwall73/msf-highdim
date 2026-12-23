@@ -1,4 +1,9 @@
-import Insertion.CutCount
+module
+
+public import Insertion.CutCount
+
+@[expose] public section
+
 
 /-! N29, line 749. Partition the through event and price each summand, FH (3.16)–(3.21). -/
 noncomputable section

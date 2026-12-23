@@ -1,4 +1,9 @@
-import Insertion.FineFeed
+module
+
+public import Insertion.FineFeed
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Rowwise contraction certificates for the three weighted visit prices. -/
 noncomputable section

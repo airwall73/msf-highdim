@@ -1,5 +1,10 @@
-import C710.Proofs.UniformSup
-import C710.Proofs.LaceSeries
+module
+
+public import C710.Proofs.UniformSup
+public import C710.Proofs.LaceSeries
+
+@[expose] public section
+
 
 /-! Closedness of dominated continuous nonnegative kernels under convolution. -/
 noncomputable section

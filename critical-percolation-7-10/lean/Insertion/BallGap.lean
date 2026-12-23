@@ -1,6 +1,11 @@
-import C710.Proofs.BallCount
-import C710.Proofs.Isotropy
-import C710.Proofs.Torus
+module
+
+public import C710.Proofs.BallCount
+public import C710.Proofs.Isotropy
+public import C710.Proofs.Torus
+
+@[expose] public section
+
 
 /-! Appendix A.1, lines 866 and 877–878. The quadratic lower bound
 retains the coordinate variance and the full cutoff-dependent constant. -/

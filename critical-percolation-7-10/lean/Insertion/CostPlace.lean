@@ -1,4 +1,9 @@
-import Insertion.CostFold
+module
+
+public import Insertion.CostFold
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Reindex both kinds of mark, keeping the common term separate from the erased split sum. -/
 noncomputable section

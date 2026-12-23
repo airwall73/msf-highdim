@@ -1,4 +1,9 @@
-import Insertion.CutDenZero
+module
+
+public import Insertion.CutDenZero
+
+@[expose] public section
+
 
 /-! M23L (1584). Keep track of which sign survives the two inverse blocks. -/
 noncomputable section

@@ -1,7 +1,12 @@
-import MSF.Highdim.ProofCompletedLaw
-import MSF.Highdim.Skeleton
-import Mathlib.Probability.Martingale.Convergence
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
+module
+
+public import MSF.Highdim.ProofCompletedLaw
+public import MSF.Highdim.Skeleton
+public import Mathlib.Probability.Martingale.Convergence
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
+
+@[expose] public section
+
 
 /-! Unused labels after an invasion, Lemma 5 of the manuscript. -/
 
@@ -13,18 +18,6 @@ open Filter MeasureTheory Set
 open WP2 (Site)
 open scoped BigOperators Classical ENNReal MeasureTheory Topology
 
-open private bondBetween fullPrimNext fullPrimVisited invasionSites unusedThreshold
-  winningHistory winningHistoryInfo from MSF.Highdim.StatementsA
-open private fullPrimVisited_eq_ordinaryPrimSites from MSF.Highdim.Skeleton
-open private ordinaryPrimNext ordinaryPrimSites ordinaryWinner prefixFrontier
-  from MSF.Highdim.StatementsB
-open private measurable_ordinaryPrimNext measurable_ordinaryPrimSites measurable_ordinaryWinner_le
-  measurable_recordedSites ordinaryPrimNext_exists ordinaryPrimNext_minimizes ordinaryPrimSites_mono
-  ordinaryWinner_label_mem recordedSites spreadLaw_probability from MSF.Highdim.ProofForestLower
-open private completionRectangleMass eligibleBond eligibleBond_eq eligibleBond_frontier
-  eligibleBond_weight frontier_eligible measurable_truncatedLabelLaw ordinaryPrimNext_of_strict_minimum
-  replaceLabels replaceLabels_measurePreserving spreadLaw_ae_distinct_interior truncatedLabelLaw
-  volume_above_inter winner_bond_internal from MSF.Highdim.ProofCompletedLaw
 
 attribute [local instance] spreadLaw_probability
 
@@ -32,31 +25,31 @@ local instance unusedLabelsOptionMeasurable {α : Type*} : MeasurableSpace (Opti
 
 variable {d R : ℕ}
 
-private theorem winningHistory_eq_ordinaryWinner (ω : SpreadWgt d R) (j : ℕ) :
+theorem winningHistory_eq_ordinaryWinner (ω : SpreadWgt d R) (j : ℕ) :
     winningHistory ω j = ordinaryWinner ω 0 j := by
   rw [winningHistory, ordinaryWinner, fullPrimVisited_eq_ordinaryPrimSites]
   dsimp only [fullPrimNext, ordinaryPrimNext]
   split <;> rfl
 
-private theorem winningHistory_of_next {ω : SpreadWgt d R} {j : ℕ} {f : Site d × Site d}
+theorem winningHistory_of_next {ω : SpreadWgt d R} {j : ℕ} {f : Site d × Site d}
     (hf : ordinaryPrimNext ω (ordinaryPrimSites ω {0} j) = some f) :
     winningHistory ω j = (f, spreadWeight ω f.1 f.2) := by
   simp only [winningHistory_eq_ordinaryWinner, ordinaryWinner, hf, Option.getD_some]
 
-private theorem visited_mem_invasion {ω : SpreadWgt d R} {j : ℕ} {x : Site d}
+theorem visited_mem_invasion {ω : SpreadWgt d R} {j : ℕ} {x : Site d}
     (hx : x ∈ ordinaryPrimSites ω {0} j) : x ∈ invasionSites ω 0 :=
   ⟨j, fullPrimVisited_eq_ordinaryPrimSites ω 0 j ▸ hx⟩
 
-private theorem winningValue_mem (ω : SpreadWgt d R) (j : ℕ) :
+theorem winningValue_memUnused (ω : SpreadWgt d R) (j : ℕ) :
     (winningHistory ω j).2 ∈ Icc (0 : ℝ) 1 :=
   winningHistory_eq_ordinaryWinner ω j ▸ ordinaryWinner_label_mem ω 0 j
 
-private theorem winningLevel_le_unusedThreshold {ω : SpreadWgt d R} {e : SpreadBond d R}
+theorem winningLevel_le_unusedThreshold {ω : SpreadWgt d R} {e : SpreadBond d R}
     {j : ℕ} (he : prefixFrontier e (ordinaryPrimSites ω {0} j)) :
     (winningHistory ω j).2 ≤ (unusedThreshold ω e : ℝ) := by
   have hFront : prefixFrontier e (fullPrimVisited ω 0 j) :=
     fullPrimVisited_eq_ordinaryPrimSites ω 0 j ▸ he
-  exact le_sSup (a := (⟨_, winningValue_mem ω j⟩ : unitInterval)) (Or.inr ⟨j, hFront, rfl⟩)
+  exact le_sSup (a := (⟨_, winningValue_memUnused ω j⟩ : unitInterval)) (Or.inr ⟨j, hFront, rfl⟩)
 
 /-- After the invasion visits a boundary bond's inside endpoint, the bond stays eligible.
 The invasion cannot keep adding sites in the union of the critical clusters of the sites
@@ -103,15 +96,15 @@ theorem unusedLabels_threshold
   rw [(hGrow (S.card + 1)).2] at hCard
   omega
 
-private abbrev PrimHistory (d : ℕ) := ℕ → (Site d × Site d) × ℝ
+abbrev PrimHistory (d : ℕ) := ℕ → (Site d × Site d) × ℝ
 
-private def takeWinners (n : ℕ) (record : PrimHistory d) : PrimHistory d :=
+def takeWinners (n : ℕ) (record : PrimHistory d) : PrimHistory d :=
   fun j => if j < n then record j else ((0, 0), 0)
 
-private abbrev historyPrefix (n : ℕ) (ω : SpreadWgt d R) : PrimHistory d :=
+abbrev historyPrefix (n : ℕ) (ω : SpreadWgt d R) : PrimHistory d :=
   takeWinners n (winningHistory ω)
 
-private theorem measurable_takeWinners (n : ℕ) : Measurable (takeWinners (d := d) n) := by
+theorem measurable_takeWinners (n : ℕ) : Measurable (takeWinners (d := d) n) := by
   refine measurable_pi_iff.mpr fun j => ?_
   by_cases hj : j < n
   · simpa only [takeWinners, ite_eq_left hj] using measurable_pi_apply (X := fun _ =>
@@ -119,14 +112,14 @@ private theorem measurable_takeWinners (n : ℕ) : Measurable (takeWinners (d :=
   · simpa only [takeWinners, ite_eq_right hj] using
       (measurable_const : Measurable (fun _ : PrimHistory d => (((0, 0), 0) : (Site d × Site d) × ℝ)))
 
-private theorem measurable_winningHistory : Measurable (winningHistory (d := d) (R := R)) := by
+theorem measurable_winningHistory : Measurable (winningHistory (d := d) (R := R)) := by
   refine measurable_pi_iff.mpr fun j => ?_
   simp only [winningHistory_eq_ordinaryWinner]
   refine ((measurable_of_countable (fun e : Option (Site d × Site d) => e.getD (0, 0))).comp
     (measurable_ordinaryPrimNext (measurable_ordinaryPrimSites 0 j))).prodMk ?_
   exact measurable_of_Iic fun a => (measurable_ordinaryWinner_le 0 j a).setOf
 
-private def historyFiltration (d R : ℕ) :
+def historyFiltration (d R : ℕ) :
     Filtration ℕ (inferInstance : MeasurableSpace (SpreadWgt d R)) where
   seq n := MeasurableSpace.comap (historyPrefix (d := d) (R := R) n) inferInstance
   mono' := by
@@ -138,11 +131,11 @@ private def historyFiltration (d R : ℕ) :
     · simp [takeWinners, hj]
   le' n := ((measurable_takeWinners n).comp measurable_winningHistory).comap_le
 
-private theorem measurable_historyPrefix (n : ℕ) :
+theorem measurable_historyPrefix (n : ℕ) :
     Measurable[historyFiltration d R n] (historyPrefix (d := d) (R := R) n) :=
   comap_measurable _
 
-private theorem iSup_historyFiltration : (⨆ n, historyFiltration d R n) = winningHistoryInfo d R := by
+theorem iSup_historyFiltration : (⨆ n, historyFiltration d R n) = winningHistoryInfo d R := by
   apply le_antisymm
   · exact iSup_le fun n => ((measurable_takeWinners n).comp (comap_measurable _)).comap_le
   · let _ : MeasurableSpace (SpreadWgt d R) := ⨆ n, historyFiltration d R n
@@ -154,7 +147,7 @@ private theorem iSup_historyFiltration : (⨆ n, historyFiltration d R n) = winn
         (measurable_pi_apply j).comp (measurable_historyPrefix (d := d) (R := R) (j + 1))
     exact hj.mono (le_iSup (fun n => historyFiltration d R n) (j + 1)) le_rfl
 
-private theorem recordedSites_of_agrees {ω : SpreadWgt d R} {record : PrimHistory d} (j : ℕ)
+theorem recordedSites_of_agrees {ω : SpreadWgt d R} {record : PrimHistory d} (j : ℕ)
     (h : ∀ i < j, record i = winningHistory ω i) :
     recordedSites 0 (0, record) j = ordinaryPrimSites ω {0} j := by
   rw [← fullPrimVisited_eq_ordinaryPrimSites]
@@ -166,34 +159,34 @@ private theorem recordedSites_of_agrees {ω : SpreadWgt d R} {record : PrimHisto
     rw [h j (Nat.lt_succ_self j), ih (fun i hi => h i (Nat.lt_succ_of_lt hi))]
     rfl
 
-private theorem recordedSites_prefix (ω : SpreadWgt d R) {j n : ℕ} (hj : j ≤ n) :
+theorem recordedSites_prefix (ω : SpreadWgt d R) {j n : ℕ} (hj : j ≤ n) :
     recordedSites 0 (0, historyPrefix n ω) j = ordinaryPrimSites ω {0} j :=
   recordedSites_of_agrees j fun _ hi => ite_eq_left (hi.trans_le hj)
 
-private def historyComparison (e : SpreadBond d R) (record : PrimHistory d) (j : ℕ) : unitInterval :=
+def historyComparison (e : SpreadBond d R) (record : PrimHistory d) (j : ℕ) : unitInterval :=
   if prefixFrontier e (recordedSites 0 (0, record) j) then
     Set.projIcc 0 1 zero_le_one (record j).2
   else 0
 
-private def prefixThreshold (n : ℕ) (ω : SpreadWgt d R) (e : SpreadBond d R) : unitInterval :=
+def prefixThreshold (n : ℕ) (ω : SpreadWgt d R) (e : SpreadBond d R) : unitInterval :=
   (Finset.range n).sup (historyComparison e (historyPrefix n ω))
 
-private theorem prefixThreshold_eq_sup (n : ℕ) (ω : SpreadWgt d R) (e : SpreadBond d R) :
+theorem prefixThreshold_eq_sup (n : ℕ) (ω : SpreadWgt d R) (e : SpreadBond d R) :
     prefixThreshold n ω e = (Finset.range n).sup (historyComparison e (winningHistory ω)) := by
   refine Finset.sup_congr rfl fun j hj => ?_
   have hj' := Finset.mem_range.mp hj
   simp only [historyComparison, recordedSites_prefix ω hj'.le,
     recordedSites_of_agrees j (fun _ _ => rfl), takeWinners, ite_eq_left hj']
 
-private theorem historyComparison_eq (ω : SpreadWgt d R) (e : SpreadBond d R) (j : ℕ) :
+theorem historyComparison_eq (ω : SpreadWgt d R) (e : SpreadBond d R) (j : ℕ) :
     historyComparison e (winningHistory ω) j =
-      if prefixFrontier e (ordinaryPrimSites ω {0} j) then ⟨_, winningValue_mem ω j⟩ else 0 := by
+      if prefixFrontier e (ordinaryPrimSites ω {0} j) then ⟨_, winningValue_memUnused ω j⟩ else 0 := by
   simp only [historyComparison, recordedSites_of_agrees j (fun _ _ => rfl)]
   split
-  · exact Set.projIcc_of_mem zero_le_one (winningValue_mem ω j)
+  · exact Set.projIcc_of_mem zero_le_one (winningValue_memUnused ω j)
   · rfl
 
-private theorem winningLevel_le_prefixThreshold {ω : SpreadWgt d R} {e : SpreadBond d R}
+theorem winningLevel_le_prefixThreshold {ω : SpreadWgt d R} {e : SpreadBond d R}
     {j n : ℕ} (hj : j < n) (he : prefixFrontier e (ordinaryPrimSites ω {0} j)) :
     (winningHistory ω j).2 ≤ (prefixThreshold n ω e : ℝ) := by
   rw [prefixThreshold_eq_sup]
@@ -201,14 +194,14 @@ private theorem winningLevel_le_prefixThreshold {ω : SpreadWgt d R} {e : Spread
   rw [historyComparison_eq, ite_eq_left he] at h
   exact h
 
-private theorem prefixThreshold_mono (ω : SpreadWgt d R) (e : SpreadBond d R) :
+theorem prefixThreshold_mono (ω : SpreadWgt d R) (e : SpreadBond d R) :
     Monotone (fun n => prefixThreshold n ω e) := by
   intro m n hmn
   change prefixThreshold m ω e ≤ prefixThreshold n ω e
   rw [prefixThreshold_eq_sup, prefixThreshold_eq_sup]
   exact Finset.sup_mono (Finset.range_mono hmn)
 
-private theorem iSup_prefixThreshold (ω : SpreadWgt d R) (e : SpreadBond d R) :
+theorem iSup_prefixThreshold (ω : SpreadWgt d R) (e : SpreadBond d R) :
     (⨆ n, prefixThreshold n ω e) = unusedThreshold ω e := by
   apply le_antisymm
   · refine iSup_le fun n => ?_
@@ -229,7 +222,7 @@ private theorem iSup_prefixThreshold (ω : SpreadWgt d R) (e : SpreadBond d R) :
         exact winningLevel_le_prefixThreshold (Nat.lt_succ_self j) hFront
       exact h.trans (le_iSup (fun n => prefixThreshold n ω e) (j + 1))
 
-private theorem measurable_prefixThreshold (n : ℕ) (e : SpreadBond d R) :
+theorem measurable_prefixThreshold (n : ℕ) (e : SpreadBond d R) :
     Measurable[historyFiltration d R n] (fun ω => prefixThreshold n ω e) := by
   have hLevel (j : ℕ) : Measurable (fun record : PrimHistory d => historyComparison e record j) := by
     refine ((continuous_projIcc (a := (0 : ℝ)) (b := 1) (h := zero_le_one)).measurable.comp
@@ -245,10 +238,10 @@ private theorem measurable_prefixThreshold (n : ℕ) (e : SpreadBond d R) :
       exact (hLevel k).sup ih
   exact (hSup n).comp (measurable_historyPrefix n)
 
-private def unusedAt (es : Finset (SpreadBond d R)) (n : ℕ) : Set (SpreadWgt d R) :=
+def unusedAt (es : Finset (SpreadBond d R)) (n : ℕ) : Set (SpreadWgt d R) :=
   {ω | ∀ e ∈ es, ∃ x ∈ e.val, x ∉ ordinaryPrimSites ω {0} n}
 
-private theorem measurableSet_unusedAt (es : Finset (SpreadBond d R)) (n : ℕ) :
+theorem measurableSet_unusedAt (es : Finset (SpreadBond d R)) (n : ℕ) :
     MeasurableSet[historyFiltration d R n] (unusedAt es n) := by
   have hSites : Measurable[historyFiltration d R n] (fun ω : SpreadWgt d R =>
       ordinaryPrimSites ω {0} n) := by
@@ -261,7 +254,7 @@ private theorem measurableSet_unusedAt (es : Finset (SpreadBond d R)) (n : ℕ) 
   exact ((measurable_of_countable (fun P : Finset (Site d) =>
     ∀ e ∈ es, ∃ x ∈ e.val, x ∉ P)).comp hSites).setOf
 
-private theorem prefixThreshold_lt_label {ω : SpreadWgt d R} {e : SpreadBond d R} {n : ℕ}
+theorem prefixThreshold_lt_label {ω : SpreadWgt d R} {e : SpreadBond d R} {n : ℕ}
     (hDistinct : Function.Injective ω) (hPos : 0 < ω e)
     (hOut : ∃ x ∈ e.val, x ∉ ordinaryPrimSites ω {0} n) :
     prefixThreshold n ω e < ω e := by
@@ -286,7 +279,7 @@ private theorem prefixThreshold_lt_label {ω : SpreadWgt d R} {e : SpreadBond d 
   · exact hPos
 
 /-- The first `n` winners replay when the tested labels exceed their prefix thresholds. -/
-private theorem historyPrefix_eq_of_above {ω η : SpreadWgt d R} {es : Finset (SpreadBond d R)}
+theorem historyPrefix_eq_of_above {ω η : SpreadWgt d R} {es : Finset (SpreadBond d R)}
     {n : ℕ} (hOut : ω ∈ unusedAt es n) (hDistinct : Set.InjOn ω (↑es : Set (SpreadBond d R))ᶜ)
     (hEq : Set.EqOn ω η (↑es : Set (SpreadBond d R))ᶜ)
     (hAbove : ∀ e ∈ es, prefixThreshold n ω e < η e) :
@@ -341,7 +334,7 @@ private theorem historyPrefix_eq_of_above {ω η : SpreadWgt d R} {es : Finset (
   · simp only [takeWinners, ite_eq_right hj]
 
 /-- With the other labels fixed, the prefix determines a rectangle of allowed tested labels. -/
-private theorem prefixSection {es : Finset (SpreadBond d R)} {n : ℕ} {H : Set (SpreadWgt d R)}
+theorem prefixSection {es : Finset (SpreadBond d R)} {n : ℕ} {H : Set (SpreadWgt d R)}
     (hH : MeasurableSet[historyFiltration d R n] H) (hUnused : ∀ ω ∈ H, ω ∈ unusedAt es n)
     (ω fresh : SpreadWgt d R)
     (hGood : Function.Injective (replaceLabels es ω fresh) ∧
@@ -392,7 +385,7 @@ private theorem prefixSection {es : Finset (SpreadBond d R)} {n : ℕ} {H : Set 
     exact (hStable (historyPrefix_eq_of_above (hUnused top hTop) hDistinct hEq.symm hAbove)).mp hTop
 
 /-- Integrate a rectangle over the tested coordinates with the complementary labels fixed. -/
-private theorem prefixSection_mass {es : Finset (SpreadBond d R)} {n : ℕ}
+theorem prefixSection_mass {es : Finset (SpreadBond d R)} {n : ℕ}
     {B : SpreadBond d R → Set unitInterval} {H : Set (SpreadWgt d R)}
     (hB : ∀ e ∈ es, MeasurableSet (B e)) (hH : MeasurableSet[historyFiltration d R n] H)
     (hUnused : ∀ ω ∈ H, ω ∈ unusedAt es n) (ω : SpreadWgt d R)
@@ -442,14 +435,14 @@ private theorem prefixSection_mass {es : Finset (SpreadBond d R)} {n : ℕ}
     exact Finset.prod_congr rfl fun e he => volume_above_inter (hB e he) (cut e)
   · simp [C, h]
 
-private theorem measurable_prefixMass {es : Finset (SpreadBond d R)} {n : ℕ}
+theorem measurable_prefixMass {es : Finset (SpreadBond d R)} {n : ℕ}
     {B : SpreadBond d R → Set unitInterval} (hB : ∀ e ∈ es, MeasurableSet (B e)) :
     Measurable[historyFiltration d R n] (fun ω => completionRectangleMass es B (prefixThreshold n ω)) := by
   let _ : MeasurableSpace (SpreadWgt d R) := historyFiltration d R n
   exact Finset.measurable_prod es fun e he =>
     (measurable_truncatedLabelLaw (hB e he)).comp (measurable_prefixThreshold n e)
 
-private theorem prefixLaw_lintegral {es : Finset (SpreadBond d R)} {n : ℕ}
+theorem prefixLaw_lintegral {es : Finset (SpreadBond d R)} {n : ℕ}
     {B : SpreadBond d R → Set unitInterval} {H : Set (SpreadWgt d R)}
     (hB : ∀ e ∈ es, MeasurableSet (B e)) (hH : MeasurableSet[historyFiltration d R n] H)
     (hUnused : ∀ ω ∈ H, ω ∈ unusedAt es n) :
@@ -478,7 +471,7 @@ private theorem prefixLaw_lintegral {es : Finset (SpreadBond d R)} {n : ℕ}
     _ = ∫⁻ ω in H, mass ω ∂μ := by
       rw [hReplace.lintegral_comp (hMass.indicator hHm), lintegral_indicator hHm]
 
-private theorem prefixLaw_real {es : Finset (SpreadBond d R)} {n : ℕ}
+theorem prefixLaw_real {es : Finset (SpreadBond d R)} {n : ℕ}
     {B : SpreadBond d R → Set unitInterval} {H : Set (SpreadWgt d R)}
     (hB : ∀ e ∈ es, MeasurableSet (B e)) (hH : MeasurableSet[historyFiltration d R n] H)
     (hUnused : ∀ ω ∈ H, ω ∈ unusedAt es n) :
@@ -494,14 +487,14 @@ private theorem prefixLaw_real {es : Finset (SpreadBond d R)} {n : ℕ}
   rw [prefixLaw_lintegral hB hH hUnused, ← integral_toReal hMass.aemeasurable hFinite]
   simp only [completionRectangleMass, ENNReal.toReal_prod, Measure.real]
 
-private theorem setIntegral_indicator_one {Ω : Type*} [MeasurableSpace Ω]
+theorem setIntegral_indicator_one {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} {H A : Set Ω} (hA : MeasurableSet A) :
     (∫ ω in H, A.indicator (fun _ => (1 : ℝ)) ω ∂μ) = μ.real (H ∩ A) := by
   rw [setIntegral_indicator hA, setIntegral_const, smul_eq_mul, mul_one]
 
 /-- On the event that the rectangle's bonds remain unused, the prefix product is
 the conditional expectation of its indicator given the prefix. -/
-private theorem prefix_condExp {es : Finset (SpreadBond d R)}
+theorem prefix_condExp {es : Finset (SpreadBond d R)}
     {B : SpreadBond d R → Set unitInterval} (hB : ∀ e ∈ es, MeasurableSet (B e)) (n : ℕ) :
     let A := Set.pi (↑es) B
     let f := A.indicator (fun _ => (1 : ℝ))
@@ -546,7 +539,7 @@ private theorem prefix_condExp {es : Finset (SpreadBond d R)}
 
 /-- For a limit threshold below one, continuity from above gives convergence for
 every measurable marginal test set. The limiting interval endpoint has zero volume. -/
-private theorem tendsto_truncatedLabelLaw_real {B : Set unitInterval} (hB : MeasurableSet B)
+theorem tendsto_truncatedLabelLaw_real {B : Set unitInterval} (hB : MeasurableSet B)
     {cut : ℕ → unitInterval} (hMono : Monotone cut) (hBelow : (⨆ n, cut n) < 1) :
     Tendsto (fun n => (truncatedLabelLaw (cut n)).real B) atTop
       (𝓝 ((truncatedLabelLaw (⨆ n, cut n)).real B)) := by
@@ -585,7 +578,7 @@ private theorem tendsto_truncatedLabelLaw_real {B : Set unitInterval} (hB : Meas
 
 /-- Lévy's upward theorem identifies the full-history conditional expectation from
 the finite-prefix laws. -/
-private theorem unusedLabels_on_history {es : Finset (SpreadBond d R)}
+theorem unusedLabels_on_history {es : Finset (SpreadBond d R)}
     {B : SpreadBond d R → Set unitInterval} {H : Set (SpreadWgt d R)}
     (hB : ∀ e ∈ es, MeasurableSet (B e)) (hH : MeasurableSet[winningHistoryInfo d R] H)
     (hUnused : ∀ ω ∈ H, ∀ e ∈ es, ∃ x ∈ e.val, x ∉ invasionSites ω 0) :

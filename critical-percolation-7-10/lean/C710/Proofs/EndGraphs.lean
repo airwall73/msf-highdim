@@ -1,4 +1,9 @@
-import C710.Proofs.TwoLines
+module
+
+public import C710.Proofs.TwoLines
+
+@[expose] public section
+
 
 /-! Exposed triangles, and a triangle joined to its adjacent first block. -/
 

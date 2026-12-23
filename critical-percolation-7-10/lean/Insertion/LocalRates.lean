@@ -1,4 +1,9 @@
-import Insertion.LocalVisit
+module
+
+public import Insertion.LocalVisit
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Exact rational prices for the initial affine vector, the increment and the two gap parameters. -/
 noncomputable section

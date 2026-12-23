@@ -1,4 +1,9 @@
-import Insertion.OrderEnvelope
+module
+
+public import Insertion.OrderEnvelope
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1571–1575. Certify the complete matrix price as a scalar order test. -/
 noncomputable section

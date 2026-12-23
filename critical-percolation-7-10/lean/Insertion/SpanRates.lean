@@ -1,4 +1,9 @@
-import Insertion.SpanAverage
+module
+
+public import Insertion.SpanAverage
+
+@[expose] public section
+
 
 /-! M15–M16 (1569). The constant and the two displacement prices
 in the sum over directions. -/

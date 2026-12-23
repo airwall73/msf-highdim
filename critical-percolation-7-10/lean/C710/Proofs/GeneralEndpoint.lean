@@ -1,5 +1,10 @@
-import C710.Proofs.GeneralQuadratic
-import C710.Proofs.CriticalEndpoint
+module
+
+public import C710.Proofs.GeneralQuadratic
+public import C710.Proofs.CriticalEndpoint
+
+@[expose] public section
+
 
 /-! Analytic proof of the revised deconvolution lemma, including asymmetric numerators. -/
 noncomputable section

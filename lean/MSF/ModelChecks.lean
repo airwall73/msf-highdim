@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
+
 
 /-! The two private selectors are copied verbatim. This module path lets
 `MSF.Highdim.StatementsB` resolve its `open private` command. -/
@@ -9,12 +14,12 @@ open MeasureTheory Set
 open scoped Classical NNReal BigOperators
 
 /-- This is the same choice on predicates that occurs in `nextEdge`. -/
-private def chooseEdge {α : Type*} (fallback : α) (A : Set α) : α :=
+def chooseEdge {α : Type*} (fallback : α) (A : Set α) : α :=
   if h : ∃ a, a ∈ A then h.choose else fallback
 
 /-- The set of minimizers is finite even on ties. Passing through finite
 subsets makes the *original* classical selector a measurable function. -/
-private theorem measurable_chooseEdge {α Ω : Type*} [Countable α] [MeasurableSpace α]
+theorem measurable_chooseEdge {α Ω : Type*} [Countable α] [MeasurableSpace α]
     [MeasurableSpace Ω] {A : Ω → Set α} (fallback : α)
     (hm : Measurable A) (hf : ∀ ω, (A ω).Finite) :
     Measurable (fun ω => chooseEdge fallback (A ω)) := by

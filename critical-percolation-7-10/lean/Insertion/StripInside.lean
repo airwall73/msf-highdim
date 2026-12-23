@@ -1,4 +1,9 @@
-import Insertion.StripBridge
+module
+
+public import Insertion.StripBridge
+
+@[expose] public section
+
 
 /-! M14 (1558–1569). Separate the part of the root history with
 cut source zero and final vertex in the very first cluster. -/

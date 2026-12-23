@@ -1,4 +1,9 @@
-import Insertion.StripPeel
+module
+
+public import Insertion.StripPeel
+
+@[expose] public section
+
 
 /-! C20–C21 (1156–1173), M13 (1556). When a witness has reached
 its endpoint in two steps, both of its bonds are unavailable to

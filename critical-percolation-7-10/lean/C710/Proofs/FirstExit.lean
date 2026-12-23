@@ -1,5 +1,10 @@
-import C710.Proofs.Symbol
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import C710.Proofs.Symbol
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
+
 
 /-! Continuous induction on a compact subcritical interval for Proposition 4.1. -/
 
@@ -16,7 +21,7 @@ structure SubcriticalContinuity : Prop where
   diagrams : ∀ a p : unitInterval, a ≤ p → p < pc nnSteps →
     ∀ i, ContinuousOn (fun q => weights q i) (Icc a p)
 
-private theorem closed_box {a p : unitInterval} {g : ℝ} {c : Fin 6 → ℝ}
+theorem closed_box {a p : unitInterval} {g : ℝ} {c : Fin 6 → ℝ}
     (hc : ∀ i, 0 < c i) (hf : ContinuousOn F2 (Icc a p))
     (hw : ∀ i, ContinuousOn (fun q => weights q i) (Icc a p)) :
     IsClosed ({q | inBox q g c} ∩ Icc a p) := by

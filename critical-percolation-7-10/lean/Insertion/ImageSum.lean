@@ -1,4 +1,9 @@
-import Insertion.StackMass
+module
+
+public import Insertion.StackMass
+
+@[expose] public section
+
 
 /-! N08–N09. Sum the injected walks without discarding the empty choice. -/
 noncomputable section

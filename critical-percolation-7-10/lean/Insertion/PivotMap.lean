@@ -1,4 +1,9 @@
-import Insertion.TollView
+module
+
+public import Insertion.TollView
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Transport restricted connections and both fixed profiles by rotations about any pivot. -/
 noncomputable section

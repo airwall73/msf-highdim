@@ -1,4 +1,9 @@
-import C710.Proofs.Placement
+module
+
+public import C710.Proofs.Placement
+
+@[expose] public section
+
 
 /-! Finite tests and summation over all placements at one positive order. -/
 

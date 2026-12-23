@@ -1,4 +1,9 @@
-import Insertion.BoundBranch
+module
+
+public import Insertion.BoundBranch
+
+@[expose] public section
+
 
 /-! M14–M19, lines 1558–1575. Uniform finite estimates for a
 batch of initial sources suffice, by summability in the visit site. -/

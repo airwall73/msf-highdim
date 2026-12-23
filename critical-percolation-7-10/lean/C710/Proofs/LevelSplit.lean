@@ -1,4 +1,9 @@
-import C710.Proofs.InteriorInputs
+module
+
+public import C710.Proofs.InteriorInputs
+
+@[expose] public section
+
 
 /-! A direct proof of the weighted Fourier tail estimate needed for D03.
 Split the coefficients at a threshold depending on the frequency shell. -/

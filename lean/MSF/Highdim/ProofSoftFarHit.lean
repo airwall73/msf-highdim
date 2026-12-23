@@ -1,6 +1,11 @@
-import MSF.Highdim.ProofTwoSoftSets
-import MSF.Highdim.ProofLocal
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import MSF.Highdim.ProofTwoSoftSets
+public import MSF.Highdim.ProofLocal
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+@[expose] public section
+
 
 /-! The marked connection to a finite set (result 11, manuscript lines 1388–1514). -/
 
@@ -10,46 +15,30 @@ namespace MSF.Highdim
 
 open Filter MeasureTheory Set
 open WP2 (Site rad)
+open WP2.AbsorbAssembly (count_layer shellCount shellRadius shellRadius_pos)
 open scoped BigOperators Classical ENNReal Topology
 
-open private capExponent connectedIn markedHitProb from MSF.Highdim.StatementsA
-open private exteriorCriticalCluster from MSF.Highdim.StatementsB
-open private contactBond contactBonds contactBonds_card contactBond_across contactPairs cubeBonds
-  labelInfo labelInfo_le labelInfo_union markEvent markEvent_info markEvent_real mem_contactPairs
-  measurableSet_exteriorCluster_eq measurableSet_labelInfo rectangle_labelInfo rectangle_real
-  spreadLaw_probability spreadLaw_real_inter spreadWeight_eq_label
-  from MSF.Highdim.ProofForestLower
-open private clusterEvent connectionEvent_labelInfo criticalCluster_stable critical_exit_closed
-  last_departure twoPoint_mono_domain from MSF.Highdim.ProofLocal
-open private bulkPotential bulkPotential_bound bulk_bounds connectionEvent connectionProb
-  junctionKernel junction_summable measurable_connectionEvent mem_ports ports separationFactor triplet_bound
-  from MSF.Highdim.ProofTwoSoftSets
-open private rad_triangle from MSF.Highdim.ProofDyadicDensity
-open private rad_sub_rev from MSF.Highdim.ProofExploration
-open private kernel_scale from MSF.Highdim.ProofPropPoint
-open private kernel_sub_comm from MSF.Highdim.ProofPropUpper
-open private count_layer shellCount shellRadius shellRadius_pos from MSF.Highdim.Vocabulary
 open WP2.FaceMass (finiteBox mem_finiteBox)
 
 attribute [local instance] spreadLaw_probability
 
 variable {d R : ℕ}
 
-private def potential {U : Finset (Site d)} (m : U → ℝ) (x : Site d) : ℝ :=
+def potential {U : Finset (Site d)} (m : U → ℝ) (x : Site d) : ℝ :=
   ∑ u : U, k 2 (x - u.val) * m u
 
-private theorem kernel_pos (x : Site d) : 0 < k 2 x :=
+theorem kernel_pos (x : Site d) : 0 < k 2 x :=
   Real.rpow_pos_of_pos (by positivity) _
 
-private theorem kernel_zero : k 2 (0 : Site d) = 1 := by
+theorem kernel_zero : k 2 (0 : Site d) = 1 := by
   simp [k, WP2.ModelChecks.rad_eq_norm]
 
-private theorem potential_nonneg {U : Finset (Site d)} {m : U → ℝ}
+theorem potential_nonneg {U : Finset (Site d)} {m : U → ℝ}
     (hm : ∀ u, 0 ≤ m u) (x : Site d) : 0 ≤ potential m x :=
   Finset.sum_nonneg fun u _ => mul_nonneg (kernel_pos _).le (hm u)
 
 /-- The admissible masses attain the capacity (lines 1367–1371 and 1405–1409). -/
-private theorem equilibrium (U : Finset (Site d)) :
+theorem equilibrium (U : Finset (Site d)) :
     ∃ m : U → ℝ, (∀ u, 0 ≤ m u) ∧ (∀ x, potential m x ≤ 1) ∧
       (∑ u : U, m u) = Cap U := by
   let S : Set (U → ℝ) := {m | (∀ u, 0 ≤ m u) ∧ ∀ x, potential m x ≤ 1}
@@ -82,7 +71,7 @@ private theorem equilibrium (U : Finset (Site d)) :
     exact hmax (show n ∈ S from ⟨hn, hp⟩)
   · exact fun b hb => ⟨_, ⟨m, hm.1, hm.2, rfl⟩, hb⟩
 
-private theorem cap_positive (mf : MeanField d R) (U : Finset (Site d)) (hU : U.Nonempty) :
+theorem cap_positive (mf : MeanField d R) (U : Finset (Site d)) (hU : U.Nonempty) :
     0 < Cap U := by
   obtain ⟨y, hy⟩ := hU
   have hU : U.Nonempty := ⟨y, hy⟩
@@ -92,10 +81,10 @@ private theorem cap_positive (mf : MeanField d R) (U : Finset (Site d)) (hU : U.
   exact (div_pos (mul_pos (by positivity : 0 < (2 : ℝ) ^ (2 - (d : ℝ)))
     (Nat.cast_pos.mpr (Finset.card_pos.mpr hU))) hmax).trans_le (lemCountCap d R mf U hU)
 
-private def clusterLabels (R : ℕ) (A C : Finset (Site d)) : Set (SpreadBond d R) :=
+def clusterLabels (R : ℕ) (A C : Finset (Site d)) : Set (SpreadBond d R) :=
   {e ∈ cubeBonds R (A : Set (Site d)) | ∃ x ∈ e.val, x ∈ C}
 
-private theorem cluster_info {A C : Finset (Site d)} {z : Site d} (hz : z ∈ A) :
+theorem cluster_info {A C : Finset (Site d)} {z : Site d} (hz : z ∈ A) :
     MeasurableSet[labelInfo (clusterLabels R A C)] (clusterEvent R A C z) := by
   apply measurableSet_labelInfo (measurableSet_exteriorCluster_eq ..)
   intro ω η he hω
@@ -109,26 +98,26 @@ private theorem cluster_info {A C : Finset (Site d)} {z : Site d} (hz : z ∈ A)
     · exact hv
   rw [spreadWeight_eq_label ω ha, spreadWeight_eq_label η ha, he h]
 
-private abbrev openBond (e : SpreadBond d R) : Set (SpreadWgt d R) :=
+abbrev openBond (e : SpreadBond d R) : Set (SpreadWgt d R) :=
   (fun ω => ω e) ⁻¹' Iic (spreadPc d R)
 
-private theorem openBond_rectangle (e : SpreadBond d R) :
+theorem openBond_rectangle (e : SpreadBond d R) :
     openBond e = Set.pi (↑({e} : Finset (SpreadBond d R))) (fun _ => Iic (spreadPc d R)) := by
   ext ω
   simp
 
-private theorem openBond_info (e : SpreadBond d R) :
+theorem openBond_info (e : SpreadBond d R) :
     MeasurableSet[labelInfo ({e} : Set (SpreadBond d R))] (openBond e) := by
   rw [openBond_rectangle]
   exact rectangle_labelInfo (by simp) (fun _ _ => measurableSet_Iic)
 
-private theorem openBond_real (e : SpreadBond d R) :
+theorem openBond_real (e : SpreadBond d R) :
     (spreadLaw d R).real (openBond e) = (spreadPc d R : ℝ) := by
   rw [openBond_rectangle, spreadLaw, rectangle_real _ _ _ (fun _ _ => measurableSet_Iic)]
   simp [Measure.real, unitInterval.volume_Iic, (spreadPc d R).property.1]
 
 /-- Last departure from an exterior cluster in a finite window (lines 1426–1433). -/
-private theorem slice_connection_le {W U C : Finset (Site d)} {z y : Site d}
+theorem slice_connection_le {W U C : Finset (Site d)} {z y : Site d}
     (hz : z ∈ W \ U) (hC : C ⊆ W \ U) (hy : y ∈ U) :
     let K := clusterEvent R (W \ U) C z
     (spreadLaw d R).real (K ∩ connectionEvent (W : Set (Site d)) z y) ≤
@@ -182,19 +171,19 @@ private theorem slice_connection_le {W U C : Finset (Site d)} {z y : Site d}
     (mul_le_mul_of_nonneg_left (twoPoint_mono_domain (subset_univ D) _ _ _)
       (spreadPc d R).property.1) measureReal_nonneg
 
-private def sliceMean (R : ℕ) {U : Finset (Site d)} (m : U → ℝ)
+def sliceMean (R : ℕ) {U : Finset (Site d)} (m : U → ℝ)
     (W : Finset (Site d)) (z : Site d) (C : Finset (Site d)) : ℝ :=
   let K := clusterEvent R (W \ U) C z
   (∑ u : U, m u * (spreadLaw d R).real (K ∩ connectionEvent (W : Set (Site d)) z u.val)) /
     (spreadLaw d R).real K
 
-private theorem sliceMean_nonneg {U W C : Finset (Site d)} (m : U → ℝ)
+theorem sliceMean_nonneg {U W C : Finset (Site d)} (m : U → ℝ)
     (hm : ∀ u, 0 ≤ m u) (z : Site d) : 0 ≤ sliceMean R m W z C :=
   div_nonneg (Finset.sum_nonneg fun u _ => mul_nonneg (hm u) measureReal_nonneg)
     measureReal_nonneg
 
 /-- The conditional weighted count is bounded by the number of boundary edges. -/
-private theorem sliceMean_le {U W C : Finset (Site d)} {m : U → ℝ}
+theorem sliceMean_le {U W C : Finset (Site d)} {m : U → ℝ}
     (hm : ∀ u, 0 ≤ m u) (hP : ∀ x, potential m x ≤ 1)
     {C₀ : ℝ} (h₀ : 0 ≤ C₀)
     (hHigh : ∀ x y : Site d, connectionProb R univ x y ≤ C₀ * k 2 (x - y))
@@ -231,15 +220,15 @@ private theorem sliceMean_le {U W C : Finset (Site d)} {m : U → ℝ}
       rw [Finset.sum_const, Finset.card_univ, Fintype.card_coe, nsmul_eq_mul, mul_comm C₀]
       exact mul_le_of_le_one_left (by positivity) (spreadPc d R).property.2
 
-private theorem shellCount_nonneg (d : ℕ) : 0 ≤ shellCount d := by
+theorem shellCount_nonneg (d : ℕ) : 0 ≤ shellCount d := by
   unfold shellCount
   positivity
 
-private theorem kernel_shellRadius (x : Site d) :
+theorem kernel_shellRadius (x : Site d) :
     k 2 x = (shellRadius x : ℝ) ^ (2 - (d : ℝ)) := by
   simp only [shellRadius, Nat.cast_add, Nat.cast_one, k, add_comm]
 
-private theorem kernel_sum_radius (hd : 1 ≤ d) (S : Finset (Site d)) {n : ℕ}
+theorem kernel_sum_radius (hd : 1 ≤ d) (S : Finset (Site d)) {n : ℕ}
     (hS : ∀ x ∈ S, shellRadius x ≤ n) :
     (∑ x ∈ S, k 2 x) ≤ shellCount d * (n : ℝ) ^ 2 := by
   have hmaps (x : Site d) (hx : x ∈ S) : shellRadius x ∈ Finset.Ioc 0 n :=
@@ -265,7 +254,7 @@ private theorem kernel_sum_radius (hd : 1 ≤ d) (S : Finset (Site d)) {n : ℕ}
     _ = _ := by simp only [Finset.sum_const, Nat.card_Ioc, Nat.sub_zero, nsmul_eq_mul]; ring
 
 /-- A sum of the kernel over any prescribed number of sites (lines 1457–1458). -/
-private theorem kernel_sum_card (hd : 6 < d) (S : Finset (Site d)) :
+theorem kernel_sum_card (hd : 6 < d) (S : Finset (Site d)) :
     (∑ x ∈ S, k 2 x) ≤ (shellCount d + 1) * (S.card : ℝ) ^ (2 / (d : ℝ)) := by
   by_cases hS : S.Nonempty
   swap
@@ -308,9 +297,9 @@ private theorem kernel_sum_card (hd : 6 < d) (S : Finset (Site d)) :
   rw [← hsplit, Finset.sum_union disjoint_sdiff_self_left, ← hrpow2, add_mul, one_mul]
   exact (add_le_add hLarge hSmall).trans_eq (add_comm _ _)
 
-private def squareExponent (d : ℕ) : ℝ := (d : ℝ) / ((d : ℝ) - 2)
+def squareExponent (d : ℕ) : ℝ := (d : ℝ) / ((d : ℝ) - 2)
 
-private theorem superlevel_card (hd : 6 < d) {U : Finset (Site d)} {m : U → ℝ}
+theorem superlevel_card (hd : 6 < d) {U : Finset (Site d)} {m : U → ℝ}
     (hm : ∀ u, 0 ≤ m u) {Γ s : ℝ} (hΓ : 0 < Γ) (hmass : (∑ u : U, m u) = Γ)
     (hs : 0 < s) (S : Finset (Site d)) :
     ((S.filter fun w => s < potential m w).card : ℝ) ≤
@@ -355,7 +344,7 @@ private theorem superlevel_card (hd : 6 < d) {U : Finset (Site d)} {m : U → �
   have h := Real.rpow_le_rpow (by positivity) hnp hp.le
   rwa [← Real.rpow_mul hn.le, hprod, Real.rpow_one] at h
 
-private theorem integral_level (b : ℝ) (hb : 0 ≤ b) (hb₁ : b ≤ 1) :
+theorem integral_level (b : ℝ) (hb : 0 ≤ b) (hb₁ : b ≤ 1) :
     (∫ s in (0 : ℝ)..1, (Iio b).indicator (fun s : ℝ => 2 * s) s) = b ^ 2 := by
   rw [intervalIntegral.integral_of_le zero_le_one, integral_Ioc_eq_integral_Ioo,
     integral_indicator measurableSet_Iio, Measure.restrict_restrict measurableSet_Iio]
@@ -367,11 +356,11 @@ private theorem integral_level (b : ℝ) (hb : 0 ≤ b) (hb₁ : b ≤ 1) :
     intervalIntegral.integral_const_mul, integral_id]
   ring
 
-private def potentialSquareConstant (d : ℕ) : ℝ :=
+def potentialSquareConstant (d : ℕ) : ℝ :=
   2 * (shellCount d + 1) ^ squareExponent d / (2 - squareExponent d)
 
 /-- The layer-cake bound for the squared potential (lines 1456–1473). -/
-private theorem potential_square_sum (hd : 6 < d) {U : Finset (Site d)} {m : U → ℝ}
+theorem potential_square_sum (hd : 6 < d) {U : Finset (Site d)} {m : U → ℝ}
     (hm : ∀ u, 0 ≤ m u) (hP : ∀ w, potential m w ≤ 1)
     {Γ : ℝ} (hΓ : 0 < Γ) (hmass : (∑ u : U, m u) = Γ) (S : Finset (Site d)) :
     (∑ w ∈ S, potential m w ^ 2) ≤ potentialSquareConstant d * Γ ^ squareExponent d := by
@@ -414,14 +403,14 @@ private theorem potential_square_sum (hd : 6 < d) {U : Finset (Site d)} {m : U �
       rw [show 1 - p + 1 = 2 - p by ring]
       ring
 
-private abbrev radius (x : Site d) : ℝ := 1 + (rad x : ℝ)
+abbrev radius (x : Site d) : ℝ := 1 + (rad x : ℝ)
 
-private theorem kernel_half (hd : (2 : ℝ) ≤ d) {x y : Site d} (h : radius x ≤ 2 * radius y) :
+theorem kernel_half (hd : (2 : ℝ) ≤ d) {x y : Site d} (h : radius x ≤ 2 * radius y) :
     k 2 y ≤ separationFactor d * k 2 x :=
   kernel_scale hd (by positivity) zero_lt_two h
 
 /-- The distance comparisons in lines 1440–1443. -/
-private theorem kernel_shift (hd : (2 : ℝ) ≤ d) {U : Finset (Site d)} {z : Site d}
+theorem kernel_shift (hd : (2 : ℝ) ≤ d) {U : Finset (Site d)} {z : Site d}
     (hz : 2 * U.sup rad ≤ rad z) (u : U) :
     (2 : ℝ) ^ (2 - (d : ℝ)) * k 2 z ≤ k 2 (z - u.val) ∧
       k 2 (z - u.val) ≤ separationFactor d * k 2 z := by
@@ -437,7 +426,7 @@ private theorem kernel_shift (hd : (2 : ℝ) ≤ d) {U : Finset (Site d)} {z : S
     exact hk
   · exact kernel_half hd (by dsimp [radius]; linarith only [h₂, hrad])
 
-private theorem potential_shift_le (hd : (2 : ℝ) ≤ d) {U : Finset (Site d)} {m : U → ℝ}
+theorem potential_shift_le (hd : (2 : ℝ) ≤ d) {U : Finset (Site d)} {m : U → ℝ}
     (hm : ∀ u, 0 ≤ m u) {Γ : ℝ} (hmass : (∑ u : U, m u) = Γ) {z : Site d}
     (hz : 2 * U.sup rad ≤ rad z) :
     potential m z ≤ (separationFactor d * Γ) * k 2 z := by
@@ -446,11 +435,11 @@ private theorem potential_shift_le (hd : (2 : ℝ) ≤ d) {U : Finset (Site d)} 
       Finset.sum_le_sum fun u _ => mul_le_mul_of_nonneg_right (kernel_shift hd hz u).2 (hm u)
     _ = _ := by rw [← Finset.mul_sum, hmass]; ring
 
-private def convolutionRemainder (d : ℕ) (Γ : ℝ) : ℝ :=
+def convolutionRemainder (d : ℕ) (Γ : ℝ) : ℝ :=
   shellCount d * (separationFactor d ^ 2 * Γ) ^ 2
 
 /-- Separate the convolution at half the distance to the source (lines 1475–1484). -/
-private theorem potential_convolution (hd : 6 < d) {U : Finset (Site d)} {m : U → ℝ}
+theorem potential_convolution (hd : 6 < d) {U : Finset (Site d)} {m : U → ℝ}
     (hm : ∀ u, 0 ≤ m u) (hP : ∀ w, potential m w ≤ 1)
     {Γ : ℝ} (hΓ : 0 < Γ) (hmass : (∑ u : U, m u) = Γ) {z : Site d}
     (hz : 4 * U.sup rad ≤ rad z) :
@@ -525,7 +514,7 @@ private theorem potential_convolution (hd : 6 < d) {U : Finset (Site d)} {m : U 
 
 /-- After division by the distant kernel, the contribution from the near part
 of the convolution tends to zero (line 1481). -/
-private theorem normalized_remainder_tendsto (hd : 6 < d) (Γ : ℝ) :
+theorem normalized_remainder_tendsto (hd : 6 < d) (Γ : ℝ) :
     Tendsto (fun n : ℕ => convolutionRemainder d Γ * (1 + (n : ℝ)) ^ (4 - (d : ℝ))) atTop (𝓝 0) := by
   have hd' : (6 : ℝ) < d := by exact_mod_cast hd
   have ha : Tendsto (fun n : ℕ => 1 + (n : ℝ)) atTop atTop := by
@@ -535,13 +524,13 @@ private theorem normalized_remainder_tendsto (hd : 6 < d) (Γ : ℝ) :
   simp only [neg_sub, Function.comp_def] at h
   simpa only [mul_zero] using tendsto_const_nhds.mul h
 
-private theorem connection_event_mono {A B : Set (Site d)} (h : A ⊆ B) (x y : Site d) :
+theorem connection_event_mono {A B : Set (Site d)} (h : A ⊆ B) (x y : Site d) :
     connectionEvent (R := R) A x y ⊆ connectionEvent B x y := by
   rintro ω ⟨hx, hy, hp⟩
   exact ⟨h hx, h hy, Relation.ReflTransGen.mono
     (fun _ _ he => ⟨h he.1, h he.2.1, he.2.2⟩) _ _ hp⟩
 
-private theorem box_connection_tendsto (x y : Site d) :
+theorem box_connection_tendsto (x y : Site d) :
     Tendsto (fun n : ℕ => connectionProb R (finiteBox (0 : Site d) n) x y) atTop
       (𝓝 (connectionProb R univ x y)) := by
   let B (n : ℕ) : Set (Site d) := finiteBox (0 : Site d) n
@@ -571,18 +560,18 @@ private theorem box_connection_tendsto (x y : Site d) :
   rw [hUnion] at hlim
   exact (ENNReal.continuousAt_toReal (measure_ne_top (spreadLaw d R) _)).tendsto.comp hlim
 
-private def weightedCount (R : ℕ) {U : Finset (Site d)} (m : U → ℝ)
+def weightedCount (R : ℕ) {U : Finset (Site d)} (m : U → ℝ)
     (W : Set (Site d)) (z : Site d) (ω : SpreadWgt d R) : ℝ :=
   ∑ u : U, (connectionEvent W z u.val).indicator (fun _ => m u) ω
 
-private theorem weightedCount_integrable {U : Finset (Site d)} (m : U → ℝ)
+theorem weightedCount_integrable {U : Finset (Site d)} (m : U → ℝ)
     (W : Set (Site d)) (z : Site d) :
     Integrable (weightedCount R m W z) (spreadLaw d R) := by
   unfold weightedCount
   exact integrable_finsetSum (Finset.univ : Finset U) fun u _ =>
     (integrable_const (m u)).indicator (measurable_connectionEvent ..)
 
-private theorem setIntegral_weightedCount {U : Finset (Site d)} (m : U → ℝ)
+theorem setIntegral_weightedCount {U : Finset (Site d)} (m : U → ℝ)
     (W : Set (Site d)) (z : Site d) (K : Set (SpreadWgt d R)) :
     (∫ ω in K, weightedCount R m W z ω ∂spreadLaw d R) =
       ∑ u : U, m u * (spreadLaw d R).real (K ∩ connectionEvent W z u.val) := by
@@ -592,7 +581,7 @@ private theorem setIntegral_weightedCount {U : Finset (Site d)} (m : U → ℝ)
   rw [integral_indicator_const _ (measurable_connectionEvent ..),
     measureReal_restrict_apply (measurable_connectionEvent ..), smul_eq_mul, inter_comm, mul_comm]
 
-private theorem weightedCount_square {U : Finset (Site d)} (m : U → ℝ)
+theorem weightedCount_square {U : Finset (Site d)} (m : U → ℝ)
     (W : Set (Site d)) (z : Site d) (ω : SpreadWgt d R) :
     weightedCount R m W z ω ^ 2 = ∑ u : U, ∑ v : U,
       (connectionEvent W z u.val ∩ connectionEvent W z v.val).indicator (fun _ => m u * m v) ω := by
@@ -604,7 +593,7 @@ private theorem weightedCount_square {U : Finset (Site d)} (m : U → ℝ)
   by_cases hu : ω ∈ connectionEvent W z u.val <;> by_cases hv : ω ∈ connectionEvent W z v.val <;>
     simp [indicator, hu, hv]
 
-private theorem weightedCount_square_integrable {U : Finset (Site d)} (m : U → ℝ)
+theorem weightedCount_square_integrable {U : Finset (Site d)} (m : U → ℝ)
     (W : Set (Site d)) (z : Site d) :
     Integrable (fun ω => weightedCount R m W z ω ^ 2) (spreadLaw d R) := by
   simp_rw [weightedCount_square]
@@ -614,7 +603,7 @@ private theorem weightedCount_square_integrable {U : Finset (Site d)} (m : U →
         ((measurable_connectionEvent ..).inter (measurable_connectionEvent ..))
 
 /-- The second moment before conditioning, using the three-branch BK bound (lines 1447–1453). -/
-private theorem weightedCount_square_bound (hd : 6 < d) {U : Finset (Site d)} {m : U → ℝ}
+theorem weightedCount_square_bound (hd : 6 < d) {U : Finset (Site d)} {m : U → ℝ}
     (hm : ∀ u, 0 ≤ m u) {C : ℝ} (hC : 0 < C)
     (hHigh : ∀ x y : Site d, connectionProb R univ x y ≤ C * k 2 (x - y))
     (W : Set (Site d)) (z : Site d) :
@@ -649,7 +638,7 @@ private theorem weightedCount_square_bound (hd : 6 < d) {U : Finset (Site d)} {m
         Finset.mul_sum, Finset.sum_mul]
       exact Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => by ring
 
-private theorem cluster_partition (A : Finset (Site d)) (z : Site d) :
+theorem cluster_partition (A : Finset (Site d)) (z : Site d) :
     (⋃ C : A.powerset, clusterEvent R A C.val z) = univ := by
   refine eq_univ_of_forall fun ω => ?_
   let C := A.filter fun u => u ∈ exteriorCriticalCluster ω (A : Set (Site d)) z
@@ -658,16 +647,16 @@ private theorem cluster_partition (A : Finset (Site d)) (z : Site d) :
   ext u
   exact ⟨fun h => Finset.mem_filter.mpr ⟨h.2.1, h⟩, fun h => (Finset.mem_filter.mp h).2⟩
 
-private theorem cluster_partition_disjoint (A : Finset (Site d)) (z : Site d) :
+theorem cluster_partition_disjoint (A : Finset (Site d)) (z : Site d) :
     Pairwise (fun C D : A.powerset => Disjoint (clusterEvent R A C.val z) (clusterEvent R A D.val z)) := by
   intro C D h
   refine Set.disjoint_left.mpr fun ω hω hω' => h (Subtype.ext (Finset.coe_injective ?_))
   exact (show exteriorCriticalCluster ω (A : Set (Site d)) z = C.val from hω).symm.trans hω'
 
-private abbrev clusterMass (R : ℕ) (A : Finset (Site d)) (z : Site d) (C : A.powerset) : ℝ :=
+abbrev clusterMass (R : ℕ) (A : Finset (Site d)) (z : Site d) (C : A.powerset) : ℝ :=
   (spreadLaw d R).real (clusterEvent R A C.val z)
 
-private theorem mean_square_le {Ω : Type*} [MeasurableSpace Ω] {ν : Measure Ω} [IsFiniteMeasure ν]
+theorem mean_square_le {Ω : Type*} [MeasurableSpace Ω] {ν : Measure Ω} [IsFiniteMeasure ν]
     {Y : Ω → ℝ} (hY : Integrable Y ν) (hY₂ : Integrable (fun ω => Y ω ^ 2) ν) :
     ν.real univ * ((∫ ω, Y ω ∂ν) / ν.real univ) ^ 2 ≤ ∫ ω, Y ω ^ 2 ∂ν := by
   let p := ν.real univ
@@ -693,7 +682,7 @@ private theorem mean_square_le {Ω : Type*} [MeasurableSpace Ω] {ν : Measure �
 
 /-- Finite-window conditioning preserves the mean and decreases the second moment
 (lines 1436–1447). -/
-private theorem slice_moments {W U : Finset (Site d)} (m : U → ℝ) (z : Site d) :
+theorem slice_moments {W U : Finset (Site d)} (m : U → ℝ) (z : Site d) :
     let A := W \ U
     (∑ C : A.powerset, clusterMass R A z C * sliceMean R m W z C.val) =
       (∫ ω, weightedCount R m W z ω ∂spreadLaw d R) ∧
@@ -727,7 +716,7 @@ private theorem slice_moments {W U : Finset (Site d)} (m : U → ℝ) (z : Site 
     rw [hZ, ← measureReal_restrict_apply_univ (K C)]
     exact mean_square_le hY.integrableOn hY₂.integrableOn
 
-private theorem first_moment_window {U : Finset (Site d)} {c C Γ : ℝ} (hc : 0 < c)
+theorem first_moment_window {U : Finset (Site d)} {c C Γ : ℝ} (hc : 0 < c)
     (hC : 0 < C) (hd : (2 : ℝ) ≤ d) {m : U → ℝ} (hm : ∀ u, 0 ≤ m u)
     (hΓ : 0 < Γ) (hMass : (∑ u : U, m u) = Γ)
     (hLow : ∀ x y : Site d, c * k 2 (x - y) ≤ connectionProb R univ x y)
@@ -774,7 +763,7 @@ private theorem first_moment_window {U : Finset (Site d)} {c C Γ : ℝ} (hc : 0
         ((hHigh _ _).trans (mul_le_mul_of_nonneg_left (kernel_shift hd hzFar u).2 hC.le))
     _ = _ := by rw [← Finset.sum_mul, hMass]; ring
 
-private theorem second_moment_window (hd : 6 < d) {U : Finset (Site d)} {m : U → ℝ}
+theorem second_moment_window (hd : 6 < d) {U : Finset (Site d)} {m : U → ℝ}
     (hm : ∀ u, 0 ≤ m u) (hP : ∀ w, potential m w ≤ 1)
     {Γ : ℝ} (hΓ : 0 < Γ) (hMass : (∑ u : U, m u) = Γ)
     {C : ℝ} (hC : 0 < C)
@@ -802,7 +791,7 @@ private theorem second_moment_window (hd : 6 < d) {U : Finset (Site d)} {m : U �
     _ = _ := by ring
 
 /-- Given a cluster, the boundary mark events use independent labels (line 1489). -/
-private theorem marked_cluster_sum_le {W U : Finset (Site d)} {z : Site d}
+theorem marked_cluster_sum_le {W U : Finset (Site d)} {z : Site d}
     (hz : z ∈ W \ U) (b : unitInterval) :
     let A := W \ U
     (∑ C : A.powerset, clusterMass R A z C *
@@ -846,7 +835,7 @@ private theorem marked_cluster_sum_le {W U : Finset (Site d)} {z : Site d}
     _ ≤ _ := measureReal_mono hCover
 
 /-- Bernoulli's inequality gives the rational mark bound of lines 1490–1495. -/
-private theorem mark_count_lower {b : ℝ} (hb : 0 ≤ b) (hb₁ : b ≤ 1) (n : ℕ) :
+theorem mark_count_lower {b : ℝ} (hb : 0 ≤ b) (hb₁ : b ≤ 1) (n : ℕ) :
     b * (n : ℝ) / (1 + b * (n : ℝ)) ≤ 1 - (1 - b) ^ n := by
   have hInv : 1 - b ≤ (1 + b)⁻¹ := by
     rw [← one_div]
@@ -863,7 +852,7 @@ private theorem mark_count_lower {b : ℝ} (hb : 0 ≤ b) (hb₁ : b ≤ 1) (n :
       ring
     _ ≤ _ := sub_le_sub_left hPow 1
 
-private theorem mark_slice_lower {b L Z : ℝ} (hb : 0 ≤ b) (hb₁ : b ≤ 1)
+theorem mark_slice_lower {b L Z : ℝ} (hb : 0 ≤ b) (hb₁ : b ≤ 1)
     (hL : 1 ≤ L) (hZ : 0 ≤ Z) {n : ℕ} (hZN : Z ≤ L * n) :
     (b / L) * (Z / (1 + b * Z)) ≤ 1 - (1 - b) ^ n := by
   have hLp : 0 < L := zero_lt_one.trans_le hL
@@ -883,7 +872,7 @@ private theorem mark_slice_lower {b L Z : ℝ} (hb : 0 ≤ b) (hb₁ : b ≤ 1)
     _ ≤ _ := mark_count_lower hb hb₁ n
 
 /-- The two weighted factors in the Cauchy–Schwarz step (lines 1496–1501). -/
-private theorem moment_cauchy_schwarz {ι : Type*} [Fintype ι] {b : ℝ} (hb : 0 ≤ b)
+theorem moment_cauchy_schwarz {ι : Type*} [Fintype ι] {b : ℝ} (hb : 0 ≤ b)
     (p Z : ι → ℝ) (hp : ∀ i, 0 ≤ p i) (hZ : ∀ i, 0 ≤ Z i) :
     (∑ i, p i * Z i) ^ 2 ≤
       (∑ i, p i * (Z i / (1 + b * Z i))) *
@@ -905,7 +894,7 @@ private theorem moment_cauchy_schwarz {ι : Type*} [Fintype ι] {b : ℝ} (hb : 
     _ = _ := by ring
 
 /-- The marked probability controls the moment ratio in a finite window (lines 1487–1505). -/
-private theorem moments_to_marked {U W : Finset (Site d)} {m : U → ℝ}
+theorem moments_to_marked {U W : Finset (Site d)} {m : U → ℝ}
     (hm : ∀ u, 0 ≤ m u) (hP : ∀ w, potential m w ≤ 1) {C₀ : ℝ} (h₀ : 0 ≤ C₀)
     (hHigh : ∀ x y : Site d, connectionProb R univ x y ≤ C₀ * k 2 (x - y))
     {z : Site d} (hz : z ∈ W \ U) (b : unitInterval) :
@@ -949,7 +938,7 @@ private theorem moments_to_marked {U W : Finset (Site d)} {m : U → ℝ}
     _ ≤ _ := mul_le_mul_of_nonneg_left
       (add_le_add (le_refl _) (mul_le_mul_of_nonneg_left hSecond hb)) measureReal_nonneg
 
-private theorem markedHit_bounded (hd : (2 : ℝ) ≤ d) {C : ℝ} (hC : 0 ≤ C)
+theorem markedHit_bounded (hd : (2 : ℝ) ≤ d) {C : ℝ} (hC : 0 ≤ C)
     (hHigh : ∀ x y : Site d, connectionProb R univ x y ≤ C * k 2 (x - y))
     (U : Finset (Site d)) (b : ℝ) :
     ∃ M : ℝ, ∃ N : ℕ, ∀ z : Site d, N ≤ rad z → markedHitProb R U b z / k 2 z ≤ M := by
@@ -972,7 +961,7 @@ private theorem markedHit_bounded (hd : (2 : ℝ) ≤ d) {C : ℝ} (hC : 0 ≤ C
       simpa only [mul_assoc] using mul_le_mul_of_nonneg_left (kernel_shift hd hz u).2 hC
     _ = _ := by simp only [Finset.sum_const, Finset.card_univ, Fintype.card_coe, nsmul_eq_mul]; ring
 
-private theorem far_filter_neBot (hd : 0 < d) (U : Finset (Site d)) :
+theorem far_filter_neBot (hd : 0 < d) (U : Finset (Site d)) :
     NeBot (Filter.comap (fun z : {z : Site d // z ∉ U} => rad z.val) atTop) := by
   apply comap_neBot
   intro S hS

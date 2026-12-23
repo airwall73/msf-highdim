@@ -1,4 +1,9 @@
-import Insertion.TrackFork
+module
+
+public import Insertion.TrackFork
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). One-step propagation of the weighted feed. Each additional term involves only unweighted output. -/
 noncomputable section

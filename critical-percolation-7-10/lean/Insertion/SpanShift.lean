@@ -1,5 +1,10 @@
-import Insertion.SpanRoot
-import Insertion.SpanBond
+module
+
+public import Insertion.SpanRoot
+public import Insertion.SpanBond
+
+@[expose] public section
+
 
 /-! M15–M16 (1569). Sum the directed contribution of an
 attachment at the initial endpoint or on the bond-deleted line. -/

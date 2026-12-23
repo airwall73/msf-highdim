@@ -1,4 +1,9 @@
-import C710.Proofs.Labels
+module
+
+public import C710.Proofs.Labels
+
+@[expose] public section
+
 
 /-! The two-line graph of §2.2 with independently translated parallel edges. -/
 

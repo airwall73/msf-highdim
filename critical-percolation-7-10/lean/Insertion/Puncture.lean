@@ -1,6 +1,11 @@
-import Insertion.Overlap
-import Insertion.BallBound
-import C710.Proofs.Spread
+module
+
+public import Insertion.Overlap
+public import Insertion.BallBound
+public import C710.Proofs.Spread
+
+@[expose] public section
+
 
 /-! S06, lines 456–468. Removing the origin subtracts precisely two
 overlap terms on a step. At order three the price at zero is 3m+1. -/
@@ -12,12 +17,12 @@ open scoped ENNReal
 
 variable {d R : ℕ} {f g u : Site d → ℝ}
 
-private theorem comm (f g : Site d → ℝ) (x : Site d) :
+theorem comm (f g : Site d → ℝ) (x : Site d) :
     convolution f g x = convolution g f x := by
   rw [convolution,convolution,← (Equiv.subLeft x).tsum_eq (fun y => f y * g (x-y))]
   simp [mul_comm]
 
-private theorem linear (a : ℝ) (hf : Summable f) (hg : Summable g) (hu : Summable u) (x : Site d) :
+theorem linear (a : ℝ) (hf : Summable f) (hg : Summable g) (hu : Summable u) (x : Site d) :
     convolution (fun y => f y + a*g y) u x = convolution f u x + a*convolution g u x := by
   rw [convolution,convolution,convolution,← tsum_mul_left,
     ← (conv_terms hf hu x).tsum_add ((conv_terms hg hu x).mul_left a)]
@@ -31,7 +36,7 @@ theorem step_sum (d R : ℕ) (hr : 0 < R) : Summable (stepKernel (ballSteps d R)
 theorem degree_pos (d R : ℕ) (hr : 0 < R) : (0:ℝ) < degree (ballSteps (d+1) R) :=
   Symbol.card_pos (ball_admissible (d+1) R hr).finite ⟨_,unit_step (d := d+1) hr 0⟩
 
-private theorem fill (hr : 0 < R) (x : Site (d+1)) :
+theorem fill (hr : 0 < R) (x : Site (d+1)) :
     filled (d+1) R x = (if x = 0 then 1 else 0) +
       degree (ballSteps (d+1) R) * stepKernel (ballSteps (d+1) R) x := by
   have hm := degree_pos d R hr
@@ -46,7 +51,7 @@ private theorem fill (hr : 0 < R) (x : Site (d+1)) :
   · have hs : x ∉ ballSteps (d+1) R := fun h => he h.2
     simp [filled,stepKernel,hx,he,hs]
 
-private theorem convolve_fill (hr : 0 < R) {g : Site (d+1) → ℝ} (hg : Summable g) (x : Site (d+1)) :
+theorem convolve_fill (hr : 0 < R) {g : Site (d+1) → ℝ} (hg : Summable g) (x : Site (d+1)) :
     convolution (filled (d+1) R) g x = g x +
       degree (ballSteps (d+1) R) * convolution (stepKernel (ballSteps (d+1) R)) g x := by
   rw [show filled (d+1) R = _ from funext (fill hr)]
@@ -86,14 +91,14 @@ theorem triple_fill (hr : 0 < R) (x : Site (d+1)) :
   dsimp [m,D,B]
   ring
 
-private theorem size_eq (hr : 0 < R) (d : ℕ) :
+theorem size_eq (hr : 0 < R) (d : ℕ) :
     (size (d+1) R:ℝ) = degree (ballSteps (d+1) R) + (1:ℝ) := by
   have he : degree (ballSteps (d+1) R) = size (d+1) R - 1 := degree_eq_count _ _
   have hm := degree_pos d R hr
   have hn : 0 < degree (ballSteps (d+1) R) := by exact_mod_cast hm
   exact_mod_cast (show size (d+1) R = degree (ballSteps (d+1) R) + 1 by omega)
 
-private theorem zero_overlap (d R : ℕ) :
+theorem zero_overlap (d R : ℕ) :
     convolution (filled d R) (filled d R) 0 = size d R := by
   rw [convolution,tsum_eq_sum (s := fibres d R)]
   · have he : (size d R:ℝ) = ∑ _ ∈ fibres d R, (1:ℝ) := by

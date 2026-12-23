@@ -1,4 +1,9 @@
-import Insertion.StripBond
+module
+
+public import Insertion.StripBond
+
+@[expose] public section
+
 
 /-! C21, M13 (1159–1173, 1556). Expose the two first directions,
 which must be distinct even when the later paths share vertices. -/

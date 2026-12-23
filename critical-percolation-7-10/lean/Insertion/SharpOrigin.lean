@@ -1,5 +1,10 @@
-import Insertion.SharpSound
-import Insertion.SharpData
+module
+
+public import Insertion.SharpSound
+public import Insertion.SharpData
+
+@[expose] public section
+
 
 /-! N25, lines 733–746. Exact two-sided rational origin intervals through power four. -/
 noncomputable section

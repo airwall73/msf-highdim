@@ -1,4 +1,9 @@
-import Insertion.StripMoment
+module
+
+public import Insertion.StripMoment
+
+@[expose] public section
+
 
 /-! M14–M16, 1558–1569. An open bubble with both endpoints
 excluded. At unit displacement subtract both single-bond terms.

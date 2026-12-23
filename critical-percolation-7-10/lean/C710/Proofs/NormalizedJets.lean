@@ -1,5 +1,10 @@
-import C710.Proofs.NumeratorGain
-import C710.Proofs.JetStability
+module
+
+public import C710.Proofs.NumeratorGain
+public import C710.Proofs.JetStability
+
+@[expose] public section
+
 
 /-! Uniform estimates on the normalized jets at the punctured limit. -/
 noncomputable section

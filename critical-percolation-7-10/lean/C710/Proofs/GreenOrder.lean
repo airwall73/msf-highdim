@@ -1,4 +1,9 @@
-import C710.Proofs.LazyKernel
+module
+
+public import C710.Proofs.LazyKernel
+
+@[expose] public section
+
 
 /-! Spatial order for the inverse powers used in the critical diagrams. -/
 noncomputable section

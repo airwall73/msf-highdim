@@ -1,5 +1,10 @@
-import Insertion.Heat
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+module
+
+public import Insertion.Heat
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+
+@[expose] public section
+
 
 /-! A06, lines 863–864 and 877–882. Spatial integration in the two
 regions of the torus. -/
@@ -40,9 +45,9 @@ theorem second_moment (h : Admissible S) (hne : S.Nonempty) :
 
 def density (d : ℕ) (c : ℝ) := (Real.sqrt (Real.pi/c) / (2*Real.pi))^d
 
-private def normal (b : ℝ) (k : Frequency d) := Real.exp (-b * frequencyNorm k ^ 2)
+def normal (b : ℝ) (k : Frequency d) := Real.exp (-b * frequencyNorm k ^ 2)
 
-private theorem normal_bound (d : ℕ) (hc : 0 < c) (ht : 0 < t) :
+theorem normal_bound (d : ℕ) (hc : 0 < c) (ht : 0 < t) :
     (∫ k, normal (c*t) k ∂torusMeasure d) ≤
       density d c * t^(-(d:ℝ)/2) := by
   have hp := mul_pos hc ht

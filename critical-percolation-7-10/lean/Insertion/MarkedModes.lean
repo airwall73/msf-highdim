@@ -1,4 +1,9 @@
-import Insertion.MarkedTransform
+module
+
+public import Insertion.MarkedTransform
+
+@[expose] public section
+
 
 /-! N24, lines 707–726. Apply radial weighting before orbit averaging. -/
 noncomputable section

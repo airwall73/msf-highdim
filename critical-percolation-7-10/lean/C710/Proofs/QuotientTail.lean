@@ -1,4 +1,9 @@
-import C710.Proofs.OuterError
+module
+
+public import C710.Proofs.OuterError
+
+@[expose] public section
+
 
 /-! Perturbation of a quotient with a quadratic denominator gap. -/
 

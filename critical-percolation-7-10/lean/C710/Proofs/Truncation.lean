@@ -1,5 +1,10 @@
-import C710.Proofs.Iteration
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import C710.Proofs.Iteration
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+
+@[expose] public section
+
 
 /-! Top derivative of a finite Fourier truncation, §2.4. -/
 

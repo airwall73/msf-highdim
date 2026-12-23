@@ -1,4 +1,9 @@
-import Insertion.Quotient14
+module
+
+public import Insertion.Quotient14
+
+@[expose] public section
+
 
 /-! N21 and P11–P15, lines 664–689 and 769–792. Directed rounding before substitution. -/
 noncomputable section

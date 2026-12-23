@@ -1,4 +1,9 @@
-import Insertion.SignedOrders
+module
+
+public import Insertion.SignedOrders
+
+@[expose] public section
+
 
 /-! Scalar series for checking the spatial estimates in INIT and P04.
 The two types of infinite sums in lines 1571–1592 are kept separate.

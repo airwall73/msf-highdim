@@ -1,4 +1,9 @@
-import Insertion.CutParity
+module
+
+public import Insertion.CutParity
+
+@[expose] public section
+
 
 /-! M19, M24. Spatial moments of each parity, with and without
 the directed shift of the endpoint (lines 1571–1577, 1586–1592). -/

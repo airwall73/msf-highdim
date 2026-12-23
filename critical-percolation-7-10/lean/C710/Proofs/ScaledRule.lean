@@ -1,5 +1,10 @@
-import C710.Proofs.JetEquation
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+module
+
+public import C710.Proofs.JetEquation
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+
+@[expose] public section
+
 
 /-! D06 for actual derivatives at a point. -/
 noncomputable section

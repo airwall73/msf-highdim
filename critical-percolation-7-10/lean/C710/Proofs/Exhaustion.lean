@@ -1,5 +1,10 @@
-import C710.Proofs.CriterionCut
-import C710.Proofs.LineCapacity
+module
+
+public import C710.Proofs.CriterionCut
+public import C710.Proofs.LineCapacity
+
+@[expose] public section
+
 
 /-! Passage from induced finite graphs to the lattice in §2.2. -/
 

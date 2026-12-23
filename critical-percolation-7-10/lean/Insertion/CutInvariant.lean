@@ -1,4 +1,9 @@
-import Insertion.CutHistory
+module
+
+public import Insertion.CutHistory
+
+@[expose] public section
+
 
 /-! N29, lines 749 and 1577–1584. Isotropy of the summed coefficients and contraction operations. -/
 noncomputable section

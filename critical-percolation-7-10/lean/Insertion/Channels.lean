@@ -1,4 +1,9 @@
-import Insertion.RankTwo
+module
+
+public import Insertion.RankTwo
+
+@[expose] public section
+
 
 /-! R15–R16. Evaluation on the two parity channels, lines 640–644. -/
 noncomputable section

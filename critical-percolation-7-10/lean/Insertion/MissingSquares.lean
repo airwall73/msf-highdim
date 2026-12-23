@@ -1,4 +1,9 @@
-import Insertion.SpatialStart
+module
+
+public import Insertion.SpatialStart
+
+@[expose] public section
+
 
 /-! R08–R10. Identify the loss set of the square construction, line 610. -/
 noncomputable section

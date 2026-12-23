@@ -1,4 +1,9 @@
-import Insertion.TraceCost
+module
+
+public import Insertion.TraceCost
+
+@[expose] public section
+
 
 /-! N21, N24, lines 682–689 and 713–726. Coordinate product rule and its trace. -/
 noncomputable section

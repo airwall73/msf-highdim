@@ -1,4 +1,9 @@
-import Insertion.StripProduct
+module
+
+public import Insertion.StripProduct
+
+@[expose] public section
+
 
 /-! M14–M16, lines 1558–1569. Four prices for the shared-visit
 part of order one, with the additional directed history included. -/

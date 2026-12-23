@@ -1,4 +1,9 @@
-import Insertion.OrbitCeiling
+module
+
+public import Insertion.OrbitCeiling
+
+@[expose] public section
+
 
 /-! N25–N28, lines 691–705, 733–746. In the two cases with n=2 and
 large delay, allocate one extra Green power to the orbit square. -/

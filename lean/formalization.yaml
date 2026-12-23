@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The minimal spanning forest is disconnected in high dimensions (Lean formalization)"
+  description: >-
+    Lean 4 formalization of the high-dimensional minimal spanning forest results
+    of Bai, Gu and Peres: on the nearest-neighbour lattice the forest has
+    infinitely many components almost surely for d >= 11, and on sufficiently
+    spread-out finite-range lattices for d >= 7. The formalization proves a
+    critical two-point criterion and derives the quantitative connection and
+    invasion probabilities of order |x|^(6-d) and |x|^(4-d), conditional on the
+    four cited percolation and forest-meeting inputs.
+  authors:
+    - "Tianyi Bai"
+    - "Chenlin Gu"
+    - "Yuval Peres"
+  license: "CC-BY-4.0"
+  responsible_maintainers:
+    - "Tianyi Bai"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60K35", "82B43"]
+
+sources:
+  - title: "The minimal spanning forest is disconnected in high dimensions"
+    authors:
+      - "Tianyi Bai"
+      - "Chenlin Gu"
+      - "Yuval Peres"
+    id: "arXiv:2612.09960"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2612.09960"
+    relationship: "formalizes"
+    note: >-
+      The formalization follows the paper's numbered statements and the
+      repository's 2026-12-23 manuscript. It proves the conditional implications
+      from explicitly stated literature inputs rather than reproving those inputs.
+    author_endorsement: "participated"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Manuscript A: the critical two-point criterion and the disconnection theorem,
+    together with the quantitative invasion and forest two-point bounds. The four
+    literature inputs (percolation estimates, forest meeting, Fitzner-van der
+    Hofstad nearest-neighbour mean-field estimates, and Hara-van der Hofstad-Slade
+    spread-out estimates) are explicit theorem hypotheses and are not formalized
+    here. The number of components and all statements are otherwise as in the
+    source paper; no statement is replaced by a strictly weaker convenient surrogate.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "other"
+      models:
+        - "ChatGPT 6.2"
+        - "Claude Opus 5.5"
+      framework: "Generative-AI-assisted proof discovery, exposition and Lean formalization"
+      tool_setup: >-
+        The manuscript's Declaration on the use of AI records interaction with
+        generative AI for proof discovery, simplification, exposition and Lean
+        formalization, with human authors checking the arguments.
+      cost:
+        wall_time: "not recorded in the repository"
+        spend_usd: "not recorded in the repository"
+        hardware: "not recorded in the repository"
+      prompting_notes: >-
+        The paper's Declaration on the use of AI is the authoritative narrative.
+        The repository does not contain complete prompt logs or token budgets.
+  spend_usd: "not tracked"
+  notes: >-
+    AI assistance is disclosed, not hidden. Human authors verify the mathematics
+    and take responsibility for the final manuscript and formalization. The
+    mechanical proof audit reports only propext, Classical.choice and Quot.sound.
+
+fidelity:
+  divergences: >-
+    The main theorem is presented conditionally on four literature inputs, exactly
+    as in the formalization's `main_of_literature`; those inputs are documented in
+    `CITED-INPUTS.md` and `lean/README.md`. This is a conditional formalization of
+    the cited results, not an unconditional formalization of their proofs. The
+    numbered-result layout follows the 2026-12-06 revision; later exposition edits
+    do not change the statements. No mathematical claim is intentionally weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The repository includes source-level axiom audits over the proof development.
+    A Palomar mechanical comparison was prepared with `Challenge.lean`,
+    `Solution.lean` and `comparator.json`. Registry editorial review has not yet
+    been requested.
+
+alignment:
+  namespace: "MSF.Highdim"
+  statements:
+    - source: "Theorem 1.2 (critical two-point criterion), repository manuscript"
+      lean: "MSF.Highdim.criterion_of_literature"
+      module: "Challenge"
+      status: "proved from explicit inputs"
+      note: >-
+        Takes the percolation-input and forest-meeting hypotheses as arguments.
+    - source: "Theorem 1.1 (main disconnection theorem), repository manuscript"
+      lean: "MSF.Highdim.main_of_literature"
+      module: "Challenge"
+      status: "proved from explicit inputs"
+      note: >-
+        Takes the same two hypotheses plus the nearest-neighbour and spread-out
+        mean-field inputs supplied by the two cited papers.
+
+acknowledgements: >-
+  Lean 4, Mathlib, the Lean FRO, and the authors of the cited percolation
+  results. The vendored van den Berg-Kesten development is credited in
+  MSF/Highdim/BK.LICENSE.

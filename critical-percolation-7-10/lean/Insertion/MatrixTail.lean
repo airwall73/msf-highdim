@@ -1,4 +1,9 @@
-import Insertion.MatrixWords
+module
+
+public import Insertion.MatrixWords
+
+@[expose] public section
+
 
 /-! M18T–M19, line 1575. Bound the infinite remainder of any one
 of the positive diagram sums, including either parity separately. -/

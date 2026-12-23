@@ -1,4 +1,9 @@
-import C710.Proofs.Infrared
+module
+
+public import C710.Proofs.Infrared
+
+@[expose] public section
+
 
 /-! Conditional assembly of Proposition 1.2 and application to Theorem 1.1. -/
 

@@ -1,5 +1,10 @@
-import C710.Proofs.WeightedDifference
-import C710.Proofs.PuncturedLimit
+module
+
+public import C710.Proofs.WeightedDifference
+public import C710.Proofs.PuncturedLimit
+
+@[expose] public section
+
 
 /-! Subtraction of the two matched weak quotient derivatives. -/
 noncomputable section

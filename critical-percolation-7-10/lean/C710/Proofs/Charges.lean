@@ -1,6 +1,11 @@
-import C710.Proofs.Numeric
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import C710.Proofs.Numeric
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Calculus.MeanValue
+
+@[expose] public section
+
 
 /-! Length accounting for rooted polygons in Appendix B. -/
 

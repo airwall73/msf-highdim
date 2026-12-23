@@ -1,5 +1,10 @@
-import Insertion.StripSix
-import Insertion.StripRates
+module
+
+public import Insertion.StripSix
+public import Insertion.StripRates
+
+@[expose] public section
+
 
 /-! M13 (1556). Integer geometry of the first five steps. -/
 noncomputable section

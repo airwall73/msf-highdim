@@ -1,6 +1,11 @@
-import Insertion.StripClosed
-import Insertion.StripFold
-import Insertion.StripMirror
+module
+
+public import Insertion.StripClosed
+public import Insertion.StripFold
+public import Insertion.StripMirror
+
+@[expose] public section
+
 
 /-! M15–M16, 1569. Centre the terminal displacement around the
 mark and keep the signed cross term until the two marks are reflected. -/

@@ -1,4 +1,9 @@
-import Insertion.ClearData
+module
+
+public import Insertion.ClearData
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). With the displaced reference only one nonzero displacement needs the larger price. -/
 noncomputable section

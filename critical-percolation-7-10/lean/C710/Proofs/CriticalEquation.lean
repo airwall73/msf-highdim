@@ -1,5 +1,10 @@
-import C710.Proofs.Compactness
-import C710.Proofs.Marked
+module
+
+public import C710.Proofs.Compactness
+public import C710.Proofs.Marked
+
+@[expose] public section
+
 
 /-! Zero momentum and the critical lace multipliers of §2.3. -/
 

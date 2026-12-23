@@ -1,4 +1,9 @@
-import C710.Proofs.FirstGreen
+module
+
+public import C710.Proofs.FirstGreen
+
+@[expose] public section
+
 
 /-! N25, lines 733–746 and 842–844. Include the first Green power in the signed return tests. -/
 noncomputable section

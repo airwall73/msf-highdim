@@ -1,4 +1,9 @@
-import Insertion.SingleEnd
+module
+
+public import Insertion.SingleEnd
+
+@[expose] public section
+
 
 /-! S12/S14. Inputs for the single-end estimate on the ordinary
 first order, lines 450–456, 477–486 and 491–501. -/

@@ -1,4 +1,9 @@
-import Insertion.CutInitial
+module
+
+public import Insertion.CutInitial
+
+@[expose] public section
+
 
 /-! N29, line 749. Iterate the positive cutting measure on finite histories. -/
 noncomputable section

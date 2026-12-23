@@ -1,4 +1,9 @@
-import Insertion.PivotAverage
+module
+
+public import Insertion.PivotAverage
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Rotate the coefficient of each transition, including its two infinite marked sums. -/
 noncomputable section

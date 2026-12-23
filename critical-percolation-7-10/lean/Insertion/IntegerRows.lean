@@ -1,5 +1,10 @@
-import Insertion.RationalGrid
-import Insertion.HeatRows
+module
+
+public import Insertion.RationalGrid
+public import Insertion.HeatRows
+
+@[expose] public section
+
 
 /-! A11, lines 861–896. After proving the analytic tails, the cosine
 tables, the global gap and the rounding direction, each remaining input

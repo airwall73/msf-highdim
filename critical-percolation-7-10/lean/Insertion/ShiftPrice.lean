@@ -1,5 +1,10 @@
-import Insertion.ZeroBudget
-import C710.Proofs.SpatialTails
+module
+
+public import Insertion.ZeroBudget
+public import C710.Proofs.SpatialTails
+
+@[expose] public section
+
 
 /-! S12, S14, lines 454–456 and 491–498. A phase on each step
 does not increase the absolute Fourier coefficients. Iterate this
@@ -19,7 +24,7 @@ structure Below (u v : Frequency d → ℝ) : Prop where
   right : Continuous v
   coeff : ∀ x, ‖mode u x‖ ≤ (mode v x).re
 
-private theorem coeff_int (hf : Continuous f) (x : Site d) :
+theorem coeff_int (hf : Continuous f) (x : Site d) :
     Integrable (fun l => (f l : ℂ) * character l x) (torusMeasure d) := by
   apply integrable_continuous
   unfold character
@@ -46,7 +51,7 @@ theorem Below.halve (h : Below u v) :
     norm_div,Complex.norm_ofNat,Complex.div_ofNat_re]
   exact div_le_div_of_nonneg_right (h.coeff x) (by norm_num)
 
-private theorem step_mode (h : Admissible S) (hf : Continuous f) (a : Frequency d) (x : Site d) :
+theorem step_mode (h : Admissible S) (hf : Continuous f) (a : Frequency d) (x : Site d) :
     mode (fun l => stepSymbol S (l+a) * f l) x =
       ∑ y ∈ h.finite.toFinset, (stepKernel S y : ℂ) * character a y * mode f (x+y) := by
   have he (l : Frequency d) :

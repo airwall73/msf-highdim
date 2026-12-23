@@ -1,4 +1,9 @@
-import C710.Proofs.DeletedIncrement
+module
+
+public import C710.Proofs.DeletedIncrement
+
+@[expose] public section
+
 
 /-! Integrated form of the deleted triple comparison. -/
 noncomputable section

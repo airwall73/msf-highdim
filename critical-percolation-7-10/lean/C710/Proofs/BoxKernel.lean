@@ -1,4 +1,9 @@
-import C710.Proofs.Differences
+module
+
+public import C710.Proofs.Differences
+
+@[expose] public section
+
 
 /-! An autocorrelation majorant for the spatial box in equation (4). -/
 

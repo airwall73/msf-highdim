@@ -1,4 +1,9 @@
-import C710.Proofs.CubeMoments
+module
+
+public import C710.Proofs.CubeMoments
+
+@[expose] public section
+
 
 /-! The binomial series before integrating over the torus. -/
 noncomputable section

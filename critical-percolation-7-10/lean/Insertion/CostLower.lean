@@ -1,4 +1,9 @@
-import Insertion.CostGain
+module
+
+public import Insertion.CostGain
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1529–1533 and 1571–1575. Both moment columns
 inherit the lower bound from the positive moment row. -/

@@ -1,5 +1,10 @@
-import Insertion.CutMaxima
-import C710.Proofs.Detours
+module
+
+public import Insertion.CutMaxima
+public import C710.Proofs.Detours
+
+@[expose] public section
+
 
 /-! M21, M24 and P11–P15, lines 749–755, 769–795 and 1577–1592.
 A common lower bound for the slope and row-specific upper bounds. -/

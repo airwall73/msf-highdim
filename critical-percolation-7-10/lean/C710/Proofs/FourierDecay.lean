@@ -1,5 +1,10 @@
-import C710.Proofs.Marked
-import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
+module
+
+public import C710.Proofs.Marked
+public import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
+
+@[expose] public section
+
 
 /-! The Riemann–Lebesgue step in the endpoint argument of §2.4. -/
 

@@ -1,5 +1,10 @@
-import Insertion.DirectedWalk
-import C710.Proofs.ReturnSeries
+module
+
+public import Insertion.DirectedWalk
+public import C710.Proofs.ReturnSeries
+
+@[expose] public section
+
 
 /-! N04, lines 547–551. The entrywise resolvent below the critical weight. -/
 noncomputable section

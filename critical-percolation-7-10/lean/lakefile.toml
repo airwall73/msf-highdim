@@ -1,5 +1,5 @@
 name = "c710"
-defaultTargets = ["C710"]
+defaultTargets = ["C710", "Challenge", "Solution"]
 # Keep this project's outputs local; the shared Mathlib build is read-only.
 buildDir = ".build"
 
@@ -8,15 +8,20 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
 
-# Checked susceptibility proofs in the two sibling projects listed in STATE.md.
+# Checked susceptibility proofs in the main high-dimensional project.
 [[require]]
 name = "msf"
 path = "../../lean"
 
-[[require]]
-name = "msf10"
-path = "../../dimension-ten/lean"
-
 [[lean_lib]]
 name = "C710"
-globs = ["C710.+", "C710", "Insertion.+"]
+# The vendored MSF10 subtree is the part of the d=10 development used by C710.
+globs = ["C710.+", "C710", "Insertion.+", "MSF10.+"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

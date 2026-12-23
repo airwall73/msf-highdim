@@ -1,4 +1,9 @@
-import C710.Proofs.ReturnVerifier
+module
+
+public import C710.Proofs.ReturnVerifier
+
+@[expose] public section
+
 
 /-! Lift the finite integer checks into the real recurrence. -/
 noncomputable section

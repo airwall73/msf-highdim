@@ -1,4 +1,9 @@
-import Insertion.StripLeave
+module
+
+public import Insertion.StripLeave
+
+@[expose] public section
+
 
 /-! M14–M17, 1159–1205 and 1558–1575. Price a transition by
 ordinary connections with prescribed deletions and a root double

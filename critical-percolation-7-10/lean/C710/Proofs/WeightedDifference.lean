@@ -1,4 +1,9 @@
-import C710.Proofs.CompareJets
+module
+
+public import C710.Proofs.CompareJets
+
+@[expose] public section
+
 
 /-! A single weighted L¹ estimate for every order of the difference. -/
 noncomputable section

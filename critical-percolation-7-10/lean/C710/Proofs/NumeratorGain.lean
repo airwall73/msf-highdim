@@ -1,4 +1,9 @@
-import C710.Proofs.LowGain
+module
+
+public import C710.Proofs.LowGain
+
+@[expose] public section
+
 /-! Estimates on the scaled numerator and denominator. -/
 noncomputable section
 namespace C710.Deconvolution.Endpt

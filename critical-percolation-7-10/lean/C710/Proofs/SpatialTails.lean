@@ -1,5 +1,10 @@
-import C710.Proofs.TailDifference
-import C710.Proofs.DifferenceMean
+module
+
+public import C710.Proofs.TailDifference
+public import C710.Proofs.DifferenceMean
+
+@[expose] public section
+
 
 /-! Completing the coordinate tails and the three uniform estimates of (4). -/
 

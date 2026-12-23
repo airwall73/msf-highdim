@@ -1,4 +1,9 @@
-import Insertion.PivotPrices
+module
+
+public import Insertion.PivotPrices
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Simultaneous transport of every truncation in the two contributions to the charge. -/
 noncomputable section

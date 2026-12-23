@@ -1,6 +1,11 @@
-import C710.Proofs.Symbol
-import C710.Proofs.Numeric
-import Mathlib.Analysis.Calculus.Deriv.Inv
+module
+
+public import C710.Proofs.Symbol
+public import C710.Proofs.Numeric
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+
+@[expose] public section
+
 
 /-! The real multiplier estimates used in §4.2 and §4.3. -/
 
@@ -54,7 +59,7 @@ theorem derivative_le {F Φ : ℝ → ℝ} {x f' φ' j' A B K g M : ℝ}
     (pow_le_pow_left₀ hK.le hG 2) (sq_nonneg _) (mul_nonneg hM' hf)
   exact (add_le_add ht ht').trans (le_of_eq (by ring))
 
-private theorem at_zero (p : unitInterval) :
+theorem at_zero (p : unitInterval) :
     (fourier (tau nnSteps p) 0).re = ∑' x, tau nnSteps p x := by
   simp [fourier, character, ← Complex.ofReal_tsum]
 

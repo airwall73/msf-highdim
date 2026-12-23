@@ -1,4 +1,9 @@
-import C710.Proofs.PlacementData
+module
+
+public import C710.Proofs.PlacementData
+
+@[expose] public section
+
 
 /-! Ordinary and exceptional pairs on both sides of a given mark. -/
 

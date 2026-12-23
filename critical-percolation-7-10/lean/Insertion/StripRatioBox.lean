@@ -1,4 +1,9 @@
-import Insertion.StripRatio
+module
+
+public import Insertion.StripRatio
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1571–1575. Initial ratios on the six boxes. -/
 noncomputable section

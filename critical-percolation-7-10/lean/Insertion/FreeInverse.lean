@@ -1,4 +1,9 @@
-import Insertion.WalkPowers
+module
+
+public import Insertion.WalkPowers
+
+@[expose] public section
+
 
 /-! The free inverse on sequences that vanish under walk averaging. -/
 noncomputable section

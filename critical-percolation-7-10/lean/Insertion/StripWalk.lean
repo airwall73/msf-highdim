@@ -1,4 +1,9 @@
-import Insertion.CutRemainder
+module
+
+public import Insertion.CutRemainder
+
+@[expose] public section
+
 
 /-! C09–C15, M13 (1091–1128, 1556). A real test function on
 displacements after a non-backtracking walk. The incoming direction

@@ -1,7 +1,12 @@
-import C710.Proofs.Trinomial
-import C710.Proofs.Comparison
-import Mathlib.Analysis.SumIntegralComparisons
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import C710.Proofs.Trinomial
+public import C710.Proofs.Comparison
+public import Mathlib.Analysis.SumIntegralComparisons
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+@[expose] public section
+
 
 /-! Truncate the positive cubic-lattice majorants at 4096 as in Appendix A.2. -/
 
@@ -64,14 +69,14 @@ def binomialFactor (j : ℕ) : ℝ :=
 def tailConstant (d j : ℕ) : ℝ := binomialFactor j * ((1 + a d ^ 2) / 2 ^ d)
 def exponent (d j : ℕ) : ℝ := (j : ℝ) - 1 - (d : ℝ) / 2
 
-private theorem factor_pos (j : ℕ) : 0 < binomialFactor j := by
+theorem factor_pos (j : ℕ) : 0 < binomialFactor j := by
   unfold binomialFactor
   split_ifs <;> norm_num
 
-private theorem constant_pos (d j : ℕ) : 0 < tailConstant d j :=
+theorem constant_pos (d j : ℕ) : 0 < tailConstant d j :=
   mul_pos (factor_pos _) (by positivity)
 
-private theorem coeff_bound {j n : ℕ} (hl : 1 ≤ j) (hu : j ≤ 3) (hn : 4096 < n) :
+theorem coeff_bound {j n : ℕ} (hl : 1 ≤ j) (hu : j ≤ 3) (hn : 4096 < n) :
     coeff j n ≤ binomialFactor j * (n : ℝ) ^ (j - 1) := by
   have hn' : (4096 : ℝ) < n := by exact_mod_cast hn
   interval_cases j
@@ -83,7 +88,7 @@ private theorem coeff_bound {j n : ℕ} (hl : 1 ≤ j) (hu : j ≤ 3) (hn : 4096
     norm_num [binomialFactor]
     nlinarith [mul_pos (sub_pos.mpr hn') (show 0 < (n : ℝ) by linarith)]
 
-private theorem return_term_le (hA19 : Decay) (d : ℕ) {n : ℕ} (hn : 4096 < n) (i : ℕ) :
+theorem return_term_le (hA19 : Decay) (d : ℕ) {n : ℕ} (hn : 4096 < n) (i : ℕ) :
     returnProb (n + i) ^ d ≤ 1 / (2 ^ d * (n : ℝ) ^ ((d : ℝ) / 2)) := by
   have hp : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
   have hb : returnProb (n + i) ≤ 1 / (2 * Real.sqrt n) := by
@@ -117,7 +122,7 @@ def tail (d j : ℕ) : ℝ :=
 def truncatedCost (d j : ℕ) : ℝ≥0∞ :=
   (∑ n ∈ Finset.range 4097, ENNReal.ofReal (majorTerm d j n)) + ENNReal.ofReal (tail d j)
 
-private theorem sum_bound (A : ℕ → ℝ) (M : ℕ) (hM : 0 < (M : ℝ))
+theorem sum_bound (A : ℕ → ℝ) (M : ℕ) (hM : 0 < (M : ℝ))
     {C b : ℝ} (hc : 0 < C) (hb : b < -1)
     (hA : ∀ n, M < n → A n ≤ C * (n : ℝ) ^ b) :
     (∑' n, ENNReal.ofReal (A n)) ≤ (∑ n ∈ Finset.range (M + 1), ENNReal.ofReal (A n)) +
@@ -204,7 +209,7 @@ theorem price_leads_to_integral (h : Inputs) {d j : ℕ} (hd : 7 ≤ d)
   · rw [price, ite_eq_right h7]
     exact he.trans (mul_le_mul' le_rfl (truncate h.decay hd hl hu))
 
-private theorem row_of_prices (h : Inputs) {d : ℕ} (hd : 7 ≤ d) {x y w : ℝ}
+theorem row_of_prices (h : Inputs) {d : ℕ} (hd : 7 ≤ d) {x y w : ℝ}
     (hx : 0 ≤ x) (hy : 0 ≤ y) (hw : 0 ≤ w) (hp : prices d x y w) :
     Comparison.Row (cubeSteps d) x y w := by
   have hb (j : ℕ) := price_leads_to_integral h (j := j) hd

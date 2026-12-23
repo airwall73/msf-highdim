@@ -1,4 +1,9 @@
-import C710.Proofs.TailScale
+module
+
+public import C710.Proofs.TailScale
+
+@[expose] public section
+
 
 /-! Integrability and logarithmic loss of the low terms in §2.4. -/
 

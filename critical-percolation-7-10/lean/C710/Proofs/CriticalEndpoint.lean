@@ -1,5 +1,10 @@
-import C710.Proofs.EndpointShells
-import C710.Proofs.WalkData
+module
+
+public import C710.Proofs.EndpointShells
+public import C710.Proofs.WalkData
+
+@[expose] public section
+
 
 /-! Discharge the two endpoint inputs in the critical application. -/
 noncomputable section

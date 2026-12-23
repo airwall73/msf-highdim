@@ -1,4 +1,9 @@
-import Insertion.StripTen
+module
+
+public import Insertion.StripTen
+
+@[expose] public section
+
 
 /-! M14 (1558–1569). At the nearest shell close the longer arm by
 one edge. Its first direction differs from the prescribed endpoint. -/

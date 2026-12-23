@@ -1,4 +1,9 @@
-import Insertion.RouteId
+module
+
+public import Insertion.RouteId
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Prices when one of the three free displacements vanishes. -/
 noncomputable section

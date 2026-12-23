@@ -1,5 +1,10 @@
-import Insertion.CutFlip
-import Insertion.CutPhiZero
+module
+
+public import Insertion.CutFlip
+public import Insertion.CutPhiZero
+
+@[expose] public section
+
 
 /-! M23L (1584). Order-one signed and absolute denominator moments. -/
 noncomputable section

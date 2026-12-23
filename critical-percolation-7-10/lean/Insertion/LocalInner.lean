@@ -1,4 +1,9 @@
-import Insertion.LocalCell
+module
+
+public import Insertion.LocalCell
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Keep the marked gap in the other two arms and the exact dependence of the triangular costs on the row. -/
 noncomputable section

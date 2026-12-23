@@ -1,4 +1,9 @@
-import Insertion.GapColumn
+module
+
+public import Insertion.GapColumn
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. The terminal cosine estimate before the last intact pair. -/
 noncomputable section

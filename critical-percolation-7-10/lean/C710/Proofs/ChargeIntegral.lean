@@ -1,5 +1,10 @@
-import C710.Proofs.HighEnvelope
-import C710.Proofs.TruncatedGap
+module
+
+public import C710.Proofs.HighEnvelope
+public import C710.Proofs.TruncatedGap
+
+@[expose] public section
+
 
 /-! A radial majorant with finite integral on the normalized box. -/
 noncomputable section

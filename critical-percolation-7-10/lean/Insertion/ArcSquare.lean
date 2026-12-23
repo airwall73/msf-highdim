@@ -1,4 +1,9 @@
-import Insertion.ArcAngle
+module
+
+public import Insertion.ArcAngle
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Use the averaged square unless a translated displacement is zero or a unit edge. In the diagonal case only zero needs a separate bound. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.ChainEntry
+module
+
+public import Insertion.ChainEntry
+
+@[expose] public section
+
 
 /-! M17–M19 (1571–1575). Integrate the price of a new mark
 over the initial deleted-bond line and the following double event. -/

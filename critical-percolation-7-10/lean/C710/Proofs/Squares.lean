@@ -1,5 +1,10 @@
-import C710.Proofs.Detours
-import C710.Proofs.Geometry
+module
+
+public import C710.Proofs.Detours
+public import C710.Proofs.Geometry
+
+@[expose] public section
+
 
 /-! Oriented squares for the insertion rules of lines 553–554 and 610. -/
 
@@ -65,7 +70,7 @@ theorem choices_iff (A : Finset Axis) (u w : Axis) (v : Axis × Axis) :
     mem_inter, mem_product, mem_singleton, mem_univ, and_true]
   grind
 
-private theorem count_le (A : Finset Axis) (u w : Axis) :
+theorem count_le (A : Finset Axis) (u w : Axis) :
     A.card * 18 ≤ (choices A u w).card + (A ∩ perpendicular u).card +
       (A ∩ perpendicular w).card := by
   have hs : pool A ⊆ choices A u w ∪ (blocked A u ∪ blocked A w) := by
@@ -77,7 +82,7 @@ private theorem count_le (A : Finset Axis) (u w : Axis) :
   have hh' := hh.trans (Nat.add_le_add_left (card_union_le _ _) _)
   simpa only [pool_card, blocked, card_product, card_singleton, mul_one, add_assoc] using hh'
 
-private theorem at_most_17 {a b : Axis} (hab : a.1 ≠ b.1) (c : Axis) :
+theorem at_most_17 {a b : Axis} (hab : a.1 ≠ b.1) (c : Axis) :
     (((univ.erase a).erase b) ∩ perpendicular c).card ≤ 17 := by
   obtain ⟨i, hi, he⟩ : ∃ i ∈ perpendicular c, i ∉ (univ.erase a).erase b := by
     by_cases h : a.1 = c.1
@@ -131,16 +136,16 @@ def throughEdge (a : Axis) (x : Site 10) : Finset (Axis × Bool) :=
   ((perpendicular a).filter fun b =>
     x = 0 ∨ x = vector a ∨ x = corner a (b, false) ∨ x = corner a (b, true)) ×ˢ univ
 
-private theorem vector_ne (a : Axis) : vector a ≠ 0 := by
+theorem vector_ne (a : Axis) : vector a ≠ 0 := by
   intro h
   exact (Geometry.ball_admissible 10 1 (by decide)).nonzero
     (h ▸ axis_bijection.1 (Set.mem_univ a))
 
-private theorem transverse_zero {a b : Axis} (h : b ∈ perpendicular a) : vector b a.1 = 0 := by
+theorem transverse_zero {a b : Axis} (h : b ∈ perpendicular a) : vector b a.1 = 0 := by
   have he : b.1 ≠ a.1 := (mem_filter.mp h).2
   exact Pi.single_eq_of_ne he.symm _
 
-private theorem shift_ne {a b c : Axis} (hb : b ∈ perpendicular a) (hc : c ∈ perpendicular a) :
+theorem shift_ne {a b c : Axis} (hb : b ∈ perpendicular a) (hc : c ∈ perpendicular a) :
     vector a + vector b ≠ vector c := by
   intro h
   have he := congrFun h a.1
@@ -149,7 +154,7 @@ private theorem shift_ne {a b c : Axis} (hb : b ∈ perpendicular a) (hc : c ∈
   rw [Pi.single_eq_same] at he
   split at he <;> norm_num at he
 
-private theorem corner_inj (a : Axis) : Set.InjOn (corner a) (transverse a : Set _) := by
+theorem corner_inj (a : Axis) : Set.InjOn (corner a) (transverse a : Set _) := by
   rintro ⟨b, u⟩ hb ⟨c, v⟩ hc h
   have hb' : b ∈ perpendicular a := (mem_product.mp hb).1
   have hc' : c ∈ perpendicular a := (mem_product.mp hc).1

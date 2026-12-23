@@ -1,4 +1,9 @@
-import C710.Proofs.TorusParts
+module
+
+public import C710.Proofs.TorusParts
+
+@[expose] public section
+
 
 /-! The periodic integration by parts identity on individual Fourier modes. -/
 

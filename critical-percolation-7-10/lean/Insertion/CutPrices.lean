@@ -1,5 +1,10 @@
-import Insertion.CutCompare
-import Insertion.MatrixCaps
+module
+
+public import Insertion.CutCompare
+public import Insertion.MatrixCaps
+
+@[expose] public section
+
 
 /-! N29, lines 749–750 and 1558–1577. Sum the positive stopped-event diagrams. -/
 noncomputable section

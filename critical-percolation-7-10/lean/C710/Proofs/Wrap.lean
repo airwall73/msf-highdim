@@ -1,5 +1,10 @@
-import C710.Proofs.SmoothShell
-import Mathlib.Algebra.Order.ToIntervalMod
+module
+
+public import C710.Proofs.SmoothShell
+public import Mathlib.Algebra.Order.ToIntervalMod
+
+@[expose] public section
+
 
 /-! Periodization of the cutoff. All translates have a collar on
 which the cutoff is one, so their derivatives agree on overlaps. -/

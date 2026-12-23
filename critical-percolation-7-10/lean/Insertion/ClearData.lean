@@ -1,4 +1,9 @@
-import Insertion.RapidData
+module
+
+public import Insertion.RapidData
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Separate the two locations of an off-diagonal arrival. Use an affine bound from the second update onward. -/
 noncomputable section

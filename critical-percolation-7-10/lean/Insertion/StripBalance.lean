@@ -1,4 +1,9 @@
-import Insertion.StripMissWeight
+module
+
+public import Insertion.StripMissWeight
+
+@[expose] public section
+
 
 /-! M14–M16 (1558–1569). The histories whose initial cut has
 source zero are fully priced. State exactly how much is left

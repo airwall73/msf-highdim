@@ -1,4 +1,9 @@
-import Insertion.BallGap
+module
+
+public import Insertion.BallGap
+
+@[expose] public section
+
 
 /-! A05, lines 867–871 and 879–882. The zero fibre omits the origin.
 In each other fibre pair consecutive sites from the left endpoint. -/
@@ -18,7 +23,7 @@ def quota (R s : ℕ) := if s = 0 then 2*(R/2) else R-s
 def pairs (d R : ℕ) :=
   2*(R/2) + ∑ s ∈ range (R-1), (R-(s+1)) * (size d (s+1) - size d s)
 
-private theorem shell (s : ℕ) (hs : s+1 ≤ R) :
+theorem shell (s : ℕ) (hs : s+1 ≤ R) :
     ((fibres d R).filter fun y => l1 y = s+1).card = size d (s+1) - size d s := by
   have he : ((fibres d R).filter fun y => l1 y = s+1) =
       fibres d (s+1) \ fibres d s := by

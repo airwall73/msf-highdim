@@ -1,4 +1,9 @@
-import Insertion.CoefficientSeries
+module
+
+public import Insertion.CoefficientSeries
+
+@[expose] public section
+
 
 /-! INIT, N29 and P04 (lines 576, 749–755, 784–795, 1577–1592).
 A test on positive finite subsums controls the whole spatial coefficient,

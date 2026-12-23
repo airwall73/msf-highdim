@@ -1,4 +1,9 @@
-import Insertion.ChainReturn
+module
+
+public import Insertion.ChainReturn
+
+@[expose] public section
+
 
 /-! M17–M19 (1529–1533 and 1571–1575). Shift the initial
 shell tables one unit at a time. At radius k at most k of

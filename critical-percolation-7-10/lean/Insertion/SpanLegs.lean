@@ -1,4 +1,9 @@
-import Insertion.SpanMirror
+module
+
+public import Insertion.SpanMirror
+
+@[expose] public section
+
 
 /-! M15–M16, 1569. The two simple legs incident to a mark.
 Reflection takes place on a finite enlargement of the endpoint set. -/

@@ -1,4 +1,9 @@
-import Insertion.Angular
+module
+
+public import Insertion.Angular
+
+@[expose] public section
+
 
 /-! S12 and S14, lines 450–456, 491–506. Exact parity costs from HKS
 (5.29)–(5.34), (5.97)–(5.101). The initial estimates (5.114)–(5.118)
@@ -49,12 +54,12 @@ theorem substitution :
     7*(H+I+J) ≤ 1256/10^6 ∧ 7*(ρ^2*(v₂+v₁)*C^2+J) ≤ 2*(1256/10^6) := by
   norm_num [first,A,D,H,I,J,X,Y,v₀,v₁,v₂,v₃,ρ,C,T,B,r,e₁,e₂,e₃,η,k,l,g]
 
-private theorem linear_price (n : ℕ) : 2*(n:ℝ)+1 ≤ (3:ℝ)^n := by
+theorem linear_price (n : ℕ) : 2*(n:ℝ)+1 ≤ (3:ℝ)^n := by
   induction n with
   | zero => norm_num
   | succ n ih => rw [pow_succ,Nat.cast_succ]; linarith [(Nat.cast_nonneg (α := ℝ) n)]
 
-private theorem tail (n : ℕ) {a b c m : ℝ} (hm : 4 ≤ m) (hc : 0 ≤ c)
+theorem tail (n : ℕ) {a b c m : ℝ} (hm : 4 ≤ m) (hc : 0 ≤ c)
     (ha : m*a ≤ c) (hb : m*b ≤ 2*c) :
     (4*(n:ℝ)+m)*(a+n*b)*(ρ^2)^n ≤ c*(1/500)^n := by
   have hp := linear_price n

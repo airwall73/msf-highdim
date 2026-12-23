@@ -1,4 +1,9 @@
-import Insertion.ChainCaps
+module
+
+public import Insertion.ChainCaps
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1205, 1571–1575). The two terminal rows are
 linear combinations of a deleted connection and an open two-leg

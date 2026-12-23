@@ -1,5 +1,10 @@
-import C710.Proofs.InteriorInputs
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+module
+
+public import C710.Proofs.InteriorInputs
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+
+@[expose] public section
+
 
 /-! A concrete smooth cutoff and its first derivative for the endpoint argument. -/
 

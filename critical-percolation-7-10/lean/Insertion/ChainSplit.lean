@@ -1,4 +1,9 @@
-import Insertion.ChainBranch
+module
+
+public import Insertion.ChainBranch
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1205, 1571–1575). Pass to the limit in
 the split vertex before summing further transitions. -/

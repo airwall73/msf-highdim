@@ -1,4 +1,9 @@
-import Insertion.LacePrices
+module
+
+public import Insertion.LacePrices
+
+@[expose] public section
+
 
 /-! S12 and S14, lines 176–195, 450–456 and 477–506. A finite-volume
 version of the remaining HKS tests. Only the full box sums through
@@ -33,7 +38,7 @@ def BoxTests (S : Set (Site d)) : Prop :=
       neighbourCost S p ≤ ENNReal.ofReal ((101/100)^2*(109/100)*(1850/10^6)))) →
     ∀ N, ∃ a, FiniteOrders hf p (region d N) a ∧ BoxOrders S N a
 
-private theorem row_limit {φ : ℕ → ℕ} {u : ℕ → ℕ → Site d → ℝ} {a : ℕ → Site d → ℝ}
+theorem row_limit {φ : ℕ → ℕ} {u : ℕ → ℕ → Site d → ℝ} {a : ℕ → Site d → ℝ}
     {b v : ℝ} (h : Admissible S) (hφ : StrictMono φ)
     (hu : ∀ n, FiniteOrders h.finite p (region d (φ n)) (u n))
     (ha : ∀ i x, Tendsto (fun n => u n i x) atTop (𝓝 (a i x))) (i : ℕ)

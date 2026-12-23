@@ -1,5 +1,10 @@
-import C710.Proofs.CubeDecay
-import C710.Proofs.CubeExpansion
+module
+
+public import C710.Proofs.CubeDecay
+public import C710.Proofs.CubeExpansion
+
+@[expose] public section
+
 
 /-! Fixed-point evaluation of all three cube series at once. -/
 namespace C710.Cube.Certificate

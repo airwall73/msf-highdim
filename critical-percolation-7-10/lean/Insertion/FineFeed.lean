@@ -1,4 +1,9 @@
-import Insertion.FineShell
+module
+
+public import Insertion.FineShell
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Use the smaller off-diagonal price in both unweighted and weighted propagation. -/
 noncomputable section

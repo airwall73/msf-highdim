@@ -1,4 +1,9 @@
-import Insertion.ReserveData
+module
+
+public import Insertion.ReserveData
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1529–1533, 1571–1575. Induct on both parities at once and retain the contribution from the right boundary. -/
 noncomputable section

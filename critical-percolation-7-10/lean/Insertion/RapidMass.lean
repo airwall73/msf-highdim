@@ -1,4 +1,9 @@
-import Insertion.RapidData
+module
+
+public import Insertion.RapidData
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Compare the first feed with a fraction of the geometric majorant. Retain the same fraction at each step. -/
 noncomputable section

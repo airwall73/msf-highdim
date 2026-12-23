@@ -1,4 +1,9 @@
-import C710.Proofs.TriangleLimit
+module
+
+public import C710.Proofs.TriangleLimit
+
+@[expose] public section
+
 
 /-! Integration to the critical point and evaluation of the two numerical bounds. -/
 noncomputable section

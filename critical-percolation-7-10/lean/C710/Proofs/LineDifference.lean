@@ -1,6 +1,11 @@
-import C710.Proofs.Differences
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import C710.Proofs.Differences
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Analysis.Calculus.MeanValue
+
+@[expose] public section
+
 
 /-! Uniform second differences away from the singularity in §2.1. -/
 

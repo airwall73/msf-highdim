@@ -1,5 +1,10 @@
-import Insertion.ReserveGrowth
-import Insertion.LocalFront
+module
+
+public import Insertion.ReserveGrowth
+public import Insertion.LocalFront
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Verify the transition to the alternating matrix lower bound separately on each continuation segment. -/
 noncomputable section

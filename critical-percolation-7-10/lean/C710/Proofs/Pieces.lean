@@ -1,4 +1,9 @@
-import C710.Proofs.Partitions
+module
+
+public import C710.Proofs.Partitions
+
+@[expose] public section
+
 
 /-! Graphs, marks and crossing capacities for the seven local lace pieces. -/
 

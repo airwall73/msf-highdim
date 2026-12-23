@@ -1,4 +1,9 @@
-import Insertion.QuotaStep
+module
+
+public import Insertion.QuotaStep
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Entrance prices at orders two and three are compared directly. The remaining orders use the linear lower row. -/
 noncomputable section

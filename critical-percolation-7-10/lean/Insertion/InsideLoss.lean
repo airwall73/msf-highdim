@@ -1,4 +1,9 @@
-import Insertion.Pairing
+module
+
+public import Insertion.Pairing
+
+@[expose] public section
+
 
 /-! S12, S14, lines 450–456 and 491–498. The two-step term in the
 cosine budget inside the bootstrap. Only regular frequencies enter. -/
@@ -37,7 +42,7 @@ theorem angular_drop (hd : 7 ≤ d) (h : Admissible S) (hn : S.Nonempty)
     drop (product S p) k l ≤ Cost.g * comparison S k l :=
   (le_abs_self _).trans (angular_drop_abs hd h hn hs hb hi hr)
 
-private theorem comparison_price (hd : 7 ≤ d) (h : Admissible S) (hu : ∀ i, Pi.single i 1 ∈ S)
+theorem comparison_price (hd : 7 ≤ d) (h : Admissible S) (hu : ∀ i, Pi.single i 1 ∈ S)
     (k : Frequency d) (hc : Common S) :
     let f := fun l => stepSymbol S l ^ 2 * green S l * comparison S k l
     Integrable f (torusMeasure d) ∧

@@ -1,4 +1,9 @@
-import C710.Proofs.RadialCost
+module
+
+public import C710.Proofs.RadialCost
+
+@[expose] public section
+
 
 /-! Uniform absorption at every order through the ceiling, including
 the exceptional high factor when s is nonintegral. -/

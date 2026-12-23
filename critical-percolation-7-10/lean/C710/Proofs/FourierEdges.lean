@@ -1,5 +1,10 @@
-import C710.Proofs.StripPower
-import Mathlib.MeasureTheory.Function.L2Space
+module
+
+public import C710.Proofs.StripPower
+public import Mathlib.MeasureTheory.Function.L2Space
+
+@[expose] public section
+
 
 /-! Orthogonality and the two boundary estimates for D04. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.ThirdCheck
+module
+
+public import Insertion.ThirdCheck
+
+@[expose] public section
+
 
 /-! M17–M19, 1571–1575. The directed mass comparison at N = 4.
 All six rational checks are against the lower side of the certified

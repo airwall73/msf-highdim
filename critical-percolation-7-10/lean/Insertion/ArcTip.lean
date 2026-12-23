@@ -1,4 +1,9 @@
-import Insertion.ArcWeight
+module
+
+public import Insertion.ArcWeight
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). A nonzero gap forces a punctured arch. Average its weighted leg first, including when the other leg has zero shift. -/
 noncomputable section

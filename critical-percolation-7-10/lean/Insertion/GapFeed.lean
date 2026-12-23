@@ -1,5 +1,10 @@
-import Insertion.GapStep
-import Insertion.GapSurface
+module
+
+public import Insertion.GapStep
+public import Insertion.GapSurface
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Bound the unweighted charge at every shifted gap after one step. -/
 noncomputable section

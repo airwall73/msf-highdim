@@ -1,5 +1,10 @@
-import C710.Proofs.OrderRate
-import C710.Proofs.Reduction
+module
+
+public import C710.Proofs.OrderRate
+public import C710.Proofs.Reduction
+
+@[expose] public section
+
 
 /-! The two positive-order estimates of §2.2, conditional only on
 the coordinate identifications of the listed rooted graphs and LNW,

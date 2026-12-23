@@ -1,4 +1,9 @@
-import Insertion.LoopMark
+module
+
+public import Insertion.LoopMark
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Specialization to the ordinary subcritical Fourier transforms. -/
 noncomputable section

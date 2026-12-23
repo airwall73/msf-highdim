@@ -1,4 +1,9 @@
-import C710.Proofs.TreeBounds
+module
+
+public import C710.Proofs.TreeBounds
+
+@[expose] public section
+
 
 /-! One bound for every marked or unmarked line, independent of p. -/
 

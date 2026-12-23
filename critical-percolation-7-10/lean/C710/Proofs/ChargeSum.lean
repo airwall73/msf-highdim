@@ -1,4 +1,9 @@
-import C710.Proofs.EnergyBound
+module
+
+public import C710.Proofs.EnergyBound
+
+@[expose] public section
+
 
 /-! One density for all orders and directions. -/
 

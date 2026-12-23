@@ -1,6 +1,11 @@
-import C710.Proofs.SpatialTails
-import C710.Proofs.TruncatedGap
-import C710.Proofs.LowTerms
+module
+
+public import C710.Proofs.SpatialTails
+public import C710.Proofs.TruncatedGap
+public import C710.Proofs.LowTerms
+
+@[expose] public section
+
 
 /-! The remaining direct assumptions of the proof of Proposition 1.2. -/
 

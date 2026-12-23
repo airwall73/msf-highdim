@@ -1,4 +1,9 @@
-import Insertion.CostCut
+module
+
+public import Insertion.CostCut
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Improve the off-diagonal two-arm price using the punctured Green kernel. -/
 noncomputable section

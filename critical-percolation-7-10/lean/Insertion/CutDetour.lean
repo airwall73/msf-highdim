@@ -1,4 +1,9 @@
-import Insertion.CutSeed
+module
+
+public import Insertion.CutSeed
+
+@[expose] public section
+
 
 /-! M13–M14, line 1556. Control the deleted-edge connection by two
 applications of the integrated pivotal estimate (655–660) and the

@@ -1,5 +1,10 @@
-import C710.Proofs.ChainTerms
-import C710.Proofs.LocalPieces
+module
+
+public import C710.Proofs.ChainTerms
+public import C710.Proofs.LocalPieces
+
+@[expose] public section
+
 
 /-! Termwise insertion of two marks into the full positive diagram. -/
 

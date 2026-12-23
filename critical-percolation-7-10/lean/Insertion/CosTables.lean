@@ -1,5 +1,10 @@
-import Insertion.CosInterval
-import Mathlib.Tactic.IntervalCases
+module
+
+public import Insertion.CosInterval
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
+
 
 /-! A11, lines 886–896 of revision 9df3e54. Each stored natural is
 2^25 times one plus the rounded cosine. The enclosing endpoints are
@@ -18,7 +23,7 @@ structure Valid (P : ℕ) (w : ℕ → ℕ) : Prop where
   bound : ∀ i ≤ P/2, w i ≤ 2*unit
   error : ∀ i ≤ P/2, |decode (w i) - Real.cos (2*Real.pi*i/P)| ≤ 1/2^25
 
-private theorem checked (P i w y a : ℕ) (hp : 0 < P) (hi : 2*i ≤ P)
+theorem checked (P i w y a : ℕ) (hp : 0 < P) (hi : 2*i ≤ P)
     (hy : y ≤ 2*scale)
     (h0 : |((2:ℝ)-(2*((314159265358979323846:ℝ)/10^20)*i/P/2^18)^2/2)*scale - y| ≤ (1:ℝ))
     (h1 : iterate 18 y = a)

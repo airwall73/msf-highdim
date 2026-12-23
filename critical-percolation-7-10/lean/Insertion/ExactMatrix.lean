@@ -1,4 +1,9 @@
-import Insertion.MatrixRounding
+module
+
+public import Insertion.MatrixRounding
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1571–1575. Domination of the exact positive recurrence at every order. -/
 namespace C710.NoBLE.Finite

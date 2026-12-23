@@ -1,4 +1,9 @@
-import Insertion.ImageSum
+module
+
+public import Insertion.ImageSum
+
+@[expose] public section
+
 
 /-! N08 and R09. The product comparison along each genuine path. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.LoopYoung
+module
+
+public import Insertion.LoopYoung
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Rational bounds for the two quadratic sums. -/
 noncomputable section

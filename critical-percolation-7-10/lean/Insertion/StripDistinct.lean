@@ -1,4 +1,9 @@
-import Insertion.StripMeeting
+module
+
+public import Insertion.StripMeeting
+
+@[expose] public section
+
 
 /-! M14–M19 (1159–1173, 1558–1575). Every uncharged terminal
 event uses different vertices of the through set, with the endpoint

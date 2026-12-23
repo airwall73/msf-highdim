@@ -1,5 +1,10 @@
-import Insertion.StripSlice
-import Mathlib.Analysis.Normed.Group.Tannery
+module
+
+public import Insertion.StripSlice
+public import Mathlib.Analysis.Normed.Group.Tannery
+
+@[expose] public section
+
 
 /-! M14–M19, lines 1558–1575. Truncate all cuts to a finite set
 of sites. Both source sites and full clusters must fit. The limit

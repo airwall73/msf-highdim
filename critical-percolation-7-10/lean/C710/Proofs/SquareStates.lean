@@ -1,4 +1,9 @@
-import C710.Proofs.TriangleFourier
+module
+
+public import C710.Proofs.TriangleFourier
+
+@[expose] public section
+
 
 /-! Appendix B. The three-state extension count for simple paths. -/
 noncomputable section

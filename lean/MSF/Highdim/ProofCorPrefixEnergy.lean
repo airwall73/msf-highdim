@@ -1,5 +1,10 @@
-import MSF.Highdim.StatementsB
-import MSF.Highdim.Vocabulary
+module
+
+public import MSF.Highdim.StatementsB
+public import MSF.Highdim.Vocabulary
+
+@[expose] public section
+
 
 namespace MSF.Highdim
 
@@ -7,10 +12,8 @@ open Filter MeasureTheory
 open WP2 (Site box rad)
 open scoped Topology
 
-open private localTestBounds localTestRadius targetDensityBounds localTargetTestCount
-  isVolumeExponent weakExitLaw_isProbabilityMeasure from MSF.Highdim.StatementsB
 
-private theorem localTestBounds_extend {d R : ℕ} {hBar h₀ c_arm : ℝ}
+theorem localTestBounds_extend {d R : ℕ} {hBar h₀ c_arm : ℝ}
     (hBarPos : 0 < hBar) (hArm : 0 < c_arm) (hTests : localTestBounds d R hBar c_arm) :
     localTestBounds d R h₀ c_arm := by
   obtain ⟨C, hC, hBound⟩ := hTests
@@ -46,7 +49,7 @@ private theorem localTestBounds_extend {d R : ℕ} {hBar h₀ c_arm : ℝ}
           ((le_max_right _ _).trans (le_max_right _ _)) hBarPos.le
         _ ≤ C' * h := mul_le_mul_of_nonneg_left hhBar hC'.le
 
-private theorem targetDensityBounds_extend {d R : ℕ} {hBar h₀ c_arm : ℝ}
+theorem targetDensityBounds_extend {d R : ℕ} {hBar h₀ c_arm : ℝ}
     (hBarPos : 0 < hBar) (hArm : 0 < c_arm) (hDensity : targetDensityBounds d R hBar c_arm) :
     targetDensityBounds d R h₀ c_arm := by
   obtain ⟨C, hC, hBound⟩ := hDensity
@@ -98,7 +101,7 @@ private theorem targetDensityBounds_extend {d R : ℕ} {hBar h₀ c_arm : ℝ}
       positivity
     exact ⟨hEmpty _ (fun _ _ hz => hz.1), hEmpty _ (fun _ _ hz => hz.2)⟩
 
-private theorem tendsto_log_sq_mul_rpow {χ : ℝ} (hχ : χ < 0) :
+theorem tendsto_log_sq_mul_rpow {χ : ℝ} (hχ : χ < 0) :
     Tendsto (fun n : ℕ => Real.log (2 * (n : ℝ)) ^ (2 : ℕ) * (n : ℝ) ^ χ) atTop (𝓝 0) := by
   have hlog : Tendsto (fun x : ℝ => Real.log x ^ (2 : ℕ) * x ^ χ) atTop (𝓝 0) := by
     refine (isLittleO_log_rpow_rpow_atTop 2 (neg_pos.mpr hχ)).tendsto_div_nhds_zero.congr' ?_

@@ -1,4 +1,9 @@
-import Insertion.CutGate
+module
+
+public import Insertion.CutGate
+
+@[expose] public section
+
 
 /-! M14 (1556). Factor at the component of zero after deleting
 the specified vertex. No independence is assumed for random sets. -/

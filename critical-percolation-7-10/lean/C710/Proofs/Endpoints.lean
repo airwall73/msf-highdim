@@ -1,4 +1,9 @@
-import C710.Proofs.Orbit
+module
+
+public import C710.Proofs.Orbit
+
+@[expose] public section
+
 
 /-! Orbit estimates for the endpoint bounds in §4.3. -/
 

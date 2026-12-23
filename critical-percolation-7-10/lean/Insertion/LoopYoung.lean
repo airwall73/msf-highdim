@@ -1,4 +1,9 @@
-import Insertion.LoopBound
+module
+
+public import Insertion.LoopBound
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. A normalized three-factor inequality on the torus. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.LoopTriangle
+module
+
+public import Insertion.LoopTriangle
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Fourier coefficients of a squared translated kernel. -/
 noncomputable section

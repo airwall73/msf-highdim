@@ -1,4 +1,9 @@
-import C710.Proofs.ClusterPositive
+module
+
+public import C710.Proofs.ClusterPositive
+
+@[expose] public section
+
 
 /-! The critical transform along the K01 subsequence, §2.3. -/
 

@@ -1,4 +1,9 @@
-import C710.Proofs.TreeInjection
+module
+
+public import C710.Proofs.TreeInjection
+
+@[expose] public section
+
 
 /-! Products over the 100 trees of (8). Use a normalized arithmetic-geometric
 mean estimate so that unused copies cost at most one. -/

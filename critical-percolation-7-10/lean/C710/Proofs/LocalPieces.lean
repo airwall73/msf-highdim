@@ -1,4 +1,9 @@
-import C710.Proofs.MarkBounds
+module
+
+public import C710.Proofs.MarkBounds
+
+@[expose] public section
+
 
 /-! Uniform local estimates on every marked piece from §2.2. -/
 

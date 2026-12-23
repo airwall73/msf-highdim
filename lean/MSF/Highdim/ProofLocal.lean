@@ -1,4 +1,9 @@
-import MSF.Highdim.ProofExploration
+module
+
+public import MSF.Highdim.ProofExploration
+
+@[expose] public section
+
 
 /-! Two-point bounds in a cube, Lemma 8 of the manuscript. -/
 
@@ -8,36 +13,27 @@ namespace MSF.Highdim
 
 open MeasureTheory Set
 open WP2 (Site box rad)
+open WP2.AbsorbAssembly (count_layer shellCount shellRadius shellRadius_pos)
 open WP2.FaceMass (finiteBox mem_finiteBox coe_finiteBox card_finiteBox)
 open scoped BigOperators Classical
 
-open private connectedIn cubeTwoPointBounds twoPointIn from MSF.Highdim.StatementsA
-open private exteriorCriticalCluster measurable_reflTransGen from MSF.Highdim.StatementsB
-open private cubeBonds labelInfo measurableSet_exteriorCluster_eq measurableSet_labelInfo
-  measurable_spreadOpened spreadLaw_probability spreadLaw_real_inter spreadWeight_eq_label
-  from MSF.Highdim.ProofForestLower
-open private kernel_two_pos rad_le_of_spreadAdj rad_triangle from MSF.Highdim.ProofDyadicDensity
-open private kernel_near spreadPc_lt_one_of_meanField from MSF.Highdim.ProofPropPoint
-open private kernel_nonneg kernel_sub_comm from MSF.Highdim.ProofPropUpper
-open private critical_twoPoint_le from MSF.Highdim.ProofExploration
-open private count_layer shellCount shellRadius shellRadius_pos from MSF.Highdim.Vocabulary
 
 attribute [local instance] spreadLaw_probability
 
 variable {d R : ℕ}
 
-private abbrev connectionEvent (R : ℕ) (A : Set (Site d)) (p : ℝ) (z y : Site d) :
+abbrev connectionEventLocal (R : ℕ) (A : Set (Site d)) (p : ℝ) (z y : Site d) :
     Set (SpreadWgt d R) := {ω | connectedIn A (spreadOpened ω p) z y}
 
-private theorem twoPoint_mono_domain {A B : Set (Site d)} (h : A ⊆ B) (p : ℝ)
+theorem twoPoint_mono_domain {A B : Set (Site d)} (h : A ⊆ B) (p : ℝ)
     (z y : Site d) : twoPointIn R A p z y ≤ twoPointIn R B p z y := by
   refine measureReal_mono ?_ (measure_ne_top _ _)
   rintro ω ⟨hz, hy, hp⟩
   exact ⟨h hz, h hy, Relation.ReflTransGen.mono
     (fun _ _ hab => ⟨h hab.1, h hab.2.1, hab.2.2⟩) _ _ hp⟩
 
-private theorem connectionEvent_labelInfo (A : Set (Site d)) (p : ℝ) (z y : Site d) :
-    MeasurableSet[labelInfo (cubeBonds R A)] (connectionEvent R A p z y) := by
+theorem connectionEvent_labelInfo (A : Set (Site d)) (p : ℝ) (z y : Site d) :
+    MeasurableSet[labelInfo (cubeBonds R A)] (connectionEventLocal R A p z y) := by
   refine measurableSet_labelInfo ?_ ?_
   · exact (measurable_const.and (measurable_const.and (measurable_reflTransGen
       (fun u v => measurable_const.and (measurable_const.and (measurable_spreadOpened p u v)))
@@ -53,10 +49,10 @@ private theorem connectionEvent_labelInfo (A : Set (Site d)) (p : ℝ) (z y : Si
       · exact hv
     rwa [spreadWeight_eq_label η ha, ← hEq he, ← spreadWeight_eq_label ω ha]
 
-private abbrev clusterEvent (R : ℕ) (Q S : Finset (Site d)) (z : Site d) :
+abbrev clusterEvent (R : ℕ) (Q S : Finset (Site d)) (z : Site d) :
     Set (SpreadWgt d R) := {ω | exteriorCriticalCluster ω (Q : Set (Site d)) z = S}
 
-private theorem criticalCluster_stable {Q S : Set (Site d)} {ω η : SpreadWgt d R}
+theorem criticalCluster_stable {Q S : Set (Site d)} {ω η : SpreadWgt d R}
     {z : Site d} (hz : z ∈ Q) (hS : exteriorCriticalCluster ω Q z = S)
     (hAgree : ∀ a ∈ S, ∀ b ∈ Q,
       spreadOpened ω (spreadPc d R : ℝ) a b ↔ spreadOpened η (spreadPc d R : ℝ) a b) :
@@ -79,7 +75,7 @@ private theorem criticalCluster_stable {Q S : Set (Site d)} {ω η : SpreadWgt d
   rw [← hS]
   exact Set.Subset.antisymm (fun _ h => hBackward h.2.2) (fun _ h => hForward h.2.2)
 
-private theorem critical_exit_closed {Q S : Set (Site d)} {ω : SpreadWgt d R} {z u v : Site d}
+theorem critical_exit_closed {Q S : Set (Site d)} {ω : SpreadWgt d R} {z u v : Site d}
     (hS : exteriorCriticalCluster ω Q z = S) (hu : u ∈ S) (hv : v ∈ Q \ S)
     (ha : spreadAdj R u v) : (spreadPc d R : ℝ) < spreadWeight ω u v := by
   apply lt_of_not_ge
@@ -91,13 +87,13 @@ private theorem critical_exit_closed {Q S : Set (Site d)} {ω : SpreadWgt d R} {
 
 /-- For a specified critical cluster, an exit label is uniform above the critical
 threshold. Connections in the exterior use independent labels. -/
-private theorem cluster_exit_factor {Q S : Finset (Site d)} {z u v y : Site d}
+theorem cluster_exit_factor {Q S : Finset (Site d)} {z u v y : Site d}
     (hz : z ∈ Q) (hu : u ∈ S) (hv : v ∈ Q) (hvS : v ∉ S) (ha : spreadAdj R u v)
     {h : ℝ} (hh : 0 ≤ h) (hTop : (spreadPc d R : ℝ) + h ≤ 1)
     (hpc : (spreadPc d R : ℝ) < 1) :
     (spreadLaw d R).real ((clusterEvent R Q S z ∩
       {ω | spreadWeight ω u v ∈ Ioc (spreadPc d R : ℝ) ((spreadPc d R : ℝ) + h)}) ∩
-      connectionEvent R ((Q : Set (Site d)) \ S) ((spreadPc d R : ℝ) + h) v y) =
+      connectionEventLocal R ((Q : Set (Site d)) \ S) ((spreadPc d R : ℝ) + h) v y) =
     (h / (1 - (spreadPc d R : ℝ))) * (spreadLaw d R).real (clusterEvent R Q S z) *
       twoPointIn R ((Q : Set (Site d)) \ S) ((spreadPc d R : ℝ) + h) v y := by
   let μ := spreadLaw d R
@@ -190,7 +186,7 @@ private theorem cluster_exit_factor {Q S : Finset (Site d)} {z u v y : Site d}
     hBandMass]
   rfl
 
-private theorem last_departure {V : Type*} {Q S : Set V} {edge : V → V → Prop} {z y : V}
+theorem last_departure {V : Type*} {Q S : Set V} {edge : V → V → Prop} {z y : V}
     (path : Relation.ReflTransGen (fun u v => u ∈ Q ∧ v ∈ Q ∧ edge u v) z y)
     (hz : z ∈ S) (hy : y ∈ Q \ S) :
     ∃ u ∈ S ∩ Q, ∃ v ∈ Q \ S, edge u v ∧
@@ -205,7 +201,7 @@ private theorem last_departure {V : Type*} {Q S : Set V} {edge : V → V → Pro
 
 /-- The sprinkling inequality in lines 519–525, obtained by taking the last
 departure from the critical cluster of the source. -/
-private theorem twoPoint_sprinkling (Q : Finset (Site d)) {z y : Site d} (hz : z ∈ Q)
+theorem twoPoint_sprinkling (Q : Finset (Site d)) {z y : Site d} (hz : z ∈ Q)
     {h : ℝ} (hh : 0 ≤ h) (hTop : (spreadPc d R : ℝ) + h ≤ 1)
     (hpc : (spreadPc d R : ℝ) < 1) :
     twoPointIn R Q ((spreadPc d R : ℝ) + h) z y ≤ twoPointIn R Q (spreadPc d R : ℝ) z y +
@@ -217,8 +213,8 @@ private theorem twoPoint_sprinkling (Q : Finset (Site d)) {z y : Site d} (hz : z
   let slices (u v : Site d) := Q.powerset.filter fun S => u ∈ S ∧ v ∉ S
   let exit (u v : Site d) := ⋃ S ∈ slices u v,
     (clusterEvent R Q S z ∩ {ω | spreadWeight ω u v ∈ Ioc q p}) ∩
-      connectionEvent R ((Q : Set (Site d)) \ S) p v y
-  have hCover : connectionEvent R Q p z y ⊆ connectionEvent R Q q z y ∪
+      connectionEventLocal R ((Q : Set (Site d)) \ S) p v y
+  have hCover : connectionEventLocal R Q p z y ⊆ connectionEventLocal R Q q z y ∪
       ⋃ u ∈ Q, ⋃ v ∈ Q.filter (spreadAdj R u), exit u v := by
     intro ω hPath
     let K := exteriorCriticalCluster ω (Q : Set (Site d)) z
@@ -257,7 +253,7 @@ private theorem twoPoint_sprinkling (Q : Finset (Site d)) {z y : Site d} (hz : z
     have hr : 0 ≤ h / (1 - q) := div_nonneg hh (sub_nonneg.mpr hpc.le)
     calc
       _ ≤ ∑ S ∈ slices u v, μ.real ((clusterEvent R Q S z ∩
-          {ω | spreadWeight ω u v ∈ Ioc q p}) ∩ connectionEvent R ((Q : Set (Site d)) \ S) p v y) :=
+          {ω | spreadWeight ω u v ∈ Ioc q p}) ∩ connectionEventLocal R ((Q : Set (Site d)) \ S) p v y) :=
         measureReal_biUnion_finset_le _ _
       _ ≤ ∑ S ∈ slices u v, (h / (1 - q)) * μ.real (clusterEvent R Q S z) * twoPointIn R Q p v y := by
         refine Finset.sum_le_sum fun S hS => ?_
@@ -280,7 +276,7 @@ private theorem twoPoint_sprinkling (Q : Finset (Site d)) {z y : Site d} (hz : z
       (Finset.sum_le_sum fun v hv => hExit u v hv)
   exact (measureReal_mono hCover).trans ((measureReal_union_le _ _).trans (add_le_add (le_refl _) hUnion))
 
-private theorem kernel_mass_le (hd : 1 ≤ d) {m : ℕ} (hm : 0 < m)
+theorem kernel_mass_le (hd : 1 ≤ d) {m : ℕ} (hm : 0 < m)
     (S : Finset (Site d)) (hRad : ∀ w ∈ S, shellRadius w ≤ m) {j : ℝ} (hj : 1 ≤ j) :
     (∑ w ∈ S, k j w) ≤ shellCount d * (m : ℝ) ^ j := by
   have hm' : 0 < (m : ℝ) := Nat.cast_pos.mpr hm
@@ -316,7 +312,7 @@ private theorem kernel_mass_le (hd : 1 ≤ d) {m : ℕ} (hm : 0 < m)
         _ = shellCount d * ((m : ℝ) ^ (1 : ℝ) * (m : ℝ) ^ (j - 1)) := by rw [Real.rpow_one]; ring
         _ = _ := by rw [← Real.rpow_add hm', show 1 + (j - 1) = j by ring]
 
-private theorem cube_diameter {x z y : Site d} {n : ℕ} (hz : z ∈ box x n) (hy : y ∈ box x n) :
+theorem cube_diameter {x z y : Site d} {n : ℕ} (hz : z ∈ box x n) (hy : y ∈ box x n) :
     rad (y - z) ≤ 2 * n := by
   have hz' : (rad (z - x) : ℝ) ≤ n := Nat.cast_le.mpr hz
   have hy' : (rad (y - x) : ℝ) ≤ n := Nat.cast_le.mpr hy
@@ -326,7 +322,7 @@ private theorem cube_diameter {x z y : Site d} {n : ℕ} (hz : z ∈ box x n) (h
   rw [hSymm] at h
   exact_mod_cast (show (rad (y - z) : ℝ) ≤ 2 * (n : ℝ) from by linarith)
 
-private theorem cube_mass (hd : 1 ≤ d) {x z : Site d} {n : ℕ} (hz : z ∈ box x n)
+theorem cube_mass (hd : 1 ≤ d) {x z : Site d} {n : ℕ} (hz : z ∈ box x n)
     {j : ℝ} (hj : 1 ≤ j) :
     (∑ w ∈ finiteBox x n, k j (w - z)) ≤ shellCount d * (2 * (n : ℝ) + 1) ^ j := by
   let S := (finiteBox x n).image (· - z)
@@ -337,7 +333,7 @@ private theorem cube_mass (hd : 1 ≤ d) {x z : Site d} {n : ℕ} (hz : z ∈ bo
   simpa only [S, Finset.sum_image (fun _ _ _ _ he => sub_left_injective he),
     Nat.cast_add, Nat.cast_mul, Nat.cast_one, Nat.cast_ofNat] using h
 
-private theorem kernel_half_distance {j : ℝ} (hj : j ≤ d) {v w : Site d}
+theorem kernel_half_distance {j : ℝ} (hj : j ≤ d) {v w : Site d}
     (hle : 1 + (rad w : ℝ) ≤ 2 * (1 + (rad v : ℝ))) :
     k j v ≤ (2 : ℝ) ^ ((d : ℝ) - j) * k j w := by
   unfold k
@@ -350,7 +346,7 @@ private theorem kernel_half_distance {j : ℝ} (hj : j ≤ d) {v w : Site d}
 
 /-- The finite-volume convolution in lines 533 and 541–542. Summing the
 radial kernels up to the cube diameter suffices for the absorption estimate. -/
-private theorem cube_kernel_sum (hd : 6 < d) :
+theorem cube_kernel_sum (hd : 6 < d) :
     ∃ K : ℝ, 0 < K ∧ ∀ (x z y : Site d) (n : ℕ), z ∈ box x n → y ∈ box x n →
       ∀ j ∈ Icc (1 : ℝ) 2, (∑ w ∈ finiteBox x n, k j (w - z) * k 2 (y - w)) ≤
         K * (2 * (n : ℝ) + 1) ^ 2 * k j (y - z) := by
@@ -419,7 +415,7 @@ private theorem cube_kernel_sum (hd : 6 < d) :
         (L ^ (2 - j) * L ^ j) * k j (y - z) * shellCount d by ring, hPower]
       ring
 
-private theorem cube_edge_sum (hd : 6 < d) (R : ℕ) :
+theorem cube_edge_sum (hd : 6 < d) (R : ℕ) :
     ∃ K : ℝ, 0 < K ∧ ∀ (x z y : Site d) (n : ℕ), z ∈ box x n → y ∈ box x n →
       ∀ j ∈ Icc (1 : ℝ) 2,
         (∑ u ∈ finiteBox x n, ∑ v ∈ (finiteBox x n).filter (spreadAdj R u),
@@ -456,7 +452,7 @@ private theorem cube_edge_sum (hd : 6 < d) (R : ℕ) :
       exact Finset.sum_congr rfl fun _ _ => by ring
     _ ≤ _ := (mul_le_mul_of_nonneg_left (hConv x z y n hz hy j hj) hJ.le).trans_eq (by ring)
 
-private theorem containing_halfSpace (hd : 1 ≤ d) {x z : Site d} {n : ℕ}
+theorem containing_halfSpace (hd : 1 ≤ d) {x z : Site d} {n : ℕ}
     (hz : z ∈ box x n) (hNear : n < rad (z - x) + R) :
     ∃ (i : Fin d) (a : ℤ) (above : Bool),
       box x n ⊆ {w | if above then a ≤ w i else w i ≤ a} ∧ (z i - a).natAbs ≤ R := by

@@ -1,4 +1,9 @@
-import Insertion.LaceKernel
+module
+
+public import Insertion.LaceKernel
+
+@[expose] public section
+
 
 /-! N29, lines 749–750, 1577–1592. Spatial convolution formulas for every conversion order. -/
 noncomputable section

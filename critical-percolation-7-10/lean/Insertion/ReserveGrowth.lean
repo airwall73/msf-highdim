@@ -1,4 +1,9 @@
-import Insertion.ReservePool
+module
+
+public import Insertion.ReservePool
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1529–1533, 1571–1575. Compare an affine times geometric estimate with the matrix row by bounding successive differences. -/
 noncomputable section

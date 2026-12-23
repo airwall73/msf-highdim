@@ -1,4 +1,9 @@
-import Insertion.CutProfile
+module
+
+public import Insertion.CutProfile
+
+@[expose] public section
+
 
 /-! M14–M19, lines 1558–1577. Joint positive majorants with the certified tail added once. -/
 noncomputable section

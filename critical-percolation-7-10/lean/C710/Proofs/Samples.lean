@@ -1,4 +1,9 @@
-import C710.Proofs.StrongMajorant
+module
+
+public import C710.Proofs.StrongMajorant
+
+@[expose] public section
+
 
 /-! One sequence of radii for all high derivatives in a fixed direction. -/
 noncomputable section

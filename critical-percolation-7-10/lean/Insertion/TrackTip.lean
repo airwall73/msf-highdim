@@ -1,4 +1,9 @@
-import Insertion.TrackArch
+module
+
+public import Insertion.TrackArch
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Reflect the two open arms when charging the split contribution from the opposite end. -/
 noncomputable section

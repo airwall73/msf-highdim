@@ -1,4 +1,9 @@
-import Insertion.ArcWeight
+module
+
+public import Insertion.ArcWeight
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). At the first mark of the triangle, a zero displacement already vanishes. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.StripTriangle
+module
+
+public import Insertion.StripTriangle
+
+@[expose] public section
+
 
 /-! M14 (1558–1569). Bound the total mass of the two distinct
 visits after a zero cut. No independent-cluster assumption is used. -/

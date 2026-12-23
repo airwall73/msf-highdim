@@ -1,5 +1,10 @@
-import C710.Proofs.HKSBootstrap
-import C710.Proofs.Modes
+module
+
+public import C710.Proofs.HKSBootstrap
+public import C710.Proofs.Modes
+
+@[expose] public section
+
 
 /-! Scope checks X02, X04 and X05 in revision 9df3e54. -/
 

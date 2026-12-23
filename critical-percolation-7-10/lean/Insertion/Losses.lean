@@ -1,4 +1,9 @@
-import Insertion.CosInterval
+module
+
+public import Insertion.CosInterval
+
+@[expose] public section
+
 
 /-! A11, lines 867–875 and 886–887. Rational lower bounds for the
 six curvature and outer-gap cosine losses. -/

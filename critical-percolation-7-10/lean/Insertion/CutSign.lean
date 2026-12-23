@@ -1,5 +1,10 @@
-import Insertion.CutSides
-import Insertion.OverlapGain
+module
+
+public import Insertion.CutSides
+public import Insertion.OverlapGain
+
+@[expose] public section
+
 
 /-! M23L, M24. Keep the alternating signs before applying the
 majorants, and retain the common square contributions (1556–1592). -/

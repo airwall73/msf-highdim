@@ -1,4 +1,9 @@
-import Insertion.PivotTransport
+module
+
+public import Insertion.PivotTransport
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Enlarge the domain and the observation set of the actual feed. Its largest directional diagonal is controlled by one full visit. -/
 noncomputable section

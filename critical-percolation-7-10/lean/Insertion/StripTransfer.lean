@@ -1,5 +1,10 @@
-import Insertion.StripFinite
-import Insertion.StripLink
+module
+
+public import Insertion.StripFinite
+public import Insertion.StripLink
+
+@[expose] public section
+
 
 /-! M14–M19 (1558–1575). A positive recurrence indexed by the
 incoming direction, the deleted vertex and a single marked vertex.

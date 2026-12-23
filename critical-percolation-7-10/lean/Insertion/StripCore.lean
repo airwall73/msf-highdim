@@ -1,5 +1,10 @@
-import Insertion.StripRotate
-import Insertion.StripFit
+module
+
+public import Insertion.StripRotate
+public import Insertion.StripFit
+
+@[expose] public section
+
 
 /-! M14–M16 (1558–1569). Direct prices for the specified part of
 both order-one coefficients, including the shifted second moment. -/

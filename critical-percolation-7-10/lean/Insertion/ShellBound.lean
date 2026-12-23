@@ -1,5 +1,10 @@
-import Insertion.Balance
-import Insertion.ShellSound
+module
+
+public import Insertion.Balance
+public import Insertion.ShellSound
+
+@[expose] public section
+
 
 /-! Q07, lines 1611–1638. Apply each price at every Boolean vertex
 of the designated support size, and divide by the multiplicity.

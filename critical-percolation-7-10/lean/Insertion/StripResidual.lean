@@ -1,5 +1,10 @@
-import Insertion.StripAccount
-import Insertion.StripSlice
+module
+
+public import Insertion.StripAccount
+public import Insertion.StripSlice
+
+@[expose] public section
+
 
 /-! M14–M16 (1558–1569). Partition the actual order-one histories.
 The part at a nonzero first cut remains a stopped probability.

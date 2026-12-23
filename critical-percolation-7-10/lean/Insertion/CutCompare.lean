@@ -1,4 +1,9 @@
-import Insertion.CutOrders
+module
+
+public import Insertion.CutOrders
+
+@[expose] public section
+
 
 /-! N29, lines 749 and 1577. Positive comparisons for the two direction-indexed coefficients. -/
 noncomputable section

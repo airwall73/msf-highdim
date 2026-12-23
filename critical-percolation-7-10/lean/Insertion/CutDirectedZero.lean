@@ -1,4 +1,9 @@
-import Insertion.CutGateShift
+module
+
+public import Insertion.CutGateShift
+
+@[expose] public section
+
 
 /-! M13–M14, line 1556. The single open path price and the two
 root estimates give all three directed estimates of order zero. -/

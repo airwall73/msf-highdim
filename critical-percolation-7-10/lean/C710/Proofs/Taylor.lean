@@ -1,6 +1,11 @@
-import C710.Proofs.Isotropy
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+module
+
+public import C710.Proofs.Isotropy
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+
+@[expose] public section
+
 
 /-! The small-frequency Taylor remainder in (9), with an absolute second moment. -/
 

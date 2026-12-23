@@ -1,4 +1,9 @@
-import Insertion.TollKernel
+module
+
+public import Insertion.TollKernel
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Spend the second copy of the exterior moment only for a nonzero displacement of the double connection. -/
 noncomputable section

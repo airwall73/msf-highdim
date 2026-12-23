@@ -1,4 +1,9 @@
-import Insertion.StripPrune
+module
+
+public import Insertion.StripPrune
+
+@[expose] public section
+
 
 /-! M14–M17, lines 1175–1205 and 1558–1575. Removing a vertex
 can destroy a disjoint product only if it destroys one of the two

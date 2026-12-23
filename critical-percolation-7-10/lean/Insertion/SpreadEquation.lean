@@ -1,6 +1,11 @@
-import C710.Proofs.SpreadFourier
-import C710.Proofs.PivotLimit
-import C710.Proofs.LaceSymmetry
+module
+
+public import C710.Proofs.SpreadFourier
+public import C710.Proofs.PivotLimit
+public import C710.Proofs.LaceSymmetry
+
+@[expose] public section
+
 
 /-! S14–S15, lines 495–511. Use the actual subcritical pivotal expansion.
 The small block bound obtained from the walk rows also holds at z = 1.
@@ -15,7 +20,7 @@ open scoped ENNReal
 variable {d : ℕ} {S : Set (Site d)} {p : unitInterval}
   {a R : ℕ → Site d → ℝ} {ρ : ℝ≥0∞}
 
-private theorem vanish (h : Admissible S) (hne : S.Nonempty)
+theorem vanish (h : Admissible S) (hne : S.Nonempty)
     (ht : tDiagram S p ≠ ⊤) (hb : blockBound S p ρ) (hρ : ρ < 1)
     (hr : Blocks.Remainder S p R) :
     Tendsto (fun n => ⨆ x, ENNReal.ofReal |R (n+1) x|) atTop (𝓝 0) := by

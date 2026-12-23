@@ -1,4 +1,9 @@
-import Insertion.EndPrices
+module
+
+public import Insertion.EndPrices
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–501. Price the two ends and their interaction. -/
 noncomputable section

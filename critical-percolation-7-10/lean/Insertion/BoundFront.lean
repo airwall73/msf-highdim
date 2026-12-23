@@ -1,4 +1,9 @@
-import Insertion.BoundBudget
+module
+
+public import Insertion.BoundBudget
+
+@[expose] public section
+
 
 /-! M14–M19, 1558–1575. First transition with no previous source.
 Use a finite set of visit sites and pass to the limit after the

@@ -1,4 +1,9 @@
-import MSF.Highdim.ProofLocal
+module
+
+public import MSF.Highdim.ProofLocal
+
+@[expose] public section
+
 
 /-! Near-critical arms and connections to the target, Lemma 17 of the manuscript. -/
 
@@ -8,66 +13,51 @@ namespace MSF.Highdim
 
 open MeasureTheory Set
 open WP2 (Site box rad)
+open WP2.AbsorbAssembly (shellCount)
 open WP2.FaceMass (finiteBox mem_finiteBox coe_finiteBox card_finiteBox)
 open scoped BigOperators Classical
 
-open private connectedIn edgesBetween innerBoundary twoPointIn from MSF.Highdim.StatementsA
-open private cubeRim localTargetTest localTestRadius exteriorCriticalCluster weakExitLaw_isProbabilityMeasure
-  from MSF.Highdim.StatementsB
-open private cubeBonds labelInfo measurableSet_exteriorCluster_eq measurableSet_labelInfo path_crosses
-  spreadLaw_probability spreadLaw_real_inter spreadWeight_eq_label from MSF.Highdim.ProofForestLower
-open private rad_le_of_spreadAdj rad_triangle from MSF.Highdim.ProofDyadicDensity
-open private shellCount from MSF.Highdim.Vocabulary
-open private connectionEvent connectionEvent_labelInfo clusterEvent cluster_exit_factor
-  critical_exit_closed criticalCluster_stable cube_mass last_departure twoPoint_mono_domain twoPoint_sprinkling
-  from MSF.Highdim.ProofLocal
-open private connection connection_congr connection_probability critical_twoPoint_le
-  measurable_connection weakExit_real_inter weakWeight_eq_of_eqOn from MSF.Highdim.ProofExploration
-open private measurable_weakLabels resampleLabels weakLabels weakLabels_map weakLabels_weight weakThreshold_edge
-  from MSF.Highdim.ProofPropUpper
-open private incidentEdge weakExit_map_eval weakMarginal_exit weakWeight_incident
-  from MSF.Highdim.ProofPropPoint
 
 attribute [local instance] spreadLaw_probability weakExitLaw_isProbabilityMeasure
 
 variable {d R : ℕ} {D : Finset (Site d)}
 
-private theorem center_mem_box (z : Site d) (r : ℕ) : z ∈ box z r := by
+theorem center_mem_box (z : Site d) (r : ℕ) : z ∈ box z r := by
   simp [box, rad]
 
-private theorem rad_triangle_nat (x y z : Site d) :
+theorem rad_triangle_natLocalTests (x y z : Site d) :
     rad (x - z) ≤ rad (x - y) + rad (y - z) := by
   exact_mod_cast rad_triangle x y z
 
-private theorem adj_mem_box {u v : Site d} (ha : spreadAdj R u v) : v ∈ box u R :=
+theorem adj_mem_box {u v : Site d} (ha : spreadAdj R u v) : v ∈ box u R :=
   rad_le_of_spreadAdj (SimpleGraph.Adj.symm (G := spreadGraph d R) ha)
 
-private def hitEvent (R : ℕ) (Q W : Set (Site d)) (p : ℝ) (z : Site d) : Set (SpreadWgt d R) :=
+def hitEvent (R : ℕ) (Q W : Set (Site d)) (p : ℝ) (z : Site d) : Set (SpreadWgt d R) :=
   {ω | ∃ y ∈ W, connectedIn Q (spreadOpened ω p) z y}
 
-private def armEvent (R : ℕ) (p : ℝ) (z : Site d) (m : ℕ) : Set (SpreadWgt d R) :=
+def armEvent (R : ℕ) (p : ℝ) (z : Site d) (m : ℕ) : Set (SpreadWgt d R) :=
   {ω | ∃ y ∈ spreadCluster ω p z, m ≤ rad (y - z)}
 
-private theorem hitEvent_labelInfo (Q W : Set (Site d)) (p : ℝ) (z : Site d) :
+theorem hitEvent_labelInfo (Q W : Set (Site d)) (p : ℝ) (z : Site d) :
     MeasurableSet[labelInfo (cubeBonds R Q)] (hitEvent R Q W p z) := by
-  have he : hitEvent R Q W p z = ⋃ y ∈ W, connectionEvent R Q p z y := by
+  have he : hitEvent R Q W p z = ⋃ y ∈ W, connectionEventLocal R Q p z y := by
     ext ω
     simp [hitEvent]
   rw [he]
   exact MeasurableSet.biUnion W.to_countable (fun y _ => connectionEvent_labelInfo Q p z y)
 
-private theorem hitEvent_mono_domain {Q Q' W : Set (Site d)} (hQ : Q ⊆ Q') (p : ℝ) (z : Site d) :
+theorem hitEvent_mono_domain {Q Q' W : Set (Site d)} (hQ : Q ⊆ Q') (p : ℝ) (z : Site d) :
     hitEvent R Q W p z ⊆ hitEvent R Q' W p z := by
   rintro ω ⟨y, hy, hzQ, hyQ, hPath⟩
   exact ⟨y, hy, hQ hzQ, hQ hyQ,
     Relation.ReflTransGen.mono (fun _ _ h => ⟨hQ h.1, hQ h.2.1, h.2.2⟩) _ _ hPath⟩
 
-private theorem hitEvent_subset_arm {Q W : Set (Site d)} {p : ℝ} {z : Site d} {m : ℕ}
+theorem hitEvent_subset_arm {Q W : Set (Site d)} {p : ℝ} {z : Site d} {m : ℕ}
     (hW : ∀ y ∈ W, m ≤ rad (y - z)) : hitEvent R Q W p z ⊆ armEvent R p z m := by
   rintro ω ⟨y, hy, _, _, hPath⟩
   exact ⟨y, Relation.ReflTransGen.mono (fun _ _ he => he.2.2) _ _ hPath, hW y hy⟩
 
-private theorem armEvent_subset_hitEvent (p : ℝ) (z : Site d) (m : ℕ) :
+theorem armEvent_subset_hitEvent (p : ℝ) (z : Site d) (m : ℕ) :
     armEvent R p z m ⊆ hitEvent R (box z (m + R)) {y | m ≤ rad (y - z)} p z := by
   let Q := box z (m + R)
   let E := hitEvent R Q {y | m ≤ rad (y - z)} p z
@@ -81,7 +71,7 @@ private theorem armEvent_subset_hitEvent (p : ℝ) (z : Site d) (m : ℕ) :
       · by_cases hu : m ≤ rad (u - z)
         · exact Or.inr ⟨u, hu, hc⟩
         · have hStep : rad (v - u) ≤ R := adj_mem_box he.1
-          have hv : v ∈ Q := (rad_triangle_nat v u z).trans (by omega)
+          have hv : v ∈ Q := (rad_triangle_natLocalTests v u z).trans (by omega)
           exact Or.inl ⟨hc.1, hv, hc.2.2.tail ⟨hc.2.1, hv, he⟩⟩
       · exact Or.inr hHit
   rintro ω ⟨y, hy, hm⟩
@@ -89,7 +79,7 @@ private theorem armEvent_subset_hitEvent (p : ℝ) (z : Site d) (m : ℕ) :
 
 /-- For each critical cluster, the exit band and the path in its complement
 factor as in the two-point sprinkling inequality. -/
-private theorem cluster_exit_hit_factor {Q S : Finset (Site d)} {z u v : Site d}
+theorem cluster_exit_hit_factor {Q S : Finset (Site d)} {z u v : Site d}
     (hz : z ∈ Q) (hu : u ∈ S) (hv : v ∈ Q) (hvS : v ∉ S) (ha : spreadAdj R u v)
     {h : ℝ} (hh : 0 ≤ h) (hTop : (spreadPc d R : ℝ) + h ≤ 1)
     (hpc : (spreadPc d R : ℝ) < 1) (W : Set (Site d)) :
@@ -104,13 +94,13 @@ private theorem cluster_exit_hit_factor {Q S : Finset (Site d)} {z u v : Site d}
   let μ := spreadLaw d R
   let e : SpreadBond d R := ⟨s(u, v), ha⟩
   have hvA : v ∈ A := ⟨hv, hvS⟩
-  have hRefl : connectionEvent R A p v v = univ := by
+  have hRefl : connectionEventLocal R A p v v = univ := by
     ext ω
     exact ⟨fun _ => mem_univ _, fun _ => ⟨hvA, hvA, .refl⟩⟩
   have hBand : μ.real (K ∩ E) = (h / (1 - q)) * μ.real K := by
     have hFactor := cluster_exit_factor hz hu hv hvS ha hh hTop hpc (y := v)
-    change μ.real ((K ∩ E) ∩ connectionEvent R A p v v) =
-      (h / (1 - q)) * μ.real K * μ.real (connectionEvent R A p v v) at hFactor
+    change μ.real ((K ∩ E) ∩ connectionEventLocal R A p v v) =
+      (h / (1 - q)) * μ.real K * μ.real (connectionEventLocal R A p v v) at hFactor
     simpa [hRefl] using hFactor
   have hE : E = (fun ω : SpreadWgt d R => ω e) ⁻¹'
       {l : unitInterval | (l : ℝ) ∈ Ioc q p} := by
@@ -136,7 +126,7 @@ private theorem cluster_exit_hit_factor {Q S : Finset (Site d)} {z u v : Site d}
 
 /-- On leaving the critical cluster for the last time, the remaining arm
 uses only bonds in its complement. -/
-private theorem hit_sprinkling (Q U : Finset (Site d)) (W : Set (Site d))
+theorem hit_sprinkling (Q U : Finset (Site d)) (W : Set (Site d))
     {z : Site d} (hz : z ∈ Q) (hW : W ⊆ (U : Set (Site d))ᶜ)
     {h : ℝ} (hh : 0 ≤ h) (hTop : (spreadPc d R : ℝ) + h ≤ 1)
     (hpc : (spreadPc d R : ℝ) < 1) {a : ℝ} (ha : 0 ≤ a)
@@ -212,7 +202,7 @@ private theorem hit_sprinkling (Q U : Finset (Site d)) (W : Set (Site d))
   exact (measureReal_biUnion_finset_le _ _).trans (Finset.sum_le_sum fun u hu =>
     (measureReal_biUnion_finset_le _ _).trans (Finset.sum_le_sum fun v hv => hExit u v hu hv))
 
-private theorem critical_exit_mass (mf : MeanField d R) :
+theorem critical_exit_mass (mf : MeanField d R) :
     ∃ J : ℝ, 0 < J ∧ ∀ (Q U : Finset (Site d)) (x z : Site d) (L : ℕ),
       1 ≤ L → U ⊆ finiteBox x L → z ∈ box x L →
       (∑ u ∈ U, ∑ _v ∈ Q.filter (spreadAdj R u), twoPointIn R Q (spreadPc d R : ℝ) z u) ≤
@@ -249,7 +239,7 @@ private theorem critical_exit_mass (mf : MeanField d R) :
       mul_le_mul_of_nonneg_left hMass (by dsimp [B]; positivity)
     _ = J * (L : ℝ) ^ 2 := by dsimp only [J]; ring
 
-private theorem div_sq_le_of_le_mul {a m s b : ℝ} (ha : 0 ≤ a) (hm : 0 < m) (hs : 0 < s)
+theorem div_sq_le_of_le_mul {a m s b : ℝ} (ha : 0 ≤ a) (hm : 0 < m) (hs : 0 < s)
     (h : m ≤ b * s) : a / s ^ 2 ≤ (b ^ 2 * a) / m ^ 2 := by
   apply (le_div_iff₀ (sq_pos_of_pos hm)).mpr
   rw [div_mul_eq_mul_div]
@@ -258,7 +248,7 @@ private theorem div_sq_le_of_le_mul {a m s b : ℝ} (ha : 0 ≤ a) (hm : 0 < m) 
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hm.le h 2) ha
 
 /-- The induction on the arm radius implements the absorption in lines 1819–1824. -/
-private theorem near_arm (inputs : paperLemPercolationInputs) (mf : MeanField d R)
+theorem near_arm (inputs : paperLemPercolationInputs) (mf : MeanField d R)
     (hpc : (spreadPc d R : ℝ) < 1) :
     ∃ ε : ℝ, 0 < ε ∧ ∃ C : ℝ, 0 < C ∧
       ∀ {h : ℝ}, 0 ≤ h → (spreadPc d R : ℝ) + h ≤ 1 →
@@ -300,8 +290,8 @@ private theorem near_arm (inputs : paperLemPercolationInputs) (mf : MeanField d 
       have hu' : rad (u - z) ≤ m / 2 := (mem_finiteBox ..).mp hu
       have hv' : rad (v - u) ≤ R := adj_mem_box (Finset.mem_filter.mp hv).2
       refine (measureReal_mono (hitEvent_subset_arm fun y hy => ?_)).trans (ih s hsm hs hsSmall v)
-      have hDist := rad_triangle_nat v u z
-      have hArm := rad_triangle_nat y v z
+      have hDist := rad_triangle_natLocalTests v u z
+      have hArm := rad_triangle_natLocalTests y v z
       change m ≤ rad (y - z) at hy
       dsimp [s]
       omega
@@ -313,7 +303,10 @@ private theorem near_arm (inputs : paperLemPercolationInputs) (mf : MeanField d 
     have hBad : (spreadLaw d R).real (hitEvent R Q (U : Set (Site d))ᶜ q z) ≤
         B / ((m / 2 : ℕ) : ℝ) ^ 2 := by
       have hIn := hCritical 0 (↑(m / 2 : ℕ)) z le_rfl
-        (div_nonneg (spreadPc d R).property.1 (by norm_num)) (by exact_mod_cast hHalf)
+        (div_nonneg (spreadPc d R).property.1 (by norm_num))
+        (by
+          rw [show palomarTwoR = (2 : ℝ) by norm_num [palomarTwoR]]
+          exact_mod_cast hHalf)
       have hCover : hitEvent R Q (U : Set (Site d))ᶜ q z ⊆
           {ω | ∃ u ∈ innerBoundary R (box z (m / 2)), u ∈ spreadCluster ω q z} := by
         rintro ω ⟨y, hy, _, _, hPath⟩
@@ -361,10 +354,10 @@ private theorem near_arm (inputs : paperLemPercolationInputs) (mf : MeanField d 
       _ ≤ C / (m : ℝ) ^ 2 := (add_le_add hFirst hSecond).trans_eq (by ring)
 
 /-- The oriented bonds from the test domain to the complement of `D`. -/
-private def terminalPairs (R : ℕ) (D Q : Finset (Site d)) : Finset (Site d × Site d) :=
+def terminalPairs (R : ℕ) (D Q : Finset (Site d)) : Finset (Site d × Site d) :=
   Q.biUnion fun u => ((finiteBox u R).filter fun v => v ∉ D ∧ spreadAdj R u v).image (Prod.mk u)
 
-private theorem mem_terminalPairs {Q : Finset (Site d)} {e : Site d × Site d} :
+theorem mem_terminalPairs {Q : Finset (Site d)} {e : Site d × Site d} :
     e ∈ terminalPairs R D Q ↔ e.1 ∈ Q ∧ e.2 ∉ D ∧ spreadAdj R e.1 e.2 := by
   constructor
   · intro he
@@ -375,10 +368,10 @@ private theorem mem_terminalPairs {Q : Finset (Site d)} {e : Site d × Site d} :
     exact Finset.mem_biUnion.mpr ⟨e.1, hu, Finset.mem_image.mpr
       ⟨e.2, Finset.mem_filter.mpr ⟨(mem_finiteBox ..).mpr (adj_mem_box ha), hv, ha⟩, rfl⟩⟩
 
-private def terminalFlux (R : ℕ) (D Q : Finset (Site d)) (p : ℝ) (z : Site d) : ℝ :=
+def terminalFlux (R : ℕ) (D Q : Finset (Site d)) (p : ℝ) (z : Site d) : ℝ :=
   ∑ e ∈ terminalPairs R D Q, twoPointIn R Q p z e.1
 
-private theorem terminalFlux_le_pioneer {Q : Finset (Site d)} (hQD : Q ⊆ D) (z : Site d) :
+theorem terminalFlux_le_pioneer {Q : Finset (Site d)} (hQD : Q ⊆ D) (z : Site d) :
     terminalFlux R D Q (spreadPc d R : ℝ) z ≤
       ∑' e : edgesBetween R (D : Set (Site d)) (D : Set (Site d))ᶜ,
         twoPointIn R D (spreadPc d R : ℝ) z e.val.1 := by
@@ -400,7 +393,7 @@ private theorem terminalFlux_le_pioneer {Q : Finset (Site d)} (hQD : Q ⊆ D) (z
   exact (Finset.sum_le_sum fun e _ => twoPoint_mono_domain hQD _ z e.1).trans
     (Finset.sum_le_sum_of_subset_of_nonneg hSub fun _ _ _ => measureReal_nonneg)
 
-private theorem terminalFlux_sprinkling {Q : Finset (Site d)} {z : Site d} (hz : z ∈ Q)
+theorem terminalFlux_sprinkling {Q : Finset (Site d)} {z : Site d} (hz : z ∈ Q)
     {h : ℝ} (hh : 0 ≤ h) (hTop : (spreadPc d R : ℝ) + h ≤ 1) (hpc : (spreadPc d R : ℝ) < 1)
     {M : ℝ} (hM : ∀ v ∈ Q, terminalFlux R D Q ((spreadPc d R : ℝ) + h) v ≤ M) :
     let q : ℝ := spreadPc d R
@@ -433,7 +426,7 @@ private theorem terminalFlux_sprinkling {Q : Finset (Site d)} {z : Site d} (hz :
 
 /-- The critical pioneer estimate remains bounded in the cube at the
 near-critical scale, as in lines 1832–1840. -/
-private theorem terminal_flux_bound (inputs : paperLemPercolationInputs) (mf : MeanField d R)
+theorem terminal_flux_bound (inputs : paperLemPercolationInputs) (mf : MeanField d R)
     (hpos : 0 < (spreadPc d R : ℝ)) (hpc : (spreadPc d R : ℝ) < 1) :
     ∃ ε : ℝ, 0 < ε ∧ ∃ E : ℝ, 0 < E ∧
       ∀ {h : ℝ}, 0 ≤ h → (spreadPc d R : ℝ) + h ≤ 1 →
@@ -468,7 +461,7 @@ private theorem terminal_flux_bound (inputs : paperLemPercolationInputs) (mf : M
       _ ≤ _ := add_le_add le_rfl (mul_le_mul_of_nonneg_right hCoeff hFw)
   exact (hMax z hz).trans (by linarith only [hRec])
 
-private theorem weak_terminal_factor {Q : Finset (Site d)} (hQD : Q ⊆ D) (z : Site d)
+theorem weak_terminal_factor {Q : Finset (Site d)} (hQD : Q ⊆ D) (z : Site d)
     {u v : Site d} (hu : u ∈ D) (hv : v ∉ D) (ha : spreadAdj R u v)
     {h : ℝ} (hh : 0 ≤ h) (hTop : (spreadPc d R : ℝ) + h ≤ 1) (hpc : (spreadPc d R : ℝ) < 1) :
     let q : ℝ := spreadPc d R
@@ -516,11 +509,11 @@ private theorem weak_terminal_factor {Q : Finset (Site d)} (hQD : Q ⊆ D) (z : 
     rw [← hEq (mem_singleton e.val)]
     exact hω
 
-private def terminalEvent (R : ℕ) (D Q : Finset (Site d)) (p : ℝ) (z : Site d) : Set (WeakExitWgt R D) :=
+def terminalEvent (R : ℕ) (D Q : Finset (Site d)) (p : ℝ) (z : Site d) : Set (WeakExitWgt R D) :=
   ⋃ e ∈ terminalPairs R D Q, connection Q p z e.1 ∩
     {ω | spreadOpened (weakExitExtend ω) p e.1 e.2}
 
-private theorem weak_terminal_le {Q : Finset (Site d)} (hQD : Q ⊆ D) (z : Site d)
+theorem weak_terminal_le {Q : Finset (Site d)} (hQD : Q ⊆ D) (z : Site d)
     {h : ℝ} (hh : 0 ≤ h) (hTop : (spreadPc d R : ℝ) + h ≤ 1) (hpc : (spreadPc d R : ℝ) < 1) :
     (weakExitLaw R D).real (terminalEvent R D Q ((spreadPc d R : ℝ) + h) z) ≤
       (h / (1 - (spreadPc d R : ℝ))) * terminalFlux R D Q ((spreadPc d R : ℝ) + h) z := by
@@ -531,10 +524,10 @@ private theorem weak_terminal_le {Q : Finset (Site d)} (hQD : Q ⊆ D) (z : Site
   obtain ⟨hu, hv, ha⟩ := mem_terminalPairs.mp he
   exact (weak_terminal_factor hQD z (hQD hu) hv ha hh hTop hpc).le
 
-private def weakHitEvent (R : ℕ) (D : Finset (Site d)) (Q W : Set (Site d)) (p : ℝ) (z : Site d) :
+def weakHitEvent (R : ℕ) (D : Finset (Site d)) (Q W : Set (Site d)) (p : ℝ) (z : Site d) :
     Set (WeakExitWgt R D) := {ω | ∃ y ∈ W, ω ∈ connection Q p z y}
 
-private theorem weak_hit_probability {Q W : Set (Site d)} (hQD : Q ⊆ (D : Set (Site d)))
+theorem weak_hit_probability {Q W : Set (Site d)} (hQD : Q ⊆ (D : Set (Site d)))
     (p : ℝ) (z : Site d) :
     (weakExitLaw R D).real (weakHitEvent R D Q W p z) = (spreadLaw d R).real (hitEvent R Q W p z) := by
   have hE : MeasurableSet (weakHitEvent R D Q W p z) :=
@@ -555,7 +548,7 @@ private theorem weak_hit_probability {Q W : Set (Site d)} (hQD : Q ⊆ (D : Set 
   · exact ⟨y, hy, hzQ, hyQ, Relation.ReflTransGen.mono (fun u v h =>
       ⟨h.1, h.2.1, (he u v h.1 h.2.1).mpr h.2.2⟩) _ _ hPath⟩
 
-private theorem radius_scale {h c t : ℝ} (hh : 0 < h) (ht : 0 ≤ t) (hr : t ≤ c / Real.sqrt h) :
+theorem radius_scale {h c t : ℝ} (hh : 0 < h) (ht : 0 ≤ t) (hr : t ≤ c / Real.sqrt h) :
     h * t ^ 2 ≤ c ^ 2 := by
   have hSq := pow_le_pow_left₀ (mul_nonneg ht (Real.sqrt_nonneg h))
     ((le_div_iff₀ (Real.sqrt_pos.2 hh)).mp hr) 2
@@ -626,8 +619,8 @@ theorem localTests_proved (inputs : paperLemPercolationInputs) : paperLemLocalTe
       have hOut : L < rad (w - x) := lt_of_not_ge hw
       have hStep : rad (w - y) ≤ R := adj_mem_box ha
       have hZ : rad (z - x) ≤ r := hz
-      have hW := rad_triangle_nat w y x
-      have hY := rad_triangle_nat y z x
+      have hW := rad_triangle_natLocalTests w y x
+      have hY := rad_triangle_natLocalTests y z x
       dsimp only [m]
       omega
     have hCover : {ω | localTargetTest ω h x L z} ⊆ A ∪ T := by

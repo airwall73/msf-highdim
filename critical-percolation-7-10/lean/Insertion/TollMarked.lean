@@ -1,6 +1,11 @@
-import Insertion.TollPath
-import Insertion.TollTwin
-import Insertion.TollLoop
+module
+
+public import Insertion.TollPath
+public import Insertion.TollTwin
+public import Insertion.TollLoop
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Separate the two contributions of a mark using the smaller of the two displacements. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.PivotMap
+module
+
+public import Insertion.PivotMap
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Carry every attachment probability and shift through the same change of coordinates. -/
 noncomputable section

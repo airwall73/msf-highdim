@@ -1,4 +1,9 @@
-import Insertion.TollCharge
+module
+
+public import Insertion.TollCharge
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Compare the new linear envelope to the growing subrow at six exact starting indices. Beyond each index the normalized upper bound decreases. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import C710.Proofs.ReturnPotential
+module
+
+public import C710.Proofs.ReturnPotential
+
+@[expose] public section
+
 
 /-! The exact upper bound certified by a schedule. -/
 noncomputable section

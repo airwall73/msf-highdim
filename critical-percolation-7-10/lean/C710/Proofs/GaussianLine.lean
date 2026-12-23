@@ -1,5 +1,10 @@
-import C710.Proofs.BoxMass
-import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
+module
+
+public import C710.Proofs.BoxMass
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
+
+@[expose] public section
+
 
 /-! The one-dimensional Gaussian estimate used in the paper's proof of T02. -/
 

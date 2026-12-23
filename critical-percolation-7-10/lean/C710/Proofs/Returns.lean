@@ -1,4 +1,9 @@
-import C710.Proofs.Walk
+module
+
+public import C710.Proofs.Walk
+
+@[expose] public section
+
 
 /-! Appendix B.2. Count nearest-neighbour walks by interleaving their
 first-coordinate moves with their remaining moves. -/
@@ -72,7 +77,7 @@ def count (d : ℕ) : ℕ → Site d → ℕ
   | 0, x => if x = 0 then 1 else 0
   | n + 1, x => ∑ i : Fin d, (count d n (x - Pi.single i 1) + count d n (x + Pi.single i 1))
 
-private theorem split_zero {d : ℕ} (x : Site (d + 1)) :
+theorem split_zero {d : ℕ} (x : Site (d + 1)) :
     x = 0 ↔ x 0 = 0 ∧ (Fin.tail x : Site d) = 0 := by
   constructor
   · rintro rfl
@@ -177,7 +182,7 @@ variable {d : ℕ}
 /-- B19, line 1023. Signed directions for the D = 2d possible increments. -/
 def step (a : Fin d × Bool) : Site d := Pi.single a.1 (if a.2 then 1 else -1)
 
-private theorem step_inj : Function.Injective (step (d := d)) := by
+theorem step_inj : Function.Injective (step (d := d)) := by
   rintro ⟨i, a⟩ ⟨j, b⟩ he
   have h := congrFun he i
   by_cases hij : i = j

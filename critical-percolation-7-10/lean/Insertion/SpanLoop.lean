@@ -1,4 +1,9 @@
-import Insertion.SpanCharge
+module
+
+public import Insertion.SpanCharge
+
+@[expose] public section
+
 
 /-! M15–M16 (1569). Reflect the initial triangle at fixed gap.
 The midpoint contribution of the two marked sites is no larger

@@ -1,5 +1,10 @@
-import Insertion.SignedRows
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import Insertion.SignedRows
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
+
 
 /-! M20–M24A, revised lines 1577–1592. Scalar evaluation of the two
 NoBLE geometric sums and the parity split. These formulas still require
@@ -180,7 +185,7 @@ theorem step_loss (k : Frequency 10) :
   push_cast
   ring
 
-private theorem sine (n : ℕ) (t : ℝ) :
+theorem sine (n : ℕ) (t : ℝ) :
     |Real.sin (t*n)| ≤ (n:ℝ) * |Real.sin t| := by
   induction n with
   | zero => simp
@@ -192,7 +197,7 @@ private theorem sine (n : ℕ) (t : ℝ) :
         (Real.abs_cos_le_one _)).trans ih)
       (mul_le_of_le_one_left (abs_nonneg _) (Real.abs_cos_le_one _))
 
-private theorem coordinate (z : ℤ) (t : ℝ) :
+theorem coordinate (z : ℤ) (t : ℝ) :
     1-Real.cos (t*z) ≤ (z:ℝ)^2*(1-Real.cos t) := by
   have aux (n : ℕ) : 1-Real.cos (t*n) ≤ (n:ℝ)^2*(1-Real.cos t) := by
     have hh := pow_le_pow_left₀ (abs_nonneg _) (sine n (t/2)) 2

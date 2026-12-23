@@ -1,5 +1,10 @@
-import Insertion.CosTables
-import Insertion.BallRows
+module
+
+public import Insertion.CosTables
+public import Insertion.BallRows
+
+@[expose] public section
+
 
 /-! A11, lines 886–896. Fold all modes to the half-table, and prove a
 strict lower bound on the denominator before any finite summation. -/
@@ -14,7 +19,7 @@ theorem fold_le (P k : ℕ) [NeZero P] : fold P k ≤ P/2 := by
   unfold fold
   omega
 
-private theorem fold_cos (P k : ℕ) [NeZero P] :
+theorem fold_cos (P k : ℕ) [NeZero P] :
     Real.cos (2*Real.pi*(fold P k : ℝ)/P) = Real.cos (2*Real.pi*k/P) := by
   have ht := Nat.mod_lt k (NeZero.pos P)
   have hp : (P:ℝ) ≠ 0 := by exact_mod_cast NeZero.ne P

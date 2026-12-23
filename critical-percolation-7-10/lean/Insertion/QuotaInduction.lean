@@ -1,4 +1,9 @@
-import Insertion.QuotaLift
+module
+
+public import Insertion.QuotaLift
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The two fixed charge tests imply the required normalized energy bounds independently of the order. -/
 noncomputable section

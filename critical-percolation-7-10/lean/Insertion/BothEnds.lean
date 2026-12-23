@@ -1,4 +1,9 @@
-import Insertion.FirstCost
+module
+
+public import Insertion.FirstCost
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–501. Exchange the ends for the second displacement. -/
 noncomputable section

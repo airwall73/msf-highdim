@@ -1,6 +1,11 @@
-import Insertion.StripPolynomial
-import Insertion.StripBill
-import Insertion.OrbitProof
+module
+
+public import Insertion.StripPolynomial
+public import Insertion.StripBill
+public import Insertion.OrbitProof
+
+@[expose] public section
+
 
 /-! M13 (1091–1128, 1556), Q08. Convert finite sums over directions
 to the already certified shifted Green coefficients. -/

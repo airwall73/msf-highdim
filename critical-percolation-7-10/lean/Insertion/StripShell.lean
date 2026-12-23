@@ -1,5 +1,10 @@
-import Insertion.StripTen
-import Insertion.GreenRows
+module
+
+public import Insertion.StripTen
+public import Insertion.GreenRows
+
+@[expose] public section
+
 
 /-! M13, N22 (1091–1155, 1556). The short part of the weighted sum
 uses the spatial estimate twice, before the Fourier remainder. -/

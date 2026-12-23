@@ -1,5 +1,10 @@
-import C710.Proofs.DerivativeBound
-import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+module
+
+public import C710.Proofs.DerivativeBound
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+
+@[expose] public section
+
 
 /-! Extracting simultaneous pointwise convergence with a common
 integrable bound on the high powers. -/

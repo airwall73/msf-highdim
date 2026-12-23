@@ -1,4 +1,9 @@
-import Insertion.ReserveCut
+module
+
+public import Insertion.ReserveCut
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). A punctured second factor pays only the one-step folded average away from zero. -/
 noncomputable section

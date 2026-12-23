@@ -1,5 +1,10 @@
-import C710.Proofs.NearestFourier
-import C710.Proofs.Prefixes
+module
+
+public import C710.Proofs.NearestFourier
+public import C710.Proofs.Prefixes
+
+@[expose] public section
+
 
 /-! Section 4.5. The two fourth-order Fourier comparisons. -/
 noncomputable section

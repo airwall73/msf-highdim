@@ -1,4 +1,9 @@
-import C710.Proofs.IntegralRecursion
+module
+
+public import C710.Proofs.IntegralRecursion
+
+@[expose] public section
+
 
 /-! The three nonzero endpoint classes in §4.3. -/
 

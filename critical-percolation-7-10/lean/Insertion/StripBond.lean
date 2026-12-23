@@ -1,4 +1,9 @@
-import Insertion.StripWalk
+module
+
+public import Insertion.StripWalk
+
+@[expose] public section
+
 
 /-! C02, C09 and C21 (1058–1069, 1091–1108, 1159–1173).
 Expose a single bond of a disjoint witness. Preserve the incoming

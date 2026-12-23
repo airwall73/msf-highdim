@@ -1,4 +1,9 @@
-import C710.Proofs.Numeric
+module
+
+public import C710.Proofs.Numeric
+
+@[expose] public section
+
 
 /-! The multigraph reduction of §2.2. Endpoints label each edge separately
 so that parallel edges have distinct indices. -/

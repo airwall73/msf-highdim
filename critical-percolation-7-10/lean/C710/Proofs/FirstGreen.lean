@@ -1,4 +1,9 @@
-import C710.Proofs.GreenEnclosures
+module
+
+public import C710.Proofs.GreenEnclosures
+
+@[expose] public section
+
 
 /-! The first Green function at the origin for the deleted-edge resolvent. -/
 noncomputable section

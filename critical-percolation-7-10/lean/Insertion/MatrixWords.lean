@@ -1,4 +1,9 @@
-import Insertion.MatrixDecay
+module
+
+public import Insertion.MatrixDecay
+
+@[expose] public section
+
 
 /-! M17–M19. Matrix product with either starting index and parity-dependent endpoints.
 Lines 1571–1575. All bounds are for positive majorants. -/
@@ -32,7 +37,7 @@ def word (n j : ℕ) :=
       ∑ m, (A.D^(n-j)) l m * A.right ⟨n%2,by omega⟩ m
 
 omit [DecidableEq ι] in
-private theorem combine {a f : ι → ℝ} {u v : ℝ}
+theorem combine {a f : ι → ℝ} {u v : ℝ}
     (ha : ∀ i, 0 ≤ a i) (hu : ∑ i, a i ≤ u) (hf : ∀ i, f i ≤ v) (hv : 0 ≤ v) :
     ∑ i, a i * f i ≤ u * v := by
   apply le_trans _ (mul_le_mul_of_nonneg_right hu hv)

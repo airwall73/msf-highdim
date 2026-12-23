@@ -1,5 +1,10 @@
-import Insertion.ChainBody
-import Insertion.SecondOff
+module
+
+public import Insertion.ChainBody
+public import Insertion.SecondOff
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1205, 1571–1575). Collect a repeated
 insertion in four elementary rows, with three scalar prices. -/

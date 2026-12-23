@@ -1,7 +1,12 @@
-import Insertion.RouteLocal
-import Insertion.RouteSplit
-import Insertion.LoopPrice
-import Insertion.GapInputs
+module
+
+public import Insertion.RouteLocal
+public import Insertion.RouteSplit
+public import Insertion.LoopPrice
+public import Insertion.GapInputs
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Local cosine estimates on each ordinary lattice at both stages. -/
 noncomputable section

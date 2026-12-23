@@ -1,4 +1,9 @@
-import C710.Proofs.FourierEdges
+module
+
+public import C710.Proofs.FourierEdges
+
+@[expose] public section
+
 
 /-! The scalar three-lines argument, §2.4. -/
 noncomputable section

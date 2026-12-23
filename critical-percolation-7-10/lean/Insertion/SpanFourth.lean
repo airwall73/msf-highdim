@@ -1,4 +1,9 @@
-import Insertion.SpanAverage
+module
+
+public import Insertion.SpanAverage
+
+@[expose] public section
+
 
 /-! M15–M16 (1569). The last factor created by summing a
 weighted triangle over its gap is a four-leg return at a neighbour. -/

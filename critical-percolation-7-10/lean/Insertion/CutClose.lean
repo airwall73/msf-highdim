@@ -1,7 +1,12 @@
-import Insertion.CutTable
-import Insertion.CutHead
-import Insertion.CutExpansion
-import Insertion.SpatialTests
+module
+
+public import Insertion.CutTable
+public import Insertion.CutHead
+public import Insertion.CutExpansion
+public import Insertion.SpatialTests
+
+@[expose] public section
+
 
 /-! INIT, N29, P04. Assemble the actual percolation kernels from five diagram columns and the leading conversion terms. -/
 noncomputable section

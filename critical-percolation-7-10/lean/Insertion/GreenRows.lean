@@ -1,7 +1,12 @@
-import Insertion.ShellTables
-import Insertion.ShellExtra
-import Insertion.ShellColumns
-import Insertion.InitialTable
+module
+
+public import Insertion.ShellTables
+public import Insertion.ShellExtra
+public import Insertion.ShellColumns
+public import Insertion.InitialTable
+
+@[expose] public section
+
 
 /-! Q07 (lines 1611–1638). One-sided bounds in trillionths for
 I₁,…,I₄ on all shells through ten. The origin follows from the
@@ -20,7 +25,7 @@ def row : ℕ → List ℕ
 
 def bound (m k : ℕ) : ℕ := (row m)[k]?.getD 0
 
-private theorem single {d : Sheet} {x : Point} {N k b t : ℕ} (h : d.test N 0 k 0 b = true)
+theorem single {d : Sheet} {x : Point} {N k b t : ℕ} (h : d.test N 0 k 0 b = true)
     (hx : l1 x = k) (hk : k ≤ 10) (hne : k ≠ 0) (hb : b ≤ k^2*t) :
     coeff 1 0 x ≤ (t:ℝ)/10^12 := by
   have he : ENNReal.ofReal ((k:ℝ)^2 * coeff 1 0 x) =
@@ -90,7 +95,7 @@ theorem nonzero {m : ℕ} (hm : 1 ≤ m) (hu : m ≤ 4) (x : Point)
 
 attribute [local irreducible] sites
 
-private theorem origin_step (n : ℕ) (hn : n+1 ≤ 4) :
+theorem origin_step (n : ℕ) (hn : n+1 ≤ 4) :
     coeff (n+1) 0 0 = coeff n 0 0 + coeff (n+1) 0 neighbour := by
   have hh (y : Point) (hy : y ∈ nn.finite.toFinset) :
       coeff (n+1) 0 (0-y) = coeff (n+1) 0 neighbour := by
@@ -109,7 +114,7 @@ private theorem origin_step (n : ℕ) (hn : n+1 ≤ 4) :
   rw [inv_mul_cancel_left₀ hd.ne'] at ht
   linarith
 
-private theorem origin (m : ℕ) (hm : m ≤ 4) :
+theorem origin (m : ℕ) (hm : m ≤ 4) :
     coeff m 0 0 ≤ (if m = 0 then 10^12 else (bound m 0:ℝ))/10^12 := by
   induction m with
   | zero => norm_num [delta]

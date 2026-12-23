@@ -1,4 +1,9 @@
-import Insertion.RapidTrace
+module
+
+public import Insertion.RapidTrace
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The middle ranges reduce to ten pairs. At the start and on the final continuation segment every order is covered. -/
 noncomputable section

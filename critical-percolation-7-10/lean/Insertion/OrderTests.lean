@@ -1,4 +1,9 @@
-import Insertion.MatrixTail
+module
+
+public import Insertion.MatrixTail
+
+@[expose] public section
+
 
 /-! INIT, N29 and P04, lines 576, 749–755, 784–795, 1571–1592.
 Pass single-order estimates to joint sums and separate the leading atoms. -/

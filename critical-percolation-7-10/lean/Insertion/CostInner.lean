@@ -1,4 +1,9 @@
-import Insertion.CostAxis
+module
+
+public import Insertion.CostAxis
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Integrate the three internal marked legs in coordinates relative to the preceding mark. -/
 noncomputable section

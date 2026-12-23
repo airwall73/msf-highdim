@@ -1,5 +1,10 @@
-import Insertion.CutCovariance
-import Insertion.CutOrders
+module
+
+public import Insertion.CutCovariance
+public import Insertion.CutOrders
+
+@[expose] public section
+
 
 /-! N29, lines 749–750. Transport complete finite pivot histories. -/
 noncomputable section

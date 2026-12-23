@@ -1,4 +1,9 @@
-import Insertion.ArcCharge
+module
+
+public import Insertion.ArcCharge
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Use rotated boxes to convert the full visit estimate into the three charges at each order. -/
 noncomputable section

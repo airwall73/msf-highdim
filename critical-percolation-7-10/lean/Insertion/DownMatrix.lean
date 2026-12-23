@@ -1,4 +1,9 @@
-import Insertion.CostLower
+module
+
+public import Insertion.CostLower
+
+@[expose] public section
+
 
 /-! M17–M19 (1529–1533 and 1571–1575). Compute a lower certificate for individual orders by rounding every positive dot product down. -/
 namespace C710.NoBLE.Finite.Down

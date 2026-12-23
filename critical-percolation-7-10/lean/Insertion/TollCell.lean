@@ -1,4 +1,9 @@
-import Insertion.TollKernel
+module
+
+public import Insertion.TollKernel
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Sum the two open internal arms with the cost on the selected end only. -/
 noncomputable section

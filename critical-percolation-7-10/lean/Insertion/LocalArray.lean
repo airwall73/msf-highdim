@@ -1,5 +1,10 @@
-import Insertion.LocalInner
-import Insertion.LocalOuter
+module
+
+public import Insertion.LocalInner
+public import Insertion.LocalOuter
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Apply the averaged cost bound at each possible mark of the split triangle. -/
 noncomputable section

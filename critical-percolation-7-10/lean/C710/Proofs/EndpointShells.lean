@@ -1,5 +1,10 @@
-import C710.Proofs.DifferenceTests
-import C710.Proofs.AnnularEstimate
+module
+
+public import C710.Proofs.DifferenceTests
+public import C710.Proofs.AnnularEstimate
+
+@[expose] public section
+
 
 /-! The same representatives supply the punctured tests and the annular bounds. -/
 noncomputable section

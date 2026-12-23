@@ -1,4 +1,9 @@
-import Insertion.ArcCut
+module
+
+public import Insertion.ArcCut
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Smaller geometric upper bounds on the incoming mass and hence on the accumulated charge. -/
 noncomputable section

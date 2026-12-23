@@ -1,5 +1,10 @@
-import Insertion.CutOrders
-import Insertion.CutTensor
+module
+
+public import Insertion.CutOrders
+public import Insertion.CutTensor
+
+@[expose] public section
+
 
 /-! N29, lines 543, 749–750. The actual finite FH expansion, before any numerical smallness estimates. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import C710.Proofs.PivotalLabels
+module
+
+public import C710.Proofs.PivotalLabels
+
+@[expose] public section
+
 
 /-! Independence of the newly admitted label and the two deleted witnesses. -/
 noncomputable section
@@ -10,10 +15,10 @@ open scoped ENNReal
 variable {d : ℕ} {S : Set (Site d)} {p q : unitInterval} {a b x y : Site d}
   {ω ω' : Configuration d}
 
-private abbrev coord (e : Sym2 (Site d)) : MeasurableSpace (Labels d) :=
+abbrev coord (e : Sym2 (Site d)) : MeasurableSpace (Labels d) :=
   MeasurableSpace.comap (fun u : Labels d => u e) inferInstance
 
-private theorem coord_le (e : Sym2 (Site d)) : coord e ≤ MeasurableSpace.pi :=
+theorem coord_le (e : Sym2 (Site d)) : coord e ≤ MeasurableSpace.pi :=
   measurable_iff_comap_le.mp (measurable_pi_apply e)
 
 def marked (S : Set (Site d)) (p q : unitInterval) (x a b : Site d) : Set (Labels d) :=

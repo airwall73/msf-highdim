@@ -1,4 +1,9 @@
-import Insertion.LocalShell
+module
+
+public import Insertion.LocalShell
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The averaged pair bound keeps both the row and coincidence dependence in the price. -/
 noncomputable section

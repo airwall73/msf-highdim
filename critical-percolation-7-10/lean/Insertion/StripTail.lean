@@ -1,5 +1,10 @@
-import Insertion.StripSix
-import Insertion.StripShell
+module
+
+public import Insertion.StripSix
+public import Insertion.StripShell
+
+@[expose] public section
+
 
 /-! M13 (1556). The weighted remainder at the sixth step is exactly
 where the first bootstrap column is evaluated. -/

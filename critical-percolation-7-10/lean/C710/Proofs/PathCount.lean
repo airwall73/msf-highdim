@@ -1,4 +1,9 @@
-import C710.Proofs.Geometry
+module
+
+public import C710.Proofs.Geometry
+
+@[expose] public section
+
 
 /-! Nonbacktracking path counting in lines 102 and 504. -/
 
@@ -80,7 +85,7 @@ theorem trail_size (h : Admissible S) (n : ℕ) (x a : Site d)
     rw [Finset.card_insert_of_notMem he, hc, Finset.coe_insert]
     exact ⟨rfl, Set.insert_subset ((graph S).mem_edgeSet.mpr hadj) hs⟩
 
-private theorem realize {ω : Configuration d} (h : Admissible S)
+theorem realize {ω : Configuration d} (h : Admissible S)
     (hω : ω ⊆ (graph S).edgeSet) {x y : Site d}
     (w : (openGraph ω).Walk x y) (hw : w.edges.Nodup) (a : Site d)
     (ha : a = x ∨ s(a, x) ∉ w.edges) (n : ℕ) (hn : n ≤ w.length) :
@@ -113,7 +118,7 @@ private theorem realize {ω : Configuration d} (h : Admissible S)
         rw [SimpleGraph.Walk.edges_cons]
         exact List.mem_cons.mpr ((Finset.mem_insert.mp hb).imp_right (htail b))
 
-private theorem walk_bound {ω : Configuration d} (h : Admissible S)
+theorem walk_bound {ω : Configuration d} (h : Admissible S)
     (hω : ω ⊆ (graph S).edgeSet) {M : ℕ} (hM : ∀ z ∈ S, l1 z ≤ M)
     {x y : Site d} (w : (openGraph ω).Walk x y) : l1 (y - x) ≤ M * w.length := by
   induction w with

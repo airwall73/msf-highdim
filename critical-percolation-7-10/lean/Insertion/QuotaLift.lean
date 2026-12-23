@@ -1,4 +1,9 @@
-import Insertion.QuotaStep
+module
+
+public import Insertion.QuotaStep
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Positivity of the marked prices permits a direct comparison against two fixed unweighted profiles. -/
 noncomputable section

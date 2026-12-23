@@ -1,6 +1,11 @@
-import Insertion.StripSlice
-import Insertion.StripTail
-import Insertion.StripShift
+module
+
+public import Insertion.StripSlice
+public import Insertion.StripTail
+public import Insertion.StripShift
+
+@[expose] public section
+
 
 /-! M17–M19 (1571–1575). At every order N ≥ 2 the extra history
 can use 25/37 of the directed mass column and 199/200 of its shifted

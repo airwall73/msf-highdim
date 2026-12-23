@@ -1,5 +1,10 @@
-import Insertion.Round11
-import Insertion.InitialLoss
+module
+
+public import Insertion.Round11
+public import Insertion.InitialLoss
+
+@[expose] public section
+
 
 /-! S12 and S14. The new cut uses the positive diagram tests only
 from order one on. Both order-zero bounds are derived for the

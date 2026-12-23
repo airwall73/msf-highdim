@@ -1,5 +1,10 @@
-import Insertion.GapVisit
-import Insertion.GapBand
+module
+
+public import Insertion.GapVisit
+public import Insertion.GapBand
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Take the limit of the finite estimates, capping the value before the limit. -/
 noncomputable section

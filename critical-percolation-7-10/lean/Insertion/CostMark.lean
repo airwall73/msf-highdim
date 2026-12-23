@@ -1,4 +1,9 @@
-import Insertion.CostPair
+module
+
+public import Insertion.CostPair
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). A single four-leg upper bound, with the common case obtained by setting the split point equal to the mark. -/
 noncomputable section

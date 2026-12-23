@@ -1,4 +1,9 @@
-import Insertion.MeanEdge
+module
+
+public import Insertion.MeanEdge
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Off-origin prices at a neighbour and
 outside the nearest shell. -/

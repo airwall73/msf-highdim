@@ -1,4 +1,9 @@
-import C710.Proofs.EndpointInput
+module
+
+public import C710.Proofs.EndpointInput
+
+@[expose] public section
+
 
 /-! A common exceptional set for the endpoint jets. -/
 noncomputable section

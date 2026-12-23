@@ -1,4 +1,9 @@
-import Insertion.LoopMode
+module
+
+public import Insertion.LoopMode
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. An integral upper bound for each quadratic sum. -/
 noncomputable section

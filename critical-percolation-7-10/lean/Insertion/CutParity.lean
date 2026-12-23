@@ -1,4 +1,9 @@
-import Insertion.CutTable
+module
+
+public import Insertion.CutTable
+
+@[expose] public section
+
 
 /-! M19 and M24, lines 1571–1575, 1586–1592. Apply the two certified
 matrix sums separately to the positive and negative spatial measures. -/

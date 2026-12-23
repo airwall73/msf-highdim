@@ -1,4 +1,9 @@
-import Insertion.ClearData
+module
+
+public import Insertion.ClearData
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). With the pivot as reference, the old displacement is zero and the last displacement alone suffices for the path. -/
 noncomputable section

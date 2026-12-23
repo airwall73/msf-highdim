@@ -1,4 +1,9 @@
-import Insertion.SpanLoop
+module
+
+public import Insertion.SpanLoop
+
+@[expose] public section
+
 
 /-! M15–M16 (1569). Exact comparison of the remaining
 contributions with the reserves for the two physical moments. -/

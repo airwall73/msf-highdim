@@ -1,0 +1,74 @@
+name: Palomar mechanical checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean-sources:
+    name: Check Palomar Lean source rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Scan module headers and physical line limits
+        run: python3 scripts/check-lean-sources.py
+
+  paper-a:
+    name: Judge manuscript A with lake comparator
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned Mathlib cache and build A
+        run: |
+          lake exe cache get
+          lake build
+      - name: Install bubblewrap for the comparator sandbox
+        working-directory: .
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Compare Challenge and Solution
+        run: lake comparator --config comparator.json --paranoid
+
+  paper-c:
+    name: Judge manuscript C with lake comparator
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    defaults:
+      run:
+        working-directory: critical-percolation-7-10/lean
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned Mathlib cache and build C
+        run: |
+          lake exe cache get
+          lake build
+      - name: Install bubblewrap for the comparator sandbox
+        working-directory: .
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Compare Challenge and Solution
+        run: lake comparator --config comparator.json --paranoid

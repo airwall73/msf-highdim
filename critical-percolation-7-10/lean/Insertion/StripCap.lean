@@ -1,5 +1,10 @@
-import Insertion.StripShell
-import Insertion.StripShortcut
+module
+
+public import Insertion.StripShell
+public import Insertion.StripShortcut
+
+@[expose] public section
+
 
 /-! M13, lines 1556 and 1091–1155. Apply the four shell bounds
 and the long-path bootstrap column with nonnegative coefficients. -/

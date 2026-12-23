@@ -1,6 +1,11 @@
-import C710.Proofs.Chains
-import C710.Proofs.OrderZero
-import C710.Proofs.CriticalEquation
+module
+
+public import C710.Proofs.Chains
+public import C710.Proofs.OrderZero
+public import C710.Proofs.CriticalEquation
+
+@[expose] public section
+
 
 /-! Section 2.2. From the one-pivot recursion to the ordinary lace equation. -/
 

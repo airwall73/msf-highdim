@@ -1,4 +1,9 @@
-import Insertion.ReserveEdge
+module
+
+public import Insertion.ReserveEdge
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Recheck the switch to the matrix bound after improving the charge estimates. -/
 noncomputable section

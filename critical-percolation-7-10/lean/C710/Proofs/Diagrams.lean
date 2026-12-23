@@ -1,5 +1,10 @@
-import C710.Proofs.Coupling
-import C710.Proofs.Numeric
+module
+
+public import C710.Proofs.Coupling
+public import C710.Proofs.Numeric
+
+@[expose] public section
+
 
 /-! Nonnegative convolution identities, with no summability assumption at criticality. -/
 

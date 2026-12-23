@@ -1,4 +1,9 @@
-import Insertion.RapidCut
+module
+
+public import Insertion.RapidCut
+
+@[expose] public section
+
 
 /-! M17–M19 (1529–1533 and 1571–1575). Ten additional pairs with separate allowances for the two arrival sites. -/
 namespace C710.NoBLE.Finite.Down

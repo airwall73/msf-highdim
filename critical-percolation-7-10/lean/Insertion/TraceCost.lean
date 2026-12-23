@@ -1,4 +1,9 @@
-import Insertion.Reflection14
+module
+
+public import Insertion.Reflection14
+
+@[expose] public section
+
 
 /-! N18–N21, lines 668–689. Signed transforms controlled by absolute second moments. -/
 noncomputable section

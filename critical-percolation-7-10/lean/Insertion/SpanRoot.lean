@@ -1,4 +1,9 @@
-import Insertion.SpanSource
+module
+
+public import Insertion.SpanSource
+
+@[expose] public section
+
 
 /-! M15–M16 (1569). The physical root product weighted by the
 origin second moment, including every nonzero first source. -/

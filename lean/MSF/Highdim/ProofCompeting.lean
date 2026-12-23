@@ -1,7 +1,12 @@
-import MSF.Highdim.ProofTwoSoftSets
-import MSF.Highdim.ProofLocalTests
-import Mathlib.Analysis.Convex.Jensen
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import MSF.Highdim.ProofTwoSoftSets
+public import MSF.Highdim.ProofLocalTests
+public import Mathlib.Analysis.Convex.Jensen
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+
+@[expose] public section
+
 
 /-! Result 32 of the manuscript, capture of a prescribed exterior cluster. -/
 
@@ -14,45 +19,29 @@ open WP2 (Site box rad)
 open WP2.FaceMass (finiteBox mem_finiteBox coe_finiteBox card_finiteBox)
 open scoped BigOperators Classical
 
-open private bondAcross captureContinuationLaw capturePrefix capturedByRim cubeRim
-  exteriorCriticalCluster ordinaryPrimNext ordinaryPrimSites prefixFrontier
-  from MSF.Highdim.StatementsB
-open private ordinaryEligible ordinaryPrimNext_exists ordinaryPrimNext_minimizes
-  ordinaryPrimSites_mono cubeBonds labelInfo labelInfo_le measurableSet_labelInfo
-  measurableSet_exteriorCluster_eq measurable_capturedByRim spreadLaw_probability
-  spreadLaw_real_inter spreadWeight_eq_label rectangle_real
-  from MSF.Highdim.ProofForestLower
-open private criticalCluster_stable from MSF.Highdim.ProofLocal
-open private armEvent armEvent_subset_hitEvent center_mem_box critical_exit_mass div_sq_le_of_le_mul
-  hitEvent hitEvent_labelInfo hitEvent_subset_arm hit_sprinkling near_arm
-  from MSF.Highdim.ProofLocalTests
-open private spreadPc_lt_one_of_meanField from MSF.Highdim.ProofPropPoint
-open private rad_le_of_spreadAdj rad_triangle from MSF.Highdim.ProofDyadicDensity
-open private rad_sub_rev from MSF.Highdim.ProofExploration
-open private ports mem_ports Port contactCandidates from MSF.Highdim.ProofTwoSoftSets
 
 attribute [local instance] spreadLaw_probability
 
 variable {d R : ℕ}
 
-private abbrev remaining (U K : Finset (Site d)) : Set (Site d) :=
+abbrev remaining (U K : Finset (Site d)) : Set (Site d) :=
   (U : Set (Site d))ᶜ \ (K : Set (Site d))
 
-private abbrev rimTest (R : ℕ) (U K : Finset (Site d)) (Q : Set (Site d)) (q : ℝ)
+abbrev rimTest (R : ℕ) (U K : Finset (Site d)) (Q : Set (Site d)) (q : ℝ)
     (y : Site d) : Set (SpreadWgt d R) :=
   hitEvent R (remaining U K ∩ Q) (cubeRim R Q) q y
 
-private def portBond {P : Finset (Site d)} {D : Set (Site d)} (a : Port R P D) :
+def portBond {P : Finset (Site d)} {D : Set (Site d)} (a : Port R P D) :
     SpreadBond d R :=
   ⟨s(a.val.1, a.val.2), (mem_ports.mp a.property).2.2⟩
 
-private theorem ports_card_le (P : Finset (Site d)) (D : Set (Site d)) :
+theorem ports_card_le (P : Finset (Site d)) (D : Set (Site d)) :
     (ports R P D).card ≤ P.card * (2 * R + 1) ^ d := by
   unfold ports contactCandidates
   exact (Finset.card_filter_le _ _).trans (Finset.card_image_le.trans
     (by simp only [Finset.product_eq_sprod, Finset.card_product, card_finiteBox, le_refl]))
 
-private theorem prefix_off_rim {P : Finset (Site d)} {Q : Set (Site d)} {b : ℝ}
+theorem prefix_off_rim {P : Finset (Site d)} {Q : Set (Site d)} {b : ℝ}
     (hP : capturePrefix R P Q b) (hRb : (R : ℝ) < b) :
     (P : Set (Site d)) ⊆ Q \ cubeRim R Q := by
   intro u hu
@@ -61,7 +50,7 @@ private theorem prefix_off_rim {P : Finset (Site d)} {Q : Set (Site d)} {b : ℝ
   exact (hRb.trans_le (hP.2.2 u hu v hv)).not_ge
     (Nat.cast_le.mpr (rad_le_of_spreadAdj ha))
 
-private theorem rim_distance {P : Finset (Site d)} {Q : Set (Site d)} {b : ℝ}
+theorem rim_distance {P : Finset (Site d)} {Q : Set (Site d)} {b : ℝ}
     (hP : capturePrefix R P Q b) {u y z : Site d} (hu : u ∈ P)
     (huy : spreadAdj R u y) (hz : z ∈ cubeRim R Q) :
     b - 2 * (R : ℝ) ≤ (rad (z - y) : ℝ) := by
@@ -75,7 +64,7 @@ private theorem rim_distance {P : Finset (Site d)} {Q : Set (Site d)} {b : ℝ}
 
 /-- An open entrance supplies a candidate at every step before the target is hit.
 The closed rim contacts confine those steps to a finite region. Lines 2841–2849. -/
-private theorem capture_of_region {ω : SpreadWgt d R} {q : ℝ}
+theorem capture_of_region {ω : SpreadWgt d R} {q : ℝ}
     {P K B : Finset (Site d)} {T rim : Set (Site d)}
     (hP : (P : Set (Site d)) ⊆ T) (hB : T ⊆ B) (hRim : Disjoint T rim)
     (hStep : ∀ ⦃u v⦄, u ∈ T → spreadOpened ω q u v → v ∈ T ∨ v ∈ K)
@@ -117,7 +106,7 @@ private theorem capture_of_region {ω : SpreadWgt d R} {q : ℝ}
   obtain ⟨hIn, _, hCard⟩ := hInvariant (B.card + 1)
   exact (Nat.not_succ_le_self B.card) (hCard.trans (Finset.card_le_card (hIn.trans hB)))
 
-private theorem open_between {ω : SpreadWgt d R} {q : ℝ} {P K : Finset (Site d)}
+theorem open_between {ω : SpreadWgt d R} {q : ℝ} {P K : Finset (Site d)}
     (hPK : Disjoint (P : Set (Site d)) K) {e : SpreadBond d R}
     (he : bondAcross e (P : Set (Site d)) K) (hle : (ω e : ℝ) ≤ q) :
     ∃ a ∈ P, ∃ b ∈ K, spreadOpened ω q a b := by
@@ -131,7 +120,7 @@ private theorem open_between {ω : SpreadWgt d R} {q : ℝ} {P K : Finset (Site 
     Subtype.ext hEq.symm]
   exact hle
 
-private theorem capture_of_rim_edges {ι : Type*} [Fintype ι] {ω : SpreadWgt d R}
+theorem capture_of_rim_edges {ι : Type*} [Fintype ι] {ω : SpreadWgt d R}
     {q : ℝ} (P : ι → Finset (Site d)) (Q : ι → Set (Site d)) (K : Finset (Site d))
     (hBoxes : ∀ i j, i ≠ j → Disjoint (Q i) (Q j))
     (hP : ∀ i, (P i : Set (Site d)) ⊆ Q i \ cubeRim R (Q i))
@@ -184,12 +173,12 @@ private theorem capture_of_rim_edges {ι : Type*} [Fintype ι] {ω : SpreadWgt d
   · obtain ⟨z, hz, _, hzD, hp⟩ := hvS
     exact huS ⟨z, hz, huD, hzD, (Relation.ReflTransGen.single ⟨huD, hvD, huv⟩).trans hp⟩
 
-private theorem labelInfo_mono {A B : Set (SpreadBond d R)} (h : A ⊆ B) :
+theorem labelInfo_mono {A B : Set (SpreadBond d R)} (h : A ⊆ B) :
     labelInfo A ≤ labelInfo B := by
   unfold labelInfo
   exact iSup₂_le fun e he => le_iSup_of_le e (le_iSup_of_le (h he) le_rfl)
 
-private theorem exp_neg_twice_le {t : ℝ} (ht : 0 ≤ t) (h : t ≤ 1 / 2) :
+theorem exp_neg_twice_le {t : ℝ} (ht : 0 ≤ t) (h : t ≤ 1 / 2) :
     Real.exp (-2 * t) ≤ 1 - t := by
   rw [show -2 * t = -(2 * t) by ring, Real.exp_neg, ← one_div,
     div_le_iff₀ (Real.exp_pos _)]
@@ -201,7 +190,7 @@ private theorem exp_neg_twice_le {t : ℝ} (ht : 0 ≤ t) (h : t ≤ 1 / 2) :
 /-- Expose the finitely many rim tests, then close the incident marked edges.
 The weights of the resulting partition sum to one, and the mean of its
 cardinality is the sum of the individual test probabilities. Lines 2821–2838. -/
-private theorem closed_contacts_bound {ι : Type*} [Fintype ι] (bond : ι → SpreadBond d R)
+theorem closed_contacts_bound {ι : Type*} [Fintype ι] (bond : ι → SpreadBond d R)
     {E : Set (SpreadBond d R)} (hBond : ∀ i, bond i ∉ E)
     (test : ι → Set (SpreadWgt d R)) (hTest : ∀ i, MeasurableSet[labelInfo E] (test i))
     (t : unitInterval) (ht : (t : ℝ) ≤ 1 / 2) {p : ℝ}
@@ -311,12 +300,12 @@ private theorem closed_contacts_bound {ι : Type*} [Fintype ι] (bond : ι → S
           rw [mul_comm, Real.exp_nat_mul]
         _ ≤ _ := pow_le_pow_left₀ (Real.exp_pos _).le (exp_neg_twice_le t.property.1 ht) _
 
-private def captureLabel (U : Finset (Site d)) (inside threshold : SpreadWgt d R)
+def captureLabel (U : Finset (Site d)) (inside threshold : SpreadWgt d R)
     (e : SpreadBond d R) (u : unitInterval) : unitInterval :=
   if e ∈ cubeBonds R (U : Set (Site d)) then inside e
   else if prefixFrontier e U then Icc.convexComb (threshold e) 1 u else u
 
-private theorem measurable_captureLabel (U : Finset (Site d)) (inside threshold : SpreadWgt d R)
+theorem measurable_captureLabel (U : Finset (Site d)) (inside threshold : SpreadWgt d R)
     (e : SpreadBond d R) : Measurable (captureLabel U inside threshold e) := by
   unfold captureLabel
   split
@@ -325,7 +314,7 @@ private theorem measurable_captureLabel (U : Finset (Site d)) (inside threshold 
     · exact (Icc.continuous_convexComb _ _).measurable
     · exact measurable_id
 
-private theorem captureContinuationLaw_map (U : Finset (Site d)) (inside threshold : SpreadWgt d R) :
+theorem captureContinuationLaw_map (U : Finset (Site d)) (inside threshold : SpreadWgt d R) :
     captureContinuationLaw R U inside threshold =
       (spreadLaw d R).map (fun ω e => captureLabel U inside threshold e (ω e)) := by
   unfold spreadLaw
@@ -343,7 +332,7 @@ private theorem captureContinuationLaw_map (U : Finset (Site d)) (inside thresho
     · simp only [ite_eq_right he, ite_eq_right hf]
       exact Measure.map_id.symm
 
-private theorem captureLabel_exterior {U : Finset (Site d)} {inside threshold : SpreadWgt d R}
+theorem captureLabel_exterior {U : Finset (Site d)} {inside threshold : SpreadWgt d R}
     {e : SpreadBond d R} (he : e ∈ cubeBonds R (U : Set (Site d))ᶜ) (u : unitInterval) :
     captureLabel U inside threshold e u = u := by
   have hInternal : e ∉ cubeBonds R (U : Set (Site d)) := by
@@ -353,7 +342,7 @@ private theorem captureLabel_exterior {U : Finset (Site d)} {inside threshold : 
   have hFront : ¬ prefixFrontier e U := fun ⟨⟨x, hx, hxU⟩, _⟩ => he x hx hxU
   simp only [captureLabel, ite_eq_right hInternal, ite_eq_right hFront]
 
-private theorem captureLabel_closed {U : Finset (Site d)} {inside threshold : SpreadWgt d R}
+theorem captureLabel_closed {U : Finset (Site d)} {inside threshold : SpreadWgt d R}
     {e : SpreadBond d R} (he : prefixFrontier e U)
     (hpc : (spreadPc d R : ℝ) < 1) (hs : spreadPc d R ≤ threshold e)
     {q : ℝ} {t u : unitInterval} (hq : q ≤ (spreadPc d R : ℝ) + (1 - (spreadPc d R : ℝ)) * t)
@@ -368,7 +357,7 @@ private theorem captureLabel_closed {U : Finset (Site d)} {inside threshold : Sp
   have hStrict := mul_pos (sub_pos.mpr hpc) (sub_pos.mpr (show (t : ℝ) < u from hu))
   nlinarith only [hMul, hStrict, hq]
 
-private theorem hitEvent_transfer {D V : Set (Site d)} {q : ℝ} {z : Site d}
+theorem hitEvent_transfer {D V : Set (Site d)} {q : ℝ} {z : Site d}
     {ω η : SpreadWgt d R} (hEq : Set.EqOn ω η (cubeBonds R D))
     (hHit : ω ∈ hitEvent R D V q z) : η ∈ hitEvent R D V q z := by
   obtain ⟨y, hy, hzD, hyD, hp⟩ := hHit
@@ -383,10 +372,10 @@ private theorem hitEvent_transfer {D V : Set (Site d)} {q : ℝ} {z : Site d}
   rw [spreadWeight_eq_label η hAdj, ← hEq he, ← spreadWeight_eq_label ω hAdj]
   exact hOpen
 
-private def targetBonds (R : ℕ) (K : Finset (Site d)) : Set (SpreadBond d R) :=
+def targetBonds (R : ℕ) (K : Finset (Site d)) : Set (SpreadBond d R) :=
   {e | ∃ v ∈ e.val, v ∈ K}
 
-private theorem targetCluster_info {U K : Finset (Site d)}
+theorem targetCluster_info {U K : Finset (Site d)}
     (hK : (K : Set (Site d)) ⊆ (U : Set (Site d))ᶜ) (x : K) :
     MeasurableSet[labelInfo (targetBonds R K)]
       {ω : SpreadWgt d R | exteriorCriticalCluster ω (U : Set (Site d))ᶜ x = K} := by
@@ -398,7 +387,7 @@ private theorem targetCluster_info {U K : Finset (Site d)}
     ⟨a, Sym2.mem_mk_left _ _, ha⟩
   rw [spreadWeight_eq_label ω hAdj, spreadWeight_eq_label η hAdj, hEq he]
 
-private theorem label_event_info {E : Set (SpreadBond d R)} {e : SpreadBond d R}
+theorem label_event_info {E : Set (SpreadBond d R)} {e : SpreadBond d R}
     (he : e ∈ E) {A : Set unitInterval} (hA : MeasurableSet A) :
     MeasurableSet[labelInfo E] {ω : SpreadWgt d R | ω e ∈ A} := by
   refine measurableSet_labelInfo ((measurable_pi_apply e) hA) ?_
@@ -407,17 +396,17 @@ private theorem label_event_info {E : Set (SpreadBond d R)} {e : SpreadBond d R}
   rw [← hEq he]
   exact hω
 
-private abbrev CapturePort {ι : Type*} [Fintype ι] (R : ℕ) (P : ι → Finset (Site d))
+abbrev CapturePort {ι : Type*} [Fintype ι] (R : ℕ) (P : ι → Finset (Site d))
     (Q : ι → Set (Site d)) (K : Finset (Site d)) :=
   Σ i : ι, Port R (P i) (remaining (Finset.univ.biUnion P) K ∩ Q i)
 
-private def safeLabels {ι : Type*} [Fintype ι] (P : ι → Finset (Site d))
+def safeLabels {ι : Type*} [Fintype ι] (P : ι → Finset (Site d))
     (Q : ι → Set (Site d)) (K : Finset (Site d)) (q : ℝ) (t : unitInterval) :
     Set (SpreadWgt d R) :=
   {ω | ∀ a : CapturePort R P Q K, ω ∈ rimTest R (Finset.univ.biUnion P) K (Q a.1) q a.2.val.2 →
     t < ω (portBond a.2)}
 
-private theorem safeLabels_info {ι : Type*} [Fintype ι] (P : ι → Finset (Site d))
+theorem safeLabels_info {ι : Type*} [Fintype ι] (P : ι → Finset (Site d))
     (Q : ι → Set (Site d)) (K : Finset (Site d)) (q : ℝ) (t : unitInterval)
     (hK : (K : Set (Site d)) ⊆ ((Finset.univ.biUnion P : Finset (Site d)) : Set (Site d))ᶜ) :
     MeasurableSet[labelInfo ((targetBonds R K)ᶜ)] (safeLabels P Q K q t) := by
@@ -444,7 +433,7 @@ private theorem safeLabels_info {ι : Type*} [Fintype ι] (P : ι → Finset (Si
 /-- The prescribed cluster and both versions of the entrance event use
 coordinates incident to the target. The sufficient rim-closure event uses
 only its complementary coordinates. Lines 2801–2808 and 2851–2856. -/
-private theorem capture_conditioned {ι : Type*} [Fintype ι]
+theorem capture_conditioned {ι : Type*} [Fintype ι]
     (P : ι → Finset (Site d)) (Q : ι → Set (Site d)) (B : ι → Finset (Site d))
     (hBoxes : ∀ i j, i ≠ j → Disjoint (Q i) (Q j))
     (hP : ∀ i, (P i : Set (Site d)) ⊆ Q i \ cubeRim R (Q i))
@@ -511,7 +500,7 @@ private theorem capture_conditioned {ι : Type*} [Fintype ι]
       (spreadLaw_real_inter disjoint_compl_right hPre hSafe).symm
     _ ≤ _ := measureReal_mono hSub
 
-private theorem safeLabels_bound {ι : Type*} [Fintype ι] (P : ι → Finset (Site d))
+theorem safeLabels_bound {ι : Type*} [Fintype ι] (P : ι → Finset (Site d))
     (Q : ι → Set (Site d)) (K : Finset (Site d)) (q : ℝ) (t : unitInterval)
     (ht : (t : ℝ) ≤ 1 / 2) {p : ℝ} (hp : 0 ≤ p)
     (hProb : ∀ a : CapturePort R P Q K, (spreadLaw d R).real
@@ -540,7 +529,7 @@ private theorem safeLabels_bound {ι : Type*} [Fintype ι] (P : ι → Finset (S
 
 /-- Choose an integer arm radius proportional to the cube radius and inside the
 near-critical window for every admissible level. Lines 2810–2818 and 2831–2833. -/
-private theorem capture_scales {ε A δ pc : ℝ} (hε : 0 < ε) (hA : 0 < A) (hδ : 0 < δ)
+theorem capture_scales {ε A δ pc : ℝ} (hε : 0 < ε) (hA : 0 < A) (hδ : 0 < δ)
     (hpc : pc < 1) (R : ℕ) :
     ∃ a : ℝ, 0 < a ∧ ∃ ℓ₀ : ℕ, 1 ≤ ℓ₀ ∧ ∀ ℓ : ℕ, ℓ₀ ≤ ℓ →
       let m := ⌊a * (ℓ : ℝ)⌋₊
@@ -581,7 +570,7 @@ private theorem capture_scales {ε A δ pc : ℝ} (hε : 0 < ε) (hA : 0 < A) (h
     have h := (div_le_iff₀ hDen).mp hLarge
     exact (div_le_iff₀ (by positivity)).mpr (by linarith)
 
-private theorem competing_with_arm
+theorem competing_with_arm
     (near : ∀ d R : ℕ, MeanField d R → ∃ ε : ℝ, 0 < ε ∧ ∃ B : ℝ, 0 < B ∧
       ∀ {h : ℝ}, 0 ≤ h → (spreadPc d R : ℝ) + h ≤ 1 →
         ∀ m : ℕ, 1 ≤ m → h * (m : ℝ) ^ 2 ≤ ε → ∀ z : Site d,
@@ -685,7 +674,7 @@ def CriticalArmUpper (d R : ℕ) : Prop :=
 /-- The arm recurrence of lines 1813–1824 uses the critical arm upper bound
 and the mean-field two-point bound. Its last-exit estimate is proved in
 `ProofLocalTests`. -/
-private theorem near_arm_of_critical (mf : MeanField d R) (critical : CriticalArmUpper d R) :
+theorem near_arm_of_critical (mf : MeanField d R) (critical : CriticalArmUpper d R) :
     ∃ ε : ℝ, 0 < ε ∧ ∃ C : ℝ, 0 < C ∧
       ∀ {h : ℝ}, 0 ≤ h → (spreadPc d R : ℝ) + h ≤ 1 →
         ∀ m : ℕ, 1 ≤ m → h * (m : ℝ) ^ 2 ≤ ε → ∀ z : Site d,

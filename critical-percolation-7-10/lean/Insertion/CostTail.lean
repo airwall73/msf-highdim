@@ -1,5 +1,10 @@
-import Insertion.CostOutput
-import Insertion.CostLower
+module
+
+public import Insertion.CostOutput
+public import Insertion.CostLower
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Both moment comparisons at every order N ≥ 312. -/
 noncomputable section

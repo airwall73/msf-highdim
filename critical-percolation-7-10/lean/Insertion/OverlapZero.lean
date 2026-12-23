@@ -1,4 +1,9 @@
-import Insertion.OverlapSquare
+module
+
+public import Insertion.OverlapSquare
+
+@[expose] public section
+
 
 /-! M13 and M23L, lines 1556 and 1584. A lower bound for the first
 outgoing weight conditional on an intact square. -/

@@ -1,5 +1,10 @@
-import C710.Proofs.AnalyticCut
-import C710.Proofs.CriticalEndpoint
+module
+
+public import C710.Proofs.AnalyticCut
+public import C710.Proofs.CriticalEndpoint
+
+@[expose] public section
+
 
 /-! Proposition 1.2 with only the cited literature as inputs. -/
 

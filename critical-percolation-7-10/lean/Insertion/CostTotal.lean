@@ -1,4 +1,9 @@
-import Insertion.CostBill
+module
+
+public import Insertion.CostBill
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). An absolute constant for the sum of marked diagrams in relative coordinates. -/
 noncomputable section

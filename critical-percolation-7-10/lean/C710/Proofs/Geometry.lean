@@ -1,4 +1,9 @@
-import C710.Proofs.Numeric
+module
+
+public import C710.Proofs.Numeric
+
+@[expose] public section
+
 
 /-! The step sets of the main theorem satisfy all the standing lattice hypotheses. -/
 
@@ -8,7 +13,7 @@ open Numeric
 
 variable {d : ℕ}
 
-private theorem generates_of_units (S : Set (Site d))
+theorem generates_of_units (S : Set (Site d))
     (hu : ∀ i, Pi.single i 1 ∈ S) : AddSubgroup.closure S = ⊤ := by
   apply top_unique
   intro x _

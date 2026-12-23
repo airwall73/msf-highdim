@@ -1,4 +1,9 @@
-import Insertion.TrackEnd
+module
+
+public import Insertion.TrackEnd
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The four-line return bounds the sum of squares of the two-line convolution. -/
 noncomputable section

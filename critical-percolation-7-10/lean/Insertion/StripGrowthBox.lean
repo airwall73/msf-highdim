@@ -1,5 +1,10 @@
-import Insertion.StripGrowth
-import Insertion.StripRatioBox
+module
+
+public import Insertion.StripGrowth
+public import Insertion.StripRatioBox
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1571–1575. Test the two possible transitions
 and the two terminal parities before the induction. -/

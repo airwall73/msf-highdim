@@ -1,5 +1,10 @@
-import Insertion.RateRows
-import C710.Proofs.TrianglePivotal
+module
+
+public import Insertion.RateRows
+public import C710.Proofs.TrianglePivotal
+
+@[expose] public section
+
 
 /-! N24 and P11–P15, lines 655–660, 707–738, 769–792.
 A finite-interval version of the positive Russo bound. All factors
@@ -24,11 +29,11 @@ def markedRate (p : unitInterval) (n l : ℕ) :=
 def pivotPrice (p : unitInterval) (n l : ℕ) (x : Point) : ℝ≥0∞ :=
   markedRate p n l x + n * W p (n+1) (l+1) x
 
-private theorem add_conv (f g u : PositiveKernel 10) :
+theorem add_conv (f g u : PositiveKernel 10) :
     conv (f+g) u = conv f u + conv g u := by
   rw [conv_comm,Spread.conv_add,conv_comm u,conv_comm u g]
 
-private theorem inside (hp : p ≤ q) (hb : Tails.ConnectionBK nnSteps q) (n : ℕ) (hn : n ≤ 1) :
+theorem inside (hp : p ≤ q) (hb : Tails.ConnectionBK nnSteps q) (n : ℕ) (hn : n ≤ 1) :
     conv (radial (positiveTau nnSteps q)) (convPow (positiveTau nnSteps q) n) ≤
     conv (radial (positiveTau nnSteps p)) (convPow (positiveTau nnSteps p) n) +
     fun x => amount p q * (conv (radial (inserted q)) (convPow (positiveTau nnSteps q) n) x +

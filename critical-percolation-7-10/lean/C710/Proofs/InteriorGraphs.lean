@@ -1,5 +1,10 @@
-import C710.Proofs.EndGraphs
-import C710.Proofs.TaggedSquare
+module
+
+public import C710.Proofs.EndGraphs
+public import C710.Proofs.TaggedSquare
+
+@[expose] public section
+
 
 /-! The two-ended Q and H sums in §2.2. -/
 

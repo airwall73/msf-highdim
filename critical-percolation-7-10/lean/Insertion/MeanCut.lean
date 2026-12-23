@@ -1,4 +1,9 @@
-import Insertion.MeanMass
+module
+
+public import Insertion.MeanMass
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1159–1533, 1571–1575. Both mass comparisons
 are proved for every order. Only the two moments remain. -/

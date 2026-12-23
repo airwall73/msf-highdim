@@ -1,4 +1,9 @@
-import Insertion.FreeInverse
+module
+
+public import Insertion.FreeInverse
+
+@[expose] public section
+
 
 /-! R14. The full inverse and the two endpoint corrections, lines 639–640. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import MSF.Highdim.ProofSoftFarHit
+module
+
+public import MSF.Highdim.ProofSoftFarHit
+
+@[expose] public section
+
 
 /-! The first exit of a reference connection (result 12, manuscript lines 1534–1574). -/
 
@@ -10,34 +15,24 @@ open Filter MeasureTheory Set
 open WP2 (Site rad)
 open scoped BigOperators Classical
 
-open private connectedIn edgesBetween markedHitProb referenceBondParam referenceConnection
-  from MSF.Highdim.StatementsA
-open private cubeBonds labelInfo labelInfo_union markEvent markEvent_info markEvent_real
-  measurable_reachable measurable_spreadOpened measurableSet_labelInfo spreadLaw_probability
-  spreadLaw_real_inter spreadOpened_symm spreadWeight_eq_label from MSF.Highdim.ProofForestLower
-open private connectionEvent_labelInfo last_departure from MSF.Highdim.ProofLocal
-open private connectionEvent connection_symm fullConnection mem_ports ports separationFactor
-  from MSF.Highdim.ProofTwoSoftSets
-open private clusterLabels connection_event_mono far_filter_neBot kernel_pos kernel_shift
-  from MSF.Highdim.ProofSoftFarHit
 
 attribute [local instance] spreadLaw_probability
 
 variable {d R : ℕ}
 
-private abbrev referenceOpen (R : ℕ) (U : Finset (Site d)) (b : ℝ) (ω : SpreadWgt d R)
+abbrev referenceOpen (R : ℕ) (U : Finset (Site d)) (b : ℝ) (ω : SpreadWgt d R)
     (u v : Site d) : Prop :=
   spreadOpened ω (referenceBondParam R U b u v) u v
 
-private def referenceCluster (R : ℕ) (U : Finset (Site d)) (b : ℝ) (W : Set (Site d))
+def referenceCluster (R : ℕ) (U : Finset (Site d)) (b : ℝ) (W : Set (Site d))
     (ω : SpreadWgt d R) : Set (Site d) :=
   {x | ∃ u ∈ U, connectedIn W (referenceOpen R U b ω) u x}
 
-private theorem referenceCluster_subset (U : Finset (Site d)) (b : ℝ) (W : Set (Site d))
+theorem referenceCluster_subset (U : Finset (Site d)) (b : ℝ) (W : Set (Site d))
     (ω : SpreadWgt d R) : referenceCluster R U b W ω ⊆ W :=
   fun _ ⟨_, _, _, hx, _⟩ => hx
 
-private theorem referenceParam_bounds (U : Finset (Site d)) {b : ℝ} (hb : 0 ≤ b)
+theorem referenceParam_bounds (U : Finset (Site d)) {b : ℝ} (hb : 0 ≤ b)
     (hbPc : b ≤ (spreadPc d R : ℝ)) (u v : Site d) :
     0 ≤ referenceBondParam R U b u v ∧ referenceBondParam R U b u v ≤ (spreadPc d R : ℝ) := by
   unfold referenceBondParam
@@ -46,11 +41,11 @@ private theorem referenceParam_bounds (U : Finset (Site d)) {b : ℝ} (hb : 0 �
   · exact ⟨hb, hbPc⟩
   · exact ⟨(spreadPc d R).property.1, le_rfl⟩
 
-private abbrev referenceClusterSlice (R : ℕ) (U : Finset (Site d)) (b : ℝ)
+abbrev referenceClusterSlice (R : ℕ) (U : Finset (Site d)) (b : ℝ)
     (W C : Finset (Site d)) : Set (SpreadWgt d R) :=
   {ω | referenceCluster R U b W ω = (C : Set (Site d))}
 
-private theorem measurable_referenceClusterSlice (U : Finset (Site d)) (b : ℝ)
+theorem measurable_referenceClusterSlice (U : Finset (Site d)) (b : ℝ)
     (W C : Finset (Site d)) : MeasurableSet (referenceClusterSlice R U b W C) := by
   have hMem (x : Site d) : Measurable (fun ω => x ∈ referenceCluster R U b W ω) := by
     change Measurable (fun ω => ∃ u, u ∈ U ∧ connectedIn (W : Set (Site d))
@@ -62,7 +57,7 @@ private theorem measurable_referenceClusterSlice (U : Finset (Site d)) (b : ℝ)
   exact (Measurable.forall fun x => (hMem x).iff measurable_const).setOf
 
 /-- A slice of the inside cluster is determined by the bonds in `W` incident to that cluster. -/
-private theorem referenceClusterSlice_info (U : Finset (Site d)) (b : ℝ)
+theorem referenceClusterSlice_info (U : Finset (Site d)) (b : ℝ)
     (W C : Finset (Site d)) :
     MeasurableSet[labelInfo (clusterLabels R W C)] (referenceClusterSlice R U b W C) := by
   refine measurableSet_labelInfo (measurable_referenceClusterSlice U b W C) ?_
@@ -101,7 +96,7 @@ private theorem referenceClusterSlice_info (U : Finset (Site d)) (b : ℝ)
     fun ⟨a, ha, haW, hx, hp⟩ => ⟨a, ha, haW, hx, hForward ha haW hp⟩⟩
 
 /-- The slice, exit bond, and exterior connection use three disjoint sets of labels. -/
-private theorem referenceExit_slice_le {U W C : Finset (Site d)} {b : ℝ} {u v z : Site d}
+theorem referenceExit_slice_le {U W C : Finset (Site d)} {b : ℝ} {u v z : Site d}
     (hu : u ∈ C) (hv : v ∉ W) (ha : spreadAdj R u v)
     (hp₀ : 0 ≤ referenceBondParam R U b u v) (hp₁ : referenceBondParam R U b u v ≤ 1) :
     (spreadLaw d R).real (referenceClusterSlice R U b W C ∩
@@ -144,7 +139,7 @@ private theorem referenceExit_slice_le {U W C : Finset (Site d)} {b : ℝ} {u v 
   exact mul_le_mul_of_nonneg_left (measureReal_mono (connection_event_mono (subset_univ _) v z))
     (mul_nonneg measureReal_nonneg hp₀)
 
-private theorem finite_referenceExits (R : ℕ) (W : Finset (Site d)) :
+theorem finite_referenceExits (R : ℕ) (W : Finset (Site d)) :
     (edgesBetween R (W : Set (Site d)) (W : Set (Site d))ᶜ).Finite := by
   have hEq : edgesBetween R (W : Set (Site d)) (W : Set (Site d))ᶜ =
       (ports R W (W : Set (Site d))ᶜ : Set (Site d × Site d)) := Set.ext fun _ => mem_ports.symm
@@ -153,7 +148,7 @@ private theorem finite_referenceExits (R : ℕ) (W : Finset (Site d)) :
 
 /-- Taking the last departure from the inside cluster gives an exit from `W`.
 The remaining path avoids the cluster, so its labels are still independent of the slice. -/
-private theorem reference_first_exit {U W : Finset (Site d)} {b : ℝ} (hUW : U ⊆ W)
+theorem reference_first_exit {U W : Finset (Site d)} {b : ℝ} (hUW : U ⊆ W)
     (hb : 0 ≤ b) (hbPc : b ≤ (spreadPc d R : ℝ)) {z : Site d} (hz : z ∉ W) :
     referenceConnection R U b univ z ≤
       ∑' e : edgesBetween R (W : Set (Site d)) (W : Set (Site d))ᶜ,
@@ -220,7 +215,7 @@ private theorem reference_first_exit {U W : Finset (Site d)} {b : ℝ} (hUW : U 
     _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hMass hp.1) measureReal_nonneg
 
 /-- From outside `U`, a reference connection reaches `U` through a marked boundary bond. -/
-private theorem referenceConnection_eq_marked {U : Finset (Site d)} {b : ℝ} {z : Site d}
+theorem referenceConnection_eq_marked {U : Finset (Site d)} {b : ℝ} {z : Site d}
     (hz : z ∉ U) : referenceConnection R U b univ z = markedHitProb R U b z := by
   unfold referenceConnection markedHitProb
   apply congrArg (spreadLaw d R).real

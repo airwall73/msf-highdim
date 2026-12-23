@@ -1,4 +1,9 @@
-import Insertion.OverlapSlice
+module
+
+public import Insertion.OverlapSlice
+
+@[expose] public section
+
 
 /-! M14, lines 1558–1569. Two different orientations contribute at a
 square corner. At a neighbour there are eighteen different first cuts. -/

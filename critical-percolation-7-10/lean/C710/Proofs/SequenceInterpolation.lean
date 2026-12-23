@@ -1,4 +1,9 @@
-import C710.Proofs.HausdorffYoung
+module
+
+public import C710.Proofs.HausdorffYoung
+
+@[expose] public section
+
 
 /-! Sequence interpolation at the exact exponent of §2.4. -/
 noncomputable section
@@ -23,7 +28,7 @@ theorem cost_bounds (hj : 3 ≤ j) (hs : (j:ℝ) ≤ s) :
   exact ⟨h,ht,(lt_inv_comm₀ (by norm_num) h).mpr (by linarith),inv_pos.mpr ht',
     inv_mul_cancel₀ h.ne',inv_mul_cancel₀ ht'.ne'⟩
 
-private theorem scalar_interpolation (hj : 3 ≤ j) (hs : (j:ℝ) ≤ s)
+theorem scalar_interpolation (hj : 3 ≤ j) (hs : (j:ℝ) ≤ s)
     {X y : ℝ} (hX : 0 < X) (hy : 0 ≤ y) :
     (X ^ j * y) ^ inputPower s j ≤ X ^ (9/4 : ℝ) * y + (X ^ s * y) ^ (5/3 : ℝ) := by
   obtain ⟨hr,hb,_,hp,_,he⟩ := cost_bounds hj hs

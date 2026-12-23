@@ -1,6 +1,11 @@
-import C710.Proofs.Comparison
-import C710.Proofs.PathCount
-import C710.Proofs.Spread
+module
+
+public import C710.Proofs.Comparison
+public import C710.Proofs.PathCount
+public import C710.Proofs.Spread
+
+@[expose] public section
+
 
 /-! Conditional assembly of the two estimates of Proposition 1.2. -/
 

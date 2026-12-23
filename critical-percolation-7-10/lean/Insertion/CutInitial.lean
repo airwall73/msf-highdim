@@ -1,4 +1,9 @@
-import Insertion.CutNode
+module
+
+public import Insertion.CutNode
+
+@[expose] public section
+
 
 /-! N29, line 749, FH (3.46)–(3.57). Root and deleted-edge initial conditions. -/
 noncomputable section

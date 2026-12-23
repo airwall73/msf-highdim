@@ -1,4 +1,9 @@
-import Insertion.CutOrder
+module
+
+public import Insertion.CutOrder
+
+@[expose] public section
+
 
 /-! N29, line 749, FH (3.13)–(3.18). Locality of the event before the cut. -/
 noncomputable section

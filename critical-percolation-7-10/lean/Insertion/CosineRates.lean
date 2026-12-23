@@ -1,4 +1,9 @@
-import Insertion.AngularBudget
+module
+
+public import Insertion.AngularBudget
+
+@[expose] public section
+
 
 /-! S12 and S14, lines 450–456 and 491–506. Exact geometric
 accumulation of positive-order angular prices, without using
@@ -18,7 +23,7 @@ theorem first_of_angular (h : Admissible S) (hs : Stage S p) (ha : FiniteOrders 
     (hw : AngularRow S V (a 1) Cost.first) : BoxRow S V (a 1) (Cost.C^2*Cost.r) Cost.first :=
   ⟨Ordinary.one_mass h hs ha,hw⟩
 
-private theorem geometric {f : ℕ → ℝ} {b t : ℝ} (hb : 0 ≤ b) (ht : 0 ≤ t)
+theorem geometric {f : ℕ → ℝ} {b t : ℝ} (hb : 0 ≤ b) (ht : 0 ≤ t)
     (h : ∀ i < N, f i ≤ b*(1/500)^i * t) :
     ∑ i ∈ range N, f i ≤ b*(500/499)*t := by
   have hg := ((hasSum_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1/500)

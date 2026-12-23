@@ -1,4 +1,9 @@
-import Insertion.CutPartition
+module
+
+public import Insertion.CutPartition
+
+@[expose] public section
+
 
 /-! N29, line 749. Translate the deleted site and retain the reversed incoming direction. -/
 noncomputable section

@@ -1,5 +1,10 @@
-import Insertion.SignedRows
-import Insertion.SpatialStart
+module
+
+public import Insertion.SignedRows
+public import Insertion.SpatialStart
+
+@[expose] public section
+
 
 /-! INIT and P11–P15, revision 9df3e54 lines 557–576 and 769–792.
 Use the proved N09 domination only in position space. The Fourier

@@ -1,4 +1,9 @@
-import Insertion.StripDistinct
+module
+
+public import Insertion.StripDistinct
+
+@[expose] public section
+
 
 /-! M14–M16, lines 1558–1569. Exchange the finite cluster sum
 and the sum over a common visit. Retain the two deleted vertices. -/

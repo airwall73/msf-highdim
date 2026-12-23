@@ -1,4 +1,9 @@
-import C710.Proofs.Chains
+module
+
+public import C710.Proofs.Chains
+
+@[expose] public section
+
 
 /-! The two marked routes through the positive diagram in §2.2. -/
 

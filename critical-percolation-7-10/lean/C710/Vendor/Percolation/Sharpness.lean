@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright 2026 Anthropic, PBC. Apache-2.0. See LICENSE and NOTICE.
 Selected and modified from tomhutchcroft/near-critical-diffusivity,
@@ -6,13 +8,16 @@ SharpnessDCTProofs.lean.
 C710 adaptation for E01 (paper line 543). Uses the shared bond law,
 local namespaces, trimmed dependencies and Lean 4.35.0-rc2.
 -/
-import C710.Vendor.Percolation.SharpRusso
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Order.ProjIcc
+public import C710.Vendor.Percolation.SharpRusso
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Order.ProjIcc
+
+@[expose] public section
+
 
 /-!
 # Sharpness of the phase transition for Bernoulli percolation on `ℤ^d`: the proofs (Duminil-Copin–Tassion 2016)

@@ -1,4 +1,9 @@
-import Insertion.GapArm
+module
+
+public import Insertion.GapArm
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). A finite radial majorant before taking the limit over the branching vertex. -/
 noncomputable section

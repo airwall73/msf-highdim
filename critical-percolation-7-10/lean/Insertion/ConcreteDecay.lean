@@ -1,4 +1,9 @@
-import Insertion.OuterMatrix
+module
+
+public import Insertion.OuterMatrix
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1571–1575. Collatz tests for both matrices in each box. -/
 namespace C710.NoBLE.Finite

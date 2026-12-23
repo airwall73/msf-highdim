@@ -1,4 +1,9 @@
-import C710.Proofs.Numeric
+module
+
+public import C710.Proofs.Numeric
+
+@[expose] public section
+
 
 /-! Interval tests in §4.2. The reciprocal inequality is the separate input R20. -/
 

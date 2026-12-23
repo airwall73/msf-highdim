@@ -1,8 +1,13 @@
-import MSF.Highdim.ProofCompletedLaw
-import MSF.Highdim.ProofCompletedLocation
-import MSF.Highdim.ProofCorPrefixEnergy
-import MSF.Highdim.ProofFlaggedCubes
-import MSF.Highdim.ProofPrefixEnergy
+module
+
+public import MSF.Highdim.ProofCompletedLaw
+public import MSF.Highdim.ProofCompletedLocation
+public import MSF.Highdim.ProofCorPrefixEnergy
+public import MSF.Highdim.ProofFlaggedCubes
+public import MSF.Highdim.ProofPrefixEnergy
+
+@[expose] public section
+
 
 /-! Energy and frontier thresholds at completion, Lemma 29 of the manuscript. -/
 
@@ -15,24 +20,6 @@ open WP2 (Site box rad)
 open WP2.FaceMass (finiteBox mem_finiteBox)
 open scoped BigOperators Classical Topology
 
-open private bondAcross completedInHalfCube completionLocationBounds completionSize
-  completionThreshold firstOrdinarySites measurable_weakPrimAt measurable_X_b
-  ordinaryPrimSites ordinaryWinner postContactSites preContactMoment prefixFrontier
-  weakExitLaw_isProbabilityMeasure weakPrefixRetained weakPrefixSites from MSF.Highdim.StatementsB
-open private completionStep_eq_some_iff goodCompletion ordinaryEligible ordinaryPrimNext_exists
-  ordinaryPrimNext_minimizes ordinaryPrimSites_mono spreadLaw_probability
-  from MSF.Highdim.ProofForestLower
-open private eligible_endpoints_in_box measurable_weakLabels weakLabels weakLabels_map
-  from MSF.Highdim.ProofPropUpper
-open private coupled_prefix interior_weight from MSF.Highdim.ProofCompletedLocation
-open private kernel_two_pos mem_weakPrimVisited_iff weakPrimEdge_minimizes
-  from MSF.Highdim.ProofDyadicDensity
-open private at_succ_iff at_time_unique measurable_contact measurable_visited mem_prefix_iff
-  from MSF.Highdim.ProofExploration
-open private before_contact_of_not_target from MSF.Highdim.ProofPrefixEnergy
-open private scaled_mass_tail visit_index_lt_mass winner_open_of_contact
-  from MSF.Highdim.ProofPrefixRadius
-open private exists_point_cutoffs from MSF.Highdim.ProofPropPoint
 
 attribute [local instance] spreadLaw_probability weakExitLaw_isProbabilityMeasure
 
@@ -40,10 +27,10 @@ local instance completedPrefixOptionMeasurable {α : Type*} : MeasurableSpace (O
 
 variable {d R : ℕ} {D : Finset (Site d)}
 
-private def energyFailure (o : D) (N : ℕ) (h C : ℝ) : Set (WeakExitWgt R D) :=
+def energyFailure (o : D) (N : ℕ) (h C : ℝ) : Set (WeakExitWgt R D) :=
   {ω | weakPrefixRetained ω o N ∧ C * (N : ℝ) < energy 2 (postContactSites ω o N h)}
 
-private theorem measurableSet_energyFailure (o : D) (N : ℕ) (h C : ℝ) :
+theorem measurableSet_energyFailure (o : D) (N : ℕ) (h C : ℝ) :
     MeasurableSet (energyFailure (R := R) o N h C) := by
   have hRetained : Measurable (fun ω : WeakExitWgt R D => weakPrefixRetained ω o N) :=
     .forall fun j => measurable_const.imp (.exists fun z : Site d =>
@@ -56,14 +43,14 @@ private theorem measurableSet_energyFailure (o : D) (N : ℕ) (h C : ℝ) :
   exact (hRetained.and ((measurable_of_countable (fun S : Finset (Site d) =>
     C * (N : ℝ) < energy 2 S)).comp hSites)).setOf
 
-private def preContactFailure (o : D) (t : ℕ) (b : ℝ) : Set (WeakExitWgt R D) :=
+def preContactFailure (o : D) (t : ℕ) (b : ℝ) : Set (WeakExitWgt R D) :=
   {ω | t ≤ X_b ω o b}
 
-private theorem measurableSet_preContactFailure (o : D) (t : ℕ) (b : ℝ) :
+theorem measurableSet_preContactFailure (o : D) (t : ℕ) (b : ℝ) :
     MeasurableSet (preContactFailure (R := R) o t b) :=
   ((measurable_of_countable (fun k : ℕ => t ≤ k)).comp (measurable_X_b o b)).setOf
 
-private theorem preContactFailure_le (o : D) {t : ℕ} {b M : ℝ}
+theorem preContactFailure_le (o : D) {t : ℕ} {b M : ℝ}
     (hb : 0 < b) (hM : 0 < M) (hScale : 16 * M ≤ b ^ (2 : ℕ) * (t : ℝ))
     (hMoment : preContactMoment R o b 1 ≤ M * b ^ (-(1 : ℝ) * 2)) :
     (weakExitLaw R D).real (preContactFailure o t b) ≤ 1 / 16 := by
@@ -74,7 +61,7 @@ private theorem preContactFailure_le (o : D) {t : ℕ} {b M : ℝ}
     _ ≤ M / (16 * M) ^ (1 : ℕ) := scaled_mass_tail o hb (by positivity) 1 (by simpa using hMoment)
     _ = 1 / 16 := by rw [pow_one]; field_simp
 
-private theorem visit_mem_target_of_mass_le {ω : WeakExitWgt R D} {o : D} {b : ℝ}
+theorem visit_mem_target_of_mass_le {ω : WeakExitWgt R D} {o : D} {b : ℝ}
     {j : ℕ} {z : Site d} (hAt : weakPrimAt ω o j = some z) (hMass : X_b ω o b ≤ j) :
     z ∈ S_b ω b := by
   by_contra hNot
@@ -83,7 +70,7 @@ private theorem visit_mem_target_of_mass_le {ω : WeakExitWgt R D} {o : D} {b : 
   subst i
   exact (visit_index_lt_mass hAt hAvoid).not_ge hMass
 
-private theorem lateSites_subset_postContact {ω : SpreadWgt d R} {o : D} {t n N : ℕ} {h : ℝ}
+theorem lateSites_subset_postContact {ω : SpreadWgt d R} {o : D} {t n N : ℕ} {h : ℝ}
     (ht : 0 < t) (hn : n < N)
     (hSites : ∀ j ≤ N, ordinaryPrimSites ω {o.val} j = weakPrimVisited (weakLabels D ω) o j)
     (hVisits : ∀ j ≤ N, ∃ z ∈ D, weakPrimAt (weakLabels D ω) o j = some z)
@@ -106,7 +93,7 @@ private theorem lateSites_subset_postContact {ω : SpreadWgt d R} {o : D} {t n N
     exact ordinaryPrimSites_mono ω {o.val} (by omega) hzP
   · exact Option.some.inj (hw.symm.trans hAt) ▸ hwD
 
-private theorem energy_two_mono {U V : Finset (Site d)} (hUV : U ⊆ V) :
+theorem energy_two_mono {U V : Finset (Site d)} (hUV : U ⊆ V) :
     energy 2 U ≤ energy 2 V := by
   unfold energy
   calc
@@ -115,7 +102,7 @@ private theorem energy_two_mono {U V : Finset (Site d)} (hUV : U ⊆ V) :
     _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg hUV fun _ _ _ =>
       Finset.sum_nonneg fun _ _ => (kernel_two_pos _).le
 
-private theorem ordinaryWinner_le_of_preContactMass_lt {ω : SpreadWgt d R} {o : D} {j N r t : ℕ}
+theorem ordinaryWinner_le_of_preContactMass_lt {ω : SpreadWgt d R} {o : D} {j N r t : ℕ}
     {b : ℝ} (hD : D = finiteBox o.val r) (hNR : N * R ≤ r) (hj : j < N) (htj : t ≤ j + 1)
     (hSites : ordinaryPrimSites ω {o.val} j = weakPrimVisited (weakLabels D ω) o j)
     (hVisits : ∀ i ≤ N, ∃ z ∈ D, weakPrimAt (weakLabels D ω) o i = some z)
@@ -142,7 +129,7 @@ private theorem ordinaryWinner_le_of_preContactMass_lt {ω : SpreadWgt d R} {o :
 
 /-- A final frontier bond at a late vertex could only have been compared once that
 vertex had been visited (lines 2591–2593). -/
-private theorem lateFrontier_threshold_le {ω : SpreadWgt d R} {o : Site d} {t n : ℕ} {b : ℝ}
+theorem lateFrontier_threshold_le {ω : SpreadWgt d R} {o : Site d} {t n : ℕ} {b : ℝ}
     (hb : 0 ≤ b) (hLabel : ∀ j < n, t ≤ j + 1 →
       (ordinaryWinner ω o j).2 ≤ (spreadPc d R : ℝ) + b)
     (e : SpreadBond d R)
@@ -170,7 +157,7 @@ private theorem lateFrontier_threshold_le {ω : SpreadWgt d R} {o : Site d} {t n
   exact ordinaryPrimSites_mono ω {o} (by omega) hxj
 
 /-- Choose the levels so that the three failure bounds are each at most `1/16`. -/
-private theorem completedPrefix_scales {h₀ a η M C₁ : ℝ} (hh₀ : 0 < h₀) (ha : 0 < a)
+theorem completedPrefix_scales {h₀ a η M C₁ : ℝ} (hh₀ : 0 < h₀) (ha : 0 < a)
     (haHalf : a < 1 / 2) (hη : 0 < η) (hM : 0 < M) (lambdaP : ℕ) :
     ∃ β : ℝ, 0 < β ∧ ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ m : ℕ, m₀ ≤ m →
       let N := (lambdaP + 1) * m
@@ -241,7 +228,7 @@ private theorem completedPrefix_scales {h₀ a η M C₁ : ℝ} (hh₀ : 0 < h�
   · rw [Real.rpow_neg_one, ← div_eq_mul_inv]
     exact (div_le_iff₀ hNPos).2 (by linarith only [hmC, hmNReal])
 
-private theorem completion_probability_of_prefix_tails (mf : MeanField d R) (o : Site d)
+theorem completion_probability_of_prefix_tails (mf : MeanField d R) (o : Site d)
     {ℓ η β h C : ℝ} {m lambdaP : ℕ} (ht : 0 < ⌊η * (m : ℝ)⌋₊) (hβ : 0 < β)
     (hLocation : (3 / 4 : ℝ) ≤ (spreadLaw d R).real {ω | ∃ n,
       completedInHalfCube ω o ℓ m lambdaP n})

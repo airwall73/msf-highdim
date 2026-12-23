@@ -1,4 +1,9 @@
-import Insertion.ArcBands
+module
+
+public import Insertion.ArcBands
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Sum the translated arms at the smaller cap, retaining the single exceptional value explicitly. -/
 noncomputable section

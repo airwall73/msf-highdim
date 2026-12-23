@@ -1,4 +1,9 @@
-import Insertion.StripMajor
+module
+
+public import Insertion.StripMajor
+
+@[expose] public section
+
 
 /-! M13 (1091–1155, 1556). Restrict the derivative estimate to the
 five continuation intervals. Its coefficient vanishes at the start. -/

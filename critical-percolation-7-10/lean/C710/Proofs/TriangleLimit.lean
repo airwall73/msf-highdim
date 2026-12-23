@@ -1,4 +1,9 @@
-import C710.Proofs.TrianglePivotal
+module
+
+public import C710.Proofs.TrianglePivotal
+
+@[expose] public section
+
 
 /-! Passage to the critical point for both diagrams, including the possible infinite sums. -/
 noncomputable section

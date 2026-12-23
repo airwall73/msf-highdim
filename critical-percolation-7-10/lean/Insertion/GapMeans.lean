@@ -1,4 +1,9 @@
-import Insertion.GapFourth
+module
+
+public import Insertion.GapFourth
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Fill the removed term at zero and average the unrestricted convolutions. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import C710.Proofs.Geometry
+module
+
+public import C710.Proofs.Geometry
+
+@[expose] public section
+
 
 /-! The positive majorant of Appendix A.2 and its dimension comparison. -/
 

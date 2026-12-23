@@ -1,6 +1,11 @@
-import MSF.Highdim.ProofDyadicDensity
-import MSF.Highdim.ProofForestLower
-import MSF.Highdim.Vocabulary
+module
+
+public import MSF.Highdim.ProofDyadicDensity
+public import MSF.Highdim.ProofForestLower
+public import MSF.Highdim.Vocabulary
+
+@[expose] public section
+
 /-! Interior visits and first exits, Proposition 4 of the manuscript. -/
 
 noncomputable section
@@ -9,28 +14,16 @@ namespace MSF.Highdim
 
 open Filter MeasureTheory ProbabilityTheory Set
 open WP2 (Site rad)
+open WP2.AbsorbAssembly (count_layer shellCount shellRadius shellRadius_pos)
 open WP2.FaceMass (finiteBox mem_finiteBox card_finiteBox)
 open scoped BigOperators Classical ENNReal Topology
 
-open private cubeTwoPointBounds rootMass weakVisitProb from MSF.Highdim.StatementsA
-open private dyadicExplorationBounds explorationCutoffBounds preContactRadius
-  measurable_reflTransGen measurable_weakPrimAt measurable_weakWeight
-  weakExitLaw_isProbabilityMeasure from MSF.Highdim.StatementsB
-open private arrival_le_radius_tail arrival_off_domain box_indicator_support conv_eq_sum_at_source
-  conv_eq_sum_of_support conv_shifted_majorant dyadicArrival_le dyadicLevel dyadicLevel_double
-  dyadicLevel_le dyadicLevel_positive kernel_two_pos mem_weakPrimVisited_iff oneR_nonneg
-  oneR_support parent_mem_preContact rad_le_of_spreadAdj rad_triangle weakPrimEdge_minimizes
-  weightedPrefix_summable from MSF.Highdim.ProofDyadicDensity
-open private measurable_affine_label spreadAdj_reachable spreadLaw_probability spreadPc_pos
-  spreadWeight_eq_label
-  from MSF.Highdim.ProofForestLower
-open private count_layer shellCount shellRadius shellRadius_pos from MSF.Highdim.Vocabulary
 
 attribute [local instance] spreadLaw_probability weakExitLaw_isProbabilityMeasure
 
 variable {d R : ℕ} {D : Finset (Site d)}
 
-private theorem kernel_scale (hd : (2 : ℝ) ≤ d) {a b A : ℝ} (ha : 0 < a) (hA : 0 < A)
+theorem kernel_scale (hd : (2 : ℝ) ≤ d) {a b A : ℝ} (ha : 0 < a) (hA : 0 < A)
     (h : a ≤ A * b) : b ^ (2 - (d : ℝ)) ≤ A ^ ((d : ℝ) - 2) * a ^ (2 - (d : ℝ)) := by
   have hab : a / A ≤ b := (div_le_iff₀ hA).mpr (by simpa only [mul_comm] using h)
   calc
@@ -39,7 +32,7 @@ private theorem kernel_scale (hd : (2 : ℝ) ≤ d) {a b A : ℝ} (ha : 0 < a) (
     _ = _ := by
       rw [Real.div_rpow ha.le hA.le, div_eq_mul_inv, ← Real.rpow_neg hA.le, neg_sub, mul_comm]
 
-private theorem kernel_near (hd : (2 : ℝ) ≤ d) (x z o : Site d) (h : rad (x - z) ≤ R) :
+theorem kernel_near (hd : (2 : ℝ) ≤ d) (x z o : Site d) (h : rad (x - z) ≤ R) :
     k 2 (z - o) ≤ (1 + (R : ℝ)) ^ ((d : ℝ) - 2) * k 2 (x - o) := by
   unfold k
   apply kernel_scale hd (by positivity) (by positivity)
@@ -47,7 +40,7 @@ private theorem kernel_near (hd : (2 : ℝ) ≤ d) (x z o : Site d) (h : rad (x 
   nlinarith only [rad_triangle x z o, hR,
     mul_nonneg (Nat.cast_nonneg (α := ℝ) R) (Nat.cast_nonneg (rad (z - o)))]
 
-private theorem oneR_kernel_le (hd : (2 : ℝ) ≤ d) (R : ℕ) (x : Site d) :
+theorem oneR_kernel_le (hd : (2 : ℝ) ≤ d) (R : ℕ) (x : Site d) :
     conv (oneR R) (k 2) x ≤
       ((2 * (R : ℝ) + 1) ^ d * (1 + (R : ℝ)) ^ ((d : ℝ) - 2)) * k 2 x := by
   rw [conv_eq_sum_of_support _ _ oneR_support]
@@ -66,7 +59,7 @@ private theorem oneR_kernel_le (hd : (2 : ℝ) ≤ d) (R : ℕ) (x : Site d) :
         Nat.cast_mul, Nat.cast_one, Nat.cast_ofNat, mul_assoc]
 
 /-- The radial sum for the convolution estimate in lines 395–398. -/
-private theorem radial_kernel_sum (hd : 6 < d) {r : ℕ} (hr : 0 < r) (S : Finset (Site d)) :
+theorem radial_kernel_sum (hd : 6 < d) {r : ℕ} (hr : 0 < r) (S : Finset (Site d)) :
     (∑ z ∈ S, (shellRadius z : ℝ) ^ (2 - (d : ℝ)) *
         (max (r : ℝ) (shellRadius z : ℝ)) ^ (2 - (d : ℝ))) ≤
       2 * shellCount d * (r : ℝ) ^ (4 - (d : ℝ)) := by
@@ -142,7 +135,7 @@ private theorem radial_kernel_sum (hd : 6 < d) {r : ℕ} (hr : 0 < r) (S : Finse
     _ = shellCount d * ∑ t ∈ Finset.Ioc 0 N, profile t := (Finset.mul_sum ..).symm
     _ ≤ _ := (mul_le_mul_of_nonneg_left hSum hCount).trans_eq (by ring)
 
-private theorem kernel_two_conv_finite (hd : 6 < d) :
+theorem kernel_two_conv_finite (hd : 6 < d) :
     ∃ C : ℝ, 0 < C ∧ ∀ (x : Site d) (S : Finset (Site d)),
       ∑ z ∈ S, k 2 z * k 2 (x - z) ≤ C * k 4 x := by
   classical
@@ -193,7 +186,7 @@ private theorem kernel_two_conv_finite (hd : 6 < d) :
     _ = _ := by simp only [r, shellRadius, Nat.cast_add, Nat.cast_one, k, add_comm (1 : ℝ)]; ring
 
 /-- The truncated convolution required by result 26, lines 2363–2370. -/
-private theorem truncated_kernel_bound (mf : MeanField d R) :
+theorem truncated_kernel_bound (mf : MeanField d R) :
     ∃ C : ℝ, 0 < C ∧ ∀ ℓ : ℕ, 2 * R + 2 ≤ ℓ → ∀ x : Site d,
       conv (K_ℓ ℓ) (conv (oneR R) (k 2)) x ≤ C * (ℓ : ℝ) ^ (2 : ℕ) * k 2 x := by
   have hd := mf.dim_gt_six
@@ -267,7 +260,7 @@ private theorem truncated_kernel_bound (mf : MeanField d R) :
     _ ≤ _ := (mul_le_mul_of_nonneg_left hSum (by positivity)).trans_eq (by ring)
 
 /-- An upper mean-field bound rules out the fully open critical parameter. -/
-private theorem spreadPc_lt_one_of_meanField (mf : MeanField d R) : (spreadPc d R : ℝ) < 1 := by
+theorem spreadPc_lt_one_of_meanField (mf : MeanField d R) : (spreadPc d R : ℝ) < 1 := by
   obtain ⟨c, C, hc, hcC, hMF⟩ := mf.bounds
   by_contra! h
   have hpc : (spreadPc d R : ℝ) = 1 := le_antisymm (spreadPc d R).property.2 h
@@ -301,7 +294,7 @@ private theorem spreadPc_lt_one_of_meanField (mf : MeanField d R) : (spreadPc d 
     (mul_le_mul_of_nonneg_left hInv (hc.le.trans hcC)))
 
 /-- Choose the cutoffs of lines 1247–1256 after fixing the constants for absorption. -/
-private theorem exists_point_cutoffs (mf : MeanField d R) (moment : paperPropExactMoment)
+theorem exists_point_cutoffs (mf : MeanField d R) (moment : paperPropExactMoment)
     {c_cube A : ℝ} (hc : 0 < c_cube) (hA : 0 < A) :
     ∃ armMax : ℝ, Nonempty (Cutoffs d R armMax c_cube A) := by
   let pc : ℝ := spreadPc d R
@@ -331,7 +324,7 @@ private theorem exists_point_cutoffs (mf : MeanField d R) (moment : paperPropExa
     have := (le_div_iff₀ hA).mp hs
     linarith only [this]
 
-private theorem exists_dyadic_below {bStar t : ℝ} (ht : 0 < t) :
+theorem exists_dyadic_below {bStar t : ℝ} (ht : 0 < t) :
     ∃ n : ℕ, dyadicLevel bStar n < t := by
   obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (bStar / t) (by norm_num : (1 : ℝ) < 2)
   exact ⟨n, (div_lt_iff₀ (by positivity)).mpr (by
@@ -339,7 +332,7 @@ private theorem exists_dyadic_below {bStar t : ℝ} (ht : 0 < t) :
     exact (div_lt_iff₀ ht).mp hn)⟩
 
 /-- Taking the dyadic arrival bounds down to zero, lines 2338–2344. -/
-private theorem arrival_zero_le {armMax c_cube A C : ℝ} (cut : Cutoffs d R armMax c_cube A)
+theorem arrival_zero_le {armMax c_cube A C : ℝ} (cut : Cutoffs d R armMax c_cube A)
     (hC : 0 ≤ C) (exploration : dyadicExplorationBounds d R c_cube C) (o : D) (z : Site d) :
     a_b R o 0 z ≤ a_b R o cut.b_star z + C * conv (oneR R) (F_D R o cut.b_star) z := by
   let E (b : ℝ) : Set (WeakExitWgt R D) := {ω | z ∈ D ∧ z ≠ o.val ∧ ∃ n u, u ∈ D ∧
@@ -378,7 +371,7 @@ private theorem arrival_zero_le {armMax c_cube A C : ℝ} (cut : Cutoffs d R arm
 
 /-- At the fixed cutoff, a parent within range of the site must already have
 reached the corresponding radius, lines 2345–2347 and 2437–2439. -/
-private theorem fixed_level_tail (mf : MeanField d R) (moment : paperPropExactMoment)
+theorem fixed_level_tail (mf : MeanField d R) (moment : paperPropExactMoment)
     (radius : paperPropPrefixRadius) {armMax c_cube A : ℝ} (cut : Cutoffs d R armMax c_cube A) :
     ∃ M : ℝ, 0 < M ∧ ∀ (D : Finset (Site d)) (o : D) (z : Site d),
       (weakExitLaw R D).real
@@ -414,7 +407,7 @@ private theorem fixed_level_tail (mf : MeanField d R) (moment : paperPropExactMo
       rw [hExp, k]
       ring
 
-private theorem interior_visit_le {C A : ℝ} (hC : 0 < C) (hA : 0 < A) (mf : MeanField d R)
+theorem interior_visit_le {C A : ℝ} (hC : 0 < C) (hA : 0 < A) (mf : MeanField d R)
     (visits : ∀ (D : Finset (Site d)) (o : D) (y : Site d),
       weakVisitProb R o y ≤ C * conv (k 2) (rootMass o.val + a_b R o 0) y)
     (arrivals : ∀ (D : Finset (Site d)) (o : D) (y : Site d), a_b R o 0 y ≤ A * k 2 (y - o.val)) :
@@ -445,21 +438,21 @@ private theorem interior_visit_le {C A : ℝ} (hC : 0 < C) (hA : 0 < A) (mf : Me
       _ ≤ (1 + A) * (K * k 4 (y - o.val)) := mul_le_mul_of_nonneg_left hShift (by positivity)
   exact (mul_le_mul_of_nonneg_left hVisit hC.le).trans_eq (by ring)
 
-private def incidentEdge {u w : Site d} (hu : u ∈ D) (hAdj : spreadAdj R u w) :
+def incidentEdge {u w : Site d} (hu : u ∈ D) (hAdj : spreadAdj R u w) :
     IncidentBond R D :=
   ⟨⟨s(u, w), hAdj⟩, ⟨u, Sym2.mem_mk_left _ _, hu⟩⟩
 
-private theorem weakExitExtend_incident (ω : WeakExitWgt R D) (e : IncidentBond R D) :
+theorem weakExitExtend_incident (ω : WeakExitWgt R D) (e : IncidentBond R D) :
     weakExitExtend ω e.val = ω e := by
   simp [weakExitExtend, e.property]
 
-private theorem weakWeight_incident (ω : WeakExitWgt R D) {u w : Site d}
+theorem weakWeight_incident (ω : WeakExitWgt R D) {u w : Site d}
     (hu : u ∈ D) (hAdj : spreadAdj R u w) :
     spreadWeight (weakExitExtend ω) u w = (ω (incidentEdge hu hAdj) : ℝ) := by
   rw [spreadWeight_eq_label _ hAdj]
   exact congrArg Subtype.val (weakExitExtend_incident ω (incidentEdge hu hAdj))
 
-private theorem weakWeight_update_of_ne (ω : WeakExitWgt R D) (e : IncidentBond R D)
+theorem weakWeight_update_of_ne (ω : WeakExitWgt R D) (e : IncidentBond R D)
     (v : unitInterval) {x y : Site d} (h : s(x, y) ≠ e.val.val) :
     spreadWeight (weakExitExtend (Function.update ω e v)) x y =
       spreadWeight (weakExitExtend ω) x y := by
@@ -471,7 +464,7 @@ private theorem weakWeight_update_of_ne (ω : WeakExitWgt R D) (e : IncidentBond
     · rfl
   · simp [spreadWeight, hAdj]
 
-private theorem contactSet_update (ω : WeakExitWgt R D) (e : IncidentBond R D) (label : unitInterval)
+theorem contactSet_update (ω : WeakExitWgt R D) (e : IncidentBond R D) (label : unitInterval)
     {b : ℝ} (hω : (spreadPc d R : ℝ) + b < (ω e : ℝ))
     (hv : (spreadPc d R : ℝ) + b < (label : ℝ)) :
     S_b (Function.update ω e label) b = S_b ω b := by
@@ -500,7 +493,7 @@ private theorem contactSet_update (ω : WeakExitWgt R D) (e : IncidentBond R D) 
       (fun u v => u ∈ D ∧ spreadOpened (weakExitExtend ω) q u v) x y)
   simp only [hPath]
 
-private theorem weakPrimNext_congr {ω ω' : WeakExitWgt R D} {seen : Finset (Site d)}
+theorem weakPrimNext_congr {ω ω' : WeakExitWgt R D} {seen : Finset (Site d)}
     (hLabels : ∀ x y, x ∈ seen → y ∉ seen → spreadAdj R x y →
       spreadWeight (weakExitExtend ω) x y = spreadWeight (weakExitExtend ω') x y) :
     weakPrimNext ω seen = weakPrimNext ω' seen := by
@@ -520,7 +513,7 @@ private theorem weakPrimNext_congr {ω ω' : WeakExitWgt R D} {seen : Finset (Si
 
 /-- Changing an exit bond above the contact level preserves the parent's
 pre-contact visit. The Prim history through that visit cannot inspect the bond. -/
-private theorem exitParent_stable {ω ω' : WeakExitWgt R D} (o : D) (b : ℝ)
+theorem exitParent_stable {ω ω' : WeakExitWgt R D} (o : D) (b : ℝ)
     {u w : Site d} (hw : w ∉ D)
     (hWeights : ∀ x y, s(x, y) ≠ s(u, w) →
       spreadWeight (weakExitExtend ω) x y = spreadWeight (weakExitExtend ω') x y)
@@ -564,7 +557,7 @@ private theorem exitParent_stable {ω ω' : WeakExitWgt R D} (o : D) (b : ℝ)
   refine ⟨n, (hSame n le_rfl).2.symm.trans (Nat.find_spec hVisit), fun i hi x hAt hS => ?_⟩
   exact hBefore i (hi.trans hn) x ((hSame i hi).2.trans hAt) (hTarget ▸ hS)
 
-private theorem exitParent_update_iff (ω : WeakExitWgt R D) (o : D) {u w : Site d}
+theorem exitParent_update_iff (ω : WeakExitWgt R D) (o : D) {u w : Site d}
     (hu : u ∈ D) (hw : w ∉ D) (hAdj : spreadAdj R u w) (b : ℝ)
     (hb : (spreadPc d R : ℝ) + b < 1)
     (hω : (spreadPc d R : ℝ) + b < (ω (incidentEdge hu hAdj) : ℝ)) :
@@ -579,7 +572,7 @@ section
 
 local instance propPointOptionMeasurable {α : Type*} : MeasurableSpace (Option α) := ⊤
 
-private theorem measurable_mem_prefix (o : D) (b : ℝ) (z : Site d) :
+theorem measurable_mem_prefix (o : D) (b : ℝ) (z : Site d) :
     MeasurableSet {ω : WeakExitWgt R D | z ∈ V_b ω o b} := by
   have hTarget (x : Site d) : Measurable (fun ω : WeakExitWgt R D => x ∈ S_b ω b) :=
     measurable_const.or (measurable_const.and (.exists fun y => measurable_const.and
@@ -591,22 +584,22 @@ private theorem measurable_mem_prefix (o : D) (b : ℝ) (z : Site d) :
 
 end
 
-private def weakMarginal (e : IncidentBond R D) : Measure unitInterval :=
+def weakMarginal (e : IncidentBond R D) : Measure unitInterval :=
   if ∃ x ∈ e.val.val, x ∉ D then (volume : Measure unitInterval).map (Icc.convexComb (spreadPc d R) 1)
   else volume
 
-private instance weakMarginal_probability (e : IncidentBond R D) :
+instance weakMarginal_probability (e : IncidentBond R D) :
     IsProbabilityMeasure (weakMarginal e) := by
   unfold weakMarginal
   split <;> infer_instance
 
-private theorem weakExit_map_eval (e : IncidentBond R D) :
+theorem weakExit_map_eval (e : IncidentBond R D) :
     (weakExitLaw R D).map (fun ω => ω e) = weakMarginal e :=
   Measure.infinitePi_map_eval weakMarginal e
 
 /-- The pre-contact event with the exit bond set to one is independent of the
 label at that bond, as used at lines 2425–2435. -/
-private theorem reset_prefix_inter (o : D) (b : ℝ) (u : Site d) (e : IncidentBond R D)
+theorem reset_prefix_inter (o : D) (b : ℝ) (u : Site d) (e : IncidentBond R D)
     {B : Set unitInterval} (hB : MeasurableSet B) :
     let H := {ω : WeakExitWgt R D | u ∈ V_b (Function.update ω e 1) o b}
     (weakExitLaw R D).real (H ∩ (fun ω => ω e) ⁻¹' B) =
@@ -637,11 +630,11 @@ private theorem reset_prefix_inter (o : D) (b : ℝ) (u : Site d) (e : IncidentB
   rw [← hMarg]
   exact (congrArg ENNReal.toReal ((Indep_iff ..).mp hIndep H _ hH (hEval hB))).trans ENNReal.toReal_mul
 
-private theorem weakMarginal_exit (e : IncidentBond R D) (he : ∃ x ∈ e.val.val, x ∉ D) :
+theorem weakMarginal_exit (e : IncidentBond R D) (he : ∃ x ∈ e.val.val, x ∉ D) :
     weakMarginal e = (volume : Measure unitInterval).map (Icc.convexComb (spreadPc d R) 1) := by
   simp [weakMarginal, he]
 
-private theorem exit_labels_above_pc (hpc : (spreadPc d R : ℝ) < 1) :
+theorem exit_labels_above_pc (hpc : (spreadPc d R : ℝ) < 1) :
     ∀ᵐ ω ∂weakExitLaw R D, ∀ e : IncidentBond R D, (∃ x ∈ e.val.val, x ∉ D) →
       (spreadPc d R : ℝ) < (ω e : ℝ) := by
   apply ae_all_iff.mpr
@@ -665,7 +658,7 @@ private theorem exit_labels_above_pc (hpc : (spreadPc d R : ℝ) < 1) :
 
 /-- The exit-bin estimate of lines 2425–2436. The cutoff keeps the upper
 tail of the exit label's marginal at least one half. -/
-private theorem exit_bin_le (o : D) {u w : Site d} (hu : u ∈ D) (hw : w ∉ D)
+theorem exit_bin_le (o : D) {u w : Site d} (hu : u ∈ D) (hw : w ∉ D)
     (hAdj : spreadAdj R u w) {b : ℝ} (hb : 0 < b) (hTop : (spreadPc d R : ℝ) + 2 * b < 1) :
     (weakExitLaw R D).real {ω | u ∈ V_b ω o b ∧
       (spreadPc d R : ℝ) + b < spreadWeight (weakExitExtend ω) u w ∧
@@ -739,7 +732,7 @@ private theorem exit_bin_le (o : D) {u w : Site d} (hu : u ∈ D) (hw : w ∉ D)
       mul_le_mul_of_nonneg_right hEstimate (div_nonneg hb.le hDen.le)
     _ = _ := by ring
 
-private theorem exists_dyadic_bin {bStar t : ℝ} (ht : 0 < t) (hTop : t ≤ bStar) :
+theorem exists_dyadic_bin {bStar t : ℝ} (ht : 0 < t) (hTop : t ≤ bStar) :
     ∃ n : ℕ, dyadicLevel bStar (n + 1) < t ∧ t ≤ 2 * dyadicLevel bStar (n + 1) := by
   have hEx := exists_dyadic_below (bStar := bStar) ht
   have hPos : Nat.find hEx ≠ 0 := by
@@ -754,7 +747,7 @@ private theorem exists_dyadic_bin {bStar t : ℝ} (ht : 0 < t) (hTop : t ≤ bSt
     exact le_of_not_gt (Nat.find_min hEx (by omega : n < Nat.find hEx))
 
 /-- Sum the exit bins over levels and over the possible parents (lines 2437–2447). -/
-private theorem first_exit_le (mf : MeanField d R) {armMax c_cube A M C : ℝ}
+theorem first_exit_le (mf : MeanField d R) {armMax c_cube A M C : ℝ}
     (cut : Cutoffs d R armMax c_cube A) (hM : 0 < M) (hC : 0 < C)
     (tail : ∀ (D : Finset (Site d)) (o : D) (z : Site d),
       (weakExitLaw R D).real

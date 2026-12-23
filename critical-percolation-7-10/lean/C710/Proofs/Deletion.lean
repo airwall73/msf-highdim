@@ -1,5 +1,10 @@
-import C710.Proofs.Spread
-import Mathlib.Probability.Independence.InfinitePi
+module
+
+public import C710.Proofs.Spread
+public import Mathlib.Probability.Independence.InfinitePi
+
+@[expose] public section
+
 
 /-! Edge deletion and independence in the bond model, lines 513 and 580–595. -/
 
@@ -20,13 +25,13 @@ def event (S : Set (Site d)) (p : unitInterval) (F : Configuration d)
 def prob (S : Set (Site d)) (p : unitInterval) (F : Configuration d)
     (x y : Site d) : ℝ≥0∞ := uniforms d (event S p F x y)
 
-private abbrev coord (e : Sym2 (Site d)) : MeasurableSpace (Labels d) :=
+abbrev coord (e : Sym2 (Site d)) : MeasurableSpace (Labels d) :=
   MeasurableSpace.comap (fun u : Labels d => u e) inferInstance
 
-private theorem coord_le (e : Sym2 (Site d)) : coord e ≤ MeasurableSpace.pi :=
+theorem coord_le (e : Sym2 (Site d)) : coord e ≤ MeasurableSpace.pi :=
   measurable_iff_comap_le.mp (measurable_pi_apply e)
 
-private theorem measurable_event {m : MeasurableSpace (Labels d)} {F : Configuration d}
+theorem measurable_event {m : MeasurableSpace (Labels d)} {F : Configuration d}
     (hm : ∀ e ∉ F, coord e ≤ m) (x y : Site d) : MeasurableSet[m] (event S p F x y) := by
   classical
   let mask := fun u : Labels d => fun e => if e ∈ F then (1 : unitInterval) else u e
@@ -110,7 +115,7 @@ theorem unrestricted (h : Admissible S) (p : unitInterval) (x y : Site d) :
     simp [prob, event, Set.preimage]
   exact ht.trans (he _)
 
-private theorem leave {x y : Site d} {ω : Configuration d}
+theorem leave {x y : Site d} {ω : Configuration d}
     (hn : x ≠ y) (hc : ω ∈ connection x y) :
     ∃ v, s(x,v) ∈ ω ∧ x ≠ v ∧ ∀ b, ω \ {s(x,b)} ∈ connection v y := by
   obtain ⟨w, hw⟩ := (show (openGraph ω).Reachable x y from hc).exists_isPath

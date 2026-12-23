@@ -1,4 +1,9 @@
-import Insertion.SpanSides
+module
+
+public import Insertion.SpanSides
+
+@[expose] public section
+
 
 /-! M15–M16, 1569. Apply the reflected-gap estimate to the
 distinct terminal visits, uniformly over the finite truncations. -/

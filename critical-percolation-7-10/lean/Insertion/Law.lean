@@ -1,5 +1,10 @@
-import MSF10.Bootstrap
-import C710.Proofs.DeletedEnvelope
+module
+
+public import MSF10.Bootstrap
+public import C710.Proofs.DeletedEnvelope
+
+@[expose] public section
+
 
 /-! Lines 50–51, 534–554 and 580. Restrict the common labels to actual bonds.
 The two threshold conventions differ only on a countable union of null events. -/
@@ -15,17 +20,17 @@ theorem adj (x y : Point) : spreadAdj 1 x y ↔ (graph nnSteps).Adj x y := by
   rw [(graph nnSteps).adj_comm x y, graph_adj nn.nonzero nn.symmetric]
   rfl
 
-private def restrictLabels (u : Labels 10) : SpreadWgt 10 1 := fun e => u e.val
+def restrictLabels (u : Labels 10) : SpreadWgt 10 1 := fun e => u e.val
 
-private theorem restrict_law : (uniforms 10).map restrictLabels = spreadLaw 10 1 :=
+theorem restrict_law : (uniforms 10).map restrictLabels = spreadLaw 10 1 :=
   Measure.map_infinitePi_infinitePi_of_inj
     (P := fun _ => (volume : Measure unitInterval))
     (f := fun e : SpreadBond 10 1 => e.val) Subtype.val_injective
 
-private def bonds (p : unitInterval) (u : SpreadWgt 10 1) : Configuration 10 :=
+def bonds (p : unitInterval) (u : SpreadWgt 10 1) : Configuration 10 :=
   {e | ∃ h : e ∈ (spreadGraph 10 1).edgeSet, u ⟨e,h⟩ ≤ p}
 
-private theorem measurable_bonds (p : unitInterval) : Measurable (bonds p) := by
+theorem measurable_bonds (p : unitInterval) : Measurable (bonds p) := by
   apply measurable_setOfPred.comp
   apply Measurable.of_eval
   intro e
@@ -34,7 +39,7 @@ private theorem measurable_bonds (p : unitInterval) : Measurable (bonds p) := by
   exact measurableSet_setOfPred.mp
     ((measurableSet_Iic (a := p)).preimage (measurable_pi_apply (⟨e,h⟩ : SpreadBond 10 1)))
 
-private theorem mem_bonds (u : SpreadWgt 10 1) (p : unitInterval) (x y : Point) :
+theorem mem_bonds (u : SpreadWgt 10 1) (p : unitInterval) (x y : Point) :
     (openGraph (bonds p u)).Adj x y ↔ spreadOpened u p x y := by
   rw [openGraph_adj, spreadOpened, spreadWeight]
   change ((∃ h : spreadAdj 1 x y, u ⟨s(x,y),h⟩ ≤ p) ∧ x ≠ y) ↔ _
@@ -43,7 +48,7 @@ private theorem mem_bonds (u : SpreadWgt 10 1) (p : unitInterval) (x y : Point) 
     exact ⟨fun ⟨⟨_,hu⟩,_⟩ => ⟨h,hu⟩, fun ⟨_,hu⟩ => ⟨⟨h,hu⟩, ((adj x y).mp h).ne⟩⟩
   · simp [h]
 
-private theorem bonds_law (p : unitInterval) :
+theorem bonds_law (p : unitInterval) :
     (spreadLaw 10 1).map (bonds p) = bondLaw nnSteps p := by
   have hr : Measurable restrictLabels := Measurable.of_eval fun e => measurable_pi_apply e.val
   have ht : ∀ᵐ u ∂uniforms 10, ∀ e, u e ≠ p := by
@@ -65,7 +70,7 @@ private theorem bonds_law (p : unitInterval) :
     rw [le_iff_lt_or_eq, or_iff_left (hu _)]
     exact ⟨fun ⟨h,h'⟩ => ⟨h',h⟩, fun ⟨h',h⟩ => ⟨h,h'⟩⟩
 
-private theorem cluster (p : unitInterval) (u : SpreadWgt 10 1) (x : Point) :
+theorem cluster (p : unitInterval) (u : SpreadWgt 10 1) (x : Point) :
     spreadCluster u p x = openCluster (bonds p u) x := by
   have he : (openGraph (bonds p u)).Adj = spreadOpened u p :=
     funext fun a => funext fun b => propext (mem_bonds u p a b)

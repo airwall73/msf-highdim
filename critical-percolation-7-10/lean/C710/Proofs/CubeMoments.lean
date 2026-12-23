@@ -1,5 +1,10 @@
-import C710.Proofs.CubeTail
-import C710.Proofs.Torus
+module
+
+public import C710.Proofs.CubeTail
+public import C710.Proofs.Torus
+
+@[expose] public section
+
 
 /-! Product moments of the unpunctured ternary walk. -/
 noncomputable section

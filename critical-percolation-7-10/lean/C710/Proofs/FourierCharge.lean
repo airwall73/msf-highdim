@@ -1,5 +1,10 @@
-import C710.Proofs.ChargeSum
-import C710.Proofs.CriterionCut
+module
+
+public import C710.Proofs.ChargeSum
+public import C710.Proofs.CriterionCut
+
+@[expose] public section
+
 
 /-! Applying the order estimates to the numerator and denominator. -/
 

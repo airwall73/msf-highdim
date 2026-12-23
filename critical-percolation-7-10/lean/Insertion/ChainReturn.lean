@@ -1,4 +1,9 @@
-import Insertion.ChainSeed
+module
+
+public import Insertion.ChainSeed
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1205, 1571–1575). Three ways of pricing
 a new mark. A previous vertex needs no attachment path. -/

@@ -1,4 +1,9 @@
-import C710.Proofs.ShellSum
+module
+
+public import C710.Proofs.ShellSum
+
+@[expose] public section
+
 
 /-! Weighted multiplier error from the spatial five-thirds moment. -/
 

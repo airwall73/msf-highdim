@@ -1,6 +1,11 @@
-import Insertion.ClearHome
-import Insertion.ClearRemote
-import Insertion.ClearSplit
+module
+
+public import Insertion.ClearHome
+public import Insertion.ClearRemote
+public import Insertion.ClearSplit
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Combine the separate bounds by taking the larger of the two allowed locations. -/
 noncomputable section

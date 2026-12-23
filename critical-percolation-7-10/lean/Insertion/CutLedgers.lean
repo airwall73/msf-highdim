@@ -1,4 +1,9 @@
-import Insertion.CutDenOne
+module
+
+public import Insertion.CutDenOne
+
+@[expose] public section
+
 
 /-! M22–M25, lines 1577–1592. Explicit upper bounds for the four
 conversion sums. The variables u, v, w denote the three positive

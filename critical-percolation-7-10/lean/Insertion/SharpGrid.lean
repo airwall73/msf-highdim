@@ -1,4 +1,9 @@
-import Insertion.SharpPoly
+module
+
+public import Insertion.SharpPoly
+
+@[expose] public section
+
 
 /-! N25, lines 733–746 and 842–844. Signed 352-bit prefix rows and degree-15 tails. -/
 noncomputable section

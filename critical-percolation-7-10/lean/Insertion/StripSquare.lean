@@ -1,5 +1,10 @@
-import Insertion.StripGeometry
-import Insertion.StripTail
+module
+
+public import Insertion.StripGeometry
+public import Insertion.StripTail
+
+@[expose] public section
+
 
 /-! M13 (1556). The constant and squared-distance tests for the
 unrestricted and nonbacktracking walk on twenty directions. -/

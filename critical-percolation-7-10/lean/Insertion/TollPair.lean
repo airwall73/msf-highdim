@@ -1,4 +1,9 @@
-import Insertion.PivotAverage
+module
+
+public import Insertion.PivotAverage
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Choose the end of the marked pair after locating the reference site. Only one displacement needs to be charged. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.MeanRows
+module
+
+public import Insertion.MeanRows
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Evaluate the three arrival tests on each
 of the four elementary functions. -/

@@ -1,4 +1,9 @@
-import Insertion.TollKernel
+module
+
+public import Insertion.TollKernel
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Use the missing atom of the exterior line for a uniform bridge bound. This bound will pay for the double connection and its internal marks. -/
 noncomputable section

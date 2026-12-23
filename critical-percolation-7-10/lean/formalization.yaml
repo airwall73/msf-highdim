@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Critical two-point functions on Z^10 and spread-out lattices above dimension six (Lean formalization)"
+  description: >-
+    Lean 4 formalization of critical two-point function asymptotics for
+    Bernoulli bond percolation: on nearest-neighbour Z^10 and on three
+    spread-out balls in dimensions 7, 8 and 9, with the critical connection
+    probability asymptotic to a positive constant times the Euclidean distance
+    to the power 2-d, and for the unit cube in every dimension d >= 7. The
+    development includes a spatial criterion, a deconvolution lemma and a
+    certified first-exit bootstrap calculation.
+  authors:
+    - "Tianyi Bai"
+    - "Yuval Peres"
+  license: "CC-BY-4.0"
+  responsible_maintainers:
+    - "Tianyi Bai"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60K35", "82B43"]
+
+sources:
+  - title: "Critical two-point functions on Z^10 and on spread-out lattices above dimension six"
+    authors:
+      - "Tianyi Bai"
+      - "Yuval Peres"
+    type: "preprint"
+    location: "https://github.com/airwall73/msf-highdim/blob/main/critical-percolation-7-10/main.pdf"
+    relationship: "formalizes"
+    note: >-
+      The formalization follows the four named results of the manuscript in
+      critical-percolation-7-10/main.tex. Cited percolation, lace-expansion and
+      packing results are explicit hypotheses; they are not reproved here.
+    author_endorsement: "participated"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Manuscript C: the four named results are the critical two-point asymptotic
+    theorem, the spatial critical two-point criterion, the deconvolution lemma
+    and the first-exit bootstrap proposition. Theorem 1.1 and Proposition 1.2 are
+    conditional on the stated literature inputs; Lemma 2.3 assumes the
+    nearest-neighbour Hara asymptotic; Proposition 4.1 is formalized without
+    external assumptions. The numerical certificates are checked by Lean, while
+    the seven cited literature inputs are explicit hypotheses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "AI-assisted Lean development in a private verification workspace"
+      tool_setup: >-
+        The public audit records automated verification rounds and exact Lean and
+        Mathlib revisions. The private working history also contains Codex review
+        material. Exact model versions, prompts and token budgets are not retained
+        in the public repository.
+      cost:
+        wall_time: "not recorded in the public repository"
+        spend_usd: "not recorded in the public repository"
+        hardware: "not recorded in the public repository"
+      prompting_notes: >-
+        Not available in full in the public repository. The proof scripts and
+        certificates are retained so the mathematical claims can be checked
+        independently of any prompting workflow.
+  spend_usd: "not tracked"
+  notes: >-
+    The public repository does not contain complete AI session logs or model
+    cost data. Automated assistance is disclosed as such; the formal proof terms
+    and the four entry-point axiom reports are the machine-checkable evidence.
+
+fidelity:
+  divergences: >-
+    The seven cited literature inputs to the main theorem and criterion (LAB,
+    LEXP, LBK, LBCH1, LBCH3, LNW, LHARA) are represented by explicit Lean
+    structures; those external results are not formalized from scratch. The
+    numerical lemmas used at the critical cutoff are checked in Lean. The
+    deconvolution statement assumes only the nearest-neighbour Hara asymptotic.
+    No mathematical conclusion of the four named results is intentionally
+    weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The repository preserves the original verification audit, including
+    source-hash checks and kernel axiom reports for the four entry points. A
+    Palomar challenge/solution pair and Comparator configuration were added.
+    Registry editorial review has not yet been requested.
+
+alignment:
+  namespace: "C710"
+  statements:
+    - source: "Theorem 1.1 (critical two-point asymptotic), manuscript C"
+      lean: "C710.Criterion.main_of_literature"
+      module: "Challenge"
+      status: "proved from explicit inputs"
+      note: >-
+        Covers nearest-neighbour dimension 10, the three spread-out balls in
+        dimensions 7, 8 and 9, and the unit cube in every dimension at least 7.
+    - source: "Proposition 1.2 (spatial criterion), manuscript C"
+      lean: "C710.Criterion.spatial_of_literature"
+      module: "Challenge"
+      status: "proved from explicit inputs"
+      note: "The criterion is stated with the literature assumptions explicit."
+    - source: "Lemma 2.3 (deconvolution), manuscript C"
+      lean: "C710.Deconvolution.of_walk"
+      module: "Challenge"
+      status: "proved from the nearest-neighbour Hara input"
+      note: "The nonzero Gaussian amplitude is a hypothesis."
+    - source: "Proposition 4.1 (first exit), manuscript C"
+      lean: "C710.Bootstrap.exit"
+      module: "Challenge"
+      status: "proved (unconditional)"
+      note: "The six-component bootstrap data and all hypotheses are explicit."
+
+acknowledgements: >-
+  Lean 4, Mathlib, and the authors and maintainers of the cited percolation,
+  lace-expansion and random-walk results. The vendored percolation files carry
+  their original attribution and licence in C710/Vendor/Percolation.

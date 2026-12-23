@@ -1,4 +1,9 @@
-import Insertion.MatrixAllowance
+module
+
+public import Insertion.MatrixAllowance
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1571–1575. Uniform positive mass prices across the six certified boxes. -/
 noncomputable section

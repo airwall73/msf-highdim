@@ -1,4 +1,9 @@
-import Insertion.CutExit
+module
+
+public import Insertion.CutExit
+
+@[expose] public section
+
 
 /-! N29, line 749. Group histories by last bond and discharge the absolute remainder comparison. -/
 noncomputable section

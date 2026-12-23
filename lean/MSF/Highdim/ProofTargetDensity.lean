@@ -1,6 +1,11 @@
-import MSF.Highdim.ProofClusterTests
-import MSF.Highdim.ProofLocal
-import MSF.Highdim.BK
+module
+
+public import MSF.Highdim.ProofClusterTests
+public import MSF.Highdim.ProofLocal
+public import MSF.Highdim.BK
+
+@[expose] public section
+
 
 /-! Local density of vertices connected to the target, Lemma 18 of the manuscript. -/
 
@@ -10,10 +15,11 @@ namespace MSF.Highdim
 
 open MeasureTheory Set
 open WP2 (Site box rad)
+open WP2.AbsorbAssembly (count_layer shellCount shellRadius)
 open WP2.FaceMass (finiteBox mem_finiteBox coe_finiteBox card_finiteBox)
 open scoped BigOperators Classical
 
-private theorem probability_le_integral {Ω : Type*} [MeasurableSpace Ω]
+theorem probability_le_integral {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsFiniteMeasure μ] {E : Set Ω} {f : Ω → ℝ} {a : ℝ}
     (ha : 0 < a) (hE : ∀ ω ∈ E, a ≤ f ω) (hf : Integrable f μ) (h₀ : ∀ ω, 0 ≤ f ω) :
     μ.real E ≤ (∫ ω, f ω ∂μ) / a := by
@@ -21,18 +27,6 @@ private theorem probability_le_integral {Ω : Type*} [MeasurableSpace Ω]
   rw [mul_comm]
   exact mul_meas_ge_le_integral_of_nonneg (ae_of_all _ h₀) hf _
 
-open private cubeTwoPointBounds twoPointIn from MSF.Highdim.StatementsA
-open private cubeRim localTargetTest localTargetTestCount localTestBounds
-  localTestRadius pathInSet targetDensityBounds weakExitLaw_isProbabilityMeasure
-  from MSF.Highdim.StatementsB
-open private nearbyBonds bond_mem_nearby eventCount integral_filter_card
-  from MSF.Highdim.ProofClusterTests
-open private kernel_two_eq_inv_pow rad_triangle from MSF.Highdim.ProofDyadicDensity
-open private kernel_sub_comm from MSF.Highdim.ProofPropUpper
-open private spreadLaw_probability from MSF.Highdim.ProofForestLower
-open private connection connection_probability from MSF.Highdim.ProofExploration
-open private incidentEdge weakMarginal weakMarginal_probability weakWeight_incident from MSF.Highdim.ProofPropPoint
-open private count_layer shellCount shellRadius from MSF.Highdim.Vocabulary
 
 attribute [local instance] spreadLaw_probability weakExitLaw_isProbabilityMeasure weakMarginal_probability
 
@@ -44,25 +38,25 @@ section
 
 variable [Fintype ι]
 
-private def openBonds (σ : ι → Bool) : Finset ι := Finset.univ.filter fun i => σ i = true
+def openBonds (σ : ι → Bool) : Finset ι := Finset.univ.filter fun i => σ i = true
 
-@[simp] private theorem mem_openBonds {σ : ι → Bool} {i : ι} :
+@[simp] theorem mem_openBonds {σ : ι → Bool} {i : ι} :
     i ∈ openBonds σ ↔ σ i = true := by simp [openBonds]
 
-private def bondConfig (F : Finset ι) : ι → Bool := fun i => decide (i ∈ F)
+def bondConfig (F : Finset ι) : ι → Bool := fun i => decide (i ∈ F)
 
-@[simp] private theorem openBonds_config (F : Finset ι) : openBonds (bondConfig F) = F := by
+@[simp] theorem openBonds_config (F : Finset ι) : openBonds (bondConfig F) = F := by
   ext i
   simp [bondConfig]
 
-private theorem config_le {F : Finset ι} {σ : ι → Bool} (h : F ⊆ openBonds σ) :
+theorem config_le {F : Finset ι} {σ : ι → Bool} (h : F ⊆ openBonds σ) :
     bondConfig F ≤ σ := by
   intro i
   by_cases hi : i ∈ F
   · simp [bondConfig, hi, mem_openBonds.mp (h hi)]
   · simp [bondConfig, hi]
 
-private theorem openBonds_mono {σ τ : ι → Bool} (h : σ ≤ τ) : openBonds σ ⊆ openBonds τ := by
+theorem openBonds_mono {σ τ : ι → Bool} (h : σ ≤ τ) : openBonds σ ⊆ openBonds τ := by
   intro i hi
   have h' := h i
   rw [mem_openBonds.mp hi] at h'
@@ -70,17 +64,17 @@ private theorem openBonds_mono {σ τ : ι → Bool} (h : σ ≤ τ) : openBonds
 
 end
 
-private def hasBonds (ends : ι → Sym2 V) (F : Finset ι) (u v : V) : Prop :=
+def hasBonds (ends : ι → Sym2 V) (F : Finset ι) (u v : V) : Prop :=
   ∃ i ∈ F, ends i = s(u, v)
 
-private abbrev joins (ends : ι → Sym2 V) (F : Finset ι) :=
+abbrev joins (ends : ι → Sym2 V) (F : Finset ι) :=
   Relation.ReflTransGen (hasBonds ends F)
 
-private theorem joins_mono {ends : ι → Sym2 V} {F G : Finset ι} (h : F ⊆ G) {u v : V} :
+theorem joins_mono {ends : ι → Sym2 V} {F G : Finset ι} (h : F ⊆ G) {u v : V} :
     joins ends F u v → joins ends G u v :=
   Relation.ReflTransGen.mono (fun _ _ ⟨i, hi, he⟩ => ⟨i, h hi, he⟩) u v
 
-private theorem joins_symm {ends : ι → Sym2 V} {F : Finset ι} {u v : V}
+theorem joins_symm {ends : ι → Sym2 V} {F : Finset ι} {u v : V}
     (h : joins ends F u v) : joins ends F v u := by
   induction h with
   | refl => exact .refl
@@ -89,13 +83,13 @@ private theorem joins_symm {ends : ι → Sym2 V} {F : Finset ι} {u v : V}
     exact (Relation.ReflTransGen.single (show hasBonds ends F _ _ from
       ⟨i, hi, he.trans Sym2.eq_swap⟩)).trans ih
 
-private def componentBonds (ends : ι → Sym2 V) (F : Finset ι) (z : V) : Finset ι :=
+def componentBonds (ends : ι → Sym2 V) (F : Finset ι) (z : V) : Finset ι :=
   F.filter fun i => ∃ u ∈ ends i, joins ends F z u
 
-private theorem componentBonds_subset (ends : ι → Sym2 V) (F : Finset ι) (z : V) :
+theorem componentBonds_subset (ends : ι → Sym2 V) (F : Finset ι) (z : V) :
     componentBonds ends F z ⊆ F := Finset.filter_subset _ _
 
-private theorem joins_componentBonds {ends : ι → Sym2 V} {F : Finset ι} {z y : V}
+theorem joins_componentBonds {ends : ι → Sym2 V} {F : Finset ι} {z y : V}
     (h : joins ends F z y) : joins ends (componentBonds ends F z) z y := by
   induction h with
   | refl => exact .refl
@@ -103,7 +97,7 @@ private theorem joins_componentBonds {ends : ι → Sym2 V} {F : Finset ι} {z y
     obtain ⟨i, hi, he⟩ := he
     exact ih.tail ⟨i, Finset.mem_filter.mpr ⟨hi, u, he ▸ Sym2.mem_mk_left u v, hPath⟩, he⟩
 
-private theorem componentBonds_disjoint {ends : ι → Sym2 V} {F : Finset ι} {u v : V}
+theorem componentBonds_disjoint {ends : ι → Sym2 V} {F : Finset ι} {u v : V}
     (h : ¬ joins ends F u v) : Disjoint (componentBonds ends F u) (componentBonds ends F v) := by
   apply Finset.disjoint_left.mpr
   intro i hi hj
@@ -117,7 +111,7 @@ private theorem componentBonds_disjoint {ends : ι → Sym2 V} {F : Finset ι} {
     · exact .single ⟨i, hi, hc⟩
   exact h (hua.trans (hab.trans (joins_symm hvb)))
 
-private theorem joins_erase_split {ends : ι → Sym2 V} {F : Finset ι} {i : ι} {u v y : V}
+theorem joins_erase_split {ends : ι → Sym2 V} {F : Finset ι} {i : ι} {u v y : V}
     (he : ends i = s(u, v)) (h : joins ends F u y) :
     joins ends (F.erase i) u y ∨ joins ends (F.erase i) v y := by
   induction h with
@@ -134,7 +128,7 @@ private theorem joins_erase_split {ends : ι → Sym2 V} {F : Finset ι} {i : ι
 
 /-- Split a finite connection to two or more marks at a branch point. The three
 sets of bonds certify the incoming connection and the two groups of marks. -/
-private theorem split_marked_connection (ends : ι → Sym2 V) (F : Finset ι) (z : V)
+theorem split_marked_connection (ends : ι → Sym2 V) (F : Finset ι) (z : V)
     (S : Finset V) (hS : 2 ≤ S.card) (h : ∀ y ∈ S, joins ends F z y) :
     ∃ (w : V) (A : Finset V) (I J K : Finset ι),
       A ⊆ S ∧ A.Nonempty ∧ (S \ A).Nonempty ∧ I ⊆ F ∧ J ⊆ F ∧ K ⊆ F ∧
@@ -203,15 +197,15 @@ private theorem split_marked_connection (ends : ι → Sym2 V) (F : Finset ι) (
 
 variable [Fintype ι]
 
-private def disjointOpen (A B : Set (ι → Bool)) : Set (ι → Bool) :=
+def disjointOpen (A B : Set (ι → Bool)) : Set (ι → Bool) :=
   {σ | ∃ I J : Finset ι, I ⊆ openBonds σ ∧ J ⊆ openBonds σ ∧ Disjoint I J ∧
     bondConfig I ∈ A ∧ bondConfig J ∈ B}
 
-private theorem disjointOpen_upper (A B : Set (ι → Bool)) : IsUpperSet (disjointOpen A B) := by
+theorem disjointOpen_upper (A B : Set (ι → Bool)) : IsUpperSet (disjointOpen A B) := by
   rintro σ τ hστ ⟨I, J, hI, hJ, hIJ, hA, hB⟩
   exact ⟨I, J, hI.trans (openBonds_mono hστ), hJ.trans (openBonds_mono hστ), hIJ, hA, hB⟩
 
-private theorem disjointOpen_le (ν : ι → Measure Bool) [∀ i, IsProbabilityMeasure (ν i)]
+theorem disjointOpen_le (ν : ι → Measure Bool) [∀ i, IsProbabilityMeasure (ν i)]
     {A B : Set (ι → Bool)} (hA : IsUpperSet A) (hB : IsUpperSet B) :
     (Measure.pi ν).real (disjointOpen A B) ≤ (Measure.pi ν).real A * (Measure.pi ν).real B := by
   have hSub : disjointOpen A B ⊆ LatticeProb.disjointOccSet A B := by
@@ -227,20 +221,20 @@ private theorem disjointOpen_le (ν : ι → Measure Bool) [∀ i, IsProbability
         (LatticeProb.measure_pi_disjointOccSet_le ν hA hB))
 
 omit [Fintype ι] in
-private def insideBonds (ends : ι → Sym2 V) (Q : Finset V) (F : Finset ι) : Finset ι :=
+def insideBonds (ends : ι → Sym2 V) (Q : Finset V) (F : Finset ι) : Finset ι :=
   F.filter fun i => ∀ v ∈ ends i, v ∈ Q
 
 omit [Fintype ι] in
-private theorem insideBonds_mono (ends : ι → Sym2 V) (Q : Finset V) {F G : Finset ι} (h : F ⊆ G) :
+theorem insideBonds_mono (ends : ι → Sym2 V) (Q : Finset V) {F G : Finset ι} (h : F ⊆ G) :
     insideBonds ends Q F ⊆ insideBonds ends Q G := Finset.filter_subset_filter _ h
 
 omit [Fintype ι] in
-private theorem insideBonds_eq_of_subset {ends : ι → Sym2 V} {Q : Finset V} {F I : Finset ι}
+theorem insideBonds_eq_of_subset {ends : ι → Sym2 V} {Q : Finset V} {F I : Finset ι}
     (hI : I ⊆ insideBonds ends Q F) : insideBonds ends Q I = I := by
   exact Finset.filter_eq_self.mpr fun i hi => (Finset.mem_filter.mp (hI hi)).2
 
 omit [Fintype ι] in
-private theorem joins_inside_endpoint {ends : ι → Sym2 V} {Q : Finset V} {F : Finset ι} {z y : V}
+theorem joins_inside_endpoint {ends : ι → Sym2 V} {Q : Finset V} {F : Finset ι} {z y : V}
     (hz : z ∈ Q) (h : joins ends (insideBonds ends Q F) z y) : y ∈ Q := by
   induction h with
   | refl => exact hz
@@ -248,36 +242,36 @@ private theorem joins_inside_endpoint {ends : ι → Sym2 V} {Q : Finset V} {F :
     obtain ⟨i, hi, hiuv⟩ := he
     exact (Finset.mem_filter.mp hi).2 v (hiuv ▸ Sym2.mem_mk_right u v)
 
-private def configConnection (ends : ι → Sym2 V) (Q : Finset V) (z y : V) : Set (ι → Bool) :=
+def configConnection (ends : ι → Sym2 V) (Q : Finset V) (z y : V) : Set (ι → Bool) :=
   {σ | z ∈ Q ∧ y ∈ Q ∧ joins ends (insideBonds ends Q (openBonds σ)) z y}
 
-private theorem configConnection_upper (ends : ι → Sym2 V) (Q : Finset V) (z y : V) :
+theorem configConnection_upper (ends : ι → Sym2 V) (Q : Finset V) (z y : V) :
     IsUpperSet (configConnection ends Q z y) := by
   rintro σ τ h ⟨hz, hy, hzy⟩
   exact ⟨hz, hy, joins_mono (insideBonds_mono ends Q (openBonds_mono h)) hzy⟩
 
-private def markedConnection (ends : ι → Sym2 V) (Q : Finset V) (z : V) (S : Finset V) :
+def markedConnection (ends : ι → Sym2 V) (Q : Finset V) (z : V) (S : Finset V) :
     Set (ι → Bool) := {σ | ∀ y ∈ S, σ ∈ configConnection ends Q z y}
 
-private theorem markedConnection_upper (ends : ι → Sym2 V) (Q : Finset V) (z : V) (S : Finset V) :
+theorem markedConnection_upper (ends : ι → Sym2 V) (Q : Finset V) (z : V) (S : Finset V) :
     IsUpperSet (markedConnection ends Q z S) :=
   fun _ _ h hS y hy => configConnection_upper ends Q z y h (hS y hy)
 
-private theorem markedConnection_singleton (ends : ι → Sym2 V) (Q : Finset V) (z y : V) :
+theorem markedConnection_singleton (ends : ι → Sym2 V) (Q : Finset V) (z y : V) :
     markedConnection ends Q z {y} = configConnection ends Q z y := by
   ext σ
   simp [markedConnection]
 
-private def marksUpTo (B : Finset V) (n : ℕ) : Finset (Finset V) :=
+def marksUpTo (B : Finset V) (n : ℕ) : Finset (Finset V) :=
   B.powerset.filter fun S => 0 < S.card ∧ S.card ≤ n
 
-private theorem mem_marksUpTo {B S : Finset V} {n : ℕ} :
+theorem mem_marksUpTo {B S : Finset V} {n : ℕ} :
     S ∈ marksUpTo B n ↔ S ⊆ B ∧ 0 < S.card ∧ S.card ≤ n := by simp [marksUpTo]
 
-private def markSplits (P : Finset (Finset V × Finset V)) (S : Finset V) :
+def markSplits (P : Finset (Finset V × Finset V)) (S : Finset V) :
     Finset (Finset V × Finset V) := P.filter fun ab => ab.1 ∪ ab.2 = S ∧ Disjoint ab.1 ab.2
 
-private theorem markedConnection_branch (ν : ι → Measure Bool) [∀ i, IsProbabilityMeasure (ν i)]
+theorem markedConnection_branch (ν : ι → Measure Bool) [∀ i, IsProbabilityMeasure (ν i)]
     (ends : ι → Sym2 V) (Q B : Finset V) (z : V) (hz : z ∈ Q)
     {S : Finset V} {n : ℕ} (hSB : S ⊆ B) (hS : 2 ≤ S.card) (hSn : S.card ≤ n + 1) :
     let μ := Measure.pi ν
@@ -321,13 +315,13 @@ private theorem markedConnection_branch (ν : ι → Measure Bool) [∀ i, IsPro
   exact mul_le_mul_of_nonneg_left (disjointOpen_le ν (markedConnection_upper ends Q w ab.1)
     (markedConnection_upper ends Q w ab.2)) measureReal_nonneg
 
-private def markedSum (μ : Measure (ι → Bool)) (ends : ι → Sym2 V) (Q B : Finset V)
+def markedSum (μ : Measure (ι → Bool)) (ends : ι → Sym2 V) (Q B : Finset V)
     (t : ℝ) (n : ℕ) (z : V) : ℝ :=
   ∑ S ∈ marksUpTo B n, t ^ S.card * μ.real (markedConnection ends Q z S)
 
 /-- The finite generating polynomial obeys the binary tree recursion after
 grouping the split terms by their two disjoint sets of marked vertices. -/
-private theorem markedSum_succ_le (ν : ι → Measure Bool) [∀ i, IsProbabilityMeasure (ν i)]
+theorem markedSum_succ_le (ν : ι → Measure Bool) [∀ i, IsProbabilityMeasure (ν i)]
     (ends : ι → Sym2 V) (Q B : Finset V) {t : ℝ} (ht : 0 ≤ t) (n : ℕ) (z : V) (hz : z ∈ Q) :
     let μ := Measure.pi ν
     markedSum μ ends Q B t (n + 1) z ≤
@@ -390,10 +384,10 @@ private theorem markedSum_succ_le (ν : ι → Measure Bool) [∀ i, IsProbabili
   rw [← Finset.sum_filter_add_sum_filter_not M (fun S => S.card = 1), hSumSingle]
   exact add_le_add_right (hLarge.trans hReorder) _
 
-private def clusterSize (ends : ι → Sym2 V) (Q B : Finset V) (z : V) (σ : ι → Bool) : ℕ :=
+def clusterSize (ends : ι → Sym2 V) (Q B : Finset V) (z : V) (σ : ι → Bool) : ℕ :=
   (B.filter fun y => σ ∈ configConnection ends Q z y).card
 
-private theorem clusterSize_integral (μ : Measure (ι → Bool)) [IsProbabilityMeasure μ]
+theorem clusterSize_integral (μ : Measure (ι → Bool)) [IsProbabilityMeasure μ]
     (ends : ι → Sym2 V) (Q B : Finset V) (z : V) (t : ℝ) :
     (∫ σ, (1 + t) ^ clusterSize ends Q B z σ ∂μ) = 1 + markedSum μ ends Q B t B.card z := by
   let E := markedConnection ends Q z
@@ -428,7 +422,7 @@ private theorem clusterSize_integral (μ : Measure (ι → Bool)) [IsProbability
 
 /-- The two weighted row bounds control the entire cluster generating function
 by induction in its degree, uniformly in the size of the enclosing graph. -/
-private theorem clusterSize_tail (ν : ι → Measure Bool) [∀ i, IsProbabilityMeasure (ν i)]
+theorem clusterSize_tail (ν : ι → Measure Bool) [∀ i, IsProbabilityMeasure (ν i)]
     (ends : ι → Sym2 V) (Q B : Finset V) (ψ : V → ℝ) (Z : ℝ) (hZ : 1 ≤ Z)
     (hψ : ∀ z, 0 ≤ ψ z ∧ ψ z ≤ 1)
     (hLeaf : ∀ z ∈ Q, (∑ y ∈ B, (Measure.pi ν).real (configConnection ends Q z y)) ≤ Z * ψ z)
@@ -502,22 +496,22 @@ private theorem clusterSize_tail (ν : ι → Measure Bool) [∀ i, IsProbabilit
       rw [show -2 * s = -(2 * s) by ring, Real.exp_neg, ← div_eq_mul_inv]
       exact div_le_div_of_nonneg_right hMean (Real.exp_nonneg _)
 
-private def consWord : V × List V ↪ List V :=
+def consWord : V × List V ↪ List V :=
   ⟨fun p => p.1 :: p.2, fun _ _ h => Prod.ext (List.cons.inj h).1 (List.cons.inj h).2⟩
 
-private def words (B : Finset V) : ℕ → Finset (List V)
+def words (B : Finset V) : ℕ → Finset (List V)
   | 0 => {[]}
   | n + 1 => (B.product (words B n)).map consWord
 
-private theorem words_card (B : Finset V) (n : ℕ) : (words B n).card = B.card ^ n := by
+theorem words_card (B : Finset V) (n : ℕ) : (words B n).card = B.card ^ n := by
   induction n with
   | zero => simp [words]
   | succ n ih => rw [words, Finset.card_map, Finset.product_eq_sprod, Finset.card_product, ih, pow_succ']
 
-private def representative (rel : V → V → Prop) (S : Finset V) (xs : List V) : Prop :=
+def representative (rel : V → V → Prop) (S : Finset V) (xs : List V) : Prop :=
   (∀ x ∈ xs, x ∈ S) ∧ xs.Pairwise fun x y => ¬ rel x y
 
-private theorem representative_cons (rel : V → V → Prop) (S : Finset V) (x : V) (xs : List V) :
+theorem representative_cons (rel : V → V → Prop) (S : Finset V) (x : V) (xs : List V) :
     representative rel S (x :: xs) ↔ x ∈ S ∧ representative rel (S.filter (fun y => ¬ rel x y)) xs := by
   simp only [representative, List.mem_cons, List.pairwise_cons, Finset.mem_filter]
   constructor
@@ -526,10 +520,10 @@ private theorem representative_cons (rel : V → V → Prop) (S : Finset V) (x :
   · rintro ⟨hx, hS, hXs⟩
     exact ⟨fun y hy => hy.elim (· ▸ hx) (fun h => (hS y h).1), fun y hy => (hS y hy).2, hXs⟩
 
-private def representativeCount (rel : V → V → Prop) (B S : Finset V) (n : ℕ) : ℕ :=
+def representativeCount (rel : V → V → Prop) (B S : Finset V) (n : ℕ) : ℕ :=
   ((words B n).filter (representative rel S)).card
 
-private theorem representativeCount_succ (rel : V → V → Prop) {B S : Finset V} (hS : S ⊆ B) (n : ℕ) :
+theorem representativeCount_succ (rel : V → V → Prop) {B S : Finset V} (hS : S ⊆ B) (n : ℕ) :
     representativeCount rel B S (n + 1) =
       ∑ z ∈ S, representativeCount rel B (S.filter fun w => ¬ rel z w) n := by
   calc
@@ -550,7 +544,7 @@ private theorem representativeCount_succ (rel : V → V → Prop) {B S : Finset 
 
 /-- At each choice of a representative, at most one cluster's vertices are
 removed. This avoids overcounting a successful cluster in the test tail. -/
-private theorem representativeCount_lower (rel : V → V → Prop) (B : Finset V) {a m : ℝ}
+theorem representativeCount_lower (rel : V → V → Prop) (B : Finset V) {a m : ℝ}
     (ha : 0 ≤ a) (hm : 0 ≤ m) (n : ℕ) (S : Finset V) (hSB : S ⊆ B)
     (hMass : ∀ z ∈ S, ((S.filter fun w => rel z w).card : ℝ) ≤ m)
     (hSize : a + (n : ℝ) * m ≤ S.card) : a ^ n ≤ (representativeCount rel B S n : ℝ) := by
@@ -576,16 +570,16 @@ private theorem representativeCount_lower (rel : V → V → Prop) (B : Finset V
           push_cast at hCard hSize
           exact le_of_sub_nonneg (by linarith [hMass z hz])
 
-private def jointOpen (E : V → Set (ι → Bool)) : List V → Set (ι → Bool)
+def jointOpen (E : V → Set (ι → Bool)) : List V → Set (ι → Bool)
   | [] => Set.univ
   | z :: zs => disjointOpen (E z) (jointOpen E zs)
 
-private theorem jointOpen_upper (E : V → Set (ι → Bool)) (zs : List V) : IsUpperSet (jointOpen E zs) := by
+theorem jointOpen_upper (E : V → Set (ι → Bool)) (zs : List V) : IsUpperSet (jointOpen E zs) := by
   cases zs with
   | nil => exact fun _ _ _ _ => Set.mem_univ _
   | cons z zs => exact disjointOpen_upper _ _
 
-private theorem jointOpen_from_witnesses (E : V → Set (ι → Bool)) (zs : List V)
+theorem jointOpen_from_witnesses (E : V → Set (ι → Bool)) (zs : List V)
     (W : V → Finset ι) (hDis : zs.Pairwise fun z w => Disjoint (W z) (W w))
     (σ : ι → Bool) (hOpen : ∀ z ∈ zs, W z ⊆ openBonds σ) (hE : ∀ z ∈ zs, bondConfig (W z) ∈ E z) :
     σ ∈ jointOpen E zs := by
@@ -610,7 +604,7 @@ private theorem jointOpen_from_witnesses (E : V → Set (ι → Bool)) (zs : Lis
       exact Finset.mem_biUnion.mpr ⟨w, List.mem_toFinset.mpr hw, hi⟩
     · exact fun w hw => hE w (List.mem_cons_of_mem _ hw)
 
-private theorem jointOpen_probability (ν : ι → Measure Bool) [∀ i, IsProbabilityMeasure (ν i)]
+theorem jointOpen_probability (ν : ι → Measure Bool) [∀ i, IsProbabilityMeasure (ν i)]
     (E : V → Set (ι → Bool)) (hUpper : ∀ z, IsUpperSet (E z)) (B : Finset V)
     {b : ℝ} (hb : 0 ≤ b) (hProb : ∀ z ∈ B, (Measure.pi ν).real (E z) ≤ b)
     (n : ℕ) (zs : List V) (hzs : zs ∈ words B n) : (Measure.pi ν).real (jointOpen E zs) ≤ b ^ n := by
@@ -624,7 +618,7 @@ private theorem jointOpen_probability (ν : ι → Measure Bool) [∀ i, IsProba
     exact (disjointOpen_le ν (hUpper z) (jointOpen_upper E ys)).trans
       (by simpa only [pow_succ'] using mul_le_mul (hProb z hz) (ih ys hys) measureReal_nonneg hb)
 
-private theorem successfulCount_tail (ν : ι → Measure Bool) [∀ i, IsProbabilityMeasure (ν i)]
+theorem successfulCount_tail (ν : ι → Measure Bool) [∀ i, IsProbabilityMeasure (ν i)]
     (B : Finset V) (E : V → Set (ι → Bool)) (hUpper : ∀ z, IsUpperSet (E z))
     (rel : (ι → Bool) → V → V → Prop) (G : Set (ι → Bool))
     (m b M : ℝ) (hm : 0 ≤ m) (hb : 0 < b) (hM : 0 < M) (hCard : (B.card : ℝ) ≤ M)
@@ -689,29 +683,29 @@ local instance targetDensityIncidentFintype : Fintype (IncidentBond R D) :=
     intro e f h
     exact Subtype.ext (Subtype.ext (congrArg (fun s : ↥(nearbyBonds R D) => s.val) h)))
 
-private abbrev incidentEnds (i : IncidentBond R D) : Sym2 (Site d) := i.val.val
+abbrev incidentEnds (i : IncidentBond R D) : Sym2 (Site d) := i.val.val
 
-private def openLabel (p : ℝ) (u : unitInterval) : Bool := decide ((u : ℝ) ≤ p)
+def openLabel (p : ℝ) (u : unitInterval) : Bool := decide ((u : ℝ) ≤ p)
 
-private theorem measurable_openLabel (p : ℝ) : Measurable (openLabel p) := by
+theorem measurable_openLabel (p : ℝ) : Measurable (openLabel p) := by
   apply measurable_to_bool
   rw [show openLabel p ⁻¹' {true} = {u : unitInterval | (u : ℝ) ≤ p} by ext u; simp [openLabel]]
   exact measurableSet_le (by fun_prop : Measurable (Subtype.val : unitInterval → ℝ)) (measurable_const (a := p))
 
-private def thresholdConfig (p : ℝ) (ω : WeakExitWgt R D) : IncidentBond R D → Bool :=
+def thresholdConfig (p : ℝ) (ω : WeakExitWgt R D) : IncidentBond R D → Bool :=
   fun i => openLabel p (ω i)
 
-private def configMarginal (p : ℝ) (i : IncidentBond R D) : Measure Bool :=
+def configMarginal (p : ℝ) (i : IncidentBond R D) : Measure Bool :=
   (weakMarginal i).map (openLabel p)
 
-private instance configMarginal_probability (p : ℝ) (i : IncidentBond R D) :
+instance configMarginal_probability (p : ℝ) (i : IncidentBond R D) :
     IsProbabilityMeasure (configMarginal p i) := by unfold configMarginal; infer_instance
 
-private theorem thresholdConfig_measurable (p : ℝ) :
+theorem thresholdConfig_measurable (p : ℝ) :
     Measurable (thresholdConfig (R := R) (D := D) p) :=
   Measurable.of_eval fun i => (measurable_openLabel p).comp (measurable_pi_apply i)
 
-private theorem thresholdConfig_probability (p : ℝ) (E : Set (IncidentBond R D → Bool)) :
+theorem thresholdConfig_probability (p : ℝ) (E : Set (IncidentBond R D → Bool)) :
     (weakExitLaw R D).real (thresholdConfig p ⁻¹' E) = (Measure.pi (configMarginal p)).real E := by
   rw [← map_measureReal_apply (thresholdConfig_measurable p) E.to_countable.measurableSet]
   congr 1
@@ -719,7 +713,7 @@ private theorem thresholdConfig_probability (p : ℝ) (E : Set (IncidentBond R D
   rw [Measure.infinitePi_map_pi weakMarginal (fun _ => measurable_openLabel p), Measure.infinitePi_eq_pi]
   rfl
 
-private theorem hasBonds_thresholdConfig_iff (ω : WeakExitWgt R D) (p : ℝ) {u v : Site d}
+theorem hasBonds_thresholdConfig_iff (ω : WeakExitWgt R D) (p : ℝ) {u v : Site d}
     (hu : u ∈ D) :
     hasBonds incidentEnds (openBonds (thresholdConfig p ω)) u v ↔ spreadOpened (weakExitExtend ω) p u v := by
   constructor
@@ -737,7 +731,7 @@ private theorem hasBonds_thresholdConfig_iff (ω : WeakExitWgt R D) (p : ℝ) {u
     have hWeight : (ω i : ℝ) ≤ p := (weakWeight_incident ω hu h.1) ▸ h.2
     simpa [thresholdConfig, openLabel] using hWeight
 
-private theorem configConnection_thresholdConfig (ω : WeakExitWgt R D) (p : ℝ)
+theorem configConnection_thresholdConfig (ω : WeakExitWgt R D) (p : ℝ)
     {Q : Finset (Site d)} (hQD : Q ⊆ D) (z y : Site d) :
     thresholdConfig p ω ∈ configConnection incidentEnds Q z y ↔ ω ∈ connection (Q : Set (Site d)) p z y := by
   have hEdge (u v : Site d) : hasBonds incidentEnds (insideBonds incidentEnds Q (openBonds (thresholdConfig p ω))) u v ↔
@@ -756,25 +750,25 @@ private theorem configConnection_thresholdConfig (ω : WeakExitWgt R D) (p : ℝ
   exact ⟨fun ⟨hz, hy, hPath⟩ => ⟨hz, hy, Relation.ReflTransGen.mono (fun u v => (hEdge u v).mp) z y hPath⟩,
     fun ⟨hz, hy, hPath⟩ => ⟨hz, hy, Relation.ReflTransGen.mono (fun u v => (hEdge u v).mpr) z y hPath⟩⟩
 
-private theorem configConnection_probability (p : ℝ) {Q : Finset (Site d)} (hQD : Q ⊆ D) (z y : Site d) :
+theorem configConnection_probability (p : ℝ) {Q : Finset (Site d)} (hQD : Q ⊆ D) (z y : Site d) :
     (Measure.pi (configMarginal (R := R) (D := D) p)).real (configConnection incidentEnds Q z y) =
       twoPointIn R (Q : Set (Site d)) p z y := by
   rw [← thresholdConfig_probability, ← connection_probability (fun _ hw => hQD hw)]
   congr 1
   exact Set.ext fun ω => configConnection_thresholdConfig ω p hQD z y
 
-private def configTargetTest (Q : Finset (Site d)) (x : Site d) (L : ℕ) (z : Site d) :
+def configTargetTest (Q : Finset (Site d)) (x : Site d) (L : ℕ) (z : Site d) :
     Set (IncidentBond R D → Bool) := {σ | ∃ y, σ ∈ configConnection incidentEnds Q z y ∧
       (y ∈ cubeRim R (box x L) ∨ ∃ w ∉ D, hasBonds incidentEnds (openBonds σ) y w)}
 
-private theorem configTargetTest_upper (Q : Finset (Site d)) (x : Site d) (L : ℕ) (z : Site d) :
+theorem configTargetTest_upper (Q : Finset (Site d)) (x : Site d) (L : ℕ) (z : Site d) :
     IsUpperSet (configTargetTest (R := R) (D := D) Q x L z) := by
   rintro σ τ h ⟨y, hy, hyT⟩
   refine ⟨y, configConnection_upper _ _ _ _ h hy, hyT.imp id ?_⟩
   rintro ⟨w, hw, i, hi, he⟩
   exact ⟨w, hw, i, openBonds_mono h hi, he⟩
 
-private theorem configTargetTest_thresholdConfig (ω : WeakExitWgt R D) (h : ℝ) (x : Site d)
+theorem configTargetTest_thresholdConfig (ω : WeakExitWgt R D) (h : ℝ) (x : Site d)
     (L : ℕ) (z : Site d) : thresholdConfig ((spreadPc d R : ℝ) + h) ω ∈
       configTargetTest (D ∩ finiteBox x L) x L z ↔ localTargetTest ω h x L z := by
   let Q := D ∩ finiteBox x L
@@ -796,11 +790,11 @@ private theorem configTargetTest_thresholdConfig (ω : WeakExitWgt R D) (h : ℝ
     rintro ⟨w, hw, hOpen⟩
     exact ⟨w, hw, (hasBonds_thresholdConfig_iff ω p hy.2.1.1).mpr hOpen⟩
 
-private def testWitness (Q : Finset (Site d)) (σ : IncidentBond R D → Bool) (z : Site d) :
+def testWitness (Q : Finset (Site d)) (σ : IncidentBond R D → Bool) (z : Site d) :
     Finset (IncidentBond R D) := (openBonds σ).filter fun i =>
   ∃ y ∈ incidentEnds i, joins incidentEnds (insideBonds incidentEnds Q (openBonds σ)) z y
 
-private theorem testWitness_passes (Q : Finset (Site d)) (x : Site d) (L : ℕ)
+theorem testWitness_passes (Q : Finset (Site d)) (x : Site d) (L : ℕ)
     (σ : IncidentBond R D → Bool) (z : Site d) (h : σ ∈ configTargetTest Q x L z) :
     testWitness Q σ z ⊆ openBonds σ ∧ bondConfig (testWitness Q σ z) ∈ configTargetTest Q x L z := by
   obtain ⟨y, ⟨hz, hy, hPath⟩, hHit⟩ := h
@@ -821,7 +815,7 @@ private theorem testWitness_passes (Q : Finset (Site d)) (x : Site d) (L : ℕ)
 
 /-- Even when two local tests leave through the same exterior vertex, a bond
 certifying them both would connect their two interior clusters. -/
-private theorem testWitness_disjoint {Q : Finset (Site d)} {σ : IncidentBond R D → Bool}
+theorem testWitness_disjoint {Q : Finset (Site d)} {σ : IncidentBond R D → Bool}
     {z w : Site d} (hz : z ∈ Q) (hw : w ∈ Q) (h : σ ∉ configConnection incidentEnds Q z w) :
     Disjoint (testWitness Q σ z) (testWitness Q σ w) := by
   apply Finset.disjoint_left.mpr
@@ -842,7 +836,7 @@ private theorem testWitness_disjoint {Q : Finset (Site d)} {σ : IncidentBond R 
     · exact joins_inside_endpoint hz hzu
     · exact joins_inside_endpoint hw hwv
 
-private theorem configTargetTestCount_eq (ω : WeakExitWgt R D) (h : ℝ) (x : Site d) (r L : ℕ) :
+theorem configTargetTestCount_eq (ω : WeakExitWgt R D) (h : ℝ) (x : Site d) (r L : ℕ) :
     ((D ∩ finiteBox x r).filter fun z => thresholdConfig ((spreadPc d R : ℝ) + h) ω ∈
       configTargetTest (D ∩ finiteBox x L) x L z).card = localTargetTestCount ω h x r L := by
   rw [← Set.ncard_coe_finset, localTargetTestCount]
@@ -852,7 +846,7 @@ private theorem configTargetTestCount_eq (ω : WeakExitWgt R D) (h : ℝ) (x : S
     configTargetTest_thresholdConfig, Set.mem_ofPred_eq]
   tauto
 
-private theorem basin_subset_localTargetTest (ω : WeakExitWgt R D) (h : ℝ) (x : Site d)
+theorem basin_subset_localTargetTest (ω : WeakExitWgt R D) (h : ℝ) (x : Site d)
     {r L : ℕ} (hrL : r ≤ L) :
     C_b ω h ∩ box x r ⊆ {z ∈ box x r | z ∈ D ∧ localTargetTest ω h x L z} := by
   intro z hz
@@ -879,7 +873,7 @@ private theorem basin_subset_localTargetTest (ω : WeakExitWgt R D) (h : ℝ) (x
       · exact Or.inr hTest
   exact (hTrace hPath).resolve_left fun h' => hy h'.2.1.1
 
-private theorem localTargetTest_mono (ω : WeakExitWgt R D) {h h' : ℝ} (hle : h ≤ h')
+theorem localTargetTest_mono (ω : WeakExitWgt R D) {h h' : ℝ} (hle : h ≤ h')
     {x z : Site d} {L : ℕ} (hTest : localTargetTest ω h x L z) : localTargetTest ω h' x L z := by
   obtain ⟨y, ⟨hz, hy, hPath⟩, hHit⟩ := hTest
   have hOpen {u v : Site d} (he : spreadOpened (weakExitExtend ω) ((spreadPc d R : ℝ) + h) u v) :
@@ -890,7 +884,7 @@ private theorem localTargetTest_mono (ω : WeakExitWgt R D) {h h' : ℝ} (hle : 
 
 /-- Decreasing the radius constant by `a` is equivalent to applying the
 original tests at level `a² * h` and using monotonicity in the level. -/
-private theorem localTestBounds_rescale {h₀ c a : ℝ} (ha : 1 ≤ a)
+theorem localTestBounds_rescale {h₀ c a : ℝ} (ha : 1 ≤ a)
     (hTests : localTestBounds d R h₀ c) : localTestBounds d R (h₀ / a ^ 2) (c / a) := by
   obtain ⟨C, hC, hTests⟩ := hTests
   have ha₀ : 0 < a := zero_lt_one.trans_le ha
@@ -929,9 +923,9 @@ private theorem localTestBounds_rescale {h₀ c a : ℝ} (ha : 1 ≤ a)
 
 section KernelEstimates
 
-private def profile (r : ℕ) (z : Site d) : ℝ := ((r : ℝ) / (r + (rad z : ℝ))) ^ (d - 2)
+def profile (r : ℕ) (z : Site d) : ℝ := ((r : ℝ) / (r + (rad z : ℝ))) ^ (d - 2)
 
-private theorem profile_bounds {r : ℕ} (hr : 1 ≤ r) (z : Site d) :
+theorem profile_bounds {r : ℕ} (hr : 1 ≤ r) (z : Site d) :
     0 < profile r z ∧ profile r z ≤ 1 := by
   have hr₀ : (0 : ℝ) < r := Nat.cast_pos.mpr hr
   have hrad : 0 ≤ (rad z : ℝ) := by positivity
@@ -939,7 +933,7 @@ private theorem profile_bounds {r : ℕ} (hr : 1 ≤ r) (z : Site d) :
   exact ⟨by unfold profile; positivity, pow_le_one₀ (by positivity)
     ((div_le_one hden).mpr (by linarith))⟩
 
-private theorem profile_sum_sq (hd : 6 < d) {r : ℕ} (hr : 1 ≤ r) (S : Finset (Site d)) :
+theorem profile_sum_sq (hd : 6 < d) {r : ℕ} (hr : 1 ≤ r) (S : Finset (Site d)) :
     (∑ w ∈ S, profile r w ^ 2) ≤ 2 * shellCount d * (r : ℝ) ^ d := by
   have hR : (1 : ℝ) ≤ r := by exact_mod_cast hr
   have hC : 0 ≤ shellCount d := by unfold shellCount; positivity
@@ -1002,7 +996,7 @@ private theorem profile_sum_sq (hd : 6 < d) {r : ℕ} (hr : 1 ≤ r) (S : Finset
       exact mul_le_mul_of_nonneg_left hTelescopes (by positivity)
     _ = _ := by rw [pow_succ]; field_simp
 
-private theorem profile_convolution (hd : 6 < d) : ∃ K : ℝ, 0 ≤ K ∧
+theorem profile_convolution (hd : 6 < d) : ∃ K : ℝ, 0 ≤ K ∧
     ∀ (r : ℕ), 1 ≤ r → ∀ (S : Finset (Site d)) (x z : Site d),
       (∑ w ∈ S, k 2 (z - w) * profile r (w - x) ^ 2) ≤ K * (r : ℝ) ^ 2 * profile r (z - x) := by
   let q := d - 2
@@ -1080,7 +1074,7 @@ private theorem profile_convolution (hd : 6 < d) : ∃ K : ℝ, 0 ≤ K ∧
 
 end KernelEstimates
 
-private theorem profile_on_box (x y : Site d) {r : ℕ} (hr : 1 ≤ r) (hy : y ∈ box x r) :
+theorem profile_on_box (x y : Site d) {r : ℕ} (hr : 1 ≤ r) (hy : y ∈ box x r) :
     1 ≤ (2 : ℝ) ^ (d - 2) * profile r (y - x) := by
   have hr₀ : (0 : ℝ) < r := Nat.cast_pos.mpr hr
   have hy' : (rad (y - x) : ℝ) ≤ r := Nat.cast_le.mpr hy
@@ -1089,7 +1083,7 @@ private theorem profile_on_box (x y : Site d) {r : ℕ} (hr : 1 ≤ r) (hy : y �
   rw [← mul_div_assoc, le_div_iff₀ (by positivity), one_mul]
   linarith
 
-private theorem targetDensity_of_local (hd : 6 < d) {h₀ c_arm c_cube : ℝ}
+theorem targetDensity_of_local (hd : 6 < d) {h₀ c_arm c_cube : ℝ}
     (hc : 0 < c_arm) (hcube : c_arm ^ 2 ≤ c_cube) (hTests : localTestBounds d R h₀ c_arm)
     (hLocal : cubeTwoPointBounds d R c_cube) : targetDensityBounds d R h₀ c_arm := by
   obtain ⟨Ctest, hCtest, hTest⟩ := hTests

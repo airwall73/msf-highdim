@@ -1,4 +1,9 @@
-import Insertion.CutNear
+module
+
+public import Insertion.CutNear
+
+@[expose] public section
+
 
 /-! M13, line 1556. The nearest shell in each box. All endpoints of
 this shell have squared length one, so the same price pays its mass

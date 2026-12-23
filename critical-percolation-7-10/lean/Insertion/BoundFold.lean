@@ -1,4 +1,9 @@
-import Insertion.BoundCube
+module
+
+public import Insertion.BoundCube
+
+@[expose] public section
+
 
 /-! M14–M19 (1558–1575). Finite translated sum bounds, uniform
 in the truncation sets. -/

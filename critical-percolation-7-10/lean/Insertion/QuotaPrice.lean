@@ -1,4 +1,9 @@
-import Insertion.QuotaFront
+module
+
+public import Insertion.QuotaFront
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Both entrance comparisons hold at the proposed visit bounds for every order. -/
 noncomputable section

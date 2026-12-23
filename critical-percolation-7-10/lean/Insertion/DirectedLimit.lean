@@ -1,4 +1,9 @@
-import Insertion.DirectedTail
+module
+
+public import Insertion.DirectedTail
+
+@[expose] public section
+
 
 /-! N29, lines 749–750 and 1571–1577. Take the lace-order limit in
 FH (2.14)–(2.20) before expanding the inverse in conversion orders. -/

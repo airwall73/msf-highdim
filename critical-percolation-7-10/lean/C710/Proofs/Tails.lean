@@ -1,4 +1,9 @@
-import C710.Proofs.Diagrams
+module
+
+public import C710.Proofs.Diagrams
+
+@[expose] public section
+
 
 /-! Spatial estimates of §2.1. Nonnegative sums are tested on arbitrary
 finite subsets so that a divergent real series cannot satisfy a bound. -/
@@ -99,7 +104,7 @@ def ShellBound (T : Site d → ℝ) (q e A : ℝ) : Prop :=
   ∀ L ≥ (8 : ℝ), ∀ s : Finset (Site d), (∀ x ∈ s, L ≤ ‖x‖ ∧ ‖x‖ ≤ 2 * L) →
     ∑ x ∈ s, T x ^ q ≤ A * L ^ e
 
-private theorem between {x q : ℝ} (hx : 0 ≤ x) (hq : 1 ≤ q) (hq' : q ≤ 2) :
+theorem between {x q : ℝ} (hx : 0 ≤ x) (hq : 1 ≤ q) (hq' : q ≤ 2) :
     x ^ q ≤ x + x ^ 2 := by
   rcases hx.eq_or_lt with rfl | h
   · simp [Real.zero_rpow (show q ≠ 0 by linarith)]

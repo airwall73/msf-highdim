@@ -1,4 +1,9 @@
-import C710.Proofs.LevelSplit
+module
+
+public import C710.Proofs.LevelSplit
+
+@[expose] public section
+
 
 /-! A summable family of majorants of the weighted transform, d ≥ 7. -/
 

@@ -1,6 +1,11 @@
-import Insertion.WeightedRows
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Topology.Order.ProjIcc
+module
+
+public import Insertion.WeightedRows
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Topology.Order.ProjIcc
+
+@[expose] public section
+
 
 /-! N24I, P02 and P11–P15, revised lines 707–738 and 758–792.
 Integrate the pointwise rate before taking any supremum. The first row

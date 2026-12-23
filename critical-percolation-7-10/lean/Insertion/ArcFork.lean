@@ -1,4 +1,9 @@
-import Insertion.ArcTip
+module
+
+public import Insertion.ArcTip
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Transfer the sharp arch estimate to either choice of reference point at the final mark. -/
 noncomputable section

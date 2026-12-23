@@ -1,4 +1,9 @@
-import Insertion.CutLedgers
+module
+
+public import Insertion.CutLedgers
+
+@[expose] public section
+
 
 /-! M24–M25 (1586–1592). Exact rational checks for the six numerical boxes. -/
 noncomputable section

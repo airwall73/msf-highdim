@@ -1,4 +1,9 @@
-import Insertion.ClearData
+module
+
+public import Insertion.ClearData
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The first mark of the split triangle can be charged directly to the endpoint when the reference is the pivot. -/
 noncomputable section

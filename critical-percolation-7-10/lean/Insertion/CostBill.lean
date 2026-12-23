@@ -1,4 +1,9 @@
-import Insertion.CostInner
+module
+
+public import Insertion.CostInner
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Sum in the translation variable before pricing the marked edges. -/
 noncomputable section

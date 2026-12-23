@@ -1,4 +1,9 @@
-import Insertion.ArcWeight
+module
+
+public import Insertion.ArcWeight
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). When summing the split triangle, isolate the sole site where the shorter weighted estimate cannot be used. -/
 noncomputable section

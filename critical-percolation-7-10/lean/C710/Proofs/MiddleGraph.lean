@@ -1,4 +1,9 @@
-import C710.Proofs.GraphSplit
+module
+
+public import C710.Proofs.GraphSplit
+
+@[expose] public section
+
 
 /-! The remaining two-ended comparisons, at an interior crossing and at the right root. -/
 

@@ -1,4 +1,9 @@
-import Insertion.StripTransfer
+module
+
+public import Insertion.StripTransfer
+
+@[expose] public section
+
 
 /-! M14–M19, 1558–1575. A finite transfer bound for the actual rooted
 and directed sums at every positive order, with arbitrarily small error.

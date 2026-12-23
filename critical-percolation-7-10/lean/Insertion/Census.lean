@@ -1,5 +1,10 @@
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 
 /-! A08 and A11, lines 886–896. Compute a symmetric word sum by
 assigning counts to symbols one at a time. Assigning i of the remaining
@@ -22,7 +27,7 @@ def count : ℕ → ℕ → M → ℕ
   | t+1, d, p => ∑ i ∈ range (d+1),
       d.choose i * (w (t+1)^i * count t (d-i) (p * a (t+1)^i))
 
-private theorem split (t d : ℕ) (p : M) :
+theorem split (t d : ℕ) (p : M) :
     words a w f (t+1) d p =
       ∑ i ∈ range (d+1),
         d.choose i * (w (t+1)^i * words a w f t (d-i) (p * a (t+1)^i)) := by

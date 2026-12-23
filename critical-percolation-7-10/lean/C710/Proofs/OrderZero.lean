@@ -1,4 +1,9 @@
-import C710.Proofs.Weights
+module
+
+public import C710.Proofs.Weights
+
+@[expose] public section
+
 
 /-! The order-zero term in the classical lace expansion of §2.2. -/
 

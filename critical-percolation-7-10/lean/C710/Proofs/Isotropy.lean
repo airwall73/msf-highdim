@@ -1,5 +1,10 @@
-import C710.Proofs.LaceSymmetry
-import C710.Proofs.Infrared
+module
+
+public import C710.Proofs.LaceSymmetry
+public import C710.Proofs.Infrared
+
+@[expose] public section
+
 
 /-! Absolute second moments and isotropic trace in §2.3. -/
 

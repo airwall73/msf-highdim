@@ -1,4 +1,9 @@
-import MSF.Highdim.ProofTargetManyEdges
+module
+
+public import MSF.Highdim.ProofTargetManyEdges
+
+@[expose] public section
+
 
 /-! The few-edges estimate for the exposed target, manuscript lines 1703–1734. -/
 
@@ -10,18 +15,6 @@ open MeasureTheory Set
 open WP2 (Site)
 open scoped BigOperators Classical
 
-open private deletedTarget deletedTargetEdgeCount edgesBetween fewDeletedEdgesProb prefixSites
-  prefixTargetEdgeCount retainedPrefix from MSF.Highdim.StatementsA
-open private measurable_weakPrimAt measurable_weakWeight weakExitLaw_isProbabilityMeasure
-  from MSF.Highdim.StatementsB
-open private visited_card_le from MSF.Highdim.ProofClusterTests
-open private mem_weakPrimVisited_iff from MSF.Highdim.ProofDyadicDensity
-open private contact_of_open_step history_congr measurable_visited visited_mono weakExit_real_inter
-  weakWeight_eq_of_eqOn from MSF.Highdim.ProofExploration
-open private cubeBonds from MSF.Highdim.ProofForestLower
-open private prefix_avoids_target target_mono from MSF.Highdim.ProofTargetManyEdges
-open private deletedEdge deletedTarget_eq forall_ends measurable_reachesExterior path_restrict
-  reachesExterior_mono from MSF.Highdim.ProofWeakEscape
 
 attribute [local instance] weakExitLaw_isProbabilityMeasure
 
@@ -29,7 +22,7 @@ local instance targetFewEdgesOptionMeasurable {α : Type*} : MeasurableSpace (Op
 
 variable {d R : ℕ} {D : Finset (Site d)}
 
-private theorem edge_none_after {ω : WeakExitWgt R D} {o : D} {j : ℕ}
+theorem edge_none_after {ω : WeakExitWgt R D} {o : D} {j : ℕ}
     (h : weakPrimEdge ω o j = none) (k : ℕ) : weakPrimEdge ω o (j + k) = none := by
   induction k with
   | zero => exact h
@@ -42,7 +35,7 @@ private theorem edge_none_after {ω : WeakExitWgt R D} {o : D} {j : ℕ}
     rw [Nat.add_succ, weakPrimEdge, hSeen]
     exact ih
 
-private theorem retained_of_mass {ω : WeakExitWgt R D} {o : D} {b : ℝ} {n : ℕ}
+theorem retained_of_mass {ω : WeakExitWgt R D} {o : D} {b : ℝ} {n : ℕ}
     (hn : 1 ≤ n) (hMass : n ≤ X_b ω o b) : retainedPrefix ω o n := by
   intro j hj
   cases j with
@@ -68,17 +61,17 @@ private theorem retained_of_mass {ω : WeakExitWgt R D} {o : D} {b : ℝ} {n : �
       rw [Set.ncard_coe_finset] at hCard
       exact (not_le_of_gt hj) (hMass.trans (hCard.trans (visited_card_le ω o j)))
 
-private theorem prefix_subset_domain {ω : WeakExitWgt R D} {o : D} {n : ℕ}
+theorem prefix_subset_domain {ω : WeakExitWgt R D} {o : D} {n : ℕ}
     (hn : 1 ≤ n) (hRetained : retainedPrefix ω o n) : prefixSites ω o n ⊆ D := by
   intro z hz
   obtain ⟨j, hj, hAt⟩ := (mem_weakPrimVisited_iff ω o z (n - 1)).mp hz
   obtain ⟨y, hy, hAt'⟩ := hRetained j (by omega)
   exact (Option.some.inj (hAt'.symm.trans hAt)) ▸ hy
 
-private def retainedPrefixEvent (o : D) (n : ℕ) (U : Finset (Site d)) : Set (WeakExitWgt R D) :=
+def retainedPrefixEvent (o : D) (n : ℕ) (U : Finset (Site d)) : Set (WeakExitWgt R D) :=
   {ω | retainedPrefix ω o n ∧ prefixSites ω o n = U}
 
-private theorem measurable_retainedPrefixEvent (o : D) (n : ℕ) (U : Finset (Site d)) :
+theorem measurable_retainedPrefixEvent (o : D) (n : ℕ) (U : Finset (Site d)) :
     MeasurableSet (retainedPrefixEvent (R := R) o n U) := by
   have hRetained : Measurable (fun ω : WeakExitWgt R D => retainedPrefix ω o n) :=
     .forall fun j => measurable_const.imp (.exists fun z : Site d =>
@@ -87,7 +80,7 @@ private theorem measurable_retainedPrefixEvent (o : D) (n : ℕ) (U : Finset (Si
 
 /-- All comparisons through a prefix with site set `U` use bonds incident to `U`
 (lines 1713–1717). -/
-private theorem retainedPrefixEvent_congr {ω η : WeakExitWgt R D} {o : D} {n : ℕ}
+theorem retainedPrefixEvent_congr {ω η : WeakExitWgt R D} {o : D} {n : ℕ}
     {U : Finset (Site d)} (hUD : U ⊆ D)
     (hEq : EqOn ω η {e | e.val ∈ (cubeBonds R (U : Set (Site d))ᶜ)ᶜ})
     (hω : ω ∈ retainedPrefixEvent o n U) : η ∈ retainedPrefixEvent o n U := by
@@ -107,7 +100,7 @@ private theorem retainedPrefixEvent_congr {ω η : WeakExitWgt R D} {o : D} {n :
     rw [weakPrimAt, ← (hHistory j (by omega)).2]
     exact hAt
 
-private theorem measurable_fewDeletedEdges {U : Finset (Site d)} (hUD : U ⊆ D) (b : ℝ) (m : ℕ) :
+theorem measurable_fewDeletedEdges {U : Finset (Site d)} (hUD : U ⊆ D) (b : ℝ) (m : ℕ) :
     MeasurableSet {ω : WeakExitWgt R D | deletedTargetEdgeCount ω U b < m} := by
   have hTarget (z : Site d) : Measurable (fun ω : WeakExitWgt R D => z ∈ deletedTarget ω U (b / 2)) := by
     simp_rw [deletedTarget_eq hUD]
@@ -120,7 +113,7 @@ private theorem measurable_fewDeletedEdges {U : Finset (Site d)} (hUD : U ⊆ D)
 
 /-- A deleted target uses only labels on bonds with both endpoints outside `U`
 (lines 1718–1720). -/
-private theorem deletedTarget_congr {ω η : WeakExitWgt R D} {U : Finset (Site d)} (hUD : U ⊆ D)
+theorem deletedTarget_congr {ω η : WeakExitWgt R D} {U : Finset (Site d)} (hUD : U ⊆ D)
     (a : ℝ) (hEq : EqOn ω η {e | e.val ∈ cubeBonds R (U : Set (Site d))ᶜ}) :
     deletedTarget ω U a = deletedTarget η U a := by
   rw [deletedTarget_eq hUD, deletedTarget_eq hUD]
@@ -135,7 +128,7 @@ private theorem deletedTarget_congr {ω η : WeakExitWgt R D} {U : Finset (Site 
 
 /-- An open path to the exterior lies in the target, so it survives deletion of
 any disjoint set `U` (lines 1722–1725). -/
-private theorem deletedTarget_eq_of_avoids {ω : WeakExitWgt R D} {U : Finset (Site d)} {a : ℝ}
+theorem deletedTarget_eq_of_avoids {ω : WeakExitWgt R D} {U : Finset (Site d)} {a : ℝ}
     (hAvoid : ∀ u ∈ U, u ∉ S_b ω a) : deletedTarget ω U a = S_b ω a := by
   ext x
   constructor

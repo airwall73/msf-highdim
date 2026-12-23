@@ -1,5 +1,10 @@
-import C710.Proofs.DeletedTriple
-import C710.Proofs.Charges
+module
+
+public import C710.Proofs.DeletedTriple
+public import C710.Proofs.Charges
+
+@[expose] public section
+
 
 /-! The actual susceptibility in the reciprocal interval test. -/
 noncomputable section

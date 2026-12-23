@@ -1,5 +1,10 @@
-import C710.Proofs.InnerError
-import C710.Proofs.QuotientTail
+module
+
+public import C710.Proofs.InnerError
+public import C710.Proofs.QuotientTail
+
+@[expose] public section
+
 
 /-! Bounds on the two terms of the cutoff error in §2.4. -/
 

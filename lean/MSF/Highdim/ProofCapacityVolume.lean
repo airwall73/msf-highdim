@@ -1,8 +1,13 @@
-import MSF.Highdim.StatementsB
-import MSF.Highdim.ProofCountCap
-import MSF.Highdim.Vocabulary
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.MeasureTheory.Integral.Layercake
+module
+
+public import MSF.Highdim.StatementsB
+public import MSF.Highdim.ProofCountCap
+public import MSF.Highdim.Vocabulary
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.MeasureTheory.Integral.Layercake
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -12,11 +17,8 @@ open MeasureTheory Set
 open WP2 (Site rad)
 open scoped BigOperators
 
-open private capExponent from MSF.Highdim.StatementsA
-open private isVolumeExponent measurable_X_b preContactMoment V_b_subset_domain
-  weakExitLaw_isProbabilityMeasure weakPrefixRetained weakPrefixSites from MSF.Highdim.StatementsB
 
-private theorem stretchedExp_le_rpow {c a p : ℝ} (hc : 0 < c) (ha : 0 < a) :
+theorem stretchedExp_le_rpow {c a p : ℝ} (hc : 0 < c) (ha : 0 < a) :
     ∃ K : ℝ, 0 < K ∧ ∀ x : ℝ, 1 ≤ x → Real.exp (-(c * x ^ a)) ≤ K * x ^ (-p) := by
   let m := ⌈p / a⌉₊
   have hm : (0 : ℝ) < (m.factorial : ℝ) := Nat.cast_pos.mpr (Nat.factorial_pos _)
@@ -44,7 +46,7 @@ private theorem stretchedExp_le_rpow {c a p : ℝ} (hc : 0 < c) (ha : 0 < a) :
     _ = _ := by rw [Real.rpow_neg hx₀.le, ← div_eq_mul_inv, div_div]
 
 /-- Integrate the tail of the scaled moment. Above one the tail decays as `t⁻²`. -/
-private theorem moment_le_of_scaled_tail {Ω : Type*} [MeasurableSpace Ω]
+theorem moment_le_of_scaled_tail {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {X : Ω → ℕ} {j : ℕ} (hj : 0 < j)
     (hX : Integrable (fun ω => (X ω : ℝ) ^ j) μ) {s K : ℝ} (hs : 0 < s) (hK : 0 ≤ K)
     (tail : ∀ n : ℕ, 1 ≤ s * (n : ℝ) →
@@ -110,7 +112,7 @@ private theorem moment_le_of_scaled_tail {Ω : Type*} [MeasurableSpace Ω]
   rw [← div_eq_mul_inv, le_div_iff₀ (pow_pos hs _), mul_comm]
   exact hBound
 
-private theorem dim_rate_gt_half {d R : ℕ} (mf : MeanField d R) :
+theorem dim_rate_gt_half {d R : ℕ} (mf : MeanField d R) :
     (1 / 2 : ℝ) < 1 - capExponent d := by
   have hd : (6 : ℝ) < d := by exact_mod_cast mf.dim_gt_six
   have h := (div_lt_iff₀ (show 0 < (d : ℝ) - 2 by linarith)).mpr
@@ -118,7 +120,7 @@ private theorem dim_rate_gt_half {d R : ℕ} (mf : MeanField d R) :
   unfold capExponent
   linarith only [h]
 
-private theorem volumeExponent_of_capacity_tail {d R : ℕ} (mf : MeanField d R)
+theorem volumeExponent_of_capacity_tail {d R : ℕ} (mf : MeanField d R)
     {armMax c_cube absorbCoeff : ℝ} (cut : Cutoffs d R armMax c_cube absorbCoeff)
     (transfer : paperPropPrefixTransfer) {A : ℝ} (hA : 0 < A)
     (capacity : ∀ H : ℝ, 0 < H → ∃ c_H : ℝ, 0 < c_H ∧ ∃ C_H : ℝ, 0 < C_H ∧
@@ -219,7 +221,7 @@ private theorem volumeExponent_of_capacity_tail {d R : ℕ} (mf : MeanField d R)
   simpa only [preContactMoment, hScale] using
     moment_le_of_scaled_tail (Nat.succ_le_iff.mp hj) hIntegrable hs hK hTail
 
-private theorem weakPrefixSites_card {d R : ℕ} {D : Finset (Site d)}
+theorem weakPrefixSites_card {d R : ℕ} {D : Finset (Site d)}
     {ω : WeakExitWgt R D} {o : D} {n : ℕ} (hn : 1 ≤ n)
     (hRetained : weakPrefixRetained ω o n) : (weakPrefixSites ω o n).card = n := by
   classical
@@ -250,7 +252,7 @@ private theorem weakPrefixSites_card {d R : ℕ} {D : Finset (Site d)}
   omega
 
 /-- Bound each kernel row by splitting at a radius of order `|U|^(1/d)`. -/
-private theorem count_capacity_power {d R : ℕ} (mf : MeanField d R) :
+theorem count_capacity_power {d R : ℕ} (mf : MeanField d R) :
     ∃ c : ℝ, 0 < c ∧ ∀ U : Finset (Site d), U.Nonempty →
       c * (U.card : ℝ) ^ (((d : ℝ) - 2) / (d : ℝ)) ≤ Cap U := by
   classical

@@ -1,5 +1,10 @@
-import Insertion.GreenRows
-import C710.Proofs.UniformEndpoint
+module
+
+public import Insertion.GreenRows
+public import C710.Proofs.UniformEndpoint
+
+@[expose] public section
+
 
 /-! N26–N28, lines 740–744. For a large orbit keep the y=x displacement
 at distance at least four. On a long axis every nonzero displacement

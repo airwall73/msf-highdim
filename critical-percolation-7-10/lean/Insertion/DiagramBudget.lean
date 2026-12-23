@@ -1,4 +1,9 @@
-import Insertion.MatrixCaps
+module
+
+public import Insertion.MatrixCaps
+
+@[expose] public section
+
 
 /-! M14–M19, lines 1558–1577. Exact prices for the first two orders and their sum with the matrix tail. -/
 noncomputable section

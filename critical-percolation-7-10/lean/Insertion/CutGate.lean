@@ -1,4 +1,9 @@
-import Insertion.CutCenter
+module
+
+public import Insertion.CutCenter
+
+@[expose] public section
+
 
 /-! M13–M14, line 1556. Separate the initial directed stopped event
 at the single vertex that every connection must pass through. -/

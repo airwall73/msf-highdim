@@ -1,4 +1,9 @@
-import Insertion.EndTriangle
+module
+
+public import Insertion.EndTriangle
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456. Separate the two coincident
 legs before charging the cosine at the other endpoint. -/

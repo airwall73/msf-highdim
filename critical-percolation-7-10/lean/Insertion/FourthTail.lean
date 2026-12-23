@@ -1,4 +1,9 @@
-import Insertion.FourthRoot
+module
+
+public import Insertion.FourthRoot
+
+@[expose] public section
+
 
 /-! M17–M19, 1571–1575. The refined entrance estimate also
 controls the shifted-source mass at orders five and six. -/

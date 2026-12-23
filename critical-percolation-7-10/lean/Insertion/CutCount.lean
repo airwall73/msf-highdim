@@ -1,5 +1,10 @@
-import Insertion.CutProduct
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+
+public import Insertion.CutProduct
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+
+@[expose] public section
+
 
 /-! N29, line 749. Countable decomposition under the subcritical law. -/
 noncomputable section

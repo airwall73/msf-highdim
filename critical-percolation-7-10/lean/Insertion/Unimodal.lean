@@ -1,5 +1,10 @@
-import C710.Proofs.LaceSeries
-import C710.Proofs.BallCount
+module
+
+public import C710.Proofs.LaceSeries
+public import C710.Proofs.BallCount
+
+@[expose] public section
+
 
 /-! S05, lines 461–468. Coordinatewise monotonicity of a convolution
 by pairing the two summands reflected about the midpoint of the two
@@ -27,13 +32,13 @@ theorem Decreasing.global (hf : Decreasing f) {x y : Site d}
       · simpa [z,hi] using h i
   simpa [z] using hs univ
 
-private def mirror (i : Fin d) (b : ℤ) : Site d ≃ Site d where
+def mirror (i : Fin d) (b : ℤ) : Site d ≃ Site d where
   toFun z := Function.update z i (b-z i)
   invFun z := Function.update z i (b-z i)
   left_inv z := by funext j; by_cases hj : j = i <;> simp [hj]
   right_inv z := by funext j; by_cases hj : j = i <;> simp [hj]
 
-private theorem pair_le (hf : Decreasing f) (hg : Decreasing g)
+theorem pair_le (hf : Decreasing f) (hg : Decreasing g)
     (i : Fin d) (x y z : Site d) (h : ∀ j, j ≠ i → x j = y j)
     (hi : (y i).natAbs ≤ (x i).natAbs) :
     let u := mirror i (x i+y i) z

@@ -1,4 +1,9 @@
-import Insertion.TollSplit
+module
+
+public import Insertion.TollSplit
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Pay once for the old site, then once per vertex of the triangle. A mark on the incoming bond endpoint can stay in the first line. -/
 noncomputable section

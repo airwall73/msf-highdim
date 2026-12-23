@@ -3,13 +3,6 @@
  "packages":
  [{"type": "path",
    "scope": "",
-   "name": "msf10",
-   "manifestFile": "lake-manifest.json",
-   "inherited": false,
-   "dir": "../../dimension-ten/lean",
-   "configFile": "lakefile.toml"},
-  {"type": "path",
-   "scope": "",
    "name": "msf",
    "manifestFile": "lake-manifest.json",
    "inherited": false,

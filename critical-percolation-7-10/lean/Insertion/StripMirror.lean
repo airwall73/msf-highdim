@@ -1,4 +1,9 @@
-import Insertion.StripTriangle
+module
+
+public import Insertion.StripTriangle
+
+@[expose] public section
+
 
 /-! M15–M16, 1569. Average over the two terminal displacements
 and reflect the two earlier marks. The mixed term is nonpositive

@@ -1,5 +1,10 @@
-import Insertion.CostTotal
-import Insertion.CostFrame
+module
+
+public import Insertion.CostTotal
+public import Insertion.CostFrame
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Move from the actual charged line to a bound in relative coordinates. -/
 noncomputable section

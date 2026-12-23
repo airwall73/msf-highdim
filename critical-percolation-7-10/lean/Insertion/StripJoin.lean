@@ -1,4 +1,9 @@
-import Insertion.StripLinear
+module
+
+public import Insertion.StripLinear
+
+@[expose] public section
+
 
 /-! C09–C15, M13 (1091–1128, 1556). Join the two exposed prefixes
 across their different first bonds. Move the join one step at a time,

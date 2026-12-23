@@ -1,5 +1,10 @@
-import Insertion.TollSum
-import Insertion.TollPlace
+module
+
+public import Insertion.TollSum
+public import Insertion.TollPlace
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Place the finite split sum inside the bound in relative coordinates. -/
 noncomputable section

@@ -1,5 +1,10 @@
-import Insertion.Minkowski
-import C710.Proofs.Exit
+module
+
+public import Insertion.Minkowski
+public import C710.Proofs.Exit
+
+@[expose] public section
+
 
 /-! N22, lines 691–705. Invert the actual convolution and average
 over its orbit before taking an absolute value. -/

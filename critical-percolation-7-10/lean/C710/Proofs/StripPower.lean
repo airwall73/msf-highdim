@@ -1,8 +1,13 @@
-import C710.Proofs.Truncation
-import C710.Proofs.Torus
-import Mathlib.Analysis.Complex.Hadamard
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+module
+
+public import C710.Proofs.Truncation
+public import C710.Proofs.Torus
+public import Mathlib.Analysis.Complex.Hadamard
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+
+@[expose] public section
+
 
 /-! Analytic deformation for Hausdorff–Young on the normalized box. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.PivotLinks
+module
+
+public import Insertion.PivotLinks
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Allow both finite truncations of an unweighted output to rotate along with the attachment. -/
 noncomputable section

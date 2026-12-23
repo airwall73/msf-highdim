@@ -1,4 +1,9 @@
-import Insertion.CostLower
+module
+
+public import Insertion.CostLower
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1529–1533, 1571–1575. Preserve the two different injections into the moment row. Put the excess from a pair of steps into a common vector that grows faster than the mass. -/
 noncomputable section

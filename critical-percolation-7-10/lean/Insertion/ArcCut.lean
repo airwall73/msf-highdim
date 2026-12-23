@@ -1,5 +1,10 @@
-import Insertion.ArcLow
-import Insertion.ArcFront
+module
+
+public import Insertion.ArcLow
+public import Insertion.ArcFront
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Only the intervening orders can still fail either second moment. The same range applies to each finite endpoint set. -/
 noncomputable section

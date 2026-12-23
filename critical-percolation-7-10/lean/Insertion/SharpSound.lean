@@ -1,4 +1,9 @@
-import Insertion.SharpGrid
+module
+
+public import Insertion.SharpGrid
+
+@[expose] public section
+
 
 /-! N25, lines 733–746 and 842–844. Clear n¹²(n+1)¹¹ and test every coefficient. -/
 noncomputable section

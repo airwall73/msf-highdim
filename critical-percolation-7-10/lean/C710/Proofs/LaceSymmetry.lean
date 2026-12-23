@@ -1,4 +1,9 @@
-import C710.Proofs.LaceSeries
+module
+
+public import C710.Proofs.LaceSeries
+
+@[expose] public section
+
 
 /-! Signed-coordinate symmetries from the subcritical equation, §2.3. -/
 

@@ -1,6 +1,11 @@
-import C710.Proofs.SlabMoment
-import C710.Proofs.LaceSeries
-import C710.Proofs.GeneratingWalk
+module
+
+public import C710.Proofs.SlabMoment
+public import C710.Proofs.LaceSeries
+public import C710.Proofs.GeneratingWalk
+
+@[expose] public section
+
 
 /-! Finite second moments of subcritical lines at arbitrary range. -/
 noncomputable section

@@ -1,5 +1,10 @@
-import Insertion.ArcLine
-import Insertion.ArcPath
+module
+
+public import Insertion.ArcLine
+public import Insertion.ArcPath
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The joint and split estimates give a uniform bound on an arbitrary finite visit, including both endpoints. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.SignedReturn
+module
+
+public import Insertion.SignedReturn
+
+@[expose] public section
+
 
 /-! N25, lines 733–746, 842–844. Integer polynomials on the half-line beyond the prefix. -/
 noncomputable section

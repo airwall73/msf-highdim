@@ -1,4 +1,9 @@
-import Insertion.LocalPair
+module
+
+public import Insertion.LocalPair
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Pay the first marked path with a smaller average bubble when the exterior displacement is nonzero. -/
 noncomputable section

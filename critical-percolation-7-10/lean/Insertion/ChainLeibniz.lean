@@ -1,4 +1,9 @@
-import Insertion.ChainVisit
+module
+
+public import Insertion.ChainVisit
+
+@[expose] public section
+
 
 /-! M17–M19, 1159–1205. On a set of sites disjoint from the
 endpoints, one extra mark splits exactly one of the four legs.

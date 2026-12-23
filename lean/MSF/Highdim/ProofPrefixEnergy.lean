@@ -1,7 +1,12 @@
-import MSF.Highdim.ProofLocalTests
-import MSF.Highdim.ProofTargetDensity
-import MSF.Highdim.ProofPrefixRadius
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import MSF.Highdim.ProofLocalTests
+public import MSF.Highdim.ProofTargetDensity
+public import MSF.Highdim.ProofPrefixRadius
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
+
 
 /-! Energy of the post-contact prefix, Lemma 21 of the manuscript. -/
 
@@ -14,21 +19,6 @@ open WP2 (Site box rad)
 open WP2.FaceMass (finiteBox mem_finiteBox card_finiteBox)
 open scoped BigOperators Classical Topology
 
-open private gridCube gridOrigin isVolumeExponent labelsInBox localTargetTest
-  localTargetTestCount localTestRadius measurable_reflTransGen measurable_weakWeight
-  pathInSet postContactSites preContactMoment targetDensityBounds V_b_subset_domain
-  weakExitLaw_isProbabilityMeasure weakPrefixRetained weakPrefixSites from MSF.Highdim.StatementsB
-open private mem_weakPrimVisited_iff rad_le_of_spreadAdj rad_triangle weakPrimEdge_minimizes
-  from MSF.Highdim.ProofDyadicDensity
-open private at_succ_iff contact_of_open_step priorSites prior_subset_visited rad_sub_rev
-  from MSF.Highdim.ProofExploration
-open private first_contact_boundary integrable_mass_pow visited_radius_le winner_open_of_contact
-  from MSF.Highdim.ProofPrefixRadius
-open private stretchedExp_le_rpow weakPrefixSites_card from MSF.Highdim.ProofCapacityVolume
-open private spreadOpened_symm from MSF.Highdim.ProofForestLower
-open private measurable_weakLabels weakLabels weakLabels_map weakLabels_weight
-  weakThreshold from MSF.Highdim.ProofPropUpper
-open private basin_subset_localTargetTest localTargetTest_mono from MSF.Highdim.ProofTargetDensity
 
 attribute [local instance] weakExitLaw_isProbabilityMeasure
 
@@ -36,18 +26,18 @@ variable {d R : ℕ} {D : Finset (Site d)}
 
 /- Retained prefixes and the pre-contact moment, paper lines 2018–2021. -/
 
-private theorem rad_triangle_nat (x y z : Site d) :
+theorem rad_triangle_natEnergy (x y z : Site d) :
     rad (x - z) ≤ rad (x - y) + rad (y - z) := by
   exact_mod_cast rad_triangle x y z
 
-private theorem retained_subset_domain {ω : WeakExitWgt R D} {o : D} {n : ℕ}
+theorem retained_subset_domain {ω : WeakExitWgt R D} {o : D} {n : ℕ}
     (hn : 1 ≤ n) (hRetained : weakPrefixRetained ω o n) : weakPrefixSites ω o n ⊆ D := by
   intro z hz
   obtain ⟨i, hi, hAt⟩ := (mem_weakPrimVisited_iff ω o z (n - 1)).mp hz
   obtain ⟨x, hx, hAt'⟩ := hRetained i (by omega)
   rwa [Option.some.inj (hAt.symm.trans hAt')]
 
-private theorem visited_connected (ω : WeakExitWgt R D) (o : D) (m : ℕ) :
+theorem visited_connected (ω : WeakExitWgt R D) (o : D) (m : ℕ) :
     o.val ∈ weakPrimVisited ω o m ∧
       ∀ z ∈ weakPrimVisited ω o m,
         pathInSet (weakPrimVisited ω o m : Set (Site d)) (spreadAdj R) o.val z := by
@@ -82,7 +72,7 @@ private theorem visited_connected (ω : WeakExitWgt R D) (o : D) (m : ℕ) :
       · exact hOld z hz'
 
 /-- An open winning edge after contact cannot have its parent strictly before first contact. -/
-private theorem before_contact_of_not_target {ω : WeakExitWgt R D} {o : D} {h : ℝ}
+theorem before_contact_of_not_target {ω : WeakExitWgt R D} {o : D} {h : ℝ}
     {j : ℕ} {z : Site d} (hz : weakPrimAt ω o j = some z) (hNot : z ∉ S_b ω h) :
     z ∈ V_b ω o h := by
   refine ⟨j, hz, ?_⟩
@@ -125,7 +115,7 @@ private theorem before_contact_of_not_target {ω : WeakExitWgt R D} {o : D} {h :
         · exact Or.inl hwD
   exact hNot (hAfter j (hk.trans hij) z hz)
 
-private theorem postContact_card_le {ω : WeakExitWgt R D} {o : D} {n : ℕ} {h : ℝ}
+theorem postContact_card_le {ω : WeakExitWgt R D} {o : D} {n : ℕ} {h : ℝ}
     (hn : 1 ≤ n) (hRetained : weakPrefixRetained ω o n) :
     n ≤ (postContactSites ω o n h).card + X_b ω o h := by
   let U := weakPrefixSites ω o n
@@ -143,7 +133,7 @@ private theorem postContact_card_le {ω : WeakExitWgt R D} {o : D} {n : ℕ} {h 
   rw [weakPrefixSites_card hn hRetained] at hSplit
   omega
 
-private theorem postContact_size_tail {h₀ t a H : ℝ} (hh₀ : 0 < h₀) (ht : 0 < t)
+theorem postContact_size_tail {h₀ t a H : ℝ} (hh₀ : 0 < h₀) (ht : 0 < t)
     (hVolume : isVolumeExponent d R h₀ t) (ha : 0 < a) (hat : a < 1 / t) :
     ∃ K : ℝ, 0 < K ∧ ∀ (D : Finset (Site d)) (o : D) (n : ℕ), 1 ≤ n →
       (weakExitLaw R D).real {ω | (n : ℝ) / 2 ≤ (X_b ω o (h₀ * (n : ℝ) ^ (-a)) : ℝ)}
@@ -196,27 +186,27 @@ private theorem postContact_size_tail {h₀ t a H : ℝ} (hh₀ : 0 < h₀) (ht 
 
 /- Local density and the grid cover, paper lines 2023–2037. -/
 
-private theorem mem_box_iff_coordinates (x y : Site d) (r : ℕ) :
+theorem mem_box_iff_coordinates (x y : Site d) (r : ℕ) :
     y ∈ box x r ↔ ∀ j, -(r : ℤ) ≤ y j - x j ∧ y j - x j ≤ (r : ℤ) := by
   change rad (y - x) ≤ r ↔ _
   rw [WP2.ModelChecks.rad_le_iff]
   simp only [Pi.sub_apply]
   exact forall_congr' fun _ => by omega
 
-private def gridIndex (r : ℕ) (y : Site d) : Site d := fun j => y j / (r : ℤ)
+def gridIndexEnergy (r : ℕ) (y : Site d) : Site d := fun j => y j / (r : ℤ)
 
-private theorem mem_gridCube_gridIndex {r : ℕ} (hr : 0 < r) (y : Site d) :
-    y ∈ gridCube r (gridIndex r y) := by
+theorem mem_gridCube_gridIndex {r : ℕ} (hr : 0 < r) (y : Site d) :
+    y ∈ gridCube r (gridIndexEnergy r y) := by
   intro j
   have hr' : (0 : ℤ) < r := by exact_mod_cast hr
   have hMul := Int.ediv_mul_le (y j) hr'.ne'
   have hMod := Int.emod_lt_of_pos (y j) hr'
   have hDiv := Int.emod_add_mul_ediv (y j) (r : ℤ)
-  dsimp [gridOrigin, gridIndex]
+  dsimp [gridOrigin, gridIndexEnergy]
   rw [mul_comm] at hMul
   omega
 
-private theorem gridCube_subset_box (r : ℕ) (i : Site d) :
+theorem gridCube_subset_box (r : ℕ) (i : Site d) :
     gridCube r i ⊆ box (gridOrigin r i) r := by
   intro y hy
   rw [mem_box_iff_coordinates]
@@ -224,8 +214,8 @@ private theorem gridCube_subset_box (r : ℕ) (i : Site d) :
   obtain ⟨hl, hu⟩ := hy j
   omega
 
-private theorem gridIndex_mem_box {m r : ℕ} (hm : 0 < m) {y : Site d}
-    (hy : y ∈ box 0 r) : gridIndex m y ∈ box 0 (r / m + 1) := by
+theorem gridIndex_mem_box {m r : ℕ} (hm : 0 < m) {y : Site d}
+    (hy : y ∈ box 0 r) : gridIndexEnergy m y ∈ box 0 (r / m + 1) := by
   rw [mem_box_iff_coordinates] at hy ⊢
   intro j
   have hm' : (0 : ℤ) < m := by exact_mod_cast hm
@@ -237,9 +227,9 @@ private theorem gridIndex_mem_box {m r : ℕ} (hm : 0 < m) {y : Site d}
     (show -((r / m + 1 : ℕ) : ℤ) * m ≤ y j by rw [neg_mul]; omega)
   have hUpper := Int.ediv_le_of_le_mul hm'
     (show y j ≤ ((r / m + 1 : ℕ) : ℤ) * m by omega)
-  simpa only [gridIndex, Pi.zero_apply, sub_zero] using And.intro hLower hUpper
+  simpa only [gridIndexEnergy, Pi.zero_apply, sub_zero] using And.intro hLower hUpper
 
-private theorem gridCover_center {m r : ℕ} (hm : m ≤ r) {x o i : Site d} {M : ℕ}
+theorem gridCover_center {m r : ℕ} (hm : m ≤ r) {x o i : Site d} {M : ℕ}
     (hx : x ∈ box o M) (hr : r ≤ M) (hi : i ∈ box 0 (r / m + 1)) :
     x + gridOrigin m i ∈ box o (3 * M) := by
   have hMul : (r / m + 1) * m ≤ 2 * M := by
@@ -259,24 +249,24 @@ private theorem gridCover_center {m r : ℕ} (hm : m ≤ r) {x o i : Site d} {M 
     simp only [Pi.add_apply, gridOrigin, add_sub_cancel_left]
     rw [mul_neg] at hl
     omega
-  exact (rad_triangle_nat (x + gridOrigin m i) x o).trans (by
+  exact (rad_triangle_natEnergy (x + gridOrigin m i) x o).trans (by
     have h₁ : rad (x + gridOrigin m i - x) ≤ 2 * M := hNear
     have h₂ : rad (x - o) ≤ M := hx
     omega)
 
-private def sitesInBox (S : Set (Site d)) (x : Site d) (r : ℕ) : Finset (Site d) :=
+def sitesInBox (S : Set (Site d)) (x : Site d) (r : ℕ) : Finset (Site d) :=
   (finiteBox x r).filter fun z => z ∈ S
 
-private theorem mem_sitesInBox {S : Set (Site d)} {x z : Site d} {r : ℕ} :
+theorem mem_sitesInBox {S : Set (Site d)} {x z : Site d} {r : ℕ} :
     z ∈ sitesInBox S x r ↔ z ∈ S ∧ z ∈ box x r := by
   simp only [sitesInBox, Finset.mem_filter, mem_finiteBox, and_comm]
 
-private theorem card_sitesInBox (S : Set (Site d)) (x : Site d) (r : ℕ) :
+theorem card_sitesInBox (S : Set (Site d)) (x : Site d) (r : ℕ) :
     (sitesInBox S x r).card = (S ∩ box x r).ncard := by
   rw [← Set.ncard_coe_finset]
   exact congrArg Set.ncard (Set.ext fun _ => mem_sitesInBox)
 
-private theorem box_card_le (x : Site d) {r : ℕ} (hr : 1 ≤ r) :
+theorem box_card_le (x : Site d) {r : ℕ} (hr : 1 ≤ r) :
     ((finiteBox x r).card : ℝ) ≤ (3 * (r : ℝ)) ^ d := by
   rw [card_finiteBox, Nat.cast_pow]
   apply pow_le_pow_left₀ (by positivity)
@@ -284,7 +274,7 @@ private theorem box_card_le (x : Site d) {r : ℕ} (hr : 1 ≤ r) :
   push_cast
   linarith
 
-private theorem gridCover_card (S : Set (Site d)) (x : Site d) {m r : ℕ}
+theorem gridCover_card (S : Set (Site d)) (x : Site d) {m r : ℕ}
     (hm : 0 < m) (hmr : m ≤ r) {A : ℝ} (hA : 0 ≤ A)
     (hEach : ∀ i ∈ box (0 : Site d) (r / m + 1),
       ((sitesInBox S (x + gridOrigin m i) m).card : ℝ) ≤ A) :
@@ -294,7 +284,7 @@ private theorem gridCover_card (S : Set (Site d)) (x : Site d) {m r : ℕ}
   have hCover : sitesInBox S x r ⊆ I.biUnion B := by
     intro y hy
     obtain ⟨hyS, hyB⟩ := mem_sitesInBox.mp hy
-    let i := gridIndex m (y - x)
+    let i := gridIndexEnergy m (y - x)
     have hIndex : i ∈ I := (mem_finiteBox ..).mpr
       (gridIndex_mem_box hm (show rad ((y - x) - 0) ≤ r by
         rw [sub_zero]
@@ -320,7 +310,7 @@ private theorem gridCover_card (S : Set (Site d)) (x : Site d) {m r : ℕ}
     _ = (I.card : ℝ) * A := by rw [Finset.sum_const, nsmul_eq_mul]
     _ ≤ _ := mul_le_mul_of_nonneg_right hI hA
 
-private theorem localCover_radius (hd : 6 ≤ d) {c h : ℝ} (hc : 0 < c) (hh : 0 < h)
+theorem localCover_radius (hd : 6 ≤ d) {c h : ℝ} (hc : 0 < c) (hh : 0 < h)
     (hLarge : 2 ≤ (c / 8) / Real.sqrt h) :
     let m := ⌊(c / 8) / Real.sqrt h⌋₊
     1 ≤ m ∧ 4 * m ≤ localTestRadius c h ∧
@@ -361,13 +351,13 @@ private theorem localCover_radius (hd : 6 ≤ d) {c h : ℝ} (hc : 0 < c) (hh : 
     _ = (16 / c) ^ 2 * h * (m : ℝ) ^ 6 := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hm₁ hd) (by positivity)
 
-private def densityFailure (R : ℕ) (D : Finset (Site d)) (o : Site d) (M m : ℕ)
+def densityFailure (R : ℕ) (D : Finset (Site d)) (o : Site d) (M m : ℕ)
     (h s A : ℝ) : Set (WeakExitWgt R D) :=
   ⋃ x ∈ finiteBox o (3 * M), ⋃ r ∈ (Finset.Icc 1 M).filter (· ≤ m),
     {ω | A * (s ^ 2 * (r : ℝ) ^ 4 + h * (r : ℝ) ^ d) <
       ((sitesInBox (C_b ω h) x r).card : ℝ)}
 
-private theorem density_failure_probability (o : Site d) {M m : ℕ} (hM : 1 ≤ M)
+theorem density_failure_probability (o : Site d) {M m : ℕ} (hM : 1 ≤ M)
     {h s A : ℝ} (hA : 0 < A)
     (hLocal : ∀ x : Site d, ∀ r : ℕ, 1 ≤ r → r ≤ m →
       (weakExitLaw R D).real {ω | A * (s ^ 2 * (r : ℝ) ^ 4 + h * (r : ℝ) ^ d) <
@@ -415,7 +405,7 @@ private theorem density_failure_probability (o : Site d) {M m : ℕ} (hM : 1 ≤
       exact mul_le_mul_of_nonneg_right hI (by positivity)
     _ = _ := by rw [mul_pow, pow_succ, Nat.mul_comm 2 d, pow_mul]; ring
 
-private theorem density_of_not_failure {o x : Site d} {M m r : ℕ} {h s A B : ℝ}
+theorem density_of_not_failure {o x : Site d} {M m r : ℕ} {h s A B : ℝ}
     {ω : WeakExitWgt R D} (hh : 0 < h) (hs : 1 ≤ s) (hA : 0 < A) (hB : 0 ≤ B)
     (hm : 1 ≤ m) (hmass : (m : ℝ) ^ (4 : ℕ) ≤ B * h * (m : ℝ) ^ d)
     (hx : x ∈ box o M) (hr : 1 ≤ r) (hrM : r ≤ M)
@@ -467,7 +457,7 @@ private theorem density_of_not_failure {o x : Site d} {M m r : ℕ} {h s A B : �
         · positivity
         · positivity
 
-private theorem log_scale {H : ℝ} (hH : 0 < H) (p : ℕ) {n : ℕ} (hn : 1 ≤ n) :
+theorem log_scale {H : ℝ} (hH : 0 < H) (p : ℕ) {n : ℕ} (hn : 1 ≤ n) :
     let s := 1 + ((p : ℝ) + H) * Real.log (2 * (n : ℝ))
     1 ≤ s ∧ s ≤ (1 / Real.log 2 + (p : ℝ) + H) * Real.log (2 * (n : ℝ)) ∧
       (n : ℝ) ^ p * Real.exp (-s) ≤ (n : ℝ) ^ (-H) := by
@@ -495,7 +485,7 @@ private theorem log_scale {H : ℝ} (hH : 0 < H) (p : ℕ) {n : ℕ} (hn : 1 ≤
 
 /- Local flags under the weak-exit law, paper lines 2051–2075. -/
 
-private theorem measurable_targetCount {Ω : Type*} [MeasurableSpace Ω]
+theorem measurable_targetCount {Ω : Type*} [MeasurableSpace Ω]
     (labels : Ω → WeakExitWgt R D) (h : ℝ) (x : Site d) (r L : ℕ)
     (hOpen : ∀ u ∈ D, ∀ v, u ∈ box x L →
       Measurable (fun ω => spreadOpened (weakExitExtend (labels ω)) ((spreadPc d R : ℝ) + h) u v)) :
@@ -515,30 +505,30 @@ private theorem measurable_targetCount {Ω : Type*} [MeasurableSpace Ω]
       (measurable_const.or (.exists fun v => measurable_const.and (hOpen y hy.1 v hy.2)))
   · simp [pathInSet, hy]
 
-private def flagRadius (d r : ℕ) : ℕ := 8 * r ^ d
+def flagRadius (d r : ℕ) : ℕ := 8 * r ^ d
 
-private def flagLevel (d r : ℕ) (c : ℝ) : ℝ := (c / (flagRadius d r : ℝ)) ^ 2
+def flagLevel (d r : ℕ) (c : ℝ) : ℝ := (c / (flagRadius d r : ℝ)) ^ 2
 
-private def flagThreshold (d r : ℕ) (c A : ℝ) : ℝ :=
+def flagThreshold (d r : ℕ) (c A : ℝ) : ℝ :=
   A * (((r : ℝ) ^ (1 / 4 : ℝ)) ^ (2 : ℕ) * ((2 * r : ℕ) : ℝ) ^ (4 : ℕ) +
     flagLevel d r c * ((2 * r : ℕ) : ℝ) ^ d)
 
-private def cubeFlag (R : ℕ) (D : Finset (Site d)) (r : ℕ) (c A : ℝ) (i : Site d) :
+def cubeFlag (R : ℕ) (D : Finset (Site d)) (r : ℕ) (c A : ℝ) (i : Site d) :
     Set (WeakExitWgt R D) :=
   {ω | flagThreshold d r c A <
     (localTargetTestCount ω (flagLevel d r c) (gridOrigin r i) (2 * r) (flagRadius d r) : ℝ)}
 
-private def flaggedIndices {Ω : Type*} (flag : Site d → Set Ω) (r : ℕ)
+def flaggedIndices {Ω : Type*} (flag : Site d → Set Ω) (r : ℕ)
     (U : Finset (Site d)) (ω : Ω) : Set (Site d) :=
   {i | ω ∈ flag i ∧ ∃ z ∈ U, z ∈ gridCube r i}
 
-private def flagFailure {Ω : Type*} (R : ℕ) (flag : Site d → Set Ω) (r n : ℕ)
+def flagFailure {Ω : Type*} (R : ℕ) (flag : Site d → Set Ω) (r n : ℕ)
     (ν : ℝ) (o : Site d) : Set Ω :=
   {ω | ∃ U : Finset (Site d), U.card = n ∧ o ∈ U ∧
     (∀ z ∈ U, pathInSet (U : Set (Site d)) (spreadAdj R) o z) ∧
     (n : ℝ) * (r : ℝ) ^ (-ν) < ((flaggedIndices flag r U ω).ncard : ℝ)}
 
-private theorem measurable_flagFailure {Ω : Type*} [MeasurableSpace Ω]
+theorem measurable_flagFailure {Ω : Type*} [MeasurableSpace Ω]
     (flag : Site d → Set Ω) (hFlag : ∀ i, MeasurableSet (flag i)) (r n : ℕ) (ν : ℝ) (o : Site d) :
     MeasurableSet (flagFailure R flag r n ν o) := by
   have hCount (U : Finset (Site d)) : Measurable (fun ω => ((flaggedIndices flag r U ω).ncard : ℝ)) :=
@@ -547,12 +537,12 @@ private theorem measurable_flagFailure {Ω : Type*} [MeasurableSpace Ω]
   exact (Measurable.exists fun U => measurable_const.and (measurable_const.and
     (measurable_const.and (Measurable.lt measurable_const (hCount U))))).setOf
 
-private theorem cubeFlag_measurable (r : ℕ) (c A : ℝ) (i : Site d) :
+theorem cubeFlag_measurable (r : ℕ) (c A : ℝ) (i : Site d) :
     MeasurableSet (cubeFlag R D r c A i) :=
   measurableSet_lt measurable_const (measurable_targetCount id _ _ _ _
     fun u _ v _ => measurable_const.and ((measurable_weakWeight u v).le' measurable_const))
 
-private theorem cubeFlag_label_measurable (r : ℕ) (c A : ℝ) (i : Site d) {M : ℕ}
+theorem cubeFlag_label_measurable (r : ℕ) (c A : ℝ) (i : Site d) {M : ℕ}
     (hM : flagRadius d r + R ≤ M) :
     MeasurableSet[labelsInBox R (box (gridOrigin r i) M)]
       (weakLabels D ⁻¹' cubeFlag R D r c A i) := by
@@ -564,7 +554,7 @@ private theorem cubeFlag_label_measurable (r : ℕ) (c A : ℝ) (i : Site d) {M 
     fun u hu v hBox => ?_)
   by_cases ha : spreadAdj R u v
   · have hu' : u ∈ box x M := (show rad (u - x) ≤ L from hBox).trans (by omega)
-    have hv' : v ∈ box x M := (rad_triangle_nat v u x).trans (by
+    have hv' : v ∈ box x M := (rad_triangle_natEnergy v u x).trans (by
       have hVU := rad_le_of_spreadAdj ha
       rw [rad_sub_rev] at hVU
       have hUX : rad (u - x) ≤ L := hBox
@@ -590,7 +580,7 @@ private theorem cubeFlag_label_measurable (r : ℕ) (c A : ℝ) (i : Site d) {M 
     exact measurable_const.and (hWeight.le' measurable_const)
   · simp [spreadOpened, ha]
 
-private theorem flagLevel_pos {r : ℕ} (hr : 1 ≤ r) {c : ℝ} (hc : 0 < c) :
+theorem flagLevel_pos {r : ℕ} (hr : 1 ≤ r) {c : ℝ} (hc : 0 < c) :
     0 < flagLevel d r c := by
   have hL : (0 : ℝ) < (flagRadius d r : ℝ) := by
     simp only [flagRadius, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
@@ -598,28 +588,28 @@ private theorem flagLevel_pos {r : ℕ} (hr : 1 ≤ r) {c : ℝ} (hc : 0 < c) :
   unfold flagLevel
   positivity
 
-private theorem flagLevel_radius {r : ℕ} (hr : 1 ≤ r) {c : ℝ} (hc : 0 < c) :
+theorem flagLevel_radius {r : ℕ} (hr : 1 ≤ r) {c : ℝ} (hc : 0 < c) :
     localTestRadius c (flagLevel d r c) = flagRadius d r := by
   have hL : (0 : ℝ) < (flagRadius d r : ℝ) :=
     Nat.cast_pos.mpr (by unfold flagRadius; positivity)
   rw [localTestRadius, flagLevel, Real.sqrt_sq (by positivity), div_div_eq_mul_div,
     mul_comm, mul_div_cancel_right₀ _ hc.ne', Nat.floor_natCast]
 
-private theorem flagLevel_mul_pow {r : ℕ} (hr : 1 ≤ r) (c : ℝ) :
+theorem flagLevel_mul_pow {r : ℕ} (hr : 1 ≤ r) (c : ℝ) :
     flagLevel d r c * (r : ℝ) ^ (2 * d) = (c / 8) ^ 2 := by
   have hr₀ : (0 : ℝ) < r := Nat.cast_pos.mpr hr
   rw [flagLevel, flagRadius, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, Nat.mul_comm 2 d,
     pow_mul, div_pow, mul_pow]
   field_simp
 
-private theorem flagLevel_eq {r : ℕ} (hr : 1 ≤ r) (c : ℝ) :
+theorem flagLevel_eq {r : ℕ} (hr : 1 ≤ r) (c : ℝ) :
     flagLevel d r c = (c / 8) ^ 2 * (r : ℝ) ^ (-(2 * (d : ℝ))) := by
   have hr₀ : (0 : ℝ) < r := Nat.cast_pos.mpr hr
   rw [Real.rpow_neg hr₀.le, ← div_eq_mul_inv, eq_div_iff (Real.rpow_pos_of_pos hr₀ _).ne',
     show 2 * (d : ℝ) = ((2 * d : ℕ) : ℝ) by push_cast; rfl, Real.rpow_natCast]
   exact flagLevel_mul_pow hr c
 
-private theorem flagThreshold_le {r : ℕ} (hr : 1 ≤ r) {c A : ℝ} (hA : 0 ≤ A) :
+theorem flagThreshold_le {r : ℕ} (hr : 1 ≤ r) {c A : ℝ} (hA : 0 ≤ A) :
     flagThreshold d r c A ≤
       (A * (16 + (c / 8) ^ 2 * (2 : ℝ) ^ d)) * (r : ℝ) ^ (9 / 2 : ℝ) := by
   have hr₁ : (1 : ℝ) ≤ r := by exact_mod_cast hr
@@ -644,13 +634,13 @@ private theorem flagThreshold_le {r : ℕ} (hr : 1 ≤ r) {c A : ℝ} (hA : 0 �
     (le_mul_of_one_le_right (by positivity) hOne)) _) hA).trans_eq ?_
   ring
 
-private theorem flag_box_radius {r : ℕ} (hr : 1 ≤ r) (hd : 1 ≤ d) :
+theorem flag_box_radius {r : ℕ} (hr : 1 ≤ r) (hd : 1 ≤ d) :
     4 * (2 * r) ≤ flagRadius d r := by
   have h := Nat.pow_le_pow_right hr hd
   rw [pow_one] at h
   simpa only [flagRadius, ← Nat.mul_assoc] using Nat.mul_le_mul_left 8 h
 
-private theorem flag_label_radius {r : ℕ} (hr : 1 ≤ r) {Cstar : ℝ} (hC : 8 + (R : ℝ) ≤ Cstar) :
+theorem flag_label_radius {r : ℕ} (hr : 1 ≤ r) {Cstar : ℝ} (hC : 8 + (R : ℝ) ≤ Cstar) :
     flagRadius d r + R ≤ ⌊Cstar * (r : ℝ) ^ d⌋₊ := by
   apply Nat.le_floor
   simp only [flagRadius, Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
@@ -662,7 +652,7 @@ private theorem flag_label_radius {r : ℕ} (hr : 1 ≤ r) {Cstar : ℝ} (hC : 8
     _ ≤ _ := mul_le_mul_of_nonneg_right hC (by positivity)
 
 /-- Transfer the flagged-cube estimate from independent uniform labels to the weak-exit labels. -/
-private theorem flag_failure_probability (flaggedCubes : paperLemFlaggedCubes) (mf : MeanField d R)
+theorem flag_failure_probability (flaggedCubes : paperLemFlaggedCubes) (mf : MeanField d R)
     {A c : ℝ} (ν ξ : ℝ)
     (hν : (d : ℝ) + 3 < ν) (hξ : ν + (d : ℝ) * ((d : ℝ) - 1) + 3 < ξ) :
     ∃ r₀ : ℕ, 1 ≤ r₀ ∧ ∃ κ : ℝ, 0 < κ ∧
@@ -701,8 +691,8 @@ private theorem flag_failure_probability (flaggedCubes : paperLemFlaggedCubes) (
   simpa only [spreadLaw, marginal, ProbabilityMeasure.coe_mk, flagFailure, flaggedIndices, neg_mul]
     using hFlagged r n hr hn o marginal flag hMeas hProb
 
-private theorem gridIndex_eq_of_mem_gridCube {r : ℕ} (hr : 1 ≤ r) {i y : Site d}
-    (hy : y ∈ gridCube r i) : gridIndex r y = i := by
+theorem gridIndex_eq_of_mem_gridCube {r : ℕ} (hr : 1 ≤ r) {i y : Site d}
+    (hy : y ∈ gridCube r i) : gridIndexEnergy r y = i := by
   funext j
   have hr' : (0 : ℤ) < r := by exact_mod_cast hr
   obtain ⟨hl, hu⟩ := hy j
@@ -711,20 +701,20 @@ private theorem gridIndex_eq_of_mem_gridCube {r : ℕ} (hr : 1 ≤ r) {i y : Sit
   exact le_antisymm ((Int.ediv_le_iff_le_mul hr').mpr (by rwa [mul_comm]))
     (Int.le_ediv_of_mul_le hr' (by rwa [mul_comm]))
 
-private theorem flaggedIndices_finite {Ω : Type*} (flag : Site d → Set Ω)
+theorem flaggedIndices_finite {Ω : Type*} (flag : Site d → Set Ω)
     {r : ℕ} (hr : 1 ≤ r) (V : Finset (Site d)) (ω : Ω) :
     (flaggedIndices flag r V ω).Finite :=
-  (V.image (gridIndex r)).finite_toSet.subset fun _ ⟨_, y, hy, hyQ⟩ =>
+  (V.image (gridIndexEnergy r)).finite_toSet.subset fun _ ⟨_, y, hy, hyQ⟩ =>
     Finset.mem_image.mpr ⟨y, hy, gridIndex_eq_of_mem_gridCube hr hyQ⟩
 
-private theorem flagged_centers_card {Ω : Type*} (flag : Site d → Set Ω) {r : ℕ} (hr : 1 ≤ r)
+theorem flagged_centers_card {Ω : Type*} (flag : Site d → Set Ω) {r : ℕ} (hr : 1 ≤ r)
     {U V : Finset (Site d)} (hUV : U ⊆ V) (ω : Ω) :
-    (((U.filter fun x => ω ∈ flag (gridIndex r x)).card : ℕ) : ℝ) ≤
+    (((U.filter fun x => ω ∈ flag (gridIndexEnergy r x)).card : ℕ) : ℝ) ≤
       ((flaggedIndices flag r V ω).ncard : ℝ) * (3 * (r : ℝ)) ^ d := by
-  let B := U.filter fun x => ω ∈ flag (gridIndex r x)
-  let I := B.image (gridIndex r)
+  let B := U.filter fun x => ω ∈ flag (gridIndexEnergy r x)
+  let I := B.image (gridIndexEnergy r)
   have hSub : B ⊆ I.biUnion (fun i => finiteBox (gridOrigin r i) r) := fun x hx =>
-    Finset.mem_biUnion.mpr ⟨gridIndex r x, Finset.mem_image_of_mem _ hx, (mem_finiteBox ..).mpr
+    Finset.mem_biUnion.mpr ⟨gridIndexEnergy r x, Finset.mem_image_of_mem _ hx, (mem_finiteBox ..).mpr
       (gridCube_subset_box r _ (mem_gridCube_gridIndex hr x))⟩
   have hI : (I.card : ℝ) ≤ ((flaggedIndices flag r V ω).ncard : ℝ) := by
     apply Nat.cast_le.mpr
@@ -743,27 +733,27 @@ private theorem flagged_centers_card {Ω : Type*} (flag : Site d → Set Ω) {r 
 
 /- Summing dyadic annuli, paper lines 2039–2049 and 2077–2085. -/
 
-private def dyadicRadius (j : ℕ) : ℕ := 2 ^ (j + 1)
+def dyadicRadius (j : ℕ) : ℕ := 2 ^ (j + 1)
 
-private theorem dyadicRadius_pos (j : ℕ) : 1 ≤ dyadicRadius j := by
+theorem dyadicRadius_pos (j : ℕ) : 1 ≤ dyadicRadius j := by
   change 0 < (2 : ℕ) ^ (j + 1)
   positivity
 
-private def annulusSites (U : Finset (Site d)) (x : Site d) (j : ℕ) : Finset (Site d) :=
+def annulusSites (U : Finset (Site d)) (x : Site d) (j : ℕ) : Finset (Site d) :=
   U.filter fun y => 2 ^ j < rad (y - x) ∧ rad (y - x) ≤ dyadicRadius j
 
-private def annulusEnergy (U : Finset (Site d)) (j : ℕ) : ℝ :=
+def annulusEnergy (U : Finset (Site d)) (j : ℕ) : ℝ :=
   ∑ x ∈ U, ∑ y ∈ annulusSites U x j, k 2 (x - y)
 
-private def dyadicScales (r₀ M : ℕ) : Finset ℕ :=
+def dyadicScales (r₀ M : ℕ) : Finset ℕ :=
   (Finset.range (M + 1)).filter fun j => r₀ ≤ dyadicRadius j ∧ dyadicRadius j ≤ M
 
-private theorem kernel_le_one (hd : 2 ≤ d) (z : Site d) : k 2 z ≤ 1 := by
+theorem kernel_le_one (hd : 2 ≤ d) (z : Site d) : k 2 z ≤ 1 := by
   apply Real.rpow_le_one_of_one_le_of_nonpos (le_add_of_nonneg_right (Nat.cast_nonneg _))
   have hd' : (2 : ℝ) ≤ d := by exact_mod_cast hd
   linarith only [hd']
 
-private theorem energy_le_annuli (hd : 2 ≤ d) (U : Finset (Site d)) {r₀ M : ℕ}
+theorem energy_le_annuli (hd : 2 ≤ d) (U : Finset (Site d)) {r₀ M : ℕ}
     (hr₀ : 1 ≤ r₀) (hPair : ∀ x ∈ U, ∀ y ∈ U, 2 * rad (y - x) ≤ M) :
     energy 2 U ≤ (3 * (r₀ : ℝ)) ^ d * (U.card : ℝ) +
       ∑ j ∈ dyadicScales r₀ M, annulusEnergy U j := by
@@ -825,12 +815,12 @@ private theorem energy_le_annuli (hd : 2 ≤ d) (U : Finset (Site d)) {r₀ M : 
         _ ≤ ∑ _x ∈ U, (3 * (r₀ : ℝ)) ^ d := Finset.sum_le_sum fun x _ => hClose x
         _ = _ := by rw [Finset.sum_const, nsmul_eq_mul, mul_comm]
 
-private theorem annulus_card_box (U : Finset (Site d)) (x : Site d) (j : ℕ) :
+theorem annulus_card_box (U : Finset (Site d)) (x : Site d) (j : ℕ) :
     ((annulusSites U x j).card : ℝ) ≤ (3 * (dyadicRadius j : ℝ)) ^ d := by
   refine (Nat.cast_le.mpr (Finset.card_le_card ?_)).trans (box_card_le x (dyadicRadius_pos j))
   exact fun _ hy => (mem_finiteBox ..).mpr (Finset.mem_filter.mp hy).2.2
 
-private theorem annulus_le_counts (hd : 2 ≤ d) (U : Finset (Site d)) (j : ℕ) :
+theorem annulus_le_counts (hd : 2 ≤ d) (U : Finset (Site d)) (j : ℕ) :
     annulusEnergy U j ≤ ((2 : ℝ) ^ ((d : ℝ) - 2) * (dyadicRadius j : ℝ) ^ (2 - (d : ℝ))) *
       ∑ x ∈ U, ((annulusSites U x j).card : ℝ) := by
   let r := dyadicRadius j
@@ -860,7 +850,7 @@ private theorem annulus_le_counts (hd : 2 ≤ d) (U : Finset (Site d)) (j : ℕ)
       rw [Real.div_rpow hr.le (by norm_num), div_eq_mul_inv, ← Real.rpow_neg (by norm_num),
         neg_sub, mul_comm]
 
-private theorem annulus_le_of_rows (hd : 2 ≤ d) {U : Finset (Site d)} {n j : ℕ}
+theorem annulus_le_of_rows (hd : 2 ≤ d) {U : Finset (Site d)} {n j : ℕ}
     (hCard : U.card ≤ n) {B : ℝ} (hB : 0 ≤ B)
     (hRows : ∀ x ∈ U, ((annulusSites U x j).card : ℝ) ≤ B) :
     annulusEnergy U j ≤
@@ -871,7 +861,7 @@ private theorem annulus_le_of_rows (hd : 2 ≤ d) {U : Finset (Site d)} {n j : �
     _ = (U.card : ℝ) * B := by rw [Finset.sum_const, nsmul_eq_mul]
     _ ≤ _ := mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hCard) hB
 
-private theorem annulus_le_of_flags (hd : 6 < d) {U V : Finset (Site d)} {ω : WeakExitWgt R D}
+theorem annulus_le_of_flags (hd : 6 < d) {U V : Finset (Site d)} {ω : WeakExitWgt R D}
     {h c A ν : ℝ} (hA : 0 < A) {n j : ℕ} (hUV : U ⊆ V) (hCard : V.card = n)
     (hU : (U : Set (Site d)) ⊆ C_b ω h) (hLevel : h ≤ flagLevel d (dyadicRadius j) c)
     (hFlags : ((flaggedIndices (cubeFlag R D (dyadicRadius j) c A) (dyadicRadius j) V ω).ncard : ℝ) ≤
@@ -882,7 +872,7 @@ private theorem annulus_le_of_flags (hd : 6 < d) {U V : Finset (Site d)} {ω : W
         ((3 : ℝ) ^ d) ^ 2 * (r : ℝ) ^ ((d : ℝ) + 2 - ν)) := by
   intro r
   let flag := cubeFlag R D r c A
-  let flagged (x : Site d) : Prop := ω ∈ flag (gridIndex r x)
+  let flagged (x : Site d) : Prop := ω ∈ flag (gridIndexEnergy r x)
   let F := A * (16 + (c / 8) ^ 2 * (2 : ℝ) ^ d)
   have hr : 1 ≤ r := dyadicRadius_pos j
   have hr₀ : (0 : ℝ) < r := Nat.cast_pos.mpr hr
@@ -893,7 +883,7 @@ private theorem annulus_le_of_flags (hd : 6 < d) {U V : Finset (Site d)} {ω : W
     ((Finset.card_le_card (Finset.filter_subset _ _)).trans ((Finset.card_le_card hUV).trans_eq hCard))
   have hGoodRow (x : Site d) (hx : ¬flagged x) :
       ((annulusSites U x j).card : ℝ) ≤ F * (r : ℝ) ^ (9 / 2 : ℝ) := by
-    let x₀ := gridOrigin r (gridIndex r x)
+    let x₀ := gridOrigin r (gridIndexEnergy r x)
     have hxB : x ∈ box x₀ r := gridCube_subset_box r _ (mem_gridCube_gridIndex hr x)
     have hL : 2 * r ≤ flagRadius d r := (by omega : 2 * r ≤ 4 * (2 * r)).trans
       (flag_box_radius hr (by omega))
@@ -902,7 +892,7 @@ private theorem annulus_le_of_flags (hd : 6 < d) {U V : Finset (Site d)} {ω : W
           localTargetTest ω (flagLevel d r c) x₀ (flagRadius d r) z} := by
       intro z hz
       obtain ⟨hzU, _, hzDist⟩ := Finset.mem_filter.mp hz
-      have hzB : z ∈ box x₀ (2 * r) := (rad_triangle_nat z x x₀).trans (by
+      have hzB : z ∈ box x₀ (2 * r) := (rad_triangle_natEnergy z x x₀).trans (by
         have hxDist : rad (x - x₀) ≤ r := hxB
         change rad (z - x) ≤ r at hzDist
         omega)
@@ -944,7 +934,7 @@ private theorem annulus_le_of_flags (hd : 6 < d) {U V : Finset (Site d)} {ω : W
   rw [mul_pow (3 : ℝ), mul_pow ((3 : ℝ) ^ d), ← hGoodPow, ← hBadPow]
   ring
 
-private theorem annulus_le_of_density (hd : 2 ≤ d) {U : Finset (Site d)} {n j : ℕ} {h B : ℝ}
+theorem annulus_le_of_density (hd : 2 ≤ d) {U : Finset (Site d)} {n j : ℕ} {h B : ℝ}
     (hCard : U.card ≤ n) (hh : 0 < h) (hB : 0 ≤ B)
     (hRows : ∀ x ∈ U, ((annulusSites U x j).card : ℝ) ≤
       B * ((dyadicRadius j : ℝ) ^ 4 + h * (dyadicRadius j : ℝ) ^ d)) :
@@ -965,17 +955,17 @@ private theorem annulus_le_of_density (hd : 2 ≤ d) {U : Finset (Site d)} {n j 
   rw [← hDecay, ← hGrow]
   ring
 
-private def geometricFactor (p : ℝ) : ℝ := (1 - (2 : ℝ) ^ p)⁻¹
+def geometricFactor (p : ℝ) : ℝ := (1 - (2 : ℝ) ^ p)⁻¹
 
-private theorem geometricFactor_pos {p : ℝ} (hp : p < 0) : 0 < geometricFactor p :=
+theorem geometricFactor_pos {p : ℝ} (hp : p < 0) : 0 < geometricFactor p :=
   inv_pos.mpr (sub_pos.mpr (Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) hp))
 
-private theorem dyadicRadius_rpow (j : ℕ) (p : ℝ) :
+theorem dyadicRadius_rpow (j : ℕ) (p : ℝ) :
     (dyadicRadius j : ℝ) ^ p = ((2 : ℝ) ^ p) ^ (j + 1) := by
   rw [dyadicRadius, Nat.cast_pow, Nat.cast_ofNat, ← Real.rpow_natCast_mul (by norm_num),
     mul_comm, Real.rpow_mul_natCast (by norm_num)]
 
-private theorem sum_dyadic_negative {p X : ℝ} (hp : p < 0) (hX : 0 < X) (J : Finset ℕ)
+theorem sum_dyadic_negative {p X : ℝ} (hp : p < 0) (hX : 0 < X) (J : Finset ℕ)
     (hJ : ∀ j ∈ J, X ≤ (dyadicRadius j : ℝ)) :
     (∑ j ∈ J, (dyadicRadius j : ℝ) ^ p) ≤ geometricFactor p * X ^ p := by
   by_cases hEmpty : J.Nonempty
@@ -1011,7 +1001,7 @@ private theorem sum_dyadic_negative {p X : ℝ} (hp : p < 0) (hX : 0 < X) (J : F
   · rw [Finset.not_nonempty_iff_eq_empty.mp hEmpty, Finset.sum_empty]
     exact mul_nonneg (geometricFactor_pos hp).le (Real.rpow_nonneg hX.le _)
 
-private theorem sum_dyadic_squares {X : ℝ} (J : Finset ℕ)
+theorem sum_dyadic_squares {X : ℝ} (J : Finset ℕ)
     (hJ : ∀ j ∈ J, (dyadicRadius j : ℝ) ≤ X) :
     (∑ j ∈ J, (dyadicRadius j : ℝ) ^ (2 : ℕ)) ≤ 2 * X ^ 2 := by
   have hRange (m : ℕ) : (∑ j ∈ Finset.range m, (dyadicRadius j : ℝ) ^ (2 : ℕ)) ≤
@@ -1037,7 +1027,7 @@ private theorem sum_dyadic_squares {X : ℝ} (J : Finset ℕ)
   · simpa [Finset.not_nonempty_iff_eq_empty.mp hEmpty] using sq_nonneg X
 
 /-- Sum the flagged scales, the density scales below the crossover, and the remaining scales. -/
-private theorem energy_of_annulus_bounds (hd : 6 < d) {r₀ : ℕ} (hr₀ : 1 ≤ r₀)
+theorem energy_of_annulus_bounds (hd : 6 < d) {r₀ : ℕ} (hr₀ : 1 ≤ r₀)
     {F G ν : ℝ} (hF : 0 ≤ F) (hG : 0 ≤ G) (hν : (d : ℝ) + 2 < ν) :
     ∃ C₀ C₁ C₂ : ℝ, 0 ≤ C₀ ∧ 0 ≤ C₁ ∧ 0 ≤ C₂ ∧
       ∀ (U : Finset (Site d)) (n M : ℕ), 1 ≤ n → U.card ≤ n →
@@ -1168,7 +1158,7 @@ private theorem energy_of_annulus_bounds (hd : 6 < d) {r₀ : ℕ} (hr₀ : 1 �
       rw [← hXp]
       ring
 
-private theorem crossover_power {d₀ a h₀ x : ℝ} (hd : 0 < d₀) (hh : 0 < h₀) (hx : 0 < x) :
+theorem crossover_power {d₀ a h₀ x : ℝ} (hd : 0 < d₀) (hh : 0 < h₀) (hx : 0 < x) :
     let h := h₀ * x ^ (-a)
     h * (x / h) ^ (2 / d₀) = h₀ ^ (1 - 2 / d₀) * x ^ ((2 - (d₀ - 2) * a) / d₀) := by
   intro h
@@ -1185,12 +1175,12 @@ private theorem crossover_power {d₀ a h₀ x : ℝ} (hd : 0 < d₀) (hh : 0 < 
       field_simp
       ring
 
-private theorem tendsto_nat_rpow_of_neg {p : ℝ} (hp : p < 0) :
+theorem tendsto_nat_rpow_of_neg {p : ℝ} (hp : p < 0) :
     Tendsto (fun n : ℕ => (n : ℝ) ^ p) atTop (𝓝 0) := by
   simpa only [Function.comp_def, neg_neg] using
     (tendsto_rpow_neg_atTop (neg_pos.mpr hp)).comp tendsto_natCast_atTop_atTop
 
-private theorem log_sq_mul_rpow_tendsto_zero {p : ℝ} (hp : p < 0) :
+theorem log_sq_mul_rpow_tendsto_zeroEnergy {p : ℝ} (hp : p < 0) :
     Tendsto (fun n : ℕ => Real.log (2 * (n : ℝ)) ^ (2 : ℕ) * (n : ℝ) ^ p) atTop (𝓝 0) := by
   have hLog : Tendsto (fun x : ℝ => Real.log x ^ (2 : ℕ) * x ^ p) atTop (𝓝 0) := by
     refine (isLittleO_log_rpow_rpow_atTop 2 (neg_pos.mpr hp)).tendsto_div_nhds_zero.congr' ?_
@@ -1205,7 +1195,7 @@ private theorem log_sq_mul_rpow_tendsto_zero {p : ℝ} (hp : p < 0) :
   rw [Real.mul_rpow (by norm_num) (Nat.cast_nonneg _), mul_left_comm,
     mul_div_cancel_left₀ _ (Real.rpow_pos_of_pos zero_lt_two p).ne']
 
-private theorem flag_scale_conditions {n r : ℕ} (hn : 1 ≤ n) (hr : 1 ≤ r)
+theorem flag_scale_conditions {n r : ℕ} (hn : 1 ≤ n) (hr : 1 ≤ r)
     {h₀ a δ ξ c : ℝ} (hh₀ : 0 < h₀) (hξ : 0 < ξ) (hδξ : δ * ξ ≤ 1 / 2)
     (hSmall : (r : ℝ) < (n : ℝ) ^ δ)
     (hPower : h₀ * (n : ℝ) ^ (δ * (2 * (d : ℝ)) - a) ≤ (c / 8) ^ 2) :
@@ -1319,7 +1309,7 @@ theorem prefixEnergy_of_inputs (inputs : paperLemPercolationInputs)
     exact (h.eventually_lt_const (show 0 < (c / 8) ^ (2 : ℕ) by positivity)).mono fun _ hn => hn.le
   have hAbsorb : ∀ᶠ n : ℕ in atTop,
       (C₁ * L ^ 2) * (Real.log (2 * (n : ℝ)) ^ 2 * (n : ℝ) ^ (δ * (6 - (d : ℝ)))) ≤ 1 := by
-    have hDecay := log_sq_mul_rpow_tendsto_zero (mul_neg_of_pos_of_neg hδ (sub_neg.mpr hd₆))
+    have hDecay := log_sq_mul_rpow_tendsto_zeroEnergy (mul_neg_of_pos_of_neg hδ (sub_neg.mpr hd₆))
     have h := hDecay.const_mul (C₁ * L ^ 2)
     rw [mul_zero] at h
     exact (h.eventually_lt_const zero_lt_one).mono fun _ hn => hn.le
@@ -1420,7 +1410,7 @@ theorem prefixEnergy_of_inputs (inputs : paperLemPercolationInputs)
       have hRadius (z : Site d) (hz : z ∈ U) : rad (z - o.val) ≤ R * n :=
         (visited_radius_le ω o (n - 1) (hUV hz)).trans (Nat.mul_le_mul_left _ (Nat.sub_le _ _))
       have hPair (x : Site d) (hx : x ∈ U) (y : Site d) (hy : y ∈ U) : 2 * rad (y - x) ≤ M := by
-        have hDist := rad_triangle_nat y o.val x
+        have hDist := rad_triangle_natEnergy y o.val x
         rw [rad_sub_rev o.val x] at hDist
         have hM' : M = 4 * (R * n) + 4 * n := by dsimp only [M, W]; ring
         rw [hM']

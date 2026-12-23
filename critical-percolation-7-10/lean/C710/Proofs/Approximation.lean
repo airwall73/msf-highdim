@@ -1,4 +1,9 @@
-import C710.Proofs.ErrorIntegral
+module
+
+public import C710.Proofs.ErrorIntegral
+
+@[expose] public section
+
 
 /-! Combined estimate D03 for the exact cutoff quotient. -/
 

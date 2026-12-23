@@ -1,4 +1,9 @@
-import Insertion.SpanShift
+module
+
+public import Insertion.SpanShift
+
+@[expose] public section
+
 
 /-! M15–M16 (1569). Account for the returns on the marked
 double line at a coincident source. -/

@@ -1,4 +1,9 @@
-import Insertion.CutPath
+module
+
+public import Insertion.CutPath
+
+@[expose] public section
+
 
 /-! N29, line 749. Order the occupied pivots by inclusion of their source clusters. -/
 noncomputable section

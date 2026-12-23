@@ -1,5 +1,10 @@
-import Insertion.ChainHead
-import Insertion.ChainBridge
+module
+
+public import Insertion.ChainHead
+public import Insertion.ChainBridge
+
+@[expose] public section
+
 
 /-! M17–M19 (1571–1575). The cost of a visit is affine in the
 squared displacement from the current anchor. Keep the dependence

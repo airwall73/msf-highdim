@@ -1,4 +1,9 @@
-import C710.Proofs.CubeFixed
+module
+
+public import C710.Proofs.CubeFixed
+
+@[expose] public section
+
 
 /-! Soundness of the fixed-point upper recurrence and its three accumulators. -/
 noncomputable section

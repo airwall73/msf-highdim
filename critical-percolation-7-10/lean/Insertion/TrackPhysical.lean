@@ -1,4 +1,9 @@
-import Insertion.TrackFront
+module
+
+public import Insertion.TrackFront
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Remove the spatial truncation after applying the two entrance estimates. -/
 noncomputable section

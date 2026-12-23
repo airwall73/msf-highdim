@@ -1,4 +1,9 @@
-import Insertion.TrackPush
+module
+
+public import Insertion.TrackPush
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Pay the final shift only once for both initial rows. -/
 noncomputable section

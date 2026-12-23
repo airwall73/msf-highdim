@@ -1,15 +1,20 @@
-import C710
-import Insertion.BallRows
-import Insertion.Channels
-import Insertion.Allocation
-import Insertion.Revised
-import Insertion.Checked9
-import Insertion.Checked8
-import Insertion.Checked7
-import Insertion.WalkBridge
-import Insertion.RateRows
-import Insertion.CoefficientSeries
-import Insertion.Angular
+module
+
+public import C710
+public import Insertion.BallRows
+public import Insertion.Channels
+public import Insertion.Allocation
+public import Insertion.Revised
+public import Insertion.Checked9
+public import Insertion.Checked8
+public import Insertion.Checked7
+public import Insertion.WalkBridge
+public import Insertion.RateRows
+public import Insertion.CoefficientSeries
+public import Insertion.Angular
+
+@[expose] public section
+
 
 /-! Rounds 9–10. The direct inputs and the reductions to the remaining diagram and table estimates. -/
 

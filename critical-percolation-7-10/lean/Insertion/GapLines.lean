@@ -1,4 +1,9 @@
-import Insertion.Round12
+module
+
+public import Insertion.Round12
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Cosine on the ordinary and on the smeared leg. -/
 noncomputable section

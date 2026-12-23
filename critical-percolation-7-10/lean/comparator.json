@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "C710.Criterion.main_of_literature",
+    "C710.Criterion.spatial_of_literature",
+    "C710.Bootstrap.exit",
+    "C710.Deconvolution.of_walk"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

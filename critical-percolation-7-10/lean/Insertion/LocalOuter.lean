@@ -1,4 +1,9 @@
-import Insertion.LocalCell
+module
+
+public import Insertion.LocalCell
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Use the fourth convolution mean when the inserted mark lies on the incoming arm. -/
 noncomputable section

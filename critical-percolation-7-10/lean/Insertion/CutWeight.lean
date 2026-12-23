@@ -1,4 +1,9 @@
-import Insertion.CutPartition
+module
+
+public import Insertion.CutPartition
+
+@[expose] public section
+
 
 /-! N29, lines 749 and 1571–1577. Positive transition measures and their pointwise diagram comparison. -/
 noncomputable section

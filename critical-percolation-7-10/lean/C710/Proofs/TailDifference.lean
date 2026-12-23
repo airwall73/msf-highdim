@@ -1,5 +1,10 @@
-import C710.Proofs.LineDifference
-import C710.Proofs.TailScale
+module
+
+public import C710.Proofs.LineDifference
+public import C710.Proofs.TailScale
+
+@[expose] public section
+
 
 /-! Estimates in the two frequency regions of §2.1. -/
 

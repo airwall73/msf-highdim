@@ -1,5 +1,10 @@
-import Insertion.GapMeans
-import Insertion.GapLayers
+module
+
+public import Insertion.GapMeans
+public import Insertion.GapLayers
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Bound an average at both depths after summing a finite set of translates. -/
 noncomputable section

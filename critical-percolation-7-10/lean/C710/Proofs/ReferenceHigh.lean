@@ -1,4 +1,9 @@
-import C710.Proofs.WalkData
+module
+
+public import C710.Proofs.WalkData
+
+@[expose] public section
+
 
 /-! The separate high-derivative rate for the comparison walk. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.LocalCycle
+module
+
+public import Insertion.LocalCycle
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Insert a charge at the current mass scale and verify the affine price update. -/
 noncomputable section

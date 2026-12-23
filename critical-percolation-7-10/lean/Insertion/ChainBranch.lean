@@ -1,4 +1,9 @@
-import Insertion.ChainFan
+module
+
+public import Insertion.ChainFan
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1205 and 1571–1575). Integrate the last
 split vertex. The two terms with a mark in a long leg require

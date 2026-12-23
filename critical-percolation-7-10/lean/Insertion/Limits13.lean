@@ -1,4 +1,9 @@
-import Insertion.ConcreteDecay
+module
+
+public import Insertion.ConcreteDecay
+
+@[expose] public section
+
 
 /-! INIT and P04, lines 576, 749–755, 769–795, 1577–1592.
 This checks the scalar margins separately from the coefficient estimates. -/

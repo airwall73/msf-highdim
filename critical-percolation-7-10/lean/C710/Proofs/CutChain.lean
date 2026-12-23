@@ -1,4 +1,9 @@
-import C710.Proofs.Chains
+module
+
+public import C710.Proofs.Chains
+
+@[expose] public section
+
 
 /-! Isolation of the first marked edge, including arbitrary variations of
 any one other factor. All products are nonnegative kernel compositions. -/

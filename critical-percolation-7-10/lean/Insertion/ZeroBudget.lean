@@ -1,4 +1,9 @@
-import Insertion.DoubleWalk
+module
+
+public import Insertion.DoubleWalk
+
+@[expose] public section
+
 
 /-! S12, S14, lines 450–456, 477–486 and 491–506. Deduce
 the order-zero row from the ordinary expansion. The remaining

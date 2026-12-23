@@ -1,5 +1,10 @@
-import Insertion.StripInside
-import Insertion.StripSix
+module
+
+public import Insertion.StripInside
+public import Insertion.StripSix
+
+@[expose] public section
+
 
 /-! M14–M16 (1558–1569). Exchange the two deleted-vertex factors
 to move the weight. Average over directions only after this exchange. -/

@@ -1,4 +1,9 @@
-import Insertion.FiniteMatrix
+module
+
+public import Insertion.FiniteMatrix
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1571–1575. Initial matrix inputs and both parity sums, orders 2 through 49. -/
 namespace C710.NoBLE.Finite

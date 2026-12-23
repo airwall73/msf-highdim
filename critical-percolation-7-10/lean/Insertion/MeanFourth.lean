@@ -1,4 +1,9 @@
-import Insertion.FourthTail
+module
+
+public import Insertion.FourthTail
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Average the fourth convolution over the
 twenty displacements before bounding its Fourier coefficient. -/

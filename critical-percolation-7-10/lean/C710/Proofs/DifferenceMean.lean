@@ -1,5 +1,10 @@
-import C710.Proofs.Differences
-import C710.Proofs.Reduction
+module
+
+public import C710.Proofs.Differences
+public import C710.Proofs.Reduction
+
+@[expose] public section
+
 
 /-! Averaging the Fourier difference over its step size in §2.1. -/
 

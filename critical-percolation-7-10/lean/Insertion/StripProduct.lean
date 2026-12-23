@@ -1,5 +1,10 @@
-import Insertion.StripCore
-import Insertion.StripMarked
+module
+
+public import Insertion.StripCore
+public import Insertion.StripMarked
+
+@[expose] public section
+
 
 /-! M14–M16 (1558–1569). Convolve the independent arms with the
 order-zero double event, including its unit atom. The inner kernel

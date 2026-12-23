@@ -1,4 +1,9 @@
-import C710.Proofs.HighOrders
+module
+
+public import C710.Proofs.HighOrders
+
+@[expose] public section
+
 
 /-! The triangular form of the differentiated equation V Q = P. -/
 noncomputable section

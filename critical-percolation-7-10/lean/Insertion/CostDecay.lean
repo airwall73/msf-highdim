@@ -1,4 +1,9 @@
-import Insertion.CostRow
+module
+
+public import Insertion.CostRow
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). A contracting row for the weighted transition with room to pay for all three displacement sums. -/
 noncomputable section

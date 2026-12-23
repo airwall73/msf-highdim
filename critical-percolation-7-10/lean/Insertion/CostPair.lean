@@ -1,4 +1,9 @@
-import Insertion.GapMass
+module
+
+public import Insertion.GapMass
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Square summability of the full bubble and its translates, with a uniform constant. -/
 noncomputable section

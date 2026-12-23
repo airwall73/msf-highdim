@@ -1,5 +1,10 @@
-import MSF.Highdim.ProofPrefixRadius
-import MSF.Highdim.ProofLocal
+module
+
+public import MSF.Highdim.ProofPrefixRadius
+public import MSF.Highdim.ProofLocal
+
+@[expose] public section
+
 
 /-! Size and location at completion, Lemma 28 of the manuscript. -/
 
@@ -9,42 +14,16 @@ namespace MSF.Highdim
 
 open MeasureTheory Set
 open WP2 (Site box rad)
+open WP2.AbsorbAssembly (shellCount)
 open WP2.FaceMass (finiteBox mem_finiteBox)
 open scoped BigOperators Classical
 
-open private completedInHalfCube completionLocationBounds completionSize cubeRim
-  heavyInteriorCount ordinaryPrimNext ordinaryPrimSites
-  measurable_reflTransGen preContactRadius prefixFrontier weakExitLaw_isProbabilityMeasure
-  from MSF.Highdim.StatementsB
-open private completionCandidate completionStep_eq_some_iff cubeBonds ordinaryEligible
-  ordinaryPrimNext_congr ordinaryPrimNext_exists ordinaryPrimSites_mono
-  measurable_spreadOpened path_crosses rad_le_of_adj spreadAdj_reachable spreadLaw_probability
-  spreadWeight_eq_label from MSF.Highdim.ProofForestLower
-open private eligible_endpoints_in_box measurable_weakLabels ordinaryPrimSites_eq_weakPrimVisited
-  ordinaryPrimSites_subset_box reachable_translate resampleLabels spreadAdj_translate spreadWeight_translate
-  translateBond translateBond_injective translateLabels weakLabels weakLabels_map weakLabels_weight weakThreshold_edge
-  from MSF.Highdim.ProofPropUpper
-open private mem_weakPrimVisited_iff rad_triangle weakPrimEdge_minimizes from MSF.Highdim.ProofDyadicDensity
-open private at_not_mem_priorSites at_succ_iff at_time_unique connection connection_congr
-  connection_probability contact_of_open_step critical_twoPoint_le entersAt entersAt_prior_subset
-  entersAt_visit measurable_connection priorSites prior_subset_visited rad_sub_rev visited_eq_insert_prior
-  weakExit_real_inter weakWeight_eq_of_eqOn from MSF.Highdim.ProofExploration
-open private eventCount heavy_count_integrable integral_filter_card integrable_filter_card
-  heavyWinners_card measurable_prefixEntranceRecord measurable_prefixHeavy measurable_restrictedArm
-  mem_heavyWinners one_arm_of_inputs
-  prefixEntranceRecord prefixEntranceRecord_stable prefixHeavy prefixHeavy_card restrictedArm
-  from MSF.Highdim.ProofClusterTests
-open private measurableSet_radius radius_le_of_mem_prefix visited_card_of_visit
-  from MSF.Highdim.ProofPrefixRadius
-open private cube_mass from MSF.Highdim.ProofLocal
-open private exists_point_cutoffs from MSF.Highdim.ProofPropPoint
-open private shellCount from MSF.Highdim.Vocabulary
 
 attribute [local instance] spreadLaw_probability weakExitLaw_isProbabilityMeasure
 
 variable {d R : ℕ} {D : Finset (Site d)}
 
-private def testedEvent (o : D) (m : ℕ) (q : ℝ)
+def testedEvent (o : D) (m : ℕ) (q : ℝ)
     (test : Set (Site d) → Site d → Set (WeakExitWgt R D)) : Set (WeakExitWgt R D) :=
   ⋃ z ∈ D, ⋃ P : ↥D.powerset,
     prefixEntranceRecord o m q z P.val ∩ test ((D : Set (Site d)) \ (P.val : Set (Site d))) z
@@ -52,7 +31,7 @@ private def testedEvent (o : D) (m : ℕ) (q : ℝ)
 /-- Entrance records use only bonds incident to earlier visits. The cluster test
 uses the remaining interior bonds, so its probability is paid once per entrance
 (lines 2517–2520 and 2535–2539). -/
-private theorem testedEvent_probability_le (o : D) (m : ℕ) (q : ℝ)
+theorem testedEvent_probability_le (o : D) (m : ℕ) (q : ℝ)
     (test : Set (Site d) → Site d → Set (WeakExitWgt R D))
     (hMeas : ∀ A z, MeasurableSet (test A z))
     (hStable : ∀ {A z ω η},
@@ -117,10 +96,10 @@ private theorem testedEvent_probability_le (o : D) (m : ℕ) (q : ℝ)
         integral_const, probReal_univ, smul_eq_mul, one_mul]
       rfl
 
-private def massTest (q : ℝ) (k : ℕ) (A : Set (Site d)) (z : Site d) : Set (WeakExitWgt R D) :=
+def massTest (q : ℝ) (k : ℕ) (A : Set (Site d)) (z : Site d) : Set (WeakExitWgt R D) :=
   {ω | k < eventCount D (connection A q z) ω}
 
-private theorem measurable_massTest (q : ℝ) (k : ℕ) (A : Set (Site d)) (z : Site d) :
+theorem measurable_massTest (q : ℝ) (k : ℕ) (A : Set (Site d)) (z : Site d) :
     MeasurableSet (massTest (R := R) (D := D) q k A z) := by
   classical
   have hCount : Measurable (fun ω : WeakExitWgt R D => D.filter fun y => ω ∈ connection A q z y) := by
@@ -134,7 +113,7 @@ private theorem measurable_massTest (q : ℝ) (k : ℕ) (A : Set (Site d)) (z : 
       (Set.ext hEq).symm
   exact ((measurable_of_countable (fun S : Finset (Site d) => k < S.card)).comp hCount).setOf
 
-private theorem massTest_stable {q : ℝ} {k : ℕ} {A : Set (Site d)} {z : Site d} {ω η : WeakExitWgt R D}
+theorem massTest_stable {q : ℝ} {k : ℕ} {A : Set (Site d)} {z : Site d} {ω η : WeakExitWgt R D}
     (hEq : ∀ u ∈ A, ∀ v ∈ A, spreadAdj R u v →
       spreadWeight (weakExitExtend ω) u v = spreadWeight (weakExitExtend η) u v)
     (h : ω ∈ massTest q k A z) : η ∈ massTest q k A z :=
@@ -143,7 +122,7 @@ private theorem massTest_stable {q : ℝ} {k : ℕ} {A : Set (Site d)} {z : Site
 
 /-- A critical cluster larger than `k` either has an arm of radius `k^(1/4)`
 or contains more than `k` sites in the corresponding ball (lines 2520–2525). -/
-private theorem critical_mass_tail (inputs : paperLemPercolationInputs) (mf : MeanField d R) :
+theorem critical_mass_tail (inputs : paperLemPercolationInputs) (mf : MeanField d R) :
     ∃ K : ℝ, 0 < K ∧ ∀ (D : Finset (Site d)) (A : Set (Site d)), A ⊆ (D : Set (Site d)) →
       ∀ (z : Site d) (k : ℕ), 1 ≤ k →
         (weakExitLaw R D).real (massTest (spreadPc d R : ℝ) k A z) ≤ K / Real.sqrt k := by
@@ -223,7 +202,7 @@ private theorem critical_mass_tail (inputs : paperLemPercolationInputs) (mf : Me
     _ ≤ _ := (measureReal_union_le _ _).trans (add_le_add hFar hMarkov)
     _ = _ := (add_div B J t).symm
 
-private theorem interior_weight {ω : SpreadWgt d R} {u v : Site d}
+theorem interior_weight {ω : SpreadWgt d R} {u v : Site d}
     (hu : u ∈ D) (hv : v ∈ D) (ha : spreadAdj R u v) :
     spreadWeight (weakExitExtend (weakLabels D ω)) u v = spreadWeight ω u v := by
   rw [weakLabels_weight ω hu ha, spreadWeight_eq_label _ ha, spreadWeight_eq_label _ ha]
@@ -232,7 +211,7 @@ private theorem interior_weight {ω : SpreadWgt d R} {u v : Site d}
 
 /-- The near-critical arm estimate (line 1802) also bounds the probability
 of an arm in any remaining interior subdomain, as used at line 2536. -/
-private theorem restricted_near_arm {h₀ c C : ℝ}
+theorem restricted_near_arm {h₀ c C : ℝ}
     (hArm : ∀ h : ℝ, 0 < h → h ≤ h₀ → ∀ m : ℕ, 1 ≤ m → (m : ℝ) ≤ c / Real.sqrt h →
       (spreadLaw d R).real {ω | ∃ y ∈ spreadCluster ω ((spreadPc d R : ℝ) + h) 0, m ≤ rad y}
         ≤ C * (m : ℝ) ^ (-2 : ℤ))
@@ -263,7 +242,7 @@ private theorem restricted_near_arm {h₀ c C : ℝ}
     _ = (spreadLaw d R).real E := by rw [← map_measureReal_apply hTrans hE, hMap]
     _ ≤ _ := hArm b hb hb₀ L hL hLc
 
-private theorem ordinary_step_exists (mf : MeanField d R) (ω : SpreadWgt d R) (o : Site d) (n : ℕ) :
+theorem ordinary_step_exists (mf : MeanField d R) (ω : SpreadWgt d R) (o : Site d) (n : ℕ) :
     ∃ e, ordinaryPrimNext ω (ordinaryPrimSites ω {o} n) = some e := by
   let P := ordinaryPrimSites ω {o} n
   let i : Fin d := ⟨0, by have := mf.dim_gt_six; omega⟩
@@ -287,7 +266,7 @@ private theorem ordinary_step_exists (mf : MeanField d R) (ω : SpreadWgt d R) (
 
 /-- All comparisons up to the given visit are interior to the auxiliary cube
 (lines 2511–2515). Coupling the label laws fixes those comparisons pointwise. -/
-private theorem coupled_prefix (mf : MeanField d R) (ω : SpreadWgt d R) (o : D)
+theorem coupled_prefix (mf : MeanField d R) (ω : SpreadWgt d R) (o : D)
     {N r : ℕ} (hD : D = finiteBox o.val r) (hNR : N * R ≤ r) :
     (∀ j ≤ N, ordinaryPrimSites ω {o.val} j = weakPrimVisited (weakLabels D ω) o j) ∧
     (∀ j ≤ N, ∃ z ∈ D, weakPrimAt (weakLabels D ω) o j = some z) := by
@@ -318,7 +297,7 @@ private theorem coupled_prefix (mf : MeanField d R) (ω : SpreadWgt d R) (o : D)
     exact ⟨e.2, hInside (j + 1) hj (hSites (j + 1) hj ▸
       (mem_weakPrimVisited_iff η o e.2 (j + 1)).mpr ⟨j + 1, le_rfl, hAt⟩), hAt⟩
 
-private theorem entrance_closes_prior {ω : WeakExitWgt R D} {o : D} {q : ℝ} {z : Site d} {i : ℕ}
+theorem entrance_closes_prior {ω : WeakExitWgt R D} {o : D} {q : ℝ} {z : Site d} {i : ℕ}
     (hEnter : entersAt ω o q (D : Set (Site d)) z i) :
     ∀ u ∈ priorSites ω o i, ∀ v ∉ priorSites ω o i,
       ¬ spreadOpened (weakExitExtend ω) q u v := by
@@ -330,7 +309,7 @@ private theorem entrance_closes_prior {ω : WeakExitWgt R D} {o : D} {q : ℝ} {
     have hq := hHeavy.resolve_left (fun hxOut => hxOut (hWin.1.1 hWin.1.2.1))
     exact fun u hu v hv hOpen => hq.not_ge ((hWin.2 u v hu hv hOpen.1).trans hOpen.2)
 
-private theorem entered_cluster_contains {ω : WeakExitWgt R D} {o : D} {q : ℝ} {z : Site d} {i T : ℕ}
+theorem entered_cluster_contains {ω : WeakExitWgt R D} {o : D} {q : ℝ} {z : Site d} {i T : ℕ}
     (hEnter : entersAt ω o q (D : Set (Site d)) z i) (hz : z ∈ D) (hi : i ≤ T)
     (hVisits : ∀ j ≤ T, ∃ y ∈ D, weakPrimAt ω o j = some y)
     (hLight : ∀ j, i ≤ j → j < T → ∀ e, weakPrimEdge ω o j = some e →
@@ -363,7 +342,7 @@ private theorem entered_cluster_contains {ω : WeakExitWgt R D} {o : D} {q : ℝ
       exact ⟨hzA, ⟨hv, hvOut⟩, hPath.tail ⟨huA, ⟨hv, hvOut⟩, hOpen⟩⟩
     · exact hOld y hy hOut
 
-private theorem mem_testedEvent {ω : WeakExitWgt R D} {o : D} {m i : ℕ} {q : ℝ} {z : Site d}
+theorem mem_testedEvent {ω : WeakExitWgt R D} {o : D} {m i : ℕ} {q : ℝ} {z : Site d}
     {test : Set (Site d) → Site d → Set (WeakExitWgt R D)}
     (hi : i < m) (hz : z ∈ D) (hEnter : entersAt ω o q (D : Set (Site d)) z i)
     (hTest : ω ∈ test ((D : Set (Site d)) \ (priorSites ω o i : Set (Site d))) z) :
@@ -373,7 +352,7 @@ private theorem mem_testedEvent {ω : WeakExitWgt R D} {o : D} {m i : ℕ} {q : 
 
 /-- Without a closed frontier in the visit interval, the last cluster entered
 by visit `m` contains all visits from `m` through `T + 1` (lines 2526–2528). -/
-private theorem heavy_step_of_no_massTest {ω : WeakExitWgt R D} {o : D} {m T : ℕ} {q : ℝ}
+theorem heavy_step_of_no_massTest {ω : WeakExitWgt R D} {o : D} {m T : ℕ} {q : ℝ}
     (hm : 1 ≤ m) (hmT : m ≤ T + 1) (hVisits : ∀ j ≤ T, ∃ z ∈ D, weakPrimAt ω o j = some z)
     (hGood : ω ∉ testedEvent o m q (massTest q (T + 1 - m))) :
     ∃ j < T, m ≤ j + 1 ∧ ∃ e, weakPrimEdge ω o j = some e ∧
@@ -417,7 +396,7 @@ private theorem heavy_step_of_no_massTest {ω : WeakExitWgt R D} {o : D} {m T : 
 
 /-- The first contact with the exterior cluster starts an entrance test. Its
 path to the boundary stays among sites unvisited at that entrance (lines 2531–2537). -/
-private theorem first_contact_has_arm {ω : WeakExitWgt R D} {o : D} {m L r : ℕ} {b : ℝ}
+theorem first_contact_has_arm {ω : WeakExitWgt R D} {o : D} {m L r : ℕ} {b : ℝ}
     (hD : D = finiteBox o.val r)
     (hDepth : ∀ j < m, ∀ z, weakPrimAt ω o j = some z → rad (z - o.val) + L + R ≤ r)
     (hHit : ∃ j < m, ∃ z ∈ D, weakPrimAt ω o j = some z ∧ z ∈ S_b ω b) :
@@ -481,7 +460,7 @@ private theorem first_contact_has_arm {ω : WeakExitWgt R D} {o : D} {m L r : �
   have hStep' : (rad (v - u) : ℝ) ≤ R := by exact_mod_cast hStepDist
   exact ⟨u, by linarith only [hDeep, hFar', hStep', hDist, hDist'], hConn hToU⟩
 
-private theorem halfCube_subset_safe (o : Site d) {ℓ : ℝ} (hℓ : 2 * (R : ℝ) ≤ ℓ) :
+theorem halfCube_subset_safe (o : Site d) {ℓ : ℝ} (hℓ : 2 * (R : ℝ) ≤ ℓ) :
     box o ⌊ℓ / 2⌋₊ ⊆ box o ⌊ℓ⌋₊ \ cubeRim R (box o ⌊ℓ⌋₊) := by
   intro u hu
   have hℓ₀ : 0 ≤ ℓ := (show 0 ≤ 2 * (R : ℝ) by positivity).trans hℓ
@@ -496,7 +475,7 @@ private theorem halfCube_subset_safe (o : Site d) {ℓ : ℝ} (hℓ : 2 * (R : �
 
 /-- A heavy winner gives a valid stopping candidate. The first candidate has
 the same size constraints and its visited set is a subset of the localized prefix. -/
-private theorem completion_of_heavy_step {ω : SpreadWgt d R} {o : D} {ℓ : ℝ} {m lambdaP r : ℕ}
+theorem completion_of_heavy_step {ω : SpreadWgt d R} {o : D} {ℓ : ℝ} {m lambdaP r : ℕ}
     (hD : D = finiteBox o.val r) (hSize : (lambdaP * m) * R ≤ r) (hℓ : 2 * (R : ℝ) ≤ ℓ)
     (hSites : ∀ j ≤ lambdaP * m, ordinaryPrimSites ω {o.val} j = weakPrimVisited (weakLabels D ω) o j)
     (hVisits : ∀ j ≤ lambdaP * m, ∃ z ∈ D, weakPrimAt (weakLabels D ω) o j = some z)
@@ -533,13 +512,13 @@ private theorem completion_of_heavy_step {ω : SpreadWgt d R} {o : D} {ℓ : ℝ
   rw [hSites n (by have := hn.2.1; omega), visited_card_of_visit hz]
   exact ⟨hn.1, hn.2.1⟩
 
-private theorem measurable_testedEvent (o : D) (m : ℕ) (q : ℝ)
+theorem measurable_testedEvent (o : D) (m : ℕ) (q : ℝ)
     (test : Set (Site d) → Site d → Set (WeakExitWgt R D))
     (hMeas : ∀ A z, MeasurableSet (test A z)) : MeasurableSet (testedEvent o m q test) :=
   MeasurableSet.iUnion fun z => MeasurableSet.iUnion fun _ => MeasurableSet.iUnion fun P =>
     (measurable_prefixEntranceRecord o m q z P.val).inter (hMeas _ z)
 
-private theorem restrictedArm_stable {q r : ℝ} {A : Set (Site d)} {z : Site d} {ω η : WeakExitWgt R D}
+theorem restrictedArm_stable {q r : ℝ} {A : Set (Site d)} {z : Site d} {ω η : WeakExitWgt R D}
     (hEq : ∀ u ∈ A, ∀ v ∈ A, spreadAdj R u v →
       spreadWeight (weakExitExtend ω) u v = spreadWeight (weakExitExtend η) u v) :
     ω ∈ restrictedArm A q z r → η ∈ restrictedArm A q z r :=
@@ -547,7 +526,7 @@ private theorem restrictedArm_stable {q r : ℝ} {A : Set (Site d)} {z : Site d}
 
 /-- Transfer the three error events from the auxiliary weak-exit law to the
 ordinary law, then stop at the first successful candidate (lines 2545–2548). -/
-private theorem completion_probability_of_tails (mf : MeanField d R) (o : Site d)
+theorem completion_probability_of_tails (mf : MeanField d R) (o : Site d)
     {ℓ b : ℝ} {m lambdaP L : ℕ} (hm : 1 ≤ m) (hmM : m ≤ lambdaP * m) (hℓ : 2 * (R : ℝ) ≤ ℓ)
     (hMass : ∀ (D : Finset (Site d)) (o : D), (weakExitLaw R D).real
       (testedEvent o m (spreadPc d R : ℝ) (massTest (spreadPc d R : ℝ) (lambdaP * m - m))) ≤ 1 / 16)
@@ -622,7 +601,7 @@ private theorem completion_probability_of_tails (mf : MeanField d R) (o : Site d
   change (3 / 4 : ℝ) ≤ μ.real good
   linarith only [hTotal, hBad]
 
-private theorem heavy_count_antitone (o : D) (m : ℕ) {q p : ℝ} (hqp : q ≤ p) :
+theorem heavy_count_antitone (o : D) (m : ℕ) {q p : ℝ} (hqp : q ≤ p) :
     (∫ ω, (1 + (heavyInteriorCount ω o m p : ℝ)) ∂weakExitLaw R D) ≤
       ∫ ω, (1 + (heavyInteriorCount ω o m q : ℝ)) ∂weakExitLaw R D := by
   refine integral_mono ((integrable_const _).add (heavy_count_integrable o m p))
@@ -634,7 +613,7 @@ private theorem heavy_count_antitone (o : D) (m : ℕ) {q p : ℝ} (hqp : q ≤ 
   obtain ⟨he, hw⟩ := mem_heavyWinners.mp he
   exact mem_heavyWinners.mpr ⟨he, hqp.trans_lt hw⟩
 
-private theorem inverse_square_of_arm_radius {c b : ℝ} (hc : 0 < c) (hb : 0 < b)
+theorem inverse_square_of_arm_radius {c b : ℝ} (hc : 0 < c) (hb : 0 < b)
     (hT : 2 ≤ c / Real.sqrt b) :
     (1 ≤ ⌊c / Real.sqrt b⌋₊) ∧
       ((⌊c / Real.sqrt b⌋₊ : ℕ) : ℝ) ^ (-2 : ℤ) ≤ (4 / c ^ (2 : ℕ)) * b := by

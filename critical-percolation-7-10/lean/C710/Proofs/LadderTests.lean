@@ -1,5 +1,10 @@
-import C710.Proofs.LaceSeries
-import Mathlib.Analysis.MeanInequalities
+module
+
+public import C710.Proofs.LaceSeries
+public import Mathlib.Analysis.MeanInequalities
+
+@[expose] public section
+
 
 /-! Moving the norm inside positive diagram sums and summing signed orders. -/
 

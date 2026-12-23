@@ -1,4 +1,9 @@
-import Insertion.LaceConversion
+module
+
+public import Insertion.LaceConversion
+
+@[expose] public section
+
 
 /-! N29, line 749 and FH (2.12)–(2.20). Bound the deleted-vertex convolution errors. -/
 noncomputable section

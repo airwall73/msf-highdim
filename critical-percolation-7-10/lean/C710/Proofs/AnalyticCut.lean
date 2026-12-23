@@ -1,7 +1,12 @@
-import C710.Proofs.PivotLimit
-import C710.Proofs.Reindex
-import C710.Proofs.InteriorDecay
-import C710.Proofs.EndpointStep
+module
+
+public import C710.Proofs.PivotLimit
+public import C710.Proofs.Reindex
+public import C710.Proofs.InteriorDecay
+public import C710.Proofs.EndpointStep
+
+@[expose] public section
+
 
 /-! The remaining inputs of the spatial criterion after the lattice
 construction, the seven graph estimates and both Fourier reductions. -/

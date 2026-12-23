@@ -1,5 +1,10 @@
-import Insertion.StripBond
-import Insertion.StripJoin
+module
+
+public import Insertion.StripBond
+public import Insertion.StripJoin
+
+@[expose] public section
+
 
 /-! C02, PEEL (1058–1069 and 1091–1108). The terms before a
 cutoff count exact stops. At the cutoff the connection continues

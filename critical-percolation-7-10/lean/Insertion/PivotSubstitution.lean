@@ -1,4 +1,9 @@
-import Insertion.PivotTable
+module
+
+public import Insertion.PivotTable
+
+@[expose] public section
+
 
 /-! P11–P15. From the trace bound, product rule and six orbit integrals
 to all thirty prices at lines 682–738, 769–792. -/

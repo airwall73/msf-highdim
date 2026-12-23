@@ -1,4 +1,9 @@
-import Insertion.StripTerminal
+module
+
+public import Insertion.StripTerminal
+
+@[expose] public section
+
 
 /-! M14–M19, 1558–1575. The last-visit split holds with a measurable
 attachment event in the same configuration. This keeps the dependencies

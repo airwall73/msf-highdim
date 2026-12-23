@@ -1,5 +1,10 @@
-import Insertion.TollDepth
-import Insertion.PivotGrow
+module
+
+public import Insertion.TollDepth
+public import Insertion.PivotGrow
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Average the exterior moment, deleting the two excluded sites before applying the estimate. The coinciding reference sites save a direct bond. -/
 noncomputable section

@@ -1,5 +1,10 @@
-import C710.Proofs.Continuation
-import C710.Proofs.SpectralBound
+module
+
+public import C710.Proofs.Continuation
+public import C710.Proofs.SpectralBound
+
+@[expose] public section
+
 
 /-! Recover the nearest-neighbour derivative and length estimates from the box calculations. -/
 noncomputable section

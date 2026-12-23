@@ -1,4 +1,9 @@
-import Insertion.GapTransfer
+module
+
+public import Insertion.GapTransfer
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. A column bound for any number of intact pairs. -/
 noncomputable section

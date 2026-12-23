@@ -1,5 +1,10 @@
-import C710.Proofs.SequenceInterpolation
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
+module
+
+public import C710.Proofs.SequenceInterpolation
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+
+@[expose] public section
+
 
 /-! Strong convergence of the high derivative polynomials. -/
 noncomputable section

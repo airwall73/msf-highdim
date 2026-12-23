@@ -1,5 +1,10 @@
-import C710.Proofs.WeakExtension
-import C710.Proofs.ReferenceMode
+module
+
+public import C710.Proofs.WeakExtension
+public import C710.Proofs.ReferenceMode
+
+@[expose] public section
+
 
 /-! Endpoint tests for the literal quotient and its application in §2.4. -/
 

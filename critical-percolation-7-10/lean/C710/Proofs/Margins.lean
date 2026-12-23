@@ -1,4 +1,9 @@
-import C710.Proofs.Pieces
+module
+
+public import C710.Proofs.Pieces
+
+@[expose] public section
+
 
 /-! The numerical certificate and its interpretation for arbitrary partitions. -/
 
@@ -41,7 +46,7 @@ theorem universal (p : Piece) (dual : Bool) (c : Colours)
   have ho : p.ordinary q = p.ordinary c := by rw [ordinary,ordinary,hcross]
   simpa [test,not_le.mpr hc,hx,hl,ho] using ht
 
-private theorem sum_list (g : ℕ → ℕ) (m : ℕ) :
+theorem sum_list (g : ℕ → ℕ) (m : ℕ) :
     ((List.range m).map g).sum = ∑ i ∈ range m, g i := by
   induction m with
   | zero => simp

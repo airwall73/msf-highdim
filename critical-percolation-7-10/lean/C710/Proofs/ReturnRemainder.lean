@@ -1,5 +1,10 @@
-import C710.Proofs.ReturnSeries
-import Mathlib.Analysis.PSeries
+module
+
+public import C710.Proofs.ReturnSeries
+public import Mathlib.Analysis.PSeries
+
+@[expose] public section
+
 
 /-! The remainders needed to justify an infinite-horizon rational certificate. -/
 noncomputable section

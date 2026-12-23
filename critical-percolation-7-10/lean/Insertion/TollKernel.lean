@@ -1,4 +1,9 @@
-import Insertion.TollPair
+module
+
+public import Insertion.TollPair
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Retain all three deleted atoms of the split triangle when summing internal and exterior pairs. -/
 noncomputable section

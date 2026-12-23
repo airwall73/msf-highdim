@@ -1,6 +1,11 @@
-import C710.Proofs.HKSDifference
-import C710.Proofs.Inversion
-import C710.Proofs.Reduction
+module
+
+public import C710.Proofs.HKSDifference
+public import C710.Proofs.Inversion
+public import C710.Proofs.Reduction
+
+@[expose] public section
+
 
 /-! Section 3. Closure of the three-function bootstrap on the spread-out graphs. -/
 noncomputable section

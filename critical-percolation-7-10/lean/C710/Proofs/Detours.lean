@@ -1,4 +1,9 @@
-import C710.Proofs.Numeric
+module
+
+public import C710.Proofs.Numeric
+
+@[expose] public section
+
 
 /-! The independent three-bond detours of §4, line 543. -/
 
@@ -15,7 +20,7 @@ def avoid (F : ι → Finset (Sym2 V)) (s : Finset ι) (K : Finset (Sym2 V)) :
     Set (BondConfig V) :=
   {ω | (K : Set (Sym2 V)) ⊆ ω ∧ ∀ i ∈ s, ¬ (F i : Set (Sym2 V)) ⊆ ω}
 
-private theorem measurable_open (K : Finset (Sym2 V)) :
+theorem measurable_open (K : Finset (Sym2 V)) :
     MeasurableSet {ω : BondConfig V | (K : Set (Sym2 V)) ⊆ ω} := by
   have he : {ω : BondConfig V | (K : Set (Sym2 V)) ⊆ ω} =
       ⋂ e ∈ (K : Set (Sym2 V)), {ω | e ∈ ω} := by
@@ -24,7 +29,7 @@ private theorem measurable_open (K : Finset (Sym2 V)) :
   rw [he]
   exact MeasurableSet.biInter K.countable_toSet fun _ _ => measurableSet_mem _
 
-private theorem measurable_avoid (F : ι → Finset (Sym2 V)) (s : Finset ι)
+theorem measurable_avoid (F : ι → Finset (Sym2 V)) (s : Finset ι)
     (K : Finset (Sym2 V)) : MeasurableSet (avoid F s K) := by
   have he : avoid F s K = {ω | (K : Set (Sym2 V)) ⊆ ω} ∩
       ⋂ i ∈ (s : Set ι), {ω | (F i : Set (Sym2 V)) ⊆ ω}ᶜ := by
@@ -84,17 +89,17 @@ def bonds (i : Direction) : Finset (Sym2 (Site 10)) :=
 
 def offAxis (x : Site 10) : Site 10 := x - Pi.single 0 (x 0)
 
-private theorem e_ne : e ≠ 0 := by
+theorem e_ne : e ≠ 0 := by
   intro h
   simpa [e] using congrFun h 0
 
-private theorem shift_ne (i : Direction) : shift i ≠ 0 := by
+theorem shift_ne (i : Direction) : shift i ≠ 0 := by
   intro h
   have := congrFun h i.2.succ
   cases i with
   | mk b j => cases b <;> simp [shift] at this
 
-private theorem shift_inj : Function.Injective shift := by
+theorem shift_inj : Function.Injective shift := by
   rintro ⟨a, i⟩ ⟨b, j⟩ he
   have h := congrFun he i.succ
   by_cases hij : i = j
@@ -102,16 +107,16 @@ private theorem shift_inj : Function.Injective shift := by
     cases a <;> cases b <;> simp_all [shift]
   · cases a <;> simp [shift, hij] at h
 
-private theorem off_e : offAxis e = 0 := by simp [offAxis, e]
+theorem off_e : offAxis e = 0 := by simp [offAxis, e]
 
-private theorem off_shift (i : Direction) : offAxis (shift i) = shift i := by
+theorem off_shift (i : Direction) : offAxis (shift i) = shift i := by
   simp [offAxis, shift, Ne.symm (Fin.succ_ne_zero i.2)]
 
-private theorem off_sum (i : Direction) : offAxis (e + shift i) = shift i := by
+theorem off_sum (i : Direction) : offAxis (e + shift i) = shift i := by
   have h0 : shift i 0 = 0 := Pi.single_eq_of_ne (Fin.succ_ne_zero _).symm _
   simp [offAxis, h0, e]
 
-private theorem bond_labels {i : Direction} {b : Sym2 (Site 10)} (h : b ∈ bonds i) :
+theorem bond_labels {i : Direction} {b : Sym2 (Site 10)} (h : b ∈ bonds i) :
     (∃ x ∈ b, offAxis x = shift i) ∧ (∀ x ∈ b, offAxis x = 0 ∨ offAxis x = shift i) := by
   have hz : offAxis 0 = 0 := by simp [offAxis]
   simp only [bonds, Finset.mem_insert, Finset.mem_singleton] at h
@@ -153,7 +158,7 @@ theorem three_bonds (i : Direction) : (bonds i).card = 3 := by
   simp [bonds, Finset.card_insert_of_notMem, shift_ne i, (shift_ne i).symm,
     e_ne, e_ne.symm, h1, h2.symm]
 
-private theorem nn_edge (x y : Site 10) (hd : l1 (y - x) = 1) :
+theorem nn_edge (x y : Site 10) (hd : l1 (y - x) = 1) :
     s(x, y) ∈ (graph nnSteps).edgeSet := by
   rw [SimpleGraph.mem_edgeSet, graph_adj]
   · exact ⟨by rw [hd]; decide, hd.le⟩
@@ -161,11 +166,11 @@ private theorem nn_edge (x y : Site 10) (hd : l1 (y - x) = 1) :
   · intro z hz
     simpa [nnSteps, ballSteps, l1] using hz
 
-private theorem first_edge : s(0, e) ∈ (graph nnSteps).edgeSet := by
+theorem first_edge : s(0, e) ∈ (graph nnSteps).edgeSet := by
   apply nn_edge
   simp [l1, e, Pi.single_apply, apply_ite Int.natAbs]
 
-private theorem bonds_edges (i : Direction) : (bonds i : Set _) ⊆ (graph nnSteps).edgeSet := by
+theorem bonds_edges (i : Direction) : (bonds i : Set _) ⊆ (graph nnSteps).edgeSet := by
   have hs : l1 (shift i) = 1 := by
     obtain ⟨b, j⟩ := i
     cases b <;> simp [l1, shift, Pi.single_apply, apply_ite Int.natAbs]

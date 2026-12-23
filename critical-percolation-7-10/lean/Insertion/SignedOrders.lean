@@ -1,4 +1,9 @@
-import Insertion.OrderTests
+module
+
+public import Insertion.OrderTests
+
+@[expose] public section
+
 
 /-! Signed spatial prices for the numerator and the denominator,
 lines 749–755, 789–792 and 1577–1592. -/

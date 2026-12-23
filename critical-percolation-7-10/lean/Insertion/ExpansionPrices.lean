@@ -1,4 +1,9 @@
-import Insertion.ScalarOrders
+module
+
+public import Insertion.ScalarOrders
+
+@[expose] public section
+
 
 /-! INIT and P04. Sufficient finite-order NoBLE estimates for starting
 and continuing the bootstrap. Lines 576, 749–755, 784–795, 1571–1592. -/

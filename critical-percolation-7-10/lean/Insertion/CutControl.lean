@@ -1,5 +1,10 @@
-import Insertion.CutDiagrams
-import Insertion.CutSeries
+module
+
+public import Insertion.CutDiagrams
+public import Insertion.CutSeries
+
+@[expose] public section
+
 
 /-! M21, lines 1577–1584. Dominate the directional terms by the five summed positive columns. -/
 noncomputable section

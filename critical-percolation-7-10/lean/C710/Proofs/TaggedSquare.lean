@@ -1,4 +1,9 @@
-import C710.Proofs.TaggedLines
+module
+
+public import C710.Proofs.TaggedLines
+
+@[expose] public section
+
 
 /-! Splitting the decorated crossing layer, with its exact identification. -/
 

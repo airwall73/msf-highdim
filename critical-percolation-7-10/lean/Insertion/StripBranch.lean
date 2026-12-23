@@ -1,4 +1,9 @@
-import Insertion.StripForce
+module
+
+public import Insertion.StripForce
+
+@[expose] public section
+
 
 /-! M14–M17 (1175–1205 and 1558–1575). If a vertex is required
 by a double event it suffices to mark one of the two interchangeable

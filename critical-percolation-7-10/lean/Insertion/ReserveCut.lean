@@ -1,4 +1,9 @@
-import Insertion.ReserveEdge
+module
+
+public import Insertion.ReserveEdge
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Apply the stronger matrix inequality to both moment columns, at the start and on the segments. -/
 noncomputable section

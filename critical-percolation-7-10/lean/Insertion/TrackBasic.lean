@@ -1,4 +1,9 @@
-import Insertion.MeanCut
+module
+
+public import Insertion.MeanCut
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Move the reference point of the second
 moment before summing the attachment, using either endpoint. -/

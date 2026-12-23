@@ -1,4 +1,9 @@
-import Insertion.ShiftedPair
+module
+
+public import Insertion.ShiftedPair
+
+@[expose] public section
+
 
 /-! S12 and S14, lines 450–456, 491–501.
 The positive pairing at the origin lets a one-sided polynomial
@@ -9,7 +14,7 @@ open MeasureTheory Torus Numeric Diagrams Inversion Spread Filter Topology Crite
 open scoped ENNReal
 variable {d : ℕ} {S : Set (Site d)} {p : unitInterval}
 
-private theorem abs_integral {f g : Frequency d → ℝ}
+theorem abs_integral {f g : Frequency d → ℝ}
     (hf : Integrable f (torusMeasure d)) (hg : Integrable g (torusMeasure d))
     (h0 : 0 ≤ ∫ l, f l ∂torusMeasure d) (hp : 0 ≤ᵐ[torusMeasure d] g)
     (hu : f ≤ᵐ[torusMeasure d] g) :

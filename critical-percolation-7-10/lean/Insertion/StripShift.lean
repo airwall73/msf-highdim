@@ -1,5 +1,10 @@
-import Insertion.StripGrowthBox
-import Insertion.StripEarly
+module
+
+public import Insertion.StripGrowthBox
+public import Insertion.StripEarly
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1571–1575. The available shift allowance can
 absorb a twentieth of the root estimate after moving the origin. -/

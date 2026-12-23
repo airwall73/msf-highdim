@@ -1,7 +1,12 @@
-import C710.Vendor.Percolation.SharpBase
-import C710.Proofs.Coupling
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
+
+public import C710.Vendor.Percolation.SharpBase
+public import C710.Proofs.Coupling
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+
+@[expose] public section
+
 
 /-! Pointwise continuity below the infinite-cluster threshold. -/
 noncomputable section

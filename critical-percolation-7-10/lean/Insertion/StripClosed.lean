@@ -1,4 +1,9 @@
-import Insertion.StripTriple
+module
+
+public import Insertion.StripTriple
+
+@[expose] public section
+
 
 /-! M15–M16, 1569. The closed triangle with no trivial legs
 pays the mixed weight on the two outer connections. -/

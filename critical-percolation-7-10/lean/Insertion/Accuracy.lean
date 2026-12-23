@@ -1,4 +1,9 @@
-import Insertion.BallSymbol
+module
+
+public import Insertion.BallSymbol
+
+@[expose] public section
+
 
 /-! A10, lines 890–893. Uniform error of the coefficient sum under
 bounded coordinatewise perturbations of the cosine table. -/
@@ -7,7 +12,7 @@ namespace C710.BallCount
 
 open Geometry Numeric Finset
 
-private theorem prod_change {ι : Type*} (f g : ι → ℝ) (s : Finset ι)
+theorem prod_change {ι : Type*} (f g : ι → ℝ) (s : Finset ι)
     (hf : ∀ i, |f i| ≤ 1) (hg : ∀ i, |g i| ≤ 1) :
     |(∏ i ∈ s, f i) - ∏ i ∈ s, g i| ≤ ∑ i ∈ s, |f i-g i| := by
   classical

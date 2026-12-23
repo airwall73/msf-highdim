@@ -1,4 +1,9 @@
-import Insertion.StripRoll
+module
+
+public import Insertion.StripRoll
+
+@[expose] public section
+
 
 /-! PEEL, M13 (1091–1108, 1556). Charge the three types of
 terminations to closed walks with zero, one or two legs left. -/

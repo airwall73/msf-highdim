@@ -1,4 +1,9 @@
-import C710.Proofs.Inversion
+module
+
+public import C710.Proofs.Inversion
+
+@[expose] public section
+
 
 /-! Finite walk sums and the starting comparison in §3. -/
 

@@ -1,4 +1,9 @@
-import Insertion.CutEvent
+module
+
+public import Insertion.CutEvent
+
+@[expose] public section
+
 
 /-! N29, line 749, FH (3.18). Factor the cutting event by independence. -/
 noncomputable section

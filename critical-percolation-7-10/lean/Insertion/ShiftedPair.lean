@@ -1,4 +1,9 @@
-import Insertion.HKSStage
+module
+
+public import Insertion.HKSStage
+
+@[expose] public section
+
 
 /-! S12/S14, lines 450–456, 491–501. Control of the translated
 two-step pairing by the absolute angular difference. -/

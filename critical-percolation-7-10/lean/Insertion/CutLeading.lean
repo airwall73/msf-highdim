@@ -1,5 +1,10 @@
-import Insertion.CutEvaluate
-import Insertion.CutNumbers
+module
+
+public import Insertion.CutEvaluate
+public import Insertion.CutNumbers
+
+@[expose] public section
+
 
 /-! M23L–M25 (1584–1592). The five stopped-event tests imply all
 four leading coefficient comparisons including the conversion tails. -/

@@ -1,4 +1,9 @@
-import Insertion.FixedPrices
+module
+
+public import Insertion.FixedPrices
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The visits in the original two sufficient tests satisfy their target bounds on small truncations. The proof of THM is independent of this restriction. -/
 noncomputable section

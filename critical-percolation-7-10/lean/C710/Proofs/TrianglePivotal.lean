@@ -1,5 +1,10 @@
-import C710.Proofs.PivotalMeasure
-import C710.Proofs.TriangleInitial
+module
+
+public import C710.Proofs.PivotalMeasure
+public import C710.Proofs.TriangleInitial
+
+@[expose] public section
+
 
 /-! From the pivotal edge to the integrated product rule. -/
 noncomputable section

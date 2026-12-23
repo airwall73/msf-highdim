@@ -4,10 +4,11 @@ Tianyi Bai, Yuval Peres
 
 - `main.tex` — source, 30 pages
 - `main.pdf` — compiled manuscript
-- `AUDIT.txt` — the verification record of the Lean formalization, from the private
-  working repository (paths there refer to the private layout)
-- `SOURCES.sha256` — SHA-256 of the 51 imported sibling formalization sources
-  (38 from `lean/`, 13 from `dimension-ten/lean/`) at the audited revisions
+- `AUDIT.txt` — the historical verification record of the Lean formalization, from
+  the original private working layout
+- `SOURCES.sha256` — historical SHA-256 record of the 51 imported sibling sources at
+  the audited revisions; the 14 `MSF10.*` modules in the current transitive closure
+  are now carried inside `lean/MSF10/`
 - `lean/` — Lean 4 formalization of the four named results of the manuscript:
   `C710.Criterion.main_of_literature` (Theorem 1.1),
   `C710.Criterion.spatial_of_literature` (Proposition 1.2),
@@ -28,11 +29,15 @@ audited it on 2026-12-14. As recorded in `AUDIT.txt`:
   external input.
 
 The library lives under `lean/C710/` with `lean/C710.lean` as the root module;
-`lean/Insertion/` holds the large certified degree-10 calculation. The only change made
-when copying into this repository is in `lean/lakefile.toml` and `lean/lake-manifest.json`:
-the two path dependencies `msf` and `msf10` now point to `../../lean` and
-`../../dimension-ten/lean`. A `lean-toolchain` file pins Lean `v4.35.0-rc2`; Mathlib is
-pinned in the manifest. To build from this repository:
+`lean/Insertion/` holds the large certified degree-10 calculation, split into
+line-bounded modules, and `lean/MSF10/` carries the 14-module `MSF10.*` subtree
+that the proof imports. The public repository no longer depends on a separate
+`dimension-ten/` directory. Public Lake configuration for the registry package
+also adds `Challenge.lean` (standalone, Mathlib-only statements for the four named
+results), `Solution.lean`, `comparator.json`, and `formalization.yaml`.
+All Lean sources use the module system and are below 10,000 physical lines.
+A `lean-toolchain` file pins Lean `v4.35.0-rc2`; Mathlib is pinned in the
+manifest. To build from this repository:
 
 ```sh
 cd critical-percolation-7-10/lean

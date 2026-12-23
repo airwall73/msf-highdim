@@ -1,4 +1,9 @@
-import Insertion.TwoLinks
+module
+
+public import Insertion.TwoLinks
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Put the starting triangle back without charging its unit term twice. -/
 noncomputable section

@@ -1,5 +1,10 @@
-import C710.Proofs.CosineMass
-import C710.Proofs.HKSBootstrap
+module
+
+public import C710.Proofs.CosineMass
+public import C710.Proofs.HKSBootstrap
+
+@[expose] public section
+
 
 /-! The ordinary lace denominator at subcriticality. -/
 noncomputable section

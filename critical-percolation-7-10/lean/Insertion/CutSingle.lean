@@ -1,4 +1,9 @@
-import Insertion.CutWeight
+module
+
+public import Insertion.CutWeight
+
+@[expose] public section
+
 
 /-! N29, lines 543 and 749. Extract a prescribed pivot at the origin, FH (3.46)–(3.49). -/
 noncomputable section

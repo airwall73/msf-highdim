@@ -1,4 +1,9 @@
-import MSF.Highdim.Vocabulary
+module
+
+public import MSF.Highdim.Vocabulary
+
+@[expose] public section
+
 
 /-! Definitions for *The minimal spanning forest is disconnected in high dimensions*.
 Line numbers refer to the manuscript's `paper/main.tex`. -/
@@ -57,7 +62,7 @@ abbrev SpreadWgt (d R : ℕ) := SpreadBond d R → unitInterval
 
 /-- Paper lines 97 and 137–139. The independent uniform labels for ordinary percolation. -/
 def spreadLaw (d R : ℕ) : Measure (SpreadWgt d R) :=
-  Measure.infinitePi (fun _ : SpreadBond d R => (volume : Measure unitInterval))
+  Measure.infinitePi (fun _bond : SpreadBond d R => (volume : Measure unitInterval))
 
 /-- Paper lines 89–91 and 137–138. The label of a bond, with zero as a default off edges. -/
 def spreadWeight (ω : SpreadWgt d R) (x y : Site d) : ℝ :=

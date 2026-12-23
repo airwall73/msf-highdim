@@ -1,4 +1,9 @@
-import Insertion.FineDepth
+module
+
+public import Insertion.FineDepth
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Exact numerical prices for a short-order induction with two distinct charges. -/
 noncomputable section

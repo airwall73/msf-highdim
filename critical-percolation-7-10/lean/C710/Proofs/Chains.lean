@@ -1,4 +1,9 @@
-import C710.Proofs.Blocks
+module
+
+public import C710.Proofs.Blocks
+
+@[expose] public section
+
 
 /-! Ordinary lace majorants and remainders in §2.2. -/
 

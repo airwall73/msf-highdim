@@ -1,5 +1,10 @@
-import Insertion.LocalSplit
-import Insertion.LocalBridge
+module
+
+public import Insertion.LocalSplit
+public import Insertion.LocalBridge
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Pay the common bridge and the split triangle on the two-sided truncation. -/
 noncomputable section

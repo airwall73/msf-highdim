@@ -1,4 +1,9 @@
-import Insertion.ChainReturn
+module
+
+public import Insertion.ChainReturn
+
+@[expose] public section
+
 
 /-! M17–M19, 1175–1205 and 1571–1575. Sum a charged line
 over all directions and marks before moving to the next insertion. -/

@@ -1,4 +1,9 @@
-import Insertion.GapBase
+module
+
+public import Insertion.GapBase
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Peel two consecutive links in a cosine-weighted chain. -/
 noncomputable section

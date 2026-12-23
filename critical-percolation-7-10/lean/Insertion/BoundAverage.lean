@@ -1,4 +1,9 @@
-import Insertion.BoundShell
+module
+
+public import Insertion.BoundShell
+
+@[expose] public section
+
 
 /-! M14–M19 (1558–1575). In an average outside the nearest
 shell, at most two neighbours can be on the first shell. -/

@@ -1,5 +1,10 @@
-import C710.Proofs.FractionalTaylor
-import C710.Proofs.EndpointInput
+module
+
+public import C710.Proofs.FractionalTaylor
+public import C710.Proofs.EndpointInput
+
+@[expose] public section
+
 
 /-! The matched quadratic polynomial for the full low jets. -/
 noncomputable section

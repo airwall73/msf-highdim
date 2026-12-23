@@ -1,4 +1,9 @@
-import C710.Proofs.CubeAccumulation
+module
+
+public import C710.Proofs.CubeAccumulation
+
+@[expose] public section
+
 
 /-! Evaluation of the tails and the twelve exact cube comparisons. -/
 noncomputable section

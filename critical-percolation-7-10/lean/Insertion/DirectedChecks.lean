@@ -1,5 +1,10 @@
-import Insertion.DirectedLimit
-import C710.Proofs.SquareStart
+module
+
+public import Insertion.DirectedLimit
+public import C710.Proofs.SquareStart
+
+@[expose] public section
+
 
 /-! INIT and P04, lines 576, 749–755, 769–795 and 1571–1592.
 Both calculations use the same finite lace identities. Only the positive

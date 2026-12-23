@@ -1,4 +1,9 @@
-import Insertion.BallRows
+module
+
+public import Insertion.BallRows
+
+@[expose] public section
+
 
 /-! A11, lines 863–875. Rational majorants for the two infinite-time
 terms in the finite grid bound. The lower bound on g must apply to
@@ -11,7 +16,7 @@ open Finset
 
 variable {c g T b E C G : ℝ} {d R n : ℕ}
 
-private theorem root_bound (ht : 0 < T) (hC : 0 < C) (hc : C ≤ c)
+theorem root_bound (ht : 0 < T) (hC : 0 < C) (hc : C ≤ c)
     (hb : 0 ≤ b) (hs : 1 ≤ b^2 * (4*(3141592/1000000)*C*T)) :
     Real.sqrt (Real.pi/c) / (2*Real.pi) / Real.sqrt T ≤ b := by
   have hc' := hC.trans_le hc
@@ -62,7 +67,7 @@ theorem exp_lower {y v : ℝ} (hy : 0 ≤ y) (hv : 0 ≤ v)
 def exponentialBudget (n : ℕ) (G T E : ℝ) : ℝ :=
   E⁻¹ * ∑ i ∈ range (n+1), (G⁻¹)^(n+1-i) * timeWeight i T
 
-private theorem cancel_term (hg : 0 < g) (i : ℕ) (hi : i ≤ n+1) :
+theorem cancel_term (hg : 0 < g) (i : ℕ) (hi : i ≤ n+1) :
     (g⁻¹)^(n+1) * timeWeight i (g*T) = (g⁻¹)^(n+1-i) * timeWeight i T := by
   rw [timeWeight, timeWeight, mul_pow,
     show (g⁻¹)^(n+1) = (g⁻¹)^(n+1-i) * (g⁻¹)^i by rw [← pow_add,Nat.sub_add_cancel hi]]

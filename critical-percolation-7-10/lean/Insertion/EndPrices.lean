@@ -1,4 +1,9 @@
-import Insertion.CoreBounds
+module
+
+public import Insertion.CoreBounds
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–501. Summed costs for the residual terms at one endpoint. -/
 noncomputable section

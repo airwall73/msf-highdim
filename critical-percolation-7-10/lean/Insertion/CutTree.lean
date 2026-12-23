@@ -1,4 +1,9 @@
-import Insertion.CutBalance
+module
+
+public import Insertion.CutBalance
+
+@[expose] public section
+
 
 /-! N29, line 749. Alternate the finite expansion, including the additional directed history at order one. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.StripRotate
+module
+
+public import Insertion.StripRotate
+
+@[expose] public section
+
 
 /-! M14–M19, lines 1558–1575. Sum over all remaining cuts starting
 from a fixed node. This exposes the first transition even at high

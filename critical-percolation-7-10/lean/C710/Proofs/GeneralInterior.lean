@@ -1,5 +1,10 @@
-import C710.Proofs.DerivativeBound
-import C710.Proofs.LiteralCut
+module
+
+public import C710.Proofs.DerivativeBound
+public import C710.Proofs.LiteralCut
+
+@[expose] public section
+
 
 /-! The interior estimate with the precise hypotheses of Lemma 2.3. -/
 noncomputable section

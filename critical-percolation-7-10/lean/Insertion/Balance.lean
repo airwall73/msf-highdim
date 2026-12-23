@@ -1,5 +1,10 @@
-import Insertion.WalkBridge
-import C710.Proofs.GreenEnclosures
+module
+
+public import Insertion.WalkBridge
+public import C710.Proofs.GreenEnclosures
+
+@[expose] public section
+
 
 /-! Q07, N14–N15 (lines 562–574 and 1611–1638).
 Each nearest-neighbour walk coefficient on shell k ≤ 10 is at
@@ -16,7 +21,7 @@ theorem P_eq (n : ℕ) : P n = coeff 0 n := by
   | zero => funext x; rw [P,Triangle.delta]
   | succ n ih => funext x; rw [P,ih,advance (by decide : 0 ≤ 4)]
 
-private theorem invariant (σ : Equiv.Perm Axis) (ε : Axis → Bool) (n : ℕ) (x : Point) :
+theorem invariant (σ : Equiv.Perm Axis) (ε : Axis → Bool) (n : ℕ) (x : Point) :
     walks n (signedPerm σ ε x) = walks n x := by
   have he := Prefixes.invariant_power (Prefixes.move σ ε) (Prefixes.step_move σ ε) n x
   rw [power] at he
@@ -61,7 +66,7 @@ theorem transfer (i j : Axis) (n : ℕ) (x : Point) (hx : x j ≤ x i) :
     apply add_le_add <;> apply ih <;> simp only [Pi.sub_apply,Pi.add_apply,Pi.single_apply] <;>
       split_ifs <;> omega
 
-private theorem balance (s : Face) (n : ℕ) (x : Point) (hx : ∀ i, 0 ≤ x i)
+theorem balance (s : Face) (n : ℕ) (x : Point) (hx : ∀ i, 0 ≤ x i)
     (hs : (∑ i, x i) = ∑ i, vertex s i) : walks n x ≤ walks n (vertex s) := by
   by_cases he : x = vertex s
   · rw [he]

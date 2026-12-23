@@ -1,4 +1,9 @@
-import Insertion.BoundReserves
+module
+
+public import Insertion.BoundReserves
+
+@[expose] public section
+
 
 /-! M15–M16, line 1569. Squared displacements at the midpoint
 of the two outgoing connections. All identities are over ℝ. -/

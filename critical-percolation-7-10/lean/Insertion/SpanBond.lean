@@ -1,4 +1,9 @@
-import Insertion.SpanValues
+module
+
+public import Insertion.SpanValues
+
+@[expose] public section
+
 
 /-! M15–M16 (1569). At the deleted bond, also price the moment
 of the attachment site relative to the distinguished neighbour. -/

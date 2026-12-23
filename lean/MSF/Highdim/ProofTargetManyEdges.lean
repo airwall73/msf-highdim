@@ -1,5 +1,10 @@
-import MSF.Highdim.ProofClusterTests
-import MSF.Highdim.ProofWeakEscape
+module
+
+public import MSF.Highdim.ProofClusterTests
+public import MSF.Highdim.ProofWeakEscape
+
+@[expose] public section
+
 
 /-! The many-edges estimate for the exposed target, manuscript lines 1673–1701. -/
 
@@ -11,30 +16,19 @@ open Filter MeasureTheory Set
 open WP2 (Site)
 open scoped BigOperators Classical
 
-open private edgesBetween prefixSites prefixTargetEdgeCount from MSF.Highdim.StatementsA
-open private ordinaryPrimNext weakExitLaw_isProbabilityMeasure from MSF.Highdim.StatementsB
-open private visited_card_le weakExit_ae_injective from MSF.Highdim.ProofClusterTests
-open private mem_weakPrimVisited_iff from MSF.Highdim.ProofDyadicDensity
-open private contact_of_open_step measurable_contact measurable_visited priorSites visited_mono
-  weakExit_real_inter from MSF.Highdim.ProofExploration
-open private cubeBonds ordinaryPrimNext_exists ordinaryPrimNext_minimizes
-  from MSF.Highdim.ProofForestLower
-open private incidentEdge weakMarginal weakMarginal_probability
-  weakWeight_incident from MSF.Highdim.ProofPropPoint
-open private endpointBonds endpointBonds_card mem_endpointBonds from MSF.Highdim.ProofWeakEscape
 
 attribute [local instance] weakExitLaw_isProbabilityMeasure weakMarginal_probability
 
 variable {d R : ℕ} {D : Finset (Site d)}
 
-private theorem target_mono (ω : WeakExitWgt R D) {a b : ℝ} (hab : a ≤ b) :
+theorem target_mono (ω : WeakExitWgt R D) {a b : ℝ} (hab : a ≤ b) :
     S_b ω a ⊆ S_b ω b := by
   rintro x (hx | ⟨hx, y, hy, hPath⟩)
   · exact Or.inl hx
   · exact Or.inr ⟨hx, y, hy, hPath.mono
       (fun _ _ he => ⟨he.1, he.2.1, he.2.2.trans (add_le_add le_rfl hab)⟩) x y⟩
 
-private theorem prefix_avoids_target {ω : WeakExitWgt R D} {o : D} {n : ℕ} {b : ℝ}
+theorem prefix_avoids_target {ω : WeakExitWgt R D} {o : D} {n : ℕ} {b : ℝ}
     (hn : 1 ≤ n) (hMass : n ≤ X_b ω o b) :
     ∀ x ∈ prefixSites ω o n, x ∉ S_b ω b := by
   intro x hx hContact
@@ -57,19 +51,19 @@ private theorem prefix_avoids_target {ω : WeakExitWgt R D} {o : D} {n : ℕ} {b
   dsimp only [j] at hCard
   omega
 
-private theorem weakNext_eq_ordinary (ω : WeakExitWgt R D) {P : Finset (Site d)}
+theorem weakNext_eq_ordinary (ω : WeakExitWgt R D) {P : Finset (Site d)}
     (hPD : P ⊆ D) : weakPrimNext ω P = ordinaryPrimNext (weakExitExtend ω) P := by
   simp only [weakPrimNext, ordinaryPrimNext, hPD, true_and]
 
-private def halveLabel (v : unitInterval) : unitInterval :=
+def halveLabel (v : unitInterval) : unitInterval :=
   ⟨(v : ℝ) / 2, by constructor <;> linarith [v.property.1, v.property.2]⟩
 
 /-- While an internal edge is available, giving every other edge label one
 implements the comparisons of invasion restricted to `W`. -/
-private def freezeOutside (W : Finset (Site d)) (ω : WeakExitWgt R D) : WeakExitWgt R D :=
+def freezeOutside (W : Finset (Site d)) (ω : WeakExitWgt R D) : WeakExitWgt R D :=
   fun e => if e.val ∈ cubeBonds R (W : Set (Site d)) then halveLabel (ω e) else 1
 
-private theorem measurable_freezeOutside (W : Finset (Site d)) :
+theorem measurable_freezeOutside (W : Finset (Site d)) :
     Measurable (freezeOutside (R := R) (D := D) W) := by
   apply measurable_pi_iff.mpr
   intro e
@@ -79,7 +73,7 @@ private theorem measurable_freezeOutside (W : Finset (Site d)) :
   · simp only [freezeOutside, ite_eq_right he]
     exact measurable_const
 
-private theorem frozen_weight (W : Finset (Site d)) (ω : WeakExitWgt R D)
+theorem frozen_weight (W : Finset (Site d)) (ω : WeakExitWgt R D)
     {u v : Site d} (hu : u ∈ D) (ha : spreadAdj R u v) :
     spreadWeight (weakExitExtend (freezeOutside W ω)) u v =
       if u ∈ W ∧ v ∈ W then spreadWeight (weakExitExtend ω) u v / 2 else 1 := by
@@ -95,7 +89,7 @@ private theorem frozen_weight (W : Finset (Site d)) (ω : WeakExitWgt R D)
   · simp [freezeOutside, hEnds.mpr h, h, halveLabel]
   · simp [freezeOutside, hEnds.not.mpr h, h]
 
-private theorem frozenNext_eq {ω : WeakExitWgt R D} {W P : Finset (Site d)}
+theorem frozenNext_eq {ω : WeakExitWgt R D} {W P : Finset (Site d)}
     (hInj : Function.Injective ω) (hPW : P ⊆ W) (hWD : W ⊆ D)
     (hStay : ∀ e, weakPrimNext ω P = some e → e.2 ∈ W) :
     weakPrimNext (freezeOutside W ω) P = weakPrimNext ω P := by
@@ -138,7 +132,7 @@ private theorem frozenNext_eq {ω : WeakExitWgt R D} {W P : Finset (Site d)}
       · exact (hfMin.1.2.1 (h₁ ▸ heMin.1.1)).elim
     rw [hf, hEq]
 
-private theorem replay_frozen_prefix {ω : WeakExitWgt R D} {o : D} {W : Finset (Site d)}
+theorem replay_frozen_prefix {ω : WeakExitWgt R D} {o : D} {W : Finset (Site d)}
     (hInj : Function.Injective ω) (hWD : W ⊆ D) {j : ℕ} (hW : weakPrimVisited ω o j ⊆ W) :
     weakPrimVisited (freezeOutside W ω) o j = weakPrimVisited ω o j := by
   induction j with
@@ -154,35 +148,35 @@ private theorem replay_frozen_prefix {ω : WeakExitWgt R D} {o : D} {W : Finset 
       exact Finset.mem_insert_self _ _
     rw [weakPrimVisited, weakPrimVisited, ih hPrev, hNext]
 
-private def contactBonds (R : ℕ) (D U W : Finset (Site d)) : Finset (IncidentBond R D) :=
+def contactBondsTargetMany (R : ℕ) (D U W : Finset (Site d)) : Finset (IncidentBond R D) :=
   (endpointBonds R U W).preimage Subtype.val Subtype.val_injective.injOn
 
-private theorem contactBonds_card {U W : Finset (Site d)} (hUD : U ⊆ D) (hUW : U ⊆ W) :
-    (contactBonds R D U W).card = (edgesBetween R (U : Set (Site d)) (W : Set (Site d))ᶜ).ncard := by
-  rw [contactBonds, Finset.card_preimage, Finset.filter_true_of_mem, endpointBonds_card hUW]
+theorem contactBonds_cardTargetMany {U W : Finset (Site d)} (hUD : U ⊆ D) (hUW : U ⊆ W) :
+    (contactBondsTargetMany R D U W).card = (edgesBetween R (U : Set (Site d)) (W : Set (Site d))ᶜ).ncard := by
+  rw [contactBondsTargetMany, Finset.card_preimage, Finset.filter_true_of_mem, endpointBonds_card hUW]
   intro e he
   obtain ⟨u, hu, v, _, ha, rfl⟩ := mem_endpointBonds.mp he
   exact ⟨incidentEdge (hUD hu) ha, rfl⟩
 
-private def upperTail (t : ℝ) : Set unitInterval := {u | t < (u : ℝ)}
+def upperTail (t : ℝ) : Set unitInterval := {u | t < (u : ℝ)}
 
-private theorem measurableSet_upperTail (t : ℝ) : MeasurableSet (upperTail t) :=
+theorem measurableSet_upperTail (t : ℝ) : MeasurableSet (upperTail t) :=
   measurableSet_lt measurable_const continuous_subtype_val.measurable
 
-private def closedContacts (I : Finset (IncidentBond R D)) (t : ℝ) : Set (WeakExitWgt R D) :=
+def closedContacts (I : Finset (IncidentBond R D)) (t : ℝ) : Set (WeakExitWgt R D) :=
   (I : Set (IncidentBond R D)).pi fun _ => upperTail t
 
-private theorem measurable_closedContacts (I : Finset (IncidentBond R D)) (t : ℝ) :
+theorem measurable_closedContacts (I : Finset (IncidentBond R D)) (t : ℝ) :
     MeasurableSet (closedContacts I t) :=
   .pi I.countable_toSet fun _ _ => measurableSet_upperTail t
 
-private theorem closedContacts_anti (I : Finset (IncidentBond R D)) {q p : ℝ} (hqp : q ≤ p) :
+theorem closedContacts_anti (I : Finset (IncidentBond R D)) {q p : ℝ} (hqp : q ≤ p) :
     closedContacts I p ⊆ closedContacts I q := fun _ h i hi => hqp.trans_lt (h i hi)
 
-private theorem closedContacts_of_target {ω : WeakExitWgt R D} {U W : Finset (Site d)}
+theorem closedContacts_of_target {ω : WeakExitWgt R D} {U W : Finset (Site d)}
     (hUD : U ⊆ D) {a b : ℝ} (hab : a ≤ b)
     (hTarget : S_b ω a = (W : Set (Site d))ᶜ) (hAvoid : ∀ u ∈ U, u ∉ S_b ω b) :
-    ω ∈ closedContacts (contactBonds R D U W) ((spreadPc d R : ℝ) + b) := by
+    ω ∈ closedContacts (contactBondsTargetMany R D U W) ((spreadPc d R : ℝ) + b) := by
   intro e he
   obtain ⟨u, hu, v, hv, ha, hBond⟩ := mem_endpointBonds.mp (Finset.mem_preimage.mp he)
   have heq : e = incidentEdge (hUD hu) ha := Subtype.ext hBond
@@ -192,13 +186,13 @@ private theorem closedContacts_of_target {ω : WeakExitWgt R D} {U W : Finset (S
   by_contra! hopen
   exact hAvoid u hu (contact_of_open_step (hUD hu) ⟨ha, hopen⟩ hvTarget)
 
-private theorem uniform_upperTail {t : ℝ} (ht : 0 ≤ t) (ht₁ : t ≤ 1) :
+theorem uniform_upperTail {t : ℝ} (ht : 0 ≤ t) (ht₁ : t ≤ 1) :
     (volume : Measure unitInterval).real (upperTail t) = 1 - t := by
   let u : unitInterval := ⟨t, ht, ht₁⟩
   change (volume : Measure unitInterval).real (Ioi u) = 1 - (u : ℝ)
   rw [Measure.real, unitInterval.volume_Ioi, ENNReal.toReal_ofReal (sub_nonneg.mpr ht₁)]
 
-private theorem weakMarginal_upperTail (e : IncidentBond R D) {t : ℝ}
+theorem weakMarginal_upperTail (e : IncidentBond R D) {t : ℝ}
     (hpc : (spreadPc d R : ℝ) < 1) (ht : (spreadPc d R : ℝ) ≤ t) (ht₁ : t ≤ 1) :
     (weakMarginal e).real (upperTail t) =
       (1 - t) / (if ∃ x ∈ e.val.val, x ∉ D then 1 - (spreadPc d R : ℝ) else 1) := by
@@ -222,7 +216,7 @@ private theorem weakMarginal_upperTail (e : IncidentBond R D) {t : ℝ}
   · simp only [weakMarginal, ite_eq_right he, div_one]
     exact uniform_upperTail ((spreadPc d R).property.1.trans ht) ht₁
 
-private theorem closedContacts_real (I : Finset (IncidentBond R D)) (t : ℝ) :
+theorem closedContacts_real (I : Finset (IncidentBond R D)) (t : ℝ) :
     (weakExitLaw R D).real (closedContacts I t) =
       ∏ e ∈ I, (weakMarginal e).real (upperTail t) := by
   change (Measure.infinitePi weakMarginal).real (Set.pi (I : Set (IncidentBond R D))
@@ -231,7 +225,7 @@ private theorem closedContacts_real (I : Finset (IncidentBond R D)) (t : ℝ) :
     ENNReal.toReal_prod]
   rfl
 
-private theorem closedContacts_scale (I : Finset (IncidentBond R D)) {q p : ℝ}
+theorem closedContacts_scale (I : Finset (IncidentBond R D)) {q p : ℝ}
     (hpcq : (spreadPc d R : ℝ) ≤ q) (hqp : q ≤ p) (hp : p < 1) :
     (weakExitLaw R D).real (closedContacts I p) =
       (weakExitLaw R D).real (closedContacts I q) * ((1 - p) / (1 - q)) ^ I.card := by
@@ -243,21 +237,21 @@ private theorem closedContacts_scale (I : Finset (IncidentBond R D)) {q p : ℝ}
     weakMarginal_upperTail e hpc hpcq hq.le]
   split <;> field_simp [(sub_pos.mpr hpc).ne', (sub_pos.mpr hq).ne']
 
-private def targetHistory (o : D) (n : ℕ) (a : ℝ) (W U : Finset (Site d)) :
+def targetHistory (o : D) (n : ℕ) (a : ℝ) (W U : Finset (Site d)) :
     Set (WeakExitWgt R D) :=
   {ω | S_b ω a = (W : Set (Site d))ᶜ ∧ weakPrimVisited (freezeOutside W ω) o (n - 1) = U}
 
-private theorem measurable_targetHistory (o : D) (n : ℕ) (a : ℝ) (W U : Finset (Site d)) :
+theorem measurable_targetHistory (o : D) (n : ℕ) (a : ℝ) (W U : Finset (Site d)) :
     MeasurableSet (targetHistory (R := R) o n a W U) := by
   have hTarget : Measurable (fun ω : WeakExitWgt R D => S_b ω a = (W : Set (Site d))ᶜ) := by
     simp_rw [Set.ext_iff]
     exact .forall fun x => (measurable_contact a x).iff measurable_const
   exact (hTarget.and (((measurable_visited o (n - 1)).comp (measurable_freezeOutside W)).eq_const U)).setOf
 
-private def eraseContacts (I : Finset (IncidentBond R D)) (ω : WeakExitWgt R D) : WeakExitWgt R D :=
+def eraseContacts (I : Finset (IncidentBond R D)) (ω : WeakExitWgt R D) : WeakExitWgt R D :=
   fun e => if e ∈ I then 1 else ω e
 
-private theorem measurable_eraseContacts (I : Finset (IncidentBond R D)) : Measurable (eraseContacts I) := by
+theorem measurable_eraseContacts (I : Finset (IncidentBond R D)) : Measurable (eraseContacts I) := by
   apply measurable_pi_iff.mpr
   intro e
   by_cases he : e ∈ I
@@ -266,7 +260,7 @@ private theorem measurable_eraseContacts (I : Finset (IncidentBond R D)) : Measu
   · simp only [eraseContacts, ite_eq_right he]
     exact measurable_pi_apply e
 
-private theorem target_eraseContacts {I : Finset (IncidentBond R D)} {a : ℝ} {ω : WeakExitWgt R D}
+theorem target_eraseContacts {I : Finset (IncidentBond R D)} {a : ℝ} {ω : WeakExitWgt R D}
     (hq : (spreadPc d R : ℝ) + a < 1) (hClosed : ω ∈ closedContacts I ((spreadPc d R : ℝ) + a)) :
     S_b (eraseContacts I ω) a = S_b ω a := by
   let q := (spreadPc d R : ℝ) + a
@@ -290,10 +284,10 @@ private theorem target_eraseContacts {I : Finset (IncidentBond R D)} {a : ℝ} {
 
 /-- On a fixed target and deleted prefix, the candidate labels are tested
 only against the lower level. Raising that level multiplies their tails. -/
-private theorem targetHistory_closedContacts (o : D) (n : ℕ) {W U : Finset (Site d)}
+theorem targetHistory_closedContacts (o : D) (n : ℕ) {W U : Finset (Site d)}
     (hWD : W ⊆ D) (hUW : U ⊆ W) {a p : ℝ} (ha : 0 ≤ a) (hqp : (spreadPc d R : ℝ) + a ≤ p)
     (hp : p < 1) :
-    let I := contactBonds R D U W
+    let I := contactBondsTargetMany R D U W
     let B := targetHistory o n a W U
     (weakExitLaw R D).real (B ∩ closedContacts I p) =
       (weakExitLaw R D).real B * ((1 - p) / (1 - ((spreadPc d R : ℝ) + a))) ^ I.card := by
@@ -359,7 +353,7 @@ theorem targetManyEdges_proved : paperLemTargetManyEdges := by
   have hDen : 0 < 1 - q := sub_pos.mpr (hqp.trans_lt hp)
   have hr : 0 ≤ r := div_nonneg (sub_nonneg.mpr hp.le) hDen.le
   have hr₁ : r ≤ 1 := (div_le_one hDen).mpr (sub_le_sub_left hqp 1)
-  let contacts (s : Finset (Site d) × Finset (Site d)) := contactBonds R D s.2 s.1
+  let contacts (s : Finset (Site d) × Finset (Site d)) := contactBondsTargetMany R D s.2 s.1
   let strata := (D.powerset ×ˢ D.powerset).filter fun s => s.2 ⊆ s.1 ∧ m ≤ (contacts s).card
   let B (s : Finset (Site d) × Finset (Site d)) := targetHistory (R := R) o n (b / 2) s.1 s.2
   let A (s : Finset (Site d) × Finset (Site d)) := B s ∩ closedContacts (contacts s) p
@@ -386,7 +380,7 @@ theorem targetManyEdges_proved : paperLemTargetManyEdges := by
       exact hAvoid u hu (target_mono ω hHalf (hTarget.symm ▸ hNot))
     have hUD := hUW.trans hWD
     have hCount : (contacts (W, U)).card = prefixTargetEdgeCount ω o b n := by
-      rw [show contacts (W, U) = contactBonds R D U W from rfl, contactBonds_card hUD hUW,
+      rw [show contacts (W, U) = contactBondsTargetMany R D U W from rfl, contactBonds_cardTargetMany hUD hUW,
         prefixTargetEdgeCount, hTarget]
     have hs : (W, U) ∈ strata := Finset.mem_filter.mpr
       ⟨Finset.mem_product.mpr ⟨Finset.mem_powerset.mpr hWD, Finset.mem_powerset.mpr hUD⟩,

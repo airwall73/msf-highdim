@@ -1,5 +1,10 @@
-import Insertion.StripInside
-import Insertion.StripWindow
+module
+
+public import Insertion.StripInside
+public import Insertion.StripWindow
+
+@[expose] public section
+
 
 /-! M14–M17, lines 1159–1173 and 1558–1575. Split the two terminal
 paths at their visits to the through set. A common visit can be

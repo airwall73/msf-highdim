@@ -1,4 +1,9 @@
-import Insertion.Limits13
+module
+
+public import Insertion.Limits13
+
+@[expose] public section
+
 
 /-! INIT, N29, P04, lines 576, 749–755 and 1577–1584.
 Directed Fourier equations (FH, Prop. 2.1). The incoming vector includes

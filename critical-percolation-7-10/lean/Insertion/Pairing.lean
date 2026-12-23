@@ -1,4 +1,9 @@
-import Insertion.ThreeGreens
+module
+
+public import Insertion.ThreeGreens
+
+@[expose] public section
+
 
 /-! S12 and S14, lines 450–456 and 491–498. Pair a nonnegative
 summable line with a represented kernel at the origin. The cosine
@@ -13,7 +18,7 @@ variable {d : ℕ} {S : Set (Site d)} {f : Site d → ℝ}
 def drop (u : Frequency d → ℝ) (k l : Frequency d) :=
   u l - (u (l+k) + u (l-k))/2
 
-private theorem flip_loss (hf : Summable f) (k l : Frequency d) :
+theorem flip_loss (hf : Summable f) (k l : Frequency d) :
     (fourier (fun x => f (-x)*weight k (-x)) l).re =
       drop (fun t => (fourier f t).re) k l := by
   have ha := cosine_sum hf

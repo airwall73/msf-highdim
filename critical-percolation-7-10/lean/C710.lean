@@ -1,263 +1,268 @@
-import C710.Defs
-import C710.Statements
-import C710.Numeric
-import C710.Proofs.Numeric
-import C710.Proofs.Interval
-import C710.Proofs.Detours
-import C710.Proofs.Coupling
-import C710.Proofs.Diagrams
-import C710.Proofs.StartingPoint
-import C710.Proofs.Geometry
-import C710.Proofs.Symbol
-import C710.Proofs.FirstExit
-import C710.Proofs.PathCount
-import C710.Proofs.Spread
-import C710.Proofs.BallCount
-import C710.Proofs.Cube
-import C710.Proofs.Comparison
-import C710.Proofs.Main
-import C710.Proofs.Trinomial
-import C710.Proofs.Torus
-import C710.Proofs.CubeTail
-import C710.Proofs.Squares
-import C710.Proofs.Deconvolution
-import C710.Proofs.Quotient
-import C710.Proofs.Integrated
-import C710.Proofs.Deletion
-import C710.Proofs.Rotations
-import C710.Proofs.Inversion
-import C710.Proofs.Tails
-import C710.Proofs.Norms
-import C710.Proofs.Smeared
-import C710.Proofs.Walk
-import C710.Proofs.CubeStep
-import C710.Proofs.Returns
-import C710.Proofs.Orbit
-import C710.Proofs.Packing
-import C710.Proofs.Weights
-import C710.Proofs.OrderZero
-import C710.Proofs.ShortPaths
-import C710.Proofs.Splits
-import C710.Proofs.Charges
-import C710.Proofs.Endpoints
-import C710.Proofs.Modes
-import C710.Proofs.Marked
-import C710.Proofs.Compactness
-import C710.Proofs.CriticalEquation
-import C710.Proofs.FourierDecay
-import C710.Proofs.Iteration
-import C710.Proofs.Green
-import C710.Proofs.WeakLimit
-import C710.Proofs.Gap
-import C710.Proofs.Infrared
-import C710.Proofs.Criterion
-import C710.Proofs.IntegralRecursion
-import C710.Proofs.Nonbacktracking
-import C710.Proofs.Truncation
-import C710.Proofs.Prefixes
-import C710.Proofs.Blocks
-import C710.Proofs.Chains
-import C710.Proofs.UniformEndpoint
-import C710.Proofs.LaceSeries
-import C710.Proofs.LaceSymmetry
-import C710.Proofs.Isotropy
-import C710.Proofs.Taylor
-import C710.Proofs.Routes
-import C710.Proofs.ClusterPositive
-import C710.Proofs.CriticalTransform
-import C710.Proofs.GeneratingWalk
-import C710.Proofs.Slabs
-import C710.Proofs.Averaging
-import C710.Proofs.LadderTests
-import C710.Proofs.Ladder
-import C710.Proofs.Approach
-import C710.Proofs.Reduction
-import C710.Proofs.Differences
-import C710.Proofs.DifferenceMean
-import C710.Proofs.BoxKernel
-import C710.Proofs.BoxMass
-import C710.Proofs.LineDifference
-import C710.Proofs.TailScale
-import C710.Proofs.TailDifference
-import C710.Proofs.SpatialTails
-import C710.Proofs.TruncatedGap
-import C710.Proofs.LowTerms
-import C710.Proofs.CriterionCut
-import C710.Proofs.Partitions
-import C710.Proofs.Pieces
-import C710.Proofs.Margins
-import C710.Proofs.PiecePacking
-import C710.Proofs.LineCapacity
-import C710.Proofs.InteriorBounds
-import C710.Proofs.GaussianLine
-import C710.Proofs.GaussianBox
-import C710.Proofs.Exhaustion
-import C710.Proofs.FiniteLace
-import C710.Proofs.OrderBounds
-import C710.Proofs.PivotLimit
-import C710.Proofs.TreeInjection
-import C710.Proofs.TreeMean
-import C710.Proofs.TreeNorms
-import C710.Proofs.CutChain
-import C710.Proofs.ExteriorMass
-import C710.Proofs.TreeBounds
-import C710.Proofs.MarkBounds
-import C710.Proofs.LocalPieces
-import C710.Proofs.ChainTerms
-import C710.Proofs.ChainMarks
-import C710.Proofs.RouteCover
-import C710.Proofs.RootOffsets
-import C710.Proofs.PlacementData
-import C710.Proofs.PlacedExteriors
-import C710.Proofs.Placement
-import C710.Proofs.AllPlacements
-import C710.Proofs.OrderRate
-import C710.Proofs.LocalOrders
-import C710.Proofs.TaggedLines
-import C710.Proofs.TaggedSquare
-import C710.Proofs.Labels
-import C710.Proofs.TwoLines
-import C710.Proofs.EndGraphs
-import C710.Proofs.ExteriorGraphs
-import C710.Proofs.InteriorGraphs
-import C710.Proofs.GraphSplit
-import C710.Proofs.MiddleGraph
-import C710.Proofs.ReflectedGraph
-import C710.Proofs.Reindex
-import C710.Proofs.TorusParts
-import C710.Proofs.PartsMode
-import C710.Proofs.MaxScale
-import C710.Proofs.CoeffBounds
-import C710.Proofs.InteriorInputs
-import C710.Proofs.SmoothShell
-import C710.Proofs.ReferenceMode
-import C710.Proofs.SlopeBound
-import C710.Proofs.ShellLimit
-import C710.Proofs.WeakExtension
-import C710.Proofs.EndpointStep
-import C710.Proofs.LevelSplit
-import C710.Proofs.PeakCharge
-import C710.Proofs.ShellSum
-import C710.Proofs.OuterError
-import C710.Proofs.InnerError
-import C710.Proofs.QuotientTail
-import C710.Proofs.SmallOuter
-import C710.Proofs.ErrorBounds
-import C710.Proofs.ErrorIntegral
-import C710.Proofs.SharpErrors
-import C710.Proofs.Approximation
-import C710.Proofs.InteriorDecay
-import C710.Proofs.AnalyticCut
-import C710.Proofs.LiteralCut
-import C710.Proofs.StripPower
-import C710.Proofs.FourierEdges
-import C710.Proofs.PairStrip
-import C710.Proofs.HausdorffYoung
-import C710.Proofs.SequenceInterpolation
-import C710.Proofs.StrongLimit
-import C710.Proofs.MultiplierLimit
-import C710.Proofs.HighOrders
-import C710.Proofs.JetEquation
-import C710.Proofs.ScaledRule
-import C710.Proofs.RadialCost
-import C710.Proofs.HighEnvelope
-import C710.Proofs.ChargeIntegral
-import C710.Proofs.EnergyBound
-import C710.Proofs.ChargeSum
-import C710.Proofs.FourierCharge
-import C710.Proofs.LowJet
-import C710.Proofs.Wrap
-import C710.Proofs.Directional
-import C710.Proofs.PeriodicMask
-import C710.Proofs.SmoothClip
-import C710.Proofs.MaskBounds
-import C710.Proofs.QuotientBound
-import C710.Proofs.DerivativeBound
-import C710.Proofs.StrongMajorant
-import C710.Proofs.Samples
-import C710.Proofs.LowLimit
-import C710.Proofs.JetLimit
-import C710.Proofs.EndpointInput
-import C710.Proofs.EndpointSequence
-import C710.Proofs.PointLimit
-import C710.Proofs.BoxMean
-import C710.Proofs.PuncturedLimit
-import C710.Proofs.FractionalTaylor
-import C710.Proofs.MatchedJet
-import C710.Proofs.JetStability
-import C710.Proofs.LowGain
-import C710.Proofs.NumeratorGain
-import C710.Proofs.NormalizedJets
-import C710.Proofs.CompareJets
-import C710.Proofs.WeightedDifference
-import C710.Proofs.DifferenceTests
-import C710.Proofs.AnnularEstimate
-import C710.Proofs.EndpointShells
-import C710.Proofs.WalkData
-import C710.Proofs.CriticalEndpoint
-import C710.Proofs.SpatialCriterion
-import C710.Proofs.ReferenceHigh
-import C710.Proofs.MultiplierModes
-import C710.Proofs.GeneralInterior
-import C710.Proofs.GeneralQuadratic
-import C710.Proofs.GeneralEndpoint
-import C710.Proofs.ExponentialDecay
-import C710.Proofs.ParameterContinuity
-import C710.Proofs.WeightedContinuity
-import C710.Proofs.UniformSup
-import C710.Proofs.ContinuousDiagrams
-import C710.Proofs.Exit
-import C710.Proofs.SlabMoment
-import C710.Proofs.SubcriticalMoment
-import C710.Proofs.HKSFunctions
-import C710.Proofs.HKSDifference
-import C710.Proofs.HKSBootstrap
-import C710.Proofs.SecondFourier
-import C710.Proofs.SpectralBound
-import C710.Proofs.CosineMass
-import C710.Proofs.SpreadGap
-import C710.Proofs.SpreadControl
-import C710.Proofs.SpreadFourier
-import C710.Proofs.ContinuationRows
-import C710.Proofs.Continuation
-import C710.Proofs.NearestFourier
-import C710.Proofs.TriangleFourier
-import C710.Proofs.LazyShape
-import C710.Proofs.LazyKernel
-import C710.Proofs.GreenOrder
-import C710.Proofs.TriangleInitial
-import C710.Proofs.PivotalLabels
-import C710.Proofs.PivotalMeasure
-import C710.Proofs.TrianglePivotal
-import C710.Proofs.TriangleLimit
-import C710.Proofs.TriangleBounds
-import C710.Proofs.MainInputs
-import C710.Proofs.ReturnFlow
-import C710.Proofs.ReturnSeries
-import C710.Proofs.ReturnRemainder
-import C710.Proofs.ReturnPotential
-import C710.Proofs.ReturnUpper
-import C710.Proofs.ReturnPolynomial
-import C710.Proofs.ReturnVerifier
-import C710.Proofs.ReturnTables
-import C710.Proofs.ReturnSound
-import C710.Proofs.GreenEnclosures
-import C710.Proofs.SquareStates
-import C710.Proofs.SquareDeletion
-import C710.Proofs.SquareMass
-import C710.Proofs.SquareStart
-import C710.Proofs.FirstGreen
-import C710.Proofs.PuncturedBound
-import C710.Proofs.DeletedStart
-import C710.Proofs.DeletedIncrement
-import C710.Proofs.DeletedTriple
-import C710.Proofs.Susceptibility
-import C710.Proofs.DeletedEnvelope
-import C710.Proofs.CubeMoments
-import C710.Proofs.CubeBinomial
-import C710.Proofs.CubeExpansion
-import C710.Proofs.CubeDecay
-import C710.Proofs.CubeFixed
-import C710.Proofs.CubeAccumulation
-import C710.Proofs.CubePrices
-import C710.Proofs.CubeBlocks
+module
+
+public import C710.Defs
+public import C710.Statements
+public import C710.Numeric
+public import C710.Proofs.Numeric
+public import C710.Proofs.Interval
+public import C710.Proofs.Detours
+public import C710.Proofs.Coupling
+public import C710.Proofs.Diagrams
+public import C710.Proofs.StartingPoint
+public import C710.Proofs.Geometry
+public import C710.Proofs.Symbol
+public import C710.Proofs.FirstExit
+public import C710.Proofs.PathCount
+public import C710.Proofs.Spread
+public import C710.Proofs.BallCount
+public import C710.Proofs.Cube
+public import C710.Proofs.Comparison
+public import C710.Proofs.Main
+public import C710.Proofs.Trinomial
+public import C710.Proofs.Torus
+public import C710.Proofs.CubeTail
+public import C710.Proofs.Squares
+public import C710.Proofs.Deconvolution
+public import C710.Proofs.Quotient
+public import C710.Proofs.Integrated
+public import C710.Proofs.Deletion
+public import C710.Proofs.Rotations
+public import C710.Proofs.Inversion
+public import C710.Proofs.Tails
+public import C710.Proofs.Norms
+public import C710.Proofs.Smeared
+public import C710.Proofs.Walk
+public import C710.Proofs.CubeStep
+public import C710.Proofs.Returns
+public import C710.Proofs.Orbit
+public import C710.Proofs.Packing
+public import C710.Proofs.Weights
+public import C710.Proofs.OrderZero
+public import C710.Proofs.ShortPaths
+public import C710.Proofs.Splits
+public import C710.Proofs.Charges
+public import C710.Proofs.Endpoints
+public import C710.Proofs.Modes
+public import C710.Proofs.Marked
+public import C710.Proofs.Compactness
+public import C710.Proofs.CriticalEquation
+public import C710.Proofs.FourierDecay
+public import C710.Proofs.Iteration
+public import C710.Proofs.Green
+public import C710.Proofs.WeakLimit
+public import C710.Proofs.Gap
+public import C710.Proofs.Infrared
+public import C710.Proofs.Criterion
+public import C710.Proofs.IntegralRecursion
+public import C710.Proofs.Nonbacktracking
+public import C710.Proofs.Truncation
+public import C710.Proofs.Prefixes
+public import C710.Proofs.Blocks
+public import C710.Proofs.Chains
+public import C710.Proofs.UniformEndpoint
+public import C710.Proofs.LaceSeries
+public import C710.Proofs.LaceSymmetry
+public import C710.Proofs.Isotropy
+public import C710.Proofs.Taylor
+public import C710.Proofs.Routes
+public import C710.Proofs.ClusterPositive
+public import C710.Proofs.CriticalTransform
+public import C710.Proofs.GeneratingWalk
+public import C710.Proofs.Slabs
+public import C710.Proofs.Averaging
+public import C710.Proofs.LadderTests
+public import C710.Proofs.Ladder
+public import C710.Proofs.Approach
+public import C710.Proofs.Reduction
+public import C710.Proofs.Differences
+public import C710.Proofs.DifferenceMean
+public import C710.Proofs.BoxKernel
+public import C710.Proofs.BoxMass
+public import C710.Proofs.LineDifference
+public import C710.Proofs.TailScale
+public import C710.Proofs.TailDifference
+public import C710.Proofs.SpatialTails
+public import C710.Proofs.TruncatedGap
+public import C710.Proofs.LowTerms
+public import C710.Proofs.CriterionCut
+public import C710.Proofs.Partitions
+public import C710.Proofs.Pieces
+public import C710.Proofs.Margins
+public import C710.Proofs.PiecePacking
+public import C710.Proofs.LineCapacity
+public import C710.Proofs.InteriorBounds
+public import C710.Proofs.GaussianLine
+public import C710.Proofs.GaussianBox
+public import C710.Proofs.Exhaustion
+public import C710.Proofs.FiniteLace
+public import C710.Proofs.OrderBounds
+public import C710.Proofs.PivotLimit
+public import C710.Proofs.TreeInjection
+public import C710.Proofs.TreeMean
+public import C710.Proofs.TreeNorms
+public import C710.Proofs.CutChain
+public import C710.Proofs.ExteriorMass
+public import C710.Proofs.TreeBounds
+public import C710.Proofs.MarkBounds
+public import C710.Proofs.LocalPieces
+public import C710.Proofs.ChainTerms
+public import C710.Proofs.ChainMarks
+public import C710.Proofs.RouteCover
+public import C710.Proofs.RootOffsets
+public import C710.Proofs.PlacementData
+public import C710.Proofs.PlacedExteriors
+public import C710.Proofs.Placement
+public import C710.Proofs.AllPlacements
+public import C710.Proofs.OrderRate
+public import C710.Proofs.LocalOrders
+public import C710.Proofs.TaggedLines
+public import C710.Proofs.TaggedSquare
+public import C710.Proofs.Labels
+public import C710.Proofs.TwoLines
+public import C710.Proofs.EndGraphs
+public import C710.Proofs.ExteriorGraphs
+public import C710.Proofs.InteriorGraphs
+public import C710.Proofs.GraphSplit
+public import C710.Proofs.MiddleGraph
+public import C710.Proofs.ReflectedGraph
+public import C710.Proofs.Reindex
+public import C710.Proofs.TorusParts
+public import C710.Proofs.PartsMode
+public import C710.Proofs.MaxScale
+public import C710.Proofs.CoeffBounds
+public import C710.Proofs.InteriorInputs
+public import C710.Proofs.SmoothShell
+public import C710.Proofs.ReferenceMode
+public import C710.Proofs.SlopeBound
+public import C710.Proofs.ShellLimit
+public import C710.Proofs.WeakExtension
+public import C710.Proofs.EndpointStep
+public import C710.Proofs.LevelSplit
+public import C710.Proofs.PeakCharge
+public import C710.Proofs.ShellSum
+public import C710.Proofs.OuterError
+public import C710.Proofs.InnerError
+public import C710.Proofs.QuotientTail
+public import C710.Proofs.SmallOuter
+public import C710.Proofs.ErrorBounds
+public import C710.Proofs.ErrorIntegral
+public import C710.Proofs.SharpErrors
+public import C710.Proofs.Approximation
+public import C710.Proofs.InteriorDecay
+public import C710.Proofs.AnalyticCut
+public import C710.Proofs.LiteralCut
+public import C710.Proofs.StripPower
+public import C710.Proofs.FourierEdges
+public import C710.Proofs.PairStrip
+public import C710.Proofs.HausdorffYoung
+public import C710.Proofs.SequenceInterpolation
+public import C710.Proofs.StrongLimit
+public import C710.Proofs.MultiplierLimit
+public import C710.Proofs.HighOrders
+public import C710.Proofs.JetEquation
+public import C710.Proofs.ScaledRule
+public import C710.Proofs.RadialCost
+public import C710.Proofs.HighEnvelope
+public import C710.Proofs.ChargeIntegral
+public import C710.Proofs.EnergyBound
+public import C710.Proofs.ChargeSum
+public import C710.Proofs.FourierCharge
+public import C710.Proofs.LowJet
+public import C710.Proofs.Wrap
+public import C710.Proofs.Directional
+public import C710.Proofs.PeriodicMask
+public import C710.Proofs.SmoothClip
+public import C710.Proofs.MaskBounds
+public import C710.Proofs.QuotientBound
+public import C710.Proofs.DerivativeBound
+public import C710.Proofs.StrongMajorant
+public import C710.Proofs.Samples
+public import C710.Proofs.LowLimit
+public import C710.Proofs.JetLimit
+public import C710.Proofs.EndpointInput
+public import C710.Proofs.EndpointSequence
+public import C710.Proofs.PointLimit
+public import C710.Proofs.BoxMean
+public import C710.Proofs.PuncturedLimit
+public import C710.Proofs.FractionalTaylor
+public import C710.Proofs.MatchedJet
+public import C710.Proofs.JetStability
+public import C710.Proofs.LowGain
+public import C710.Proofs.NumeratorGain
+public import C710.Proofs.NormalizedJets
+public import C710.Proofs.CompareJets
+public import C710.Proofs.WeightedDifference
+public import C710.Proofs.DifferenceTests
+public import C710.Proofs.AnnularEstimate
+public import C710.Proofs.EndpointShells
+public import C710.Proofs.WalkData
+public import C710.Proofs.CriticalEndpoint
+public import C710.Proofs.SpatialCriterion
+public import C710.Proofs.ReferenceHigh
+public import C710.Proofs.MultiplierModes
+public import C710.Proofs.GeneralInterior
+public import C710.Proofs.GeneralQuadratic
+public import C710.Proofs.GeneralEndpoint
+public import C710.Proofs.ExponentialDecay
+public import C710.Proofs.ParameterContinuity
+public import C710.Proofs.WeightedContinuity
+public import C710.Proofs.UniformSup
+public import C710.Proofs.ContinuousDiagrams
+public import C710.Proofs.Exit
+public import C710.Proofs.SlabMoment
+public import C710.Proofs.SubcriticalMoment
+public import C710.Proofs.HKSFunctions
+public import C710.Proofs.HKSDifference
+public import C710.Proofs.HKSBootstrap
+public import C710.Proofs.SecondFourier
+public import C710.Proofs.SpectralBound
+public import C710.Proofs.CosineMass
+public import C710.Proofs.SpreadGap
+public import C710.Proofs.SpreadControl
+public import C710.Proofs.SpreadFourier
+public import C710.Proofs.ContinuationRows
+public import C710.Proofs.Continuation
+public import C710.Proofs.NearestFourier
+public import C710.Proofs.TriangleFourier
+public import C710.Proofs.LazyShape
+public import C710.Proofs.LazyKernel
+public import C710.Proofs.GreenOrder
+public import C710.Proofs.TriangleInitial
+public import C710.Proofs.PivotalLabels
+public import C710.Proofs.PivotalMeasure
+public import C710.Proofs.TrianglePivotal
+public import C710.Proofs.TriangleLimit
+public import C710.Proofs.TriangleBounds
+public import C710.Proofs.MainInputs
+public import C710.Proofs.ReturnFlow
+public import C710.Proofs.ReturnSeries
+public import C710.Proofs.ReturnRemainder
+public import C710.Proofs.ReturnPotential
+public import C710.Proofs.ReturnUpper
+public import C710.Proofs.ReturnPolynomial
+public import C710.Proofs.ReturnVerifier
+public import C710.Proofs.ReturnTables
+public import C710.Proofs.ReturnSound
+public import C710.Proofs.GreenEnclosures
+public import C710.Proofs.SquareStates
+public import C710.Proofs.SquareDeletion
+public import C710.Proofs.SquareMass
+public import C710.Proofs.SquareStart
+public import C710.Proofs.FirstGreen
+public import C710.Proofs.PuncturedBound
+public import C710.Proofs.DeletedStart
+public import C710.Proofs.DeletedIncrement
+public import C710.Proofs.DeletedTriple
+public import C710.Proofs.Susceptibility
+public import C710.Proofs.DeletedEnvelope
+public import C710.Proofs.CubeMoments
+public import C710.Proofs.CubeBinomial
+public import C710.Proofs.CubeExpansion
+public import C710.Proofs.CubeDecay
+public import C710.Proofs.CubeFixed
+public import C710.Proofs.CubeAccumulation
+public import C710.Proofs.CubePrices
+public import C710.Proofs.CubeBlocks
+
+@[expose] public section
+

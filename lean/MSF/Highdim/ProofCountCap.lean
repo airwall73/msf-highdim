@@ -1,18 +1,23 @@
-import MSF.Highdim.StatementsA
-import MSF.ModelChecks
+module
+
+public import MSF.Highdim.StatementsA
+public import MSF.ModelChecks
+
+@[expose] public section
+
 
 namespace MSF.Highdim
 
 open WP2 (Site rad)
 open scoped BigOperators Classical
 
-private theorem rad_sub_le {d : ℕ} (a b : Site d) :
+theorem rad_sub_le {d : ℕ} (a b : Site d) :
     rad (a - b) ≤ rad a + rad b := by
   have h := norm_sub_le a b
   simp only [← WP2.ModelChecks.rad_eq_norm] at h
   exact_mod_cast h
 
-private theorem scaled_kernel_le_of_nearest {d : ℕ} (hd : 2 - (d : ℝ) ≤ 0)
+theorem scaled_kernel_le_of_nearest {d : ℕ} (hd : 2 - (d : ℝ) ≤ 0)
     (x y z : Site d) (hnear : rad (x - y) ≤ rad (x - z)) :
     (2 : ℝ) ^ (2 - (d : ℝ)) * WP2.k (x - z) ≤ WP2.k (y - z) := by
   have htri : rad (y - z) ≤ rad (x - z) + rad (x - y) := by

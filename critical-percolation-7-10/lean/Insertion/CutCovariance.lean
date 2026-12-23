@@ -1,4 +1,9 @@
-import Insertion.CutMotion
+module
+
+public import Insertion.CutMotion
+
+@[expose] public section
+
 
 /-! N29, line 749. Transport of the stopped event and transition weight under rotations. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.MissingSquares
+module
+
+public import Insertion.MissingSquares
+
+@[expose] public section
+
 
 /-! The square injection for the punctured graph, §4.2. -/
 noncomputable section

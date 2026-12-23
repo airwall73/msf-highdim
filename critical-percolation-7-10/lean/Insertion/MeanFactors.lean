@@ -1,4 +1,9 @@
-import Insertion.MeanDiagonal
+module
+
+public import Insertion.MeanDiagonal
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The improved visit prices give a positive
 linear upper bound for a transition on any finite box. -/

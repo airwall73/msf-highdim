@@ -1,4 +1,9 @@
-import C710.Proofs.PeakCharge
+module
+
+public import C710.Proofs.PeakCharge
+
+@[expose] public section
+
 
 /-! Sum the shell charges uniformly in the outer cutoff of D03. -/
 

@@ -1,4 +1,9 @@
-import Insertion.LoopEnergy
+module
+
+public import Insertion.LoopEnergy
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Shifted cubic Green integrals with zero or two step factors. -/
 noncomputable section
@@ -12,7 +17,7 @@ open scoped ComplexConjugate
 variable {S : Set (Site d)} {f : Site d → ℝ} {v : Frequency d → ℂ}
 
 open Filter Topology
-private theorem cube_limit {f : ℕ → Frequency d → ℝ} {F : Frequency d → ℝ} {B : ℝ}
+theorem cube_limit {f : ℕ → Frequency d → ℝ} {F : Frequency d → ℝ} {B : ℝ}
     (hc : ∀ n, Continuous (f n)) (hm : AEStronglyMeasurable F (torusMeasure d))
     (hb : ∀ n, (∫ l, f n l ∂torusMeasure d) ≤ B)
     (hp : ∀ᵐ l ∂torusMeasure d, (∀ n, 0 ≤ f n l) ∧ Monotone (fun n => f n l) ∧

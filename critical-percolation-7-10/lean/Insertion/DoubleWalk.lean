@@ -1,4 +1,9 @@
-import Insertion.FirstPair
+module
+
+public import Insertion.FirstPair
+
+@[expose] public section
+
 
 /-! S03, S12 and S14, lines 450–456 and 470–486. The squared
 smeared line at z=1 is bounded using two independent even truncations
@@ -10,7 +15,7 @@ open Diagrams Spread Inversion Numeric MeasureTheory Filter Finset Walk
 open scoped Topology ENNReal
 variable {d : ℕ} {S : Set (Site d)} {p : unitInterval}
 
-private theorem add_steps (f : PositiveKernel d) (r t : ℕ) :
+theorem add_steps (f : PositiveKernel d) (r t : ℕ) :
     conv (convPow f r) (convPow f t) = convPow f (r+t) := by
   induction t with
   | zero => exact Spread.conv_atom_right _

@@ -1,4 +1,9 @@
-import Insertion.StripDown
+module
+
+public import Insertion.StripDown
+
+@[expose] public section
+
 
 /-! M13 (1556). Weighted inner-shell counts at lengths four and five. -/
 noncomputable section

@@ -1,5 +1,10 @@
-import Insertion.ShellColumns
-import Insertion.ShellTables
+module
+
+public import Insertion.ShellColumns
+public import Insertion.ShellTables
+
+@[expose] public section
+
 
 /-! Q07 and N14–N15, lines 562–574 and 1611–1638.
 The positive comparison at each length covers every endpoint of

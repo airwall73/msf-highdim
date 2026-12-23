@@ -1,5 +1,10 @@
-import Insertion.FineSpread
-import Insertion.FineLower
+module
+
+public import Insertion.FineSpread
+public import Insertion.FineLower
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Sum all insertion charges without changing the exponential rate. -/
 noncomputable section

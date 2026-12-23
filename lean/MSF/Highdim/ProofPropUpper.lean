@@ -1,7 +1,12 @@
-import MSF.Highdim.Skeleton
-import MSF.Highdim.ProofForestLower
-import MSF.Highdim.ProofDyadicDensity
-import MSF.Highdim.Vocabulary
+module
+
+public import MSF.Highdim.Skeleton
+public import MSF.Highdim.ProofForestLower
+public import MSF.Highdim.ProofDyadicDensity
+public import MSF.Highdim.Vocabulary
+
+@[expose] public section
+
 /-! The upper bounds and infinitely many trees, Proposition 6 of the manuscript. -/
 
 noncomputable section
@@ -10,23 +15,10 @@ namespace MSF.Highdim
 
 open Filter MeasureTheory ProbabilityTheory Set
 open WP2 (Site box rad)
+open WP2.AbsorbAssembly (count_layer shellCount shellRadius shellRadius_pos)
 open WP2.FaceMass (finiteBox mem_finiteBox)
 open scoped BigOperators Classical ENNReal Topology
 
-open private bondBetween forestAdj forestProb fullPrimNext fullPrimVisited infinitelyManyTrees
-  invasionProb invasionSites unusedThreshold weakVisitProb winningHistory winningHistoryInfo
-  from MSF.Highdim.StatementsA
-open private ordinaryPrimNext ordinaryPrimSites measurable_weakPrimAt
-  weakExitLaw_isProbabilityMeasure from MSF.Highdim.StatementsB
-open private fullPrimVisited_eq_ordinaryPrimSites from MSF.Highdim.Skeleton
-open private eq_measure_on_labels labelInfo labelInfo_le measurable_affine_label
-  measurable_countable_branch measurable_ordinaryPrimNext measurable_ordinaryPrimSites measurable_reachable
-  measurableSet_labelInfo measurable_spreadWeight ordinaryEligible ordinaryPrimNext_congr
-  ordinaryPrimNext_exists ordinaryPrimNext_minimizes ordinaryPrimSites_mono rad_le_of_adj
-  rectangle_real spreadLaw_probability spreadPc_lt_one spreadWeight_eq_label
-  from MSF.Highdim.ProofForestLower
-open private conv_tsum_at_source mem_weakPrimVisited_iff from MSF.Highdim.ProofDyadicDensity
-open private count_layer shellCount shellRadius shellRadius_pos from MSF.Highdim.Vocabulary
 
 attribute [local instance] spreadLaw_probability weakExitLaw_isProbabilityMeasure
 
@@ -44,19 +36,19 @@ structure ForestMeetingInput : Prop where
       Relation.ReflTransGen (forestAdj ω) o x ↔
         (invasionSites ω o ∩ invasionSites ω x).Nonempty
 
-private theorem kernel_nonneg (j : ℝ) (x : Site d) : 0 ≤ k j x :=
+theorem kernel_nonneg (j : ℝ) (x : Site d) : 0 ≤ k j x :=
   Real.rpow_nonneg (by positivity) _
 
-private theorem kernel_sub_comm (j : ℝ) (x y : Site d) : k j (x - y) = k j (y - x) := by
+theorem kernel_sub_comm (j : ℝ) (x y : Site d) : k j (x - y) = k j (y - x) := by
   simp only [k, WP2.ModelChecks.rad_eq_norm, norm_sub_rev x y]
 
-private theorem mem_invasionSites_iff (ω : SpreadWgt d R) (o z : Site d) :
+theorem mem_invasionSites_iff (ω : SpreadWgt d R) (o z : Site d) :
     z ∈ invasionSites ω o ↔ ∃ n, z ∈ ordinaryPrimSites ω {o} n := by
   simp only [invasionSites, Set.mem_ofPred_eq, fullPrimVisited_eq_ordinaryPrimSites]
 
 /-! ### Step A, finite domains and the full lattice (lines 616–631) -/
 
-private theorem ordinaryPrimSites_subset_box (ω : SpreadWgt d R) (o : Site d) (n : ℕ) :
+theorem ordinaryPrimSites_subset_box (ω : SpreadWgt d R) (o : Site d) (n : ℕ) :
     ordinaryPrimSites ω {o} n ⊆ finiteBox o (n * R) := by
   induction n with
   | zero => simp [ordinaryPrimSites, box, rad]
@@ -79,7 +71,7 @@ private theorem ordinaryPrimSites_subset_box (ω : SpreadWgt d R) (o : Site d) (
       rw [← sub_add_sub_cancel e.2 e.1 o]
       exact (norm_add_le _ _).trans (by linarith)
 
-private theorem eligible_endpoints_in_box {ω : SpreadWgt d R} {o : Site d} {j n : ℕ}
+theorem eligible_endpoints_in_box {ω : SpreadWgt d R} {o : Site d} {j n : ℕ}
     {e : Site d × Site d} (hj : j < n) (he : ordinaryEligible R (ordinaryPrimSites ω {o} j) e) :
     e.1 ∈ finiteBox o (n * R) ∧ e.2 ∈ finiteBox o (n * R) := by
   have hu : ‖e.1 - o‖ ≤ (j * R : ℕ) :=
@@ -95,7 +87,7 @@ private theorem eligible_endpoints_in_box {ω : SpreadWgt d R} {o : Site d} {j n
   rw [mem_finiteBox, WP2.ModelChecks.mem_box_iff, ← sub_add_sub_cancel e.2 e.1 o]
   exact (norm_add_le _ _).trans ((add_le_add hv hu).trans (by exact_mod_cast (add_comm R _ ▸ hn)))
 
-private theorem ordinaryPrimSites_eq_weakPrimVisited {D : Finset (Site d)} {o : D}
+theorem ordinaryPrimSites_eq_weakPrimVisited {D : Finset (Site d)} {o : D}
     {ω : SpreadWgt d R} {labels : WeakExitWgt R D} {n : ℕ}
     (hInside : ∀ j < n, ordinaryPrimSites ω {o.val} j ⊆ D)
     (hLabels : ∀ j < n, ∀ e, ordinaryEligible R (ordinaryPrimSites ω {o.val} j) e →
@@ -113,21 +105,21 @@ private theorem ordinaryPrimSites_eq_weakPrimVisited {D : Finset (Site d)} {o : 
     rw [ordinaryPrimSites, weakPrimVisited, ← hPrev, hNext]
     rfl
 
-private def weakThreshold (D : Set (Site d)) (e : SpreadBond d R) : unitInterval :=
+def weakThreshold (D : Set (Site d)) (e : SpreadBond d R) : unitInterval :=
   if bondBetween e D Dᶜ then spreadPc d R else 0
 
-private def resampleLabels (θ fresh : SpreadWgt d R) : SpreadWgt d R :=
+def resampleLabels (θ fresh : SpreadWgt d R) : SpreadWgt d R :=
   fun e => Icc.convexComb (θ e) 1 (fresh e)
 
-private def weakLabels (D : Finset (Site d)) (fresh : SpreadWgt d R) : WeakExitWgt R D :=
+def weakLabels (D : Finset (Site d)) (fresh : SpreadWgt d R) : WeakExitWgt R D :=
   fun e => resampleLabels (weakThreshold (D : Set (Site d))) fresh e.val
 
-private theorem measurable_weakLabels (D : Finset (Site d)) :
+theorem measurable_weakLabels (D : Finset (Site d)) :
     Measurable (weakLabels (R := R) D) :=
   measurable_pi_iff.mpr fun e =>
     (Icc.continuous_convexComb _ _).measurable.comp (measurable_pi_apply e.val)
 
-private theorem weakLabels_map (D : Finset (Site d)) :
+theorem weakLabels_map (D : Finset (Site d)) :
     (spreadLaw d R).map (weakLabels (R := R) D) = weakExitLaw R D := by
   let μ : Measure unitInterval := volume
   let restrict (ω : SpreadWgt d R) (e : IncidentBond R D) := ω e.val
@@ -151,7 +143,7 @@ private theorem weakLabels_map (D : Finset (Site d)) :
   · simp [transform, weakThreshold, hBoundary, h, μ]
   · simp [transform, weakThreshold, hBoundary, h, Icc.convexComb_zero_one, μ, Measure.map_id']
 
-private theorem weakLabels_weight {D : Finset (Site d)} (fresh : SpreadWgt d R)
+theorem weakLabels_weight {D : Finset (Site d)} (fresh : SpreadWgt d R)
     {u v : Site d} (hu : u ∈ D) (ha : spreadAdj R u v) :
     spreadWeight (weakExitExtend (weakLabels D fresh)) u v =
       spreadWeight (resampleLabels (weakThreshold (D : Set (Site d))) fresh) u v := by
@@ -160,7 +152,7 @@ private theorem weakLabels_weight {D : Finset (Site d)} (fresh : SpreadWgt d R)
   rw [dite_eq_left ⟨u, Sym2.mem_mk_left _ _, hu⟩]
   rfl
 
-private theorem weakThreshold_edge (D : Set (Site d)) {u v : Site d}
+theorem weakThreshold_edge (D : Set (Site d)) {u v : Site d}
     (hu : u ∈ D) (ha : spreadAdj R u v) :
     weakThreshold D (⟨s(u, v), ha⟩ : SpreadBond d R) = if v ∈ D then 0 else spreadPc d R := by
   have hBoundary : bondBetween (⟨s(u, v), ha⟩ : SpreadBond d R) D Dᶜ ↔ v ∉ D := by
@@ -173,7 +165,7 @@ private theorem weakThreshold_edge (D : Set (Site d)) {u v : Site d}
       exact ⟨⟨u, Sym2.mem_mk_left _ _, hu⟩, v, Sym2.mem_mk_right _ _, hv⟩
   by_cases hv : v ∈ D <;> simp [weakThreshold, hBoundary, hv]
 
-private theorem measure_le_of_prefixes {A : ℕ → Set (SpreadWgt d R)}
+theorem measure_le_of_prefixes {A : ℕ → Set (SpreadWgt d R)}
     (hA : Monotone A) {c : ℝ} (h : ∀ n, (spreadLaw d R).real (A n) ≤ c) :
     (spreadLaw d R).real (⋃ n, A n) ≤ c := by
   have h0 := measureReal_nonneg.trans (h 0)
@@ -233,22 +225,22 @@ theorem invasionUpper_of_point (point : paperPropPoint) (mf : MeanField d R) :
     rw [hEmpty, measureReal_empty]
     exact mul_nonneg hC.le (kernel_nonneg _ _)
 
-private def firstHitBy (ω : SpreadWgt d R) (o : Site d) (T : Set (Site d))
+def firstHitBy (ω : SpreadWgt d R) (o : Site d) (T : Set (Site d))
     (n : ℕ) (w : Site d) : Prop :=
   ∃ j ≤ n, w ∈ ordinaryPrimSites ω {o} j ∧
     ∀ i < j, ∀ z ∈ ordinaryPrimSites ω {o} i, z ∉ T
 
-private def exteriorBox (R : ℕ) (o : Site d) (n : ℕ) (T : Set (Site d)) : Finset (Site d) :=
+def exteriorBox (R : ℕ) (o : Site d) (n : ℕ) (T : Set (Site d)) : Finset (Site d) :=
   (finiteBox o (n * R)).filter (fun y => y ∉ T)
 
-private theorem mem_exteriorBox {o z : Site d} {T : Set (Site d)} {n : ℕ} :
+theorem mem_exteriorBox {o z : Site d} {T : Set (Site d)} {n : ℕ} :
     z ∈ exteriorBox R o n T ↔ z ∈ finiteBox o (n * R) ∧ z ∉ T := Finset.mem_filter
 
-private theorem seed_mem_exteriorBox {o : Site d} {T : Set (Site d)} (ho : o ∉ T) (n : ℕ) :
+theorem seed_mem_exteriorBox {o : Site d} {T : Set (Site d)} (ho : o ∉ T) (n : ℕ) :
     o ∈ exteriorBox R o n T :=
   Finset.mem_filter.mpr ⟨(mem_finiteBox ..).mpr (by simp [box, rad]), ho⟩
 
-private theorem ordinaryPrimSites_subset_exteriorBox {ω : SpreadWgt d R} {o : Site d}
+theorem ordinaryPrimSites_subset_exteriorBox {ω : SpreadWgt d R} {o : Site d}
     {T : Set (Site d)} {i n : ℕ} (hin : i ≤ n)
     (hAvoid : ∀ z ∈ ordinaryPrimSites ω {o} i, z ∉ T) :
     ordinaryPrimSites ω {o} i ⊆ exteriorBox R o n T := by
@@ -257,7 +249,7 @@ private theorem ordinaryPrimSites_subset_exteriorBox {ω : SpreadWgt d R} {o : S
     (((mem_finiteBox ..).mp (ordinaryPrimSites_subset_box ω o i hz)).trans
       (Nat.mul_le_mul_right R hin)), hAvoid z hz⟩
 
-private theorem firstHitBy_weak {ω : SpreadWgt d R} {o w : Site d} {T : Set (Site d)}
+theorem firstHitBy_weak {ω : SpreadWgt d R} {o w : Site d} {T : Set (Site d)}
     {n : ℕ} (ho : o ∉ T) (labels : WeakExitWgt R (exteriorBox R o n T))
     (hLabels : ∀ u ∈ exteriorBox R o n T, ∀ v ∈ finiteBox o (n * R), spreadAdj R u v →
       spreadWeight ω u v = spreadWeight (weakExitExtend labels) u v)
@@ -273,13 +265,13 @@ private theorem firstHitBy_weak {ω : SpreadWgt d R} {o w : Site d} {T : Set (Si
   obtain ⟨i, hi, hAt⟩ := (mem_weakPrimVisited_iff ..).mp (hAgree ▸ hw)
   exact ⟨i, hi.trans hj, hAt⟩
 
-private theorem measurableSet_weakVisit {D : Finset (Site d)} (o : D) (w : Site d) :
+theorem measurableSet_weakVisit {D : Finset (Site d)} (o : D) (w : Site d) :
     MeasurableSet {labels : WeakExitWgt R D | ∃ j, weakPrimAt labels o j = some w} :=
   (Measurable.exists fun j => (measurable_weakPrimAt o j).eq_const (some w)).setOf
 
 /-- The first-hit bound for a deterministic target, with boundary labels uniform
 on (p_c, 1) (lines 625–631). The product is generated from fresh uniforms. -/
-private theorem weakFirstHit_le {C : ℝ}
+theorem weakFirstHit_le {C : ℝ}
     (hExit : ∀ D : Finset (Site d), ∀ o : D, ∀ w ∉ D,
       (weakExitLaw R D).real {labels | ∃ j, weakPrimAt labels o j = some w} ≤ C * k 2 (w - o.val))
     {o w : Site d} {T : Set (Site d)} (ho : o ∉ T) (hw : w ∈ T) :
@@ -317,31 +309,31 @@ private theorem weakFirstHit_le {C : ℝ}
   rw [← map_measureReal_apply (measurable_weakLabels D) (measurableSet_weakVisit seed w), weakLabels_map]
   exact hExit D seed w hwD
 
-private def hitsBy (o : Site d) (T : Set (Site d)) (n : ℕ) : Set (SpreadWgt d R) :=
+def hitsBy (o : Site d) (T : Set (Site d)) (n : ℕ) : Set (SpreadWgt d R) :=
   {ω | ∃ z ∈ ordinaryPrimSites ω {o} n, z ∈ T}
 
-private theorem firstHitBy_exists {ω : SpreadWgt d R} {o : Site d} {T : Set (Site d)} {n : ℕ}
+theorem firstHitBy_exists {ω : SpreadWgt d R} {o : Site d} {T : Set (Site d)} {n : ℕ}
     (h : ω ∈ hitsBy o T n) : ∃ w ∈ T, firstHitBy ω o T n w := by
   have hExists : ∃ i, ω ∈ hitsBy o T i := ⟨n, h⟩
   obtain ⟨w, hw, hwT⟩ := Nat.find_spec hExists
   exact ⟨w, hwT, Nat.find hExists, Nat.find_min' hExists h, hw, fun i hi z hz hzT =>
     Nat.find_min hExists hi ⟨z, hz, hzT⟩⟩
 
-private theorem measurableSet_invasionSites_mem (o w : Site d) :
+theorem measurableSet_invasionSites_mem (o w : Site d) :
     MeasurableSet {ω : SpreadWgt d R | w ∈ invasionSites ω o} := by
   simp only [mem_invasionSites_iff]
   exact (Measurable.exists fun n =>
     (measurable_of_countable (fun P : Finset (Site d) => w ∈ P)).comp
       (measurable_ordinaryPrimSites o n)).setOf
 
-private theorem measurableSet_hitsBy (o : Site d) (T : Set (Site d)) (n : ℕ) :
+theorem measurableSet_hitsBy (o : Site d) (T : Set (Site d)) (n : ℕ) :
     MeasurableSet (hitsBy (R := R) o T n) :=
   (measurable_of_countable (fun P : Finset (Site d) => ∃ z ∈ P, z ∈ T) |>.comp
     (measurable_ordinaryPrimSites o n)).setOf
 
 /-! ### Step A, hitting the first invasion (lines 633–653) -/
 
-private theorem invasionSites_mem_iff_history (ω : SpreadWgt d R) (w : Site d) :
+theorem invasionSites_mem_iff_history (ω : SpreadWgt d R) (w : Site d) :
     w ∈ invasionSites ω 0 ↔ w = 0 ∨ ∃ n, w = (winningHistory ω n).1.2 := by
   constructor
   · rintro ⟨n, hn⟩
@@ -355,7 +347,7 @@ private theorem invasionSites_mem_iff_history (ω : SpreadWgt d R) (w : Site d) 
     · exact ⟨0, Finset.mem_singleton_self _⟩
     · exact ⟨n + 1, Finset.mem_insert_self _ _⟩
 
-private theorem measurableSet_history_mem (w : Site d) :
+theorem measurableSet_history_mem (w : Site d) :
     MeasurableSet[winningHistoryInfo d R] {ω : SpreadWgt d R | w ∈ invasionSites ω 0} := by
   apply MeasurableSpace.measurableSet_comap.mpr
   refine ⟨{r : ℕ → (Site d × Site d) × ℝ | w = 0 ∨ ∃ n, w = (r n).1.2}, ?_, ?_⟩
@@ -363,7 +355,7 @@ private theorem measurableSet_history_mem (w : Site d) :
       ((measurable_pi_apply n).fst.snd).const_eq w)).setOf
   · exact Set.ext fun ω => (invasionSites_mem_iff_history ω w).symm
 
-private theorem measurable_winningEdge (n : ℕ) :
+theorem measurable_winningEdge (n : ℕ) :
     Measurable (fun ω : SpreadWgt d R => (winningHistory ω n).1) := by
   have hNext (ω : SpreadWgt d R) :
       fullPrimNext ω (fullPrimVisited ω 0 n) 0 =
@@ -375,28 +367,28 @@ private theorem measurable_winningEdge (n : ℕ) :
   exact (measurable_of_countable (fun e : Option (Site d × Site d) => e.getD (0, 0))).comp
     (measurable_ordinaryPrimNext (measurable_ordinaryPrimSites 0 n))
 
-private theorem measurable_winningValue (n : ℕ) :
+theorem measurable_winningValue (n : ℕ) :
     Measurable (fun ω : SpreadWgt d R => (winningHistory ω n).2) :=
   measurable_countable_branch (fun e => ((measurable_winningEdge n).eq_const e).setOf)
     (fun e => measurable_spreadWeight e.1 e.2)
 
-private theorem winningHistoryInfo_le :
+theorem winningHistoryInfo_le :
     winningHistoryInfo d R ≤ (inferInstance : MeasurableSpace (SpreadWgt d R)) :=
   (measurable_pi_iff.mpr (fun n =>
     (measurable_winningEdge n).prodMk (measurable_winningValue n))).comap_le
 
-private theorem winningValue_mem (ω : SpreadWgt d R) (n : ℕ) :
+theorem winningValue_memUpper (ω : SpreadWgt d R) (n : ℕ) :
     (winningHistory ω n).2 ∈ Icc (0 : ℝ) 1 := by
   dsimp [winningHistory, spreadWeight]
   split
   · exact Subtype.property (ω _)
   · simp
 
-private theorem measurable_unusedThreshold (e : SpreadBond d R) :
+theorem measurable_unusedThreshold (e : SpreadBond d R) :
     Measurable (fun ω => unusedThreshold ω e) := by
   let level (n : ℕ) (ω : SpreadWgt d R) : unitInterval :=
     let seen : Set (Site d) := ordinaryPrimSites ω {0} n
-    if bondBetween e seen seenᶜ then ⟨(winningHistory ω n).2, winningValue_mem ω n⟩ else 0
+    if bondBetween e seen seenᶜ then ⟨(winningHistory ω n).2, winningValue_memUpper ω n⟩ else 0
   have hLevel (n : ℕ) : Measurable (level n) :=
     ((measurable_winningValue n).subtype_mk).ite
       (((measurable_of_countable (fun P : Finset (Site d) =>
@@ -429,7 +421,7 @@ private theorem measurable_unusedThreshold (e : SpreadBond d R) :
         · exact Or.inl rfl
   simpa only [hEq] using Measurable.iSup hValues
 
-private theorem unusedThreshold_eq_zero {ω : SpreadWgt d R} {e : SpreadBond d R}
+theorem unusedThreshold_eq_zero {ω : SpreadWgt d R} {e : SpreadBond d R}
     (he : ∀ v ∈ e.val, v ∉ invasionSites ω 0) : unusedThreshold ω e = 0 := by
   have h : {l : unitInterval | l = 0 ∨ ∃ n : ℕ,
       let seen : Set (Site d) := (fullPrimVisited ω 0 n : Set (Site d))
@@ -441,14 +433,14 @@ private theorem unusedThreshold_eq_zero {ω : SpreadWgt d R} {e : SpreadBond d R
     · exact (he v hv ⟨n, hseen⟩).elim
   rw [unusedThreshold, h, sSup_singleton]
 
-private theorem measurable_resampleLabels :
+theorem measurable_resampleLabels :
     Measurable (fun p : SpreadWgt d R × SpreadWgt d R =>
       resampleLabels (fun e => unusedThreshold p.1 e) p.2) :=
   measurable_pi_iff.mpr fun e => measurable_affine_label
     ((measurable_unusedThreshold e).comp measurable_fst)
     ((measurable_pi_apply e).comp measurable_snd)
 
-private theorem unusedLabels_resample (unused : paperLemUnusedLabels)
+theorem unusedLabels_resample (unused : paperLemUnusedLabels)
     (hd : 1 ≤ d) (hR : 1 ≤ R)
     (hFinite : ∀ᵐ ω ∂spreadLaw d R, ∀ z, (spreadCluster ω (spreadPc d R : ℝ) z).Finite)
     {H A : Set (SpreadWgt d R)} (hH : MeasurableSet[winningHistoryInfo d R] H)
@@ -493,7 +485,7 @@ private theorem unusedLabels_resample (unused : paperLemUnusedLabels)
   rw [Set.inter_comm, ← Measure.restrict_apply hm, eq_measure_on_labels hRect hA, hApply hm]
   rfl
 
-private theorem resampleLabels_ae_injective (θ : SpreadWgt d R)
+theorem resampleLabels_ae_injective (θ : SpreadWgt d R)
     (hθ : ∀ e, (θ e : ℝ) < 1) :
     ∀ᵐ ω ∂spreadLaw d R, Function.Injective (resampleLabels θ ω) := by
   change ∀ᵐ ω ∂spreadLaw d R, ∀ ⦃e f : SpreadBond d R⦄,
@@ -525,7 +517,7 @@ private theorem resampleLabels_ae_injective (θ : SpreadWgt d R)
     Measure.infinitePi_map_eval_prod hef, Measure.prod_apply hB]
   simp only [(hSection _).measure_zero (volume : Measure unitInterval), lintegral_zero]
 
-private theorem eligible_eq_of_weight_eq {ω : SpreadWgt d R} (hω : Function.Injective ω)
+theorem eligible_eq_of_weight_eq {ω : SpreadWgt d R} (hω : Function.Injective ω)
     {P : Finset (Site d)} {e f : Site d × Site d} (he : ordinaryEligible R P e)
     (hf : ordinaryEligible R P f) (h : spreadWeight ω e.1 e.2 = spreadWeight ω f.1 f.2) :
     e = f := by
@@ -536,7 +528,7 @@ private theorem eligible_eq_of_weight_eq {ω : SpreadWgt d R} (hω : Function.In
 
 /-- If the lower-label process avoids the target, every winner up to the
 specified time is an unchanged exterior edge and still wins at the higher labels. -/
-private theorem hitsBy_mono_boundary {low high : SpreadWgt d R} {o : Site d}
+theorem hitsBy_mono_boundary {low high : SpreadWgt d R} {o : Site d}
     {T : Set (Site d)} {n : ℕ} (hInj : Function.Injective low)
     (hCompare : ∀ u ∈ finiteBox o (n * R), u ∉ T → ∀ v ∈ finiteBox o (n * R),
       spreadAdj R u v → spreadWeight low u v ≤ spreadWeight high u v ∧
@@ -585,7 +577,7 @@ private theorem hitsBy_mono_boundary {low high : SpreadWgt d R} {o : Site d}
   rintro ⟨z, hz, hzT⟩
   exact hAvoid ⟨z, hSame n le_rfl ▸ hz, hzT⟩
 
-private theorem hitsBy_uses_exterior {o : Site d} {T : Set (Site d)} {n : ℕ} (ho : o ∉ T) :
+theorem hitsBy_uses_exterior {o : Site d} {T : Set (Site d)} {n : ℕ} (ho : o ∉ T) :
     MeasurableSet[labelInfo {e : SpreadBond d R | ∃ u ∈ e.val, u ∈ exteriorBox R o n T}]
       (hitsBy o T n) := by
   let D := exteriorBox R o n T
@@ -613,10 +605,10 @@ private theorem hitsBy_uses_exterior {o : Site d} {T : Set (Site d)} {n : ℕ} (
   have hMem := (mem_weakPrimVisited_iff labels seed w n).mpr ⟨i, hi, hAt⟩
   exact hAvoid ⟨w, hAgree ▸ hMem, hw⟩
 
-private def invasionInBox (R : ℕ) (o : Site d) (n : ℕ) (ω : SpreadWgt d R) : Finset (Site d) :=
+def invasionInBox (R : ℕ) (o : Site d) (n : ℕ) (ω : SpreadWgt d R) : Finset (Site d) :=
   (finiteBox o (n * R)).filter (fun z => z ∈ invasionSites ω 0)
 
-private theorem measurable_invasionInBox (o : Site d) (n : ℕ) :
+theorem measurable_invasionInBox (o : Site d) (n : ℕ) :
     @Measurable _ _ (winningHistoryInfo d R) _ (invasionInBox R o n) := by
   let _ : MeasurableSpace (SpreadWgt d R) := winningHistoryInfo d R
   refine measurable_finset_iff.mpr fun w => ?_
@@ -627,7 +619,7 @@ private theorem measurable_invasionInBox (o : Site d) (n : ℕ) :
   · simp only [Finset.mem_filter, h, false_and, Set.ofPred_false]
     exact MeasurableSet.empty
 
-private theorem resample_hitsBy_subset {ω fresh : SpreadWgt d R}
+theorem resample_hitsBy_subset {ω fresh : SpreadWgt d R}
     {o : Site d} {n : ℕ} {S : Finset (Site d)} (hS : invasionInBox R o n ω = S)
     (hThreshold : ∀ e : SpreadBond d R,
       bondBetween e (invasionSites ω 0) (invasionSites ω 0)ᶜ → spreadPc d R ≤ unusedThreshold ω e)
@@ -665,7 +657,7 @@ private theorem resample_hitsBy_subset {ω fresh : SpreadWgt d R}
       ht.trans (ite_eq_left (show v ∈ (S : Set (Site d))ᶜ from hvS))
     simp only [resampleLabels, htv, hzero, le_rfl, implies_true, and_self]
 
-private theorem weak_hitsBy_le {C : ℝ}
+theorem weak_hitsBy_le {C : ℝ}
     (hExit : ∀ D : Finset (Site d), ∀ o : D, ∀ w ∉ D,
       (weakExitLaw R D).real {labels | ∃ j, weakPrimAt labels o j = some w} ≤ C * k 2 (w - o.val))
     {o : Site d} {S : Finset (Site d)} (ho : o ∉ S) (n : ℕ) :
@@ -687,7 +679,7 @@ private theorem weak_hitsBy_le {C : ℝ}
     exact ENNReal.ofReal_le_ofReal (weakFirstHit_le hExit ho hw)
   · simp [A, hw]
 
-private theorem hit_on_history_fiber_le (unused : paperLemUnusedLabels) (mf : MeanField d R)
+theorem hit_on_history_fiber_le (unused : paperLemUnusedLabels) (mf : MeanField d R)
     (hFinite : ∀ᵐ ω ∂spreadLaw d R, ∀ z, (spreadCluster ω (spreadPc d R : ℝ) z).Finite)
     {C : ℝ}
     (hExit : ∀ D : Finset (Site d), ∀ o : D, ∀ w ∉ D,
@@ -735,15 +727,15 @@ private theorem hit_on_history_fiber_le (unused : paperLemUnusedLabels) (mf : Me
         exact mul_le_mul_of_nonneg_left (measure_mono hSub) zero_le
       · simp [hw]
 
-private def meetingBy (o : Site d) (n : ℕ) : Set (SpreadWgt d R) :=
+def meetingBy (o : Site d) (n : ℕ) : Set (SpreadWgt d R) :=
   {ω | ∃ z ∈ ordinaryPrimSites ω {o} n, z ∈ invasionSites ω 0}
 
-private theorem measurableSet_meetingBy (o : Site d) (n : ℕ) :
+theorem measurableSet_meetingBy (o : Site d) (n : ℕ) :
     MeasurableSet (meetingBy (R := R) o n) :=
   (Measurable.exists fun z => (measurable_of_countable (fun P : Finset (Site d) => z ∈ P) |>.comp
     (measurable_ordinaryPrimSites o n)).and (measurableSet_invasionSites_mem 0 z).mem).setOf
 
-private theorem meetingBy_le (unused : paperLemUnusedLabels) (mf : MeanField d R)
+theorem meetingBy_le (unused : paperLemUnusedLabels) (mf : MeanField d R)
     (hFinite : ∀ᵐ ω ∂spreadLaw d R, ∀ z, (spreadCluster ω (spreadPc d R : ℝ) z).Finite)
     {C : ℝ}
     (hExit : ∀ D : Finset (Site d), ∀ o : D, ∀ w ∉ D,
@@ -788,13 +780,13 @@ private theorem meetingBy_le (unused : paperLemUnusedLabels) (mf : MeanField d R
       refine tsum_congr fun w => ?_
       rw [ENNReal.tsum_mul_left, hPartition _ (measurableSet_invasionSites_mem 0 w)]
 
-private def invasionMeeting (o : Site d) : Set (SpreadWgt d R) :=
+def invasionMeeting (o : Site d) : Set (SpreadWgt d R) :=
   {ω | (invasionSites ω 0 ∩ invasionSites ω o).Nonempty}
 
 /-- The conditional bound of lines 650–652, integrated over any event in the
 first invasion's winning history. The ENNReal series permits an arbitrary
 history event before the convolution summability estimate is applied. -/
-private theorem invasionMeeting_le (point : paperPropPoint) (unused : paperLemUnusedLabels)
+theorem invasionMeeting_le (point : paperPropPoint) (unused : paperLemUnusedLabels)
     (percolation : paperLemPercolationInputs) (mf : MeanField d R) :
     ∃ C : ℝ, 0 < C ∧ ∀ (o : Site d) (H : Set (SpreadWgt d R)),
       MeasurableSet[winningHistoryInfo d R] H →
@@ -836,7 +828,7 @@ private theorem invasionMeeting_le (point : paperPropPoint) (unused : paperLemUn
 
 /-- Sum the radial majorant on finite sets. The inner layers are bounded by
 the outermost inner layer, and the outer layers by an inverse-square tail. -/
-private theorem radial_convolution_sum (hd : 6 < d) {i j : ℝ}
+theorem radial_convolution_sum (hd : 6 < d) {i j : ℝ}
     (hi : 1 ≤ i) (hij : i + j = 6) {r : ℕ} (hr : 0 < r) (S : Finset (Site d)) :
     (∑ w ∈ S, (shellRadius w : ℝ) ^ (i - d) *
         (max (r : ℝ) (shellRadius w : ℝ)) ^ (j - d)) ≤
@@ -916,7 +908,7 @@ private theorem radial_convolution_sum (hd : 6 < d) {i j : ℝ}
     _ = shellCount d * ∑ t ∈ Finset.Ioc 0 N, profile t := (Finset.mul_sum ..).symm
     _ ≤ _ := (mul_le_mul_of_nonneg_left hSum hCount).trans_eq (by ring)
 
-private theorem kernel_conv_finite (hd : 6 < d) :
+theorem kernel_conv_finite (hd : 6 < d) :
     ∃ K : ℝ, 0 < K ∧ ∀ (x : Site d) (S : Finset (Site d)),
       ∑ w ∈ S, k 4 w * k 2 (x - w) ≤ K * k 6 x := by
   have hd' : (6 : ℝ) < d := by exact_mod_cast hd
@@ -973,7 +965,7 @@ private theorem kernel_conv_finite (hd : 6 < d) :
 
 /-- Averaging the hitting estimate over the first invasion gives the first
 inequality in line 668. Summability lets us take real-valued probabilities. -/
-private theorem forestProb_le_convolution (meeting : ForestMeetingInput) (mf : MeanField d R)
+theorem forestProb_le_convolution (meeting : ForestMeetingInput) (mf : MeanField d R)
     {C : ℝ} (hC : 0 ≤ C)
     (hHit : ∀ (o : Site d) (H : Set (SpreadWgt d R)), MeasurableSet[winningHistoryInfo d R] H →
       spreadLaw d R (H ∩ invasionMeeting o) ≤
@@ -1050,23 +1042,23 @@ theorem propUpper_twoPoint_of_inputs (point : paperPropPoint) (unused : paperLem
 
 /-! ### Step C, infinitely many trees (lines 670–675) -/
 
-private theorem spreadAdj_translate (a u v : Site d) :
+theorem spreadAdj_translate (a u v : Site d) :
     spreadAdj R (a + u) (a + v) ↔ spreadAdj R u v := by
   simp only [spreadAdj, Pi.add_apply, add_sub_add_left_eq_sub]
 
-private def translateBond (a : Site d) (e : SpreadBond d R) : SpreadBond d R :=
+def translateBond (a : Site d) (e : SpreadBond d R) : SpreadBond d R :=
   ⟨Sym2.map (a + ·) e.val, by
     refine Sym2.inductionOn e.val (fun u v h => ?_) e.property
     exact (spreadAdj_translate a u v).mpr h⟩
 
-private theorem translateBond_injective (a : Site d) :
+theorem translateBond_injective (a : Site d) :
     Function.Injective (translateBond (R := R) a) := fun _ _ h =>
   Subtype.ext (Sym2.map.injective (fun _ _ h => add_left_cancel h) (congrArg Subtype.val h))
 
-private def translateLabels (a : Site d) (ω : SpreadWgt d R) : SpreadWgt d R :=
+def translateLabels (a : Site d) (ω : SpreadWgt d R) : SpreadWgt d R :=
   fun e => ω (translateBond a e)
 
-private theorem spreadWeight_translate (a : Site d) (ω : SpreadWgt d R) (u v : Site d) :
+theorem spreadWeight_translate (a : Site d) (ω : SpreadWgt d R) (u v : Site d) :
     spreadWeight (translateLabels a ω) u v = spreadWeight ω (a + u) (a + v) := by
   by_cases h : spreadAdj R u v
   · have h' := (spreadAdj_translate a u v).mpr h
@@ -1075,7 +1067,7 @@ private theorem spreadWeight_translate (a : Site d) (ω : SpreadWgt d R) (u v : 
   · have h' := fun h' => h ((spreadAdj_translate a u v).mp h')
     simp only [spreadWeight, dite_eq_right h, dite_eq_right h']
 
-private theorem reachable_translate {r₁ r₂ : Site d → Site d → Prop} (a : Site d)
+theorem reachable_translate {r₁ r₂ : Site d → Site d → Prop} (a : Site d)
     (edges : ∀ u v, r₁ u v ↔ r₂ (a + u) (a + v)) (u v : Site d) :
     Relation.ReflTransGen r₁ u v ↔ Relation.ReflTransGen r₂ (a + u) (a + v) := by
   refine ⟨Relation.ReflTransGen.lift (a + ·) (fun s t h => (edges s t).mp h) u v, ?_⟩
@@ -1085,7 +1077,7 @@ private theorem reachable_translate {r₁ r₂ : Site d → Site d → Prop} (a 
   simpa only [Function.onFun, ← add_assoc, neg_add_cancel, zero_add] using
     (Relation.ReflTransGen.lift (-a + ·) back _ _ h)
 
-private theorem forestAdj_translate (a : Site d) (ω : SpreadWgt d R) (u v : Site d) :
+theorem forestAdj_translate (a : Site d) (ω : SpreadWgt d R) (u v : Site d) :
     forestAdj (translateLabels a ω) u v ↔ forestAdj ω (a + u) (a + v) := by
   have hPath := reachable_translate a (u := u) (v := v) (r₁ := fun s t =>
     spreadOpened (translateLabels a ω) (spreadWeight (translateLabels a ω) u v) s t ∧
@@ -1095,13 +1087,13 @@ private theorem forestAdj_translate (a : Site d) (ω : SpreadWgt d R) (u v : Sit
         simp only [spreadOpened, spreadWeight_translate, spreadAdj_translate, WP2.sameBond, add_right_inj])
   exact and_congr (spreadAdj_translate a u v).symm (not_congr hPath)
 
-private theorem measurable_forestAdj (u v : Site d) :
+theorem measurable_forestAdj (u v : Site d) :
     Measurable (fun ω : SpreadWgt d R => forestAdj ω u v) :=
   measurable_const.and (measurable_reachable (fun s t =>
     (measurable_const.and ((measurable_spreadWeight s t).le' (measurable_spreadWeight u v))).and
       measurable_const) u v).not
 
-private theorem forest_stationary (o x : Site d) :
+theorem forest_stationary (o x : Site d) :
     (spreadLaw d R).real {ω | Relation.ReflTransGen (forestAdj ω) o x} = forestProb d R (x - o) := by
   let A : Set (SpreadWgt d R) := {ω | Relation.ReflTransGen (forestAdj ω) 0 (x - o)}
   have hA : MeasurableSet A := (measurable_reachable measurable_forestAdj 0 (x - o)).setOf
@@ -1118,7 +1110,7 @@ private theorem forest_stationary (o x : Site d) :
 
 /-- The finite-seed argument in lines 670–675. For each tuple size, the pair
 probabilities vanish as the spacing tends to infinity. -/
-private theorem infinitelyManyTrees_of_decay (hd : 6 < d) {C : ℝ} (hC : 0 ≤ C)
+theorem infinitelyManyTrees_of_decay (hd : 6 < d) {C : ℝ} (hC : 0 ≤ C)
     (hBound : ∀ x : Site d, forestProb d R x ≤ C * k 6 x) :
     infinitelyManyTrees d R := by
   let μ := spreadLaw d R

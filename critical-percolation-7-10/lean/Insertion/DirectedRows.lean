@@ -1,5 +1,10 @@
-import Insertion.DirectedChecks
-import Insertion.MarkedPrice
+module
+
+public import Insertion.DirectedChecks
+public import Insertion.MarkedPrice
+
+@[expose] public section
+
 
 /-! P04 and P11–P15, lines 664–689, 707–726, 749–755 and 769–795.
 The row certificates use the same order arrays for both the quotient

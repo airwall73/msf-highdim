@@ -1,7 +1,12 @@
-import Insertion.CutDirectedZero
-import Insertion.SpatialStart
-import C710.Proofs.FirstGreen
-import C710.Proofs.TriangleBounds
+module
+
+public import Insertion.CutDirectedZero
+public import Insertion.SpatialStart
+public import C710.Proofs.FirstGreen
+public import C710.Proofs.TriangleBounds
+
+@[expose] public section
+
 
 /-! M13, line 1556 and N17, lines 655–660. The price for a single
 open detour can be obtained by transporting the initial estimate. -/

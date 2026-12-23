@@ -1,4 +1,9 @@
-import Insertion.TollCollect
+module
+
+public import Insertion.TollCollect
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The summed estimate handles a whole visit, a single diagonal direction, and the previous site. -/
 noncomputable section

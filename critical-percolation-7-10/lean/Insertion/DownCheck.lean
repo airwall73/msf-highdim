@@ -1,5 +1,10 @@
-import Insertion.DownMatrix
-import Insertion.ArcCut
+module
+
+public import Insertion.DownMatrix
+public import Insertion.ArcCut
+
+@[expose] public section
+
 
 /-! M17–M19 (1529–1533 and 1571–1575). Check polynomial charges against both lower matrix columns using integer arithmetic only. -/
 namespace C710.NoBLE.Finite.Down

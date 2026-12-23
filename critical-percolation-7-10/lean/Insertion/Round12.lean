@@ -1,6 +1,11 @@
-import Insertion.LocalOrders
-import Insertion.ExpansionPrices
-import Insertion.PivotChecks
+module
+
+public import Insertion.LocalOrders
+public import Insertion.ExpansionPrices
+public import Insertion.PivotChecks
+
+@[expose] public section
+
 
 /-! Round 12. From fixed positive diagrams and single-order NoBLE
 comparisons to the claim at lines 57–77. -/

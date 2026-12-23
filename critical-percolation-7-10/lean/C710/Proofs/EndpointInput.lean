@@ -1,4 +1,9 @@
-import C710.Proofs.JetLimit
+module
+
+public import C710.Proofs.JetLimit
+
+@[expose] public section
+
 
 /-! Endpoint Fourier data, constructed both for the critical quotient
 and the finite reference walk. -/

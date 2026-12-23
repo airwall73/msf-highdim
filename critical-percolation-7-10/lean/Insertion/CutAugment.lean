@@ -1,4 +1,9 @@
-import Insertion.CutFlow
+module
+
+public import Insertion.CutFlow
+
+@[expose] public section
+
 
 /-! M13, line 1556. Find two directed unit flows sharing no arc.
 The second flow is allowed to cross a used bond in reverse. -/

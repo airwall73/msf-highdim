@@ -1,4 +1,9 @@
-import C710.Proofs.Weights
+module
+
+public import C710.Proofs.Weights
+
+@[expose] public section
+
 
 /-! Passing the two uniform lace estimates to a single critical kernel. -/
 

@@ -1,5 +1,10 @@
-import Insertion.CutLeading
-import Insertion.CutSlopes
+module
+
+public import Insertion.CutLeading
+public import Insertion.CutSlopes
+
+@[expose] public section
+
 
 /-! INIT and P04, lines 576, 664–677, 749–755 and 769–795.
 Apply the same comparison to the initial point and all five segments. -/

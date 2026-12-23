@@ -1,4 +1,9 @@
-import Insertion.LocalSquare
+module
+
+public import Insertion.LocalSquare
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Average the mass of the exterior pair. When the endpoints agree, one of the two factors has its atom removed. -/
 noncomputable section

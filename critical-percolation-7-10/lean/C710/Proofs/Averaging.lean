@@ -1,4 +1,9 @@
-import C710.Proofs.Slabs
+module
+
+public import C710.Proofs.Slabs
+
+@[expose] public section
+
 
 /-! Disjoint separating shells and the point estimate of (4). -/
 

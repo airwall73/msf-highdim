@@ -1,4 +1,9 @@
-import C710.Proofs.GeneralInterior
+module
+
+public import C710.Proofs.GeneralInterior
+
+@[expose] public section
+
 
 /-! Recovering the matrix of second moments from the infrared expansion. -/
 noncomputable section

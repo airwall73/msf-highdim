@@ -1,4 +1,9 @@
-import C710.Proofs.CriterionCut
+module
+
+public import C710.Proofs.CriterionCut
+
+@[expose] public section
+
 
 /-! The walk comparison and the low multiplier bound in the critical application. -/
 

@@ -1,4 +1,9 @@
-import Insertion.OrdinaryZ
+module
+
+public import Insertion.OrdinaryZ
+
+@[expose] public section
+
 
 /-! S12, S14. Two finite cosine sums suffice (lines 176–195,
 450–456 and 491–506). No unweighted test is needed. The ordinary

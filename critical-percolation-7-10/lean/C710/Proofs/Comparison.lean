@@ -1,5 +1,10 @@
-import C710.Proofs.BallCount
-import C710.Proofs.Cube
+module
+
+public import C710.Proofs.BallCount
+public import C710.Proofs.Cube
+
+@[expose] public section
+
 
 /-! The comparisons in (11) and the tighter inputs on line 497. -/
 

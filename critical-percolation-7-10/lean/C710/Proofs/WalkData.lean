@@ -1,5 +1,10 @@
-import C710.Proofs.EndpointInput
-import C710.Proofs.ReferenceMode
+module
+
+public import C710.Proofs.EndpointInput
+public import C710.Proofs.ReferenceMode
+
+@[expose] public section
+
 
 /-! The finite-range reference quotient as a second set of endpoint data. -/
 noncomputable section

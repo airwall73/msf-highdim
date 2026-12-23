@@ -1,4 +1,9 @@
-import Insertion.StripLayer
+module
+
+public import Insertion.StripLayer
+
+@[expose] public section
+
 
 /-! M13 (1556). The endpoint lies outside the first shell. At
 lengths four and five, separate the inner and outer possibilities. -/

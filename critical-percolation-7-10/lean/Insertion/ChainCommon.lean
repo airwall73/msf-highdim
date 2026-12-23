@@ -1,5 +1,10 @@
-import Insertion.ChainVisit
-import Insertion.ChainTwin
+module
+
+public import Insertion.ChainVisit
+public import Insertion.ChainTwin
+
+@[expose] public section
+
 
 /-! M17–M19, 1159–1205 and 1571–1575. Sum over all new
 sources in the common part. The bound retains the deleted

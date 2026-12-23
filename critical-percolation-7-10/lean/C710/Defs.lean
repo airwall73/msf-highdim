@@ -1,7 +1,12 @@
-import C710.Vendor.Percolation.Bond
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Combinatorics.SimpleGraph.Circulant
-import Mathlib.Data.Set.Card
+module
+
+public import C710.Vendor.Percolation.Bond
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Combinatorics.SimpleGraph.Circulant
+public import Mathlib.Data.Set.Card
+
+@[expose] public section
+
 
 /-! The lattice and Bernoulli bond model of §§1–2, paper.tex 49–55 and 108. -/
 

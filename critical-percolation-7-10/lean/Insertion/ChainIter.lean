@@ -1,4 +1,9 @@
-import Insertion.ChainStep
+module
+
+public import Insertion.ChainStep
+
+@[expose] public section
+
 
 /-! M17–M19, 1571–1575. Five inequalities for one transition
 control all further orders. The third row charges one additional

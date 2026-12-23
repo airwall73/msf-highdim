@@ -1,4 +1,9 @@
-import Insertion.ShellBound
+module
+
+public import Insertion.ShellBound
+
+@[expose] public section
+
 
 /-! Q07 and N15, lines 558–574. The exact price for a walk of total
 length s preceded by a prescribed number of unmarked steps. No
@@ -63,7 +68,7 @@ theorem part_eq (l : ℕ) (x : Point) :
     refine tsum_congr fun t => ?_
     exact average_real (part_pos l t) x
 
-private theorem push (u : Point → ℝ) {s : ℕ} {c a b : ℝ}
+theorem push (u : Point → ℝ) {s : ℕ} {c a b : ℝ}
     (h : ∀ y, c*u y = (a+b*euclidean y^2)*P s y) (x : Point) :
     (s+1:ℝ)*c*Lace.average nnSteps u x =
       (((s+1:ℝ)*a + b*((s+1:ℝ)+((s:ℝ)-1)*euclidean x^2)) * P (s+1) x) := by

@@ -1,5 +1,10 @@
-import Insertion.MarkedLap
-import Insertion.MarkedModes
+module
+
+public import Insertion.MarkedLap
+public import Insertion.MarkedModes
+
+@[expose] public section
+
 
 /-! N24, lines 707–726. Integrate the four terms against the orbit mode. -/
 noncomputable section

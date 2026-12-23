@@ -1,4 +1,9 @@
-import Insertion.ChainIter
+module
+
+public import Insertion.ChainIter
+
+@[expose] public section
+
 
 /-! M17–M19 (1571–1575). Include the extra directed history
 with its actual displacement. The initial comparison has only

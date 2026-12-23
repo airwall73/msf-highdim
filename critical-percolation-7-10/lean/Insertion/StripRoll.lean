@@ -1,5 +1,10 @@
-import Insertion.StripOrder
-import Insertion.StripPeel
+module
+
+public import Insertion.StripOrder
+public import Insertion.StripPeel
+
+@[expose] public section
+
 
 /-! M13 (1091–1108, 1159–1173 and 1556). Stop after ten
 exposed edges in total, reserving at least two for either arm. -/

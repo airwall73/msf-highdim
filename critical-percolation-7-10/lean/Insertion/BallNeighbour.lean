@@ -1,5 +1,10 @@
-import Insertion.Puncture
-import Insertion.FourStep
+module
+
+public import Insertion.Puncture
+public import Insertion.FourStep
+
+@[expose] public section
+
 
 /-! S06–S08, lines 456–484. The neighbour term in both HKS tests,
 including the outside factor of z in the improvement step. -/
@@ -11,7 +16,7 @@ open scoped ENNReal
 
 variable {d R : ℕ} {p : unitInterval}
 
-private theorem positive_conv {f g : Site d → ℝ} (hf : Summable f) (hg : Summable g)
+theorem positive_conv {f g : Site d → ℝ} (hf : Summable f) (hg : Summable g)
     (hf' : ∀ x, 0 ≤ f x) (hg' : ∀ x, 0 ≤ g x) :
     conv (fun x => ENNReal.ofReal (f x)) (fun x => ENNReal.ofReal (g x)) =
       fun x => ENNReal.ofReal (convolution f g x) := by
@@ -20,7 +25,7 @@ private theorem positive_conv {f g : Site d → ℝ} (hf : Summable f) (hg : Sum
     (fun y => mul_nonneg (hf' y) (hg' _)) (conv_terms hf hg x)]
   exact tsum_congr fun y => (ENNReal.ofReal_mul (hf' y)).symm
 
-private theorem steps (hr : 0 < R) :
+theorem steps (hr : 0 < R) :
     let S := ballSteps (d+1) R
     0 ≤ h₂ d R ∧
       (∀ x ∈ S, convPow (positiveStep S) 2 x ≤ ENNReal.ofReal (h₂ d R)) ∧

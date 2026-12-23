@@ -1,5 +1,10 @@
-import C710.Proofs.Deletion
-import C710.Proofs.Slabs
+module
+
+public import C710.Proofs.Deletion
+public import C710.Proofs.Slabs
+
+@[expose] public section
+
 
 /-! A two-level pivotal comparison without differentiating an infinite-volume sum. -/
 noncomputable section

@@ -1,6 +1,11 @@
-import Insertion.Round13
-import Insertion.DirectedRows
-import Insertion.SpatialTests
+module
+
+public import Insertion.Round13
+public import Insertion.DirectedRows
+public import Insertion.SpatialTests
+
+@[expose] public section
+
 
 /-! THM, lines 57–77. The directed tests at start (576, 784) and on
 the five segments (664–677, 749–755, 769–795, 1571–1592) are open.

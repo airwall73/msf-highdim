@@ -1,5 +1,10 @@
-import MSF.Highdim.StatementsA
-import MSF.ModelChecks
+module
+
+public import MSF.Highdim.StatementsA
+public import MSF.ModelChecks
+
+@[expose] public section
+
 
 /-! Statements of numbered results seventeen through thirty-four of the manuscript.
 Line numbers refer to paper/main.tex. -/
@@ -10,6 +15,7 @@ namespace MSF.Highdim
 
 open MeasureTheory Set
 open WP2 (Site box rad)
+open WP2.ModelChecks
 open scoped BigOperators Classical
 
 variable {d R : ℕ} {D : Finset (Site d)}
@@ -17,26 +23,26 @@ variable {d R : ℕ} {D : Finset (Site d)}
 /-! Line 446 fixes the range and assumes (MF) in dimension greater than six
 throughout the proof. The level cutoffs are fixed at lines 1247–1256. -/
 
-private def pathInSet (A : Set (Site d)) (edge : Site d → Site d → Prop)
+def pathInSet (A : Set (Site d)) (edge : Site d → Site d → Prop)
     (x y : Site d) : Prop :=
   x ∈ A ∧ y ∈ A ∧ Relation.ReflTransGen (fun u v => u ∈ A ∧ v ∈ A ∧ edge u v) x y
 
-private def cubeRim (R : ℕ) (B : Set (Site d)) : Set (Site d) :=
+def cubeRim (R : ℕ) (B : Set (Site d)) : Set (Site d) :=
   {u ∈ B | ∃ v ∉ B, spreadAdj R u v}
 
-private def localTargetTest (ω : WeakExitWgt R D) (h : ℝ) (x : Site d) (L : ℕ)
+def localTargetTest (ω : WeakExitWgt R D) (h : ℝ) (x : Site d) (L : ℕ)
     (z : Site d) : Prop :=
   let B := box x L
   let T := (D : Set (Site d)) ∩ B
   let openEdge := spreadOpened (weakExitExtend ω) ((spreadPc d R : ℝ) + h)
   ∃ y, pathInSet T openEdge z y ∧ (y ∈ cubeRim R B ∨ ∃ w ∉ D, openEdge y w)
 
-private def explorationCutoffBounds (d R : ℕ) (b_max : ℝ) : Prop :=
+def explorationCutoffBounds (d R : ℕ) (b_max : ℝ) : Prop :=
   0 < b_max ∧ 3 * b_max / 2 < (spreadPc d R : ℝ) ∧ (spreadPc d R : ℝ) + 2 * b_max < 1
 
-private def localTestRadius (c_arm h : ℝ) : ℕ := ⌊c_arm / Real.sqrt h⌋₊
+def localTestRadius (c_arm h : ℝ) : ℕ := ⌊c_arm / Real.sqrt h⌋₊
 
-private def localTestBounds (d R : ℕ) (h₀ c_arm : ℝ) : Prop :=
+def localTestBounds (d R : ℕ) (h₀ c_arm : ℝ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ h : ℝ, 0 < h → h ≤ h₀ →
     (∀ m : ℕ, 1 ≤ m → (m : ℝ) ≤ c_arm / Real.sqrt h →
       (spreadLaw d R).real {ω | ∃ y ∈ spreadCluster ω ((spreadPc d R : ℝ) + h) 0,
@@ -66,10 +72,10 @@ def paperLemLocalTests : Prop :=
       ∃ h₀ : ℝ, 0 < h₀ ∧ h₀ ≤ b_max ∧
         ∃ c_arm : ℝ, 0 < c_arm ∧ localTestBounds d R h₀ c_arm
 
-private def localTargetTestCount (ω : WeakExitWgt R D) (h : ℝ) (x : Site d) (r L : ℕ) : ℕ :=
+def localTargetTestCount (ω : WeakExitWgt R D) (h : ℝ) (x : Site d) (r L : ℕ) : ℕ :=
   {z ∈ box x r | z ∈ D ∧ localTargetTest ω h x L z}.ncard
 
-private def targetDensityBounds (d R : ℕ) (h₀ c_arm : ℝ) : Prop :=
+def targetDensityBounds (d R : ℕ) (h₀ c_arm : ℝ) : Prop :=
   ∃ C : ℝ, 0 < C ∧
     ∀ (h s : ℝ), 0 < h → h ≤ h₀ → 1 ≤ s → ∀ r : ℕ, 1 ≤ r →
       let L := localTestRadius c_arm h
@@ -104,17 +110,17 @@ def paperLemTargetDensity : Prop :=
       ∃ h₀ : ℝ, 0 < h₀ ∧ h₀ ≤ b_max ∧ ∃ c_arm : ℝ, 0 < c_arm ∧
         localTestBounds d R h₀ c_arm ∧ targetDensityBounds d R h₀ c_arm
 
-private def weakPrefixRetained (ω : WeakExitWgt R D) (o : D) (n : ℕ) : Prop :=
+def weakPrefixRetained (ω : WeakExitWgt R D) (o : D) (n : ℕ) : Prop :=
   ∀ j < n, ∃ z ∈ D, weakPrimAt ω o j = some z
 
 /-- The first visit is the seed, so a retained n-vertex prefix ends at step n - 1. -/
-private def weakPrefixSites (ω : WeakExitWgt R D) (o : D) (n : ℕ) : Finset (Site d) :=
+def weakPrefixSites (ω : WeakExitWgt R D) (o : D) (n : ℕ) : Finset (Site d) :=
   weakPrimVisited ω o (n - 1)
 
-private def preContactMoment (R : ℕ) (o : D) (b : ℝ) (j : ℕ) : ℝ :=
+def preContactMoment (R : ℕ) (o : D) (b : ℝ) (j : ℕ) : ℝ :=
   ∫ ω, (X_b ω o b : ℝ) ^ j ∂weakExitLaw R D
 
-private theorem weakExitLaw_isProbabilityMeasure (D : Finset (Site d)) :
+theorem weakExitLaw_isProbabilityMeasure (D : Finset (Site d)) :
     IsProbabilityMeasure (weakExitLaw R D) := by
   classical
   unfold weakExitLaw
@@ -122,7 +128,7 @@ private theorem weakExitLaw_isProbabilityMeasure (D : Finset (Site d)) :
   intro e
   split <;> infer_instance
 
-private theorem V_b_subset_domain (ω : WeakExitWgt R D) (o : D) (b : ℝ) :
+theorem V_b_subset_domain (ω : WeakExitWgt R D) (o : D) (b : ℝ) :
     V_b ω o b ⊆ (D : Set (Site d)) := by
   rintro z ⟨n, hz, hBefore⟩
   by_contra hOutside
@@ -142,7 +148,7 @@ theorem X_b_antitone (ω : WeakExitWgt R D) (o : D) : Antitone (X_b ω o) := by
   rintro z ⟨n, hz, hBefore⟩
   exact ⟨n, hz, fun i hi x hx hTarget => hBefore i hi x hx (hTargets hTarget)⟩
 
-private theorem measurable_weakWeight (u v : Site d) :
+theorem measurable_weakWeight (u v : Site d) :
     Measurable (fun ω : WeakExitWgt R D => spreadWeight (weakExitExtend ω) u v) := by
   unfold spreadWeight
   split
@@ -156,8 +162,7 @@ section
 
 local instance statementsBOptionMeasurable {α : Type*} : MeasurableSpace (Option α) := ⊤
 
-open private chooseEdge measurable_chooseEdge from MSF.ModelChecks in
-private theorem measurable_weakPrimNext {seen : WeakExitWgt R D → Finset (Site d)}
+theorem measurable_weakPrimNext {seen : WeakExitWgt R D → Finset (Site d)}
     (hSeen : Measurable seen) : Measurable (fun ω => weakPrimNext ω (seen ω)) := by
   let eligible (ω) (e : Site d × Site d) :=
     seen ω ⊆ D ∧ e.1 ∈ seen ω ∧ e.2 ∉ seen ω ∧ spreadAdj R e.1 e.2
@@ -191,7 +196,7 @@ private theorem measurable_weakPrimNext {seen : WeakExitWgt R D → Finset (Site
     if ∃ e, e ∈ minimizers ω then some (chooseEdge (0, 0) (minimizers ω)) else none
   by_cases h : ∃ e, e ∈ minimizers ω <;> simp [chooseEdge, h]
 
-private theorem measurable_weakPrimAt {R : ℕ} (o : D) (n : ℕ) :
+theorem measurable_weakPrimAt {R : ℕ} (o : D) (n : ℕ) :
     Measurable (fun ω : WeakExitWgt R D => weakPrimAt ω o n) := by
   have hVisited (j : ℕ) : Measurable (fun ω : WeakExitWgt R D => weakPrimVisited ω o j) := by
     induction j with
@@ -205,7 +210,7 @@ private theorem measurable_weakPrimAt {R : ℕ} (o : D) (n : ℕ) :
   | succ j =>
     exact (measurable_of_countable (Option.map Prod.snd)).comp (measurable_weakPrimNext (hVisited j))
 
-private theorem measurable_reflTransGen {Ω A : Type*} [MeasurableSpace Ω] [Countable A]
+theorem measurable_reflTransGen {Ω A : Type*} [MeasurableSpace Ω] [Countable A]
     {edge : Ω → A → A → Prop} (hEdge : ∀ u v, Measurable (fun ω => edge ω u v)) (x y : A) :
     Measurable (fun ω => Relation.ReflTransGen (edge ω) x y) := by
   have hChain (u : A) (l : List A) : Measurable (fun ω => List.IsChain (edge ω) (u :: l)) := by
@@ -219,7 +224,7 @@ private theorem measurable_reflTransGen {Ω A : Type*} [MeasurableSpace Ω] [Cou
   simp_rw [hPath]
   exact .exists fun l => (hChain x l).and measurable_const
 
-private theorem measurable_X_b (o : D) (b : ℝ) :
+theorem measurable_X_b (o : D) (b : ℝ) :
     Measurable (fun ω : WeakExitWgt R D => X_b ω o b) := by
   have hTarget (x : Site d) : Measurable (fun ω : WeakExitWgt R D => x ∈ S_b ω b) :=
     measurable_const.or (measurable_const.and (.exists fun y => measurable_const.and
@@ -232,7 +237,7 @@ private theorem measurable_X_b (o : D) (b : ℝ) :
 
 end
 
-private theorem preContactMoment_antitone (o : D) (j : ℕ) :
+theorem preContactMoment_antitone (o : D) (j : ℕ) :
     Antitone (fun b => preContactMoment R o b j) := by
   intro a b hab
   let : IsProbabilityMeasure (weakExitLaw R D) := weakExitLaw_isProbabilityMeasure D
@@ -270,7 +275,7 @@ theorem preContactMoment_extend_cutoff (o : D) (j : ℕ) {hBar h₀ C b : ℝ}
       _ ≤ _ := mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (hRatio.trans (le_max_right _ _)) hC) (by positivity)
 
-private def isVolumeExponent (d R : ℕ) (h₀ t : ℝ) : Prop :=
+def isVolumeExponent (d R : ℕ) (h₀ t : ℝ) : Prop :=
   ∀ j : ℕ, 1 ≤ j → ∃ C : ℝ, 0 < C ∧
     ∀ D : Finset (Site d), ∀ (o : D), ∀ b : ℝ, 0 < b → b ≤ h₀ →
       preContactMoment R o b j ≤ C * b ^ (-(j : ℝ) * t)
@@ -284,7 +289,7 @@ theorem isVolumeExponent_two_extend_cutoff {hBar h₀ : ℝ} (hBarPos : 0 < hBar
     mul_pos hC (zero_lt_one.trans_le (le_max_left _ _)),
     fun D o b hb hb₀ => preContactMoment_extend_cutoff o j hBarPos hC.le (hBound D o) hb hb₀⟩
 
-private def capacityVolumeBounds (d R : ℕ) (h₀ : ℝ) : Prop :=
+def capacityVolumeBounds (d R : ℕ) (h₀ : ℝ) : Prop :=
   (∀ A : ℝ, 0 < A →
     (∀ H : ℝ, 0 < H → ∃ c_H : ℝ, 0 < c_H ∧ ∃ C_H : ℝ, 0 < C_H ∧
       ∀ D : Finset (Site d), ∀ (o : D), ∀ n : ℕ, 1 ≤ n →
@@ -322,12 +327,12 @@ def capacityVolumeAtCutoffs : Prop :=
     ∀ (armMax c_cube absorbCoeff : ℝ) (cut : Cutoffs d R armMax c_cube absorbCoeff),
       capacityVolumeBounds d R cut.h_0
 
-private def gridOrigin (r : ℕ) (i : Site d) : Site d := fun j => (r : ℤ) * i j
+def gridOrigin (r : ℕ) (i : Site d) : Site d := fun j => (r : ℤ) * i j
 
-private def gridCube (r : ℕ) (i : Site d) : Set (Site d) :=
+def gridCube (r : ℕ) (i : Site d) : Set (Site d) :=
   {z | ∀ j, gridOrigin r i j ≤ z j ∧ z j < gridOrigin r i j + (r : ℤ)}
 
-private abbrev labelsInBox (R : ℕ) (B : Set (Site d)) : MeasurableSpace (SpreadWgt d R) :=
+abbrev labelsInBox (R : ℕ) (B : Set (Site d)) : MeasurableSpace (SpreadWgt d R) :=
   MeasurableSpace.comap
     (fun (ω : SpreadWgt d R) (e : {e : SpreadBond d R // ∀ z ∈ e.val, z ∈ B}) => ω e.val)
     inferInstance
@@ -374,7 +379,7 @@ def paperLemFlaggedCubes : Prop :=
                 ({i | ω ∈ flag i ∧ ∃ z ∈ U, z ∈ gridCube r i}.ncard : ℝ)}
               ≤ Real.exp (-c * Real.sqrt n)
 
-private def postContactSites (ω : WeakExitWgt R D) (o : D) (n : ℕ) (h : ℝ) :
+def postContactSites (ω : WeakExitWgt R D) (o : D) (n : ℕ) (h : ℝ) :
     Finset (Site d) :=
   (weakPrefixSites ω o n).filter (fun z => z ∈ C_b ω h)
 
@@ -445,7 +450,7 @@ def paperPropExactMoment : Prop :=
         localTestBounds d R h₀ c_arm ∧ targetDensityBounds d R h₀ c_arm ∧
         isVolumeExponent d R h₀ 2
 
-private def linearPrefixEnergyBounds (d R : ℕ) (h₀ : ℝ) : Prop :=
+def linearPrefixEnergyBounds (d R : ℕ) (h₀ : ℝ) : Prop :=
   ∀ a : ℝ, 2 / ((d : ℝ) - 2) < a → a < 1 / 2 →
     ∃ C : ℝ, 0 < C ∧ ∀ H : ℝ, 0 < H → ∃ C_H : ℝ, 0 < C_H ∧
       ∀ D : Finset (Site d), ∀ (o : D), ∀ n : ℕ, 1 ≤ n →
@@ -484,14 +489,14 @@ def corPrefixEnergyAtCutoffs : Prop :=
     ∀ (armMax c_cube absorbCoeff : ℝ) (cut : Cutoffs d R armMax c_cube absorbCoeff),
       linearPrefixEnergyBounds d R cut.h_0
 
-private def interiorWinningEdges (ω : WeakExitWgt R D) (o : D) (m : ℕ) :
+def interiorWinningEdges (ω : WeakExitWgt R D) (o : D) (m : ℕ) :
     Set (Site d × Site d) :=
   {e | e.1 ∈ D ∧ e.2 ∈ D ∧ ∃ j : ℕ, j + 1 < m ∧ weakPrimEdge ω o j = some e}
 
-private def heavyInteriorCount (ω : WeakExitWgt R D) (o : D) (m : ℕ) (q : ℝ) : ℕ :=
+def heavyInteriorCount (ω : WeakExitWgt R D) (o : D) (m : ℕ) (q : ℝ) : ℕ :=
   {e ∈ interiorWinningEdges ω o m | q < spreadWeight (weakExitExtend ω) e.1 e.2}.ncard
 
-private def testedClusterDiameter (ω : WeakExitWgt R D) (o : D) (m : ℕ) (q s : ℝ) : Prop :=
+def testedClusterDiameter (ω : WeakExitWgt R D) (o : D) (m : ℕ) (q s : ℝ) : Prop :=
   let E := interiorWinningEdges ω o m
   let step := fun u v => ((u, v) ∈ E ∨ (v, u) ∈ E) ∧ spreadOpened (weakExitExtend ω) q u v
   ∃ x y, s ≤ (rad (x - y) : ℝ) ∧ Relation.ReflTransGen step x y
@@ -531,7 +536,7 @@ def paperLemClusterTests : Prop :=
             Real.exp (C * (m : ℝ) * (p - q) ^ (2 : ℕ)) *
               Real.sqrt ((weakExitLaw R D).real {ω | testedClusterDiameter ω o m q s}))
 
-private def preContactRadius (ω : WeakExitWgt R D) (o : D) (b : ℝ) : ℕ :=
+def preContactRadius (ω : WeakExitWgt R D) (o : D) (b : ℝ) : ℕ :=
   (D.filter fun z => z ∈ V_b ω o b).sup (fun z => rad (z - o.val))
 
 /-- `prop:prefix-radius` (paper lines 2234–2241).
@@ -560,9 +565,8 @@ def paperPropPrefixRadius : Prop :=
           (∑' z : {z : Site d // r ≤ (rad (z - o.val) : ℝ)}, f_b R o b z.val) ≤
             b ^ (-2 : ℤ) * tail
 
-open private cubeTwoPointBounds rootMass from MSF.Highdim.StatementsA
 
-private def dyadicExplorationBounds (d R : ℕ) (c_cube C : ℝ) : Prop :=
+def dyadicExplorationBounds (d R : ℕ) (c_cube C : ℝ) : Prop :=
   ∀ (armMax absorbCoeff : ℝ) (cut : Cutoffs d R armMax c_cube absorbCoeff),
     ∀ D : Finset (Site d), ∀ (o : D), ∀ b : ℝ, 0 < b → b ≤ cut.b_max →
       (∀ y : Site d, a_b R o b y - a_b R o (2 * b) y ≤ C * b * conv (oneR R) (f_b R o b) y) ∧
@@ -612,14 +616,14 @@ def paperLemDyadicDensity : Prop :=
       ∃ C : ℝ, 0 < C ∧ ∀ D : Finset (Site d), ∀ (o : D), ∀ x : Site d,
         F_D R o cut.b_star x ≤ C * k 2 (x - o.val)
 
-private def ordinaryPrimNext (ω : SpreadWgt d R) (seen : Finset (Site d)) :
+def ordinaryPrimNext (ω : SpreadWgt d R) (seen : Finset (Site d)) :
     Option (Site d × Site d) :=
   let eligible (e : Site d × Site d) :=
     e.1 ∈ seen ∧ e.2 ∉ seen ∧ spreadAdj R e.1 e.2
   let label (e : Site d × Site d) := spreadWeight ω e.1 e.2
   if h : ∃ e, eligible e ∧ ∀ e', eligible e' → label e ≤ label e' then some h.choose else none
 
-private def ordinaryPrimSites (ω : SpreadWgt d R) (initial : Finset (Site d)) :
+def ordinaryPrimSites (ω : SpreadWgt d R) (initial : Finset (Site d)) :
     ℕ → Finset (Site d)
   | 0 => initial
   | n + 1 =>
@@ -628,15 +632,15 @@ private def ordinaryPrimSites (ω : SpreadWgt d R) (initial : Finset (Site d)) :
     | some e => insert e.2 seen
     | none => seen
 
-private def bondAcross (e : SpreadBond d R) (A B : Set (Site d)) : Prop :=
+def bondAcross (e : SpreadBond d R) (A B : Set (Site d)) : Prop :=
   (∃ x ∈ e.val, x ∈ A) ∧ (∃ y ∈ e.val, y ∈ B)
 
-private def prefixFrontier (e : SpreadBond d R) (P : Finset (Site d)) : Prop :=
+def prefixFrontier (e : SpreadBond d R) (P : Finset (Site d)) : Prop :=
   bondAcross e (P : Set (Site d)) (P : Set (Site d))ᶜ
 
 /-- The completion step counts winning edges, so step n is visit n + 1.
 Before the rim, the full-lattice and cube invasions use the same frontier. -/
-private def completionStep (ω : SpreadWgt d R) (o : Site d) (ℓ : ℝ) (m lambda_P : ℕ) : Option ℕ :=
+def completionStep (ω : SpreadWgt d R) (o : Site d) (ℓ : ℝ) (m lambda_P : ℕ) : Option ℕ :=
   let B := box o ⌊ℓ⌋₊
   if h : ∃ n : ℕ, m ≤ n + 1 ∧ n + 1 ≤ lambda_P * m ∧
       let P := ordinaryPrimSites ω {o} n
@@ -644,26 +648,26 @@ private def completionStep (ω : SpreadWgt d R) (o : Site d) (ℓ : ℝ) (m lamb
       ∀ e : SpreadBond d R, prefixFrontier e P → spreadPc d R < ω e
   then some (Nat.find h) else none
 
-private def ordinaryWinner (ω : SpreadWgt d R) (o : Site d) (j : ℕ) :
+def ordinaryWinner (ω : SpreadWgt d R) (o : Site d) (j : ℕ) :
     (Site d × Site d) × ℝ :=
   let e := (ordinaryPrimNext ω (ordinaryPrimSites ω {o} j)).getD (o, o)
   (e, spreadWeight ω e.1 e.2)
 
 /-- A successful record gives the visit count and the ordered winners and labels.
 Visit count zero represents failure. Entries past the recorded winners are fixed. -/
-private def completionRecord (ω : SpreadWgt d R) (o : Site d) (ℓ : ℝ) (m lambda_P : ℕ) :
+def completionRecord (ω : SpreadWgt d R) (o : Site d) (ℓ : ℝ) (m lambda_P : ℕ) :
     ℕ × (ℕ → (Site d × Site d) × ℝ) :=
   match completionStep ω o ℓ m lambda_P with
   | none => (0, fun _ => ((o, o), 0))
   | some n => (n + 1, fun j => if j < n then ordinaryWinner ω o j else ((o, o), 0))
 
-private abbrev completionRecordInfo (R : ℕ) (o : Site d) (ℓ : ℝ) (m lambda_P : ℕ) :
+abbrev completionRecordInfo (R : ℕ) (o : Site d) (ℓ : ℝ) (m lambda_P : ℕ) :
     MeasurableSpace (SpreadWgt d R) :=
   MeasurableSpace.comap (fun ω : SpreadWgt d R => completionRecord ω o ℓ m lambda_P) inferInstance
 
 /-- The maximum over the compared winning labels and p_c on the final frontier.
 An entirely exterior edge uses the ordinary uniform law with lower endpoint zero. -/
-private def completionThreshold (ω : SpreadWgt d R) (o : Site d) (n : ℕ)
+def completionThreshold (ω : SpreadWgt d R) (o : Site d) (n : ℕ)
     (e : SpreadBond d R) : unitInterval :=
   if prefixFrontier e (ordinaryPrimSites ω {o} n) then
     sSup {l : unitInterval | l = spreadPc d R ∨ ∃ j < n,
@@ -700,15 +704,15 @@ def paperLemCompletedLaw : Prop :=
         (∫ ω in H, ∏ e ∈ es, ((volume : Measure unitInterval).map
           (Icc.convexComb (threshold ω e) 1)).real (B e) ∂spreadLaw d R)
 
-private def completionSize (ε ℓ : ℝ) : ℕ := ⌊ε * ℓ ^ (4 : ℕ)⌋₊
+def completionSize (ε ℓ : ℝ) : ℕ := ⌊ε * ℓ ^ (4 : ℕ)⌋₊
 
-private def completedInHalfCube (ω : SpreadWgt d R) (o : Site d) (ℓ : ℝ)
+def completedInHalfCube (ω : SpreadWgt d R) (o : Site d) (ℓ : ℝ)
     (m lambda_P n : ℕ) : Prop :=
   let P := ordinaryPrimSites ω {o} n
   completionStep ω o ℓ m lambda_P = some n ∧
     (P : Set (Site d)) ⊆ box o ⌊ℓ / 2⌋₊ ∧ m ≤ P.card ∧ P.card ≤ lambda_P * m
 
-private def completionLocationBounds (d R lambda_P : ℕ) (ε : ℝ) : Prop :=
+def completionLocationBounds (d R lambda_P : ℕ) (ε : ℝ) : Prop :=
   ∃ ℓ₀ : ℝ, 0 ≤ ℓ₀ ∧ ∀ ℓ : ℝ, ℓ₀ ≤ ℓ → ∀ o : Site d,
     let m := completionSize ε ℓ
     (3 / 4 : ℝ) ≤ (spreadLaw d R).real {ω | ∃ n, completedInHalfCube ω o ℓ m lambda_P n}
@@ -734,7 +738,7 @@ def paperLemCompletedLocation : Prop :=
   ∀ d R : ℕ, MeanField d R →
     ∃ lambda_P : ℕ, 1 ≤ lambda_P ∧ ∃ ε : ℝ, 0 < ε ∧ completionLocationBounds d R lambda_P ε
 
-private def firstOrdinarySites (ω : SpreadWgt d R) (o : Site d) (count : ℕ) : Finset (Site d) :=
+def firstOrdinarySites (ω : SpreadWgt d R) (o : Site d) (count : ℕ) : Finset (Site d) :=
   if count = 0 then ∅ else ordinaryPrimSites ω {o} (count - 1)
 
 /-- `lem:completed-prefix` (paper lines 2551–2566).
@@ -777,20 +781,20 @@ def paperLemCompletedPrefix : Prop :=
               ∀ e : SpreadBond d R, bondAcross e (G : Set (Site d)) (P : Set (Site d))ᶜ →
                 (completionThreshold ω o n e : ℝ) ≤ (spreadPc d R : ℝ) + β_η / Real.sqrt m}
 
-private def exteriorCriticalCluster (ω : SpreadWgt d R) (W : Set (Site d)) (x : Site d) :
+def exteriorCriticalCluster (ω : SpreadWgt d R) (W : Set (Site d)) (x : Site d) :
     Set (Site d) :=
   {y | pathInSet W (spreadOpened ω (spreadPc d R : ℝ)) x y}
 
-private def softSetBounds (G U : Finset (Site d)) (lambda_star η m : ℝ) : Prop :=
+def softSetBounds (G U : Finset (Site d)) (lambda_star η m : ℝ) : Prop :=
   G ⊆ U ∧ m ≤ (U.card : ℝ) ∧ (U.card : ℝ) ≤ lambda_star * m ∧
     ((U \ G).card : ℝ) ≤ η * m ∧ energy 2 G ≤ lambda_star * m
 
-private def markedContactWeight (R : ℕ) (G : Finset (Site d)) (K : Set (Site d)) (b : ℝ) : ℝ :=
+def markedContactWeight (R : ℕ) (G : Finset (Site d)) (K : Set (Site d)) (b : ℝ) : ℝ :=
   let N := {e : Site d × Site d | e.1 ∈ G ∧ e.2 ∈ K ∧ spreadAdj R e.1 e.2}.ncard
   1 - (1 - b) ^ N
 
 /-- The range of the exterior cluster map indexes each distinct cluster once. -/
-private def sharedMarkedContactWeight (ω : SpreadWgt d R) (W : Set (Site d))
+def sharedMarkedContactWeight (ω : SpreadWgt d R) (W : Set (Site d))
     (G₁ G₂ : Finset (Site d)) (b : ℝ) : ℝ :=
   let clusters := Set.range (fun x : W => exteriorCriticalCluster ω W x.val)
   ∑' K : clusters, markedContactWeight R G₁ K.val b * markedContactWeight R G₂ K.val b
@@ -879,14 +883,14 @@ def paperLemOneSoftSet : Prop :=
                   ∫ ω, markedContactWeight R G
                     (exteriorCriticalCluster ω (U : Set (Site d))ᶜ x) b ∂spreadLaw d R
 
-private def capturePrefix (R : ℕ) (P : Finset (Site d)) (Q : Set (Site d)) (buffer : ℝ) : Prop :=
+def capturePrefix (R : ℕ) (P : Finset (Site d)) (Q : Set (Site d)) (buffer : ℝ) : Prop :=
   (P : Set (Site d)) ⊆ Q ∧
     (∃ (past : SpreadWgt d R) (seed : Site d) (n : ℕ), ordinaryPrimSites past {seed} n = P) ∧
     ∀ u ∈ P, ∀ v ∉ Q, buffer ≤ (rad (u - v) : ℝ)
 
 /-- After fixing the histories, bonds internal to their union carry fixed labels.
 The frontier and exterior marginals are the independent laws from (S2). -/
-private def captureContinuationLaw (R : ℕ) (P : Finset (Site d))
+def captureContinuationLaw (R : ℕ) (P : Finset (Site d))
     (inside threshold : SpreadWgt d R) : Measure (SpreadWgt d R) := by
   let marginal (e : SpreadBond d R) : Measure unitInterval :=
     if ∀ x ∈ e.val, x ∈ P then Measure.dirac (inside e)
@@ -900,7 +904,7 @@ private def captureContinuationLaw (R : ℕ) (P : Finset (Site d))
     · split <;> infer_instance
   exact Measure.infinitePi marginal
 
-private def capturedByRim (ω : SpreadWgt d R) (P K : Finset (Site d)) (rim : Set (Site d)) : Prop :=
+def capturedByRim (ω : SpreadWgt d R) (P K : Finset (Site d)) (rim : Set (Site d)) : Prop :=
   ∃ n, (ordinaryPrimSites ω P n ∩ K).Nonempty ∧
     ∀ j < n, Disjoint (ordinaryPrimSites ω P j : Set (Site d)) rim
 
@@ -953,7 +957,7 @@ def paperLemCompeting : Prop :=
                   lower {ω | ∀ i, ∃ e : SpreadBond d R,
                     bondAcross e (P i : Set (Site d)) K ∧ (ω e : ℝ) ≤ q}
 
-private def freeForestEdge (ω : SpreadWgt d R) (x y : Site d) : Prop :=
+def freeForestEdge (ω : SpreadWgt d R) (x y : Site d) : Prop :=
   spreadAdj R x y ∧ ¬ Relation.ReflTransGen
     (fun u v => spreadOpened ω (spreadWeight ω x y) u v ∧ ¬ WP2.sameBond x y u v) x y
 

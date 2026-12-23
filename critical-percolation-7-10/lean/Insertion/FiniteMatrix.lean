@@ -1,4 +1,9 @@
-import Insertion.ExpansionPrices
+module
+
+public import Insertion.ExpansionPrices
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1571–1575. Positive matrix evaluation in units of 10⁻¹⁸.
 All dot products round upwards. State n uses the powers Bⁿ and Dⁿ,

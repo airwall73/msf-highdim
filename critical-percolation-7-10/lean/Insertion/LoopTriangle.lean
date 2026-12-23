@@ -1,5 +1,10 @@
-import Insertion.RouteFaces
-import Insertion.LoopCS
+module
+
+public import Insertion.RouteFaces
+public import Insertion.LoopCS
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Cut the remaining triangle into two quadratic sums. -/
 noncomputable section

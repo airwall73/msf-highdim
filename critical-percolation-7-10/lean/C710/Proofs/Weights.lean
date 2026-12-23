@@ -1,4 +1,9 @@
-import C710.Proofs.Smeared
+module
+
+public import C710.Proofs.Smeared
+
+@[expose] public section
+
 
 /-! The two weights in §2.2 and their transfer to the kernels of §2.3. -/
 

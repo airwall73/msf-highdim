@@ -1,5 +1,10 @@
-import C710.Proofs.CriticalTransform
-import C710.Proofs.GeneratingWalk
+module
+
+public import C710.Proofs.CriticalTransform
+public import C710.Proofs.GeneratingWalk
+
+@[expose] public section
+
 
 /-! Selecting the subcritical sequence inside the interval of Proposition 1.2. -/
 

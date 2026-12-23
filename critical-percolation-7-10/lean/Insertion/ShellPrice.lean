@@ -1,4 +1,9 @@
-import C710.Proofs.ReturnSound
+module
+
+public import C710.Proofs.ReturnSound
+
+@[expose] public section
+
 
 /-! Q07, lines 1611–1638. A length price, in units of one sixth.
 The order-one case uses the exact marked bridge for early lengths.

@@ -1,5 +1,10 @@
-import Insertion.StripBridge
-import Insertion.StripMoment
+module
+
+public import Insertion.StripBridge
+public import Insertion.StripMoment
+
+@[expose] public section
+
 
 /-! M14–M16 (1558–1569). Apply the same walk polynomial to
 independent arms. Backtracking at the free endpoint is allowed. -/

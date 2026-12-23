@@ -1,4 +1,9 @@
-import C710.Proofs.ChargeIntegral
+module
+
+public import C710.Proofs.ChargeIntegral
+
+@[expose] public section
+
 
 /-! Integrals of the Fourier part of the D08 charge. -/
 noncomputable section

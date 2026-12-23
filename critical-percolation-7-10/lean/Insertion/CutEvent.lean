@@ -1,4 +1,9 @@
-import Insertion.CutLocal
+module
+
+public import Insertion.CutLocal
+
+@[expose] public section
+
 
 /-! N29, line 749. The two sides of a cutting bond are measurable. -/
 noncomputable section

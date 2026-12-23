@@ -1,5 +1,10 @@
-import C710.Proofs.BoxMass
-import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
+module
+
+public import C710.Proofs.BoxMass
+public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
+
+@[expose] public section
+
 
 /-! Integration of the inner and outer majorants in §2.1. -/
 

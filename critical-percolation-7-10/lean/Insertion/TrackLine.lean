@@ -1,4 +1,9 @@
-import Insertion.TrackLimit
+module
+
+public import Insertion.TrackLimit
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Bound the whole common contribution by the mass transition and a local weighted sum. -/
 noncomputable section

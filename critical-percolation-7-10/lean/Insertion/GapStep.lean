@@ -1,4 +1,9 @@
-import Insertion.GapBand
+module
+
+public import Insertion.GapBand
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Evaluate the bound for the two open convolutions of a mass step. -/
 noncomputable section

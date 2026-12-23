@@ -1,4 +1,9 @@
-import Insertion.ChainReturn
+module
+
+public import Insertion.ChainReturn
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1205, 1571–1575). Off the new source
 the common line has two endpoint charges, a split of the first

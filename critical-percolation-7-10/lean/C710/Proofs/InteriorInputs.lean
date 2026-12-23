@@ -1,4 +1,9 @@
-import C710.Proofs.CoeffBounds
+module
+
+public import C710.Proofs.CoeffBounds
+
+@[expose] public section
+
 
 /-! The two multiplier estimates for the same cutoff quotient.
 TailError.approximation derives the error bound from the data.

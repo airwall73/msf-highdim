@@ -1,5 +1,10 @@
-import C710.Proofs.EndpointStep
-import C710.Proofs.Directional
+module
+
+public import C710.Proofs.EndpointStep
+public import C710.Proofs.Directional
+
+@[expose] public section
+
 
 /-! Integration by parts for arbitrary admissible punctured tests.
 Only the boundary values in one fixed fundamental box are needed. -/

@@ -1,4 +1,9 @@
-import Insertion.PivotImpulse
+module
+
+public import Insertion.PivotImpulse
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Rotate the entire box and enlarge once. A diagonal violation forces a full visit violation on a finite set. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.StripWalk
+module
+
+public import Insertion.StripWalk
+
+@[expose] public section
+
 
 /-! C09–C15 (1091–1128). Positive sums and linearity of the walk operators. -/
 noncomputable section

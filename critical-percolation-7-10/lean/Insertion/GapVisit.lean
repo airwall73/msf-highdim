@@ -1,4 +1,9 @@
-import Insertion.GapCover
+module
+
+public import Insertion.GapCover
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Bound all visits by the same finite convolution estimate. -/
 noncomputable section

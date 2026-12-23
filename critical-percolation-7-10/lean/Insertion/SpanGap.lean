@@ -1,4 +1,9 @@
-import Insertion.SpanLegs
+module
+
+public import Insertion.SpanLegs
+
+@[expose] public section
+
 
 /-! M15–M16 (1569). Condition on the gap g between the marks.
 Use the same symmetric endpoint set for both reflected pairs. -/

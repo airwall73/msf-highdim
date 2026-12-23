@@ -1,4 +1,9 @@
-import C710.Proofs.Taylor
+module
+
+public import C710.Proofs.Taylor
+
+@[expose] public section
+
 
 /-! Positivity of the Fourier transform of connectivity, §2.3. -/
 

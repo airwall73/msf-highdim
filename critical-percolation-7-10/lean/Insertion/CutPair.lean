@@ -1,4 +1,9 @@
-import Insertion.CutSquare
+module
+
+public import Insertion.CutSquare
+
+@[expose] public section
+
 
 /-! M21, lines 1577–1584. Second moment of a convolution with an even factor. -/
 noncomputable section

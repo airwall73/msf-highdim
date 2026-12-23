@@ -1,4 +1,9 @@
-import Insertion.RapidData
+module
+
+public import Insertion.RapidData
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). For the directed entrance give the unit shift one third of a step in the quadratic inequality. -/
 noncomputable section

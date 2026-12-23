@@ -1,4 +1,9 @@
-import Insertion.SpanBranch
+module
+
+public import Insertion.SpanBranch
+
+@[expose] public section
+
 
 /-! M15–M16, line 1569. Pass to the physical moment sums.
 These estimates use the original finite-test quantifiers. -/

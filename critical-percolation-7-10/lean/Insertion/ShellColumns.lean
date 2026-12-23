@@ -1,4 +1,9 @@
-import Insertion.PrefixBridge
+module
+
+public import Insertion.PrefixBridge
+
+@[expose] public section
+
 
 /-! Q07, N14–N15. Convert the checked integer prices into upper
 bounds on the actual coefficients and the weighted columns. -/

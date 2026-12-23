@@ -1,5 +1,10 @@
-import C710.Statements
-import Mathlib.MeasureTheory.Constructions.UnitInterval
+module
+
+public import C710.Statements
+public import Mathlib.MeasureTheory.Constructions.UnitInterval
+
+@[expose] public section
+
 
 /-! A simultaneous construction of the bond laws in lines 50–51 and 135–147. -/
 
@@ -12,12 +17,12 @@ open scoped ENNReal Topology
 
 variable {d : ℕ}
 
-private def coin (a : Prop) (p u : unitInterval) : Prop := if u < p then a else False
+def coin (a : Prop) (p u : unitInterval) : Prop := if u < p then a else False
 
-private theorem coin_measurable (a : Prop) (p : unitInterval) : Measurable (coin a p) :=
+theorem coin_measurable (a : Prop) (p : unitInterval) : Measurable (coin a p) :=
   Measurable.ite (measurableSet_Iio (a := p)) measurable_const measurable_const
 
-private theorem coin_law (a : Prop) (p : unitInterval) :
+theorem coin_law (a : Prop) (p : unitInterval) :
     (volume : Measure unitInterval).map (coin a p) = bernoulliMeasure a False p := by
   classical
   ext s hs
@@ -54,7 +59,7 @@ instance (d : ℕ) : IsProbabilityMeasure (uniforms d) := by unfold uniforms; in
 def atLevel (S : Set (Site d)) (p : unitInterval) (u : Labels d) : Configuration d :=
   {b | coin (b ∈ (graph S).edgeSet) p (u b)}
 
-private theorem choices_measurable (S : Set (Site d)) (p : unitInterval) :
+theorem choices_measurable (S : Set (Site d)) (p : unitInterval) :
     Measurable (fun u : Labels d => fun b => coin (b ∈ (graph S).edgeSet) p (u b)) := by
   apply Measurable.of_eval
   intro b
@@ -93,7 +98,7 @@ theorem event_mono (S : Set (Site d)) (x : Site d) :
     exact mem_level.mpr ⟨hlt.trans_le hpq, he⟩
   exact SimpleGraph.Reachable.mono (SimpleGraph.fromEdgeSet_mono sub) h
 
-private theorem measured_event (S : Set (Site d)) (p : unitInterval) (x : Site d) :
+theorem measured_event (S : Set (Site d)) (p : unitInterval) (x : Site d) :
     uniforms d (atLevel S p ⁻¹' connection 0 x) = bondLaw S p (connection 0 x) := by
   rw [← law, connection, Measure.map_apply (measurable_level _ _) (measurableSet_openConn _ _)]
 
@@ -105,7 +110,7 @@ theorem tau_mono (S : Set (Site d)) {p q : unitInterval} (h : p ≤ q) :
   rw [measureReal_def, measureReal_def, ← measured_event, ← measured_event]
   exact ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono (event_mono S x h))
 
-private theorem persists {S : Set (Site d)} {u : Labels d} {x y : Site d}
+theorem persists {S : Set (Site d)} {u : Labels d} {x y : Site d}
     {p : ℕ → unitInterval} {q : unitInterval} (hp : Tendsto p atTop (𝓝 q))
     (h : (openGraph (atLevel S q u)).Reachable x y) :
     ∀ᶠ n in atTop, (openGraph (atLevel S (p n) u)).Reachable x y := by

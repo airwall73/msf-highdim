@@ -1,5 +1,10 @@
-import Insertion.TrackPin
-import Insertion.TrackOff
+module
+
+public import Insertion.TrackPin
+public import Insertion.TrackOff
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The terminal moment for distinct entrance and attachment sites. -/
 noncomputable section

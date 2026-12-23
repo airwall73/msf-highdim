@@ -1,4 +1,9 @@
-import Insertion.CostPair
+module
+
+public import Insertion.CostPair
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Integrate over the translate of a marked diagram, leaving the two internal displacements. -/
 noncomputable section

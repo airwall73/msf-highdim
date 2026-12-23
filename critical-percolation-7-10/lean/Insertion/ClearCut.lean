@@ -1,7 +1,12 @@
-import Insertion.ClearVisit
-import Insertion.ClearPoly
-import Insertion.ClearInitial
-import Insertion.ClearSecond
+module
+
+public import Insertion.ClearVisit
+public import Insertion.ClearPoly
+public import Insertion.ClearInitial
+public import Insertion.ClearSecond
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Use the improved bound from the second step, settle the remaining orders and conclude the physical comparisons. -/
 noncomputable section

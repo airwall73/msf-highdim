@@ -1,4 +1,9 @@
-import C710.Proofs.TaggedLines
+module
+
+public import C710.Proofs.TaggedLines
+
+@[expose] public section
+
 
 /-! From occurrence labels to the two index fields of the packing estimates. -/
 

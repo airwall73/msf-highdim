@@ -1,4 +1,9 @@
-import Insertion.TauDerivatives
+module
+
+public import Insertion.TauDerivatives
+
+@[expose] public section
+
 
 /-! N24, lines 707–726. The actual inserted line has two Fourier derivatives. -/
 noncomputable section

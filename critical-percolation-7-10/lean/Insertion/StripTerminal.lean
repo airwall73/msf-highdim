@@ -1,5 +1,10 @@
-import Insertion.StripFork
-import Insertion.StripMarks
+module
+
+public import Insertion.StripFork
+public import Insertion.StripMarks
+
+@[expose] public section
+
 
 /-! M14–M19 (1159–1173, 1558–1575). Sum over the last through
 set, charging common visits and distinct visits separately. -/

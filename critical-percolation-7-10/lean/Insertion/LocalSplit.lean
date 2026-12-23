@@ -1,4 +1,9 @@
-import Insertion.LocalArray
+module
+
+public import Insertion.LocalArray
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Bound the marked split sum with the two active site exclusions kept through the exterior estimate. -/
 noncomputable section

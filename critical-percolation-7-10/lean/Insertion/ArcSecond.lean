@@ -1,5 +1,10 @@
-import Insertion.ArcPrices
-import Insertion.ArcCharge
+module
+
+public import Insertion.ArcPrices
+public import Insertion.ArcCharge
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Charge the next step without merging the three prices. -/
 noncomputable section

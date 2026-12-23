@@ -1,5 +1,10 @@
-import C710.Proofs.TriangleBounds
-import C710.Proofs.IntegralRecursion
+module
+
+public import C710.Proofs.TriangleBounds
+public import C710.Proofs.IntegralRecursion
+
+@[expose] public section
+
 
 /-! NB5. A recurrence on the eleven possible support sizes of a 0–1 point.
 The marked-step identity eliminates the neighbouring points with an entry two. -/

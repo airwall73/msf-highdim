@@ -4,21 +4,44 @@ This file records every public release of this repository and the cryptographic
 evidence that each one existed at the time stated. It is part of the released
 tree, so the hashes below can be recomputed by anyone with a clone.
 
-Three manuscripts are released here:
+Two manuscripts are released in the public tree:
 
 - **A** — *The minimal spanning forest is disconnected in high dimensions.*
   Tianyi Bai, Chenlin Gu, Yuval Peres. Directory `paper/`. On arXiv as
   [arXiv:2612.09960](https://arxiv.org/abs/2612.09960) [math.PR] (v1, the 2026-12-06
   revision); the repository carries the later 2026-12-23 revision, whose numbered results
   and line ranges are unchanged from the 2026-12-13 exposition rewrite.
-- **B** — *Critical percolation and disconnection of the minimal spanning forest
-  on $\mathbb{Z}^{10}$.* Directory `dimension-ten/`. Computer-assisted; its
-  verification bundle and the companion notes it cites are under
-  `dimension-ten/checks/` and `dimension-ten/notes/`.
 - **C** — *Critical two-point functions on $\mathbb{Z}^{10}$ and on spread-out
   lattices above dimension six.* Tianyi Bai, Yuval Peres. Directory
   `critical-percolation-7-10/`, with its Lean formalization in that directory's
   `lean/`.
+
+The former manuscript **B** (`dimension-ten/`) was archived privately on 2026-12-23
+before being removed from the public tree; its historical entries remain below as part
+of the public release record.
+
+## Version 0.5.0 — 2026-12-23
+
+- Public repository scope is now manuscripts **A** and **C** only. The complete
+  `dimension-ten/` tree was archived in the private `airwall73/spanning-minimal`
+  repository at commit `790035e976ab3558161edbee2b879d5f409bf7b6`, under
+  `d=10/public-msf-highdim-v0.4.2/`, with a 140-file SHA-256 manifest. Its removal
+  changes the current tree; earlier public commits and tags still contain the historical
+  manuscript B.
+- Manuscript C's Lean development imports 14 transitive `MSF10.*` modules from the
+  former B development. Those 14 source files are vendored unchanged under
+  `critical-percolation-7-10/lean/MSF10/`, and the separate `msf10` path dependency is
+  removed from the Lake configuration and manifest. No other B material remains public.
+- All Lean source files are converted to the Lean 4.35 module system. Formerly private
+  cross-module helpers are public where needed, local helpers remain private, and every
+  file is below 10,000 physical lines. `Insertion/Checked7.lean` is partitioned into nine
+  modules and `Insertion/Checked8.lean` into two, each under 10,000 lines; the original
+  module names remain as re-exporting umbrellas.
+- Palomar submission surfaces were added for both public manuscripts: standalone
+  Mathlib-only `Challenge.lean`, `Solution.lean`, `comparator.json`, and
+  `formalization.yaml` (v0.4) under `lean/` and `critical-percolation-7-10/lean/`.
+  The repository now includes the Palomar source-rule scanner, a Linux GitHub Actions
+  workflow that runs `lake comparator`, and the complete CC-BY-4.0 legal text in `LICENSE`.
 
 ## Version 0.4.2 — 2026-12-23, 11:54 UTC
 

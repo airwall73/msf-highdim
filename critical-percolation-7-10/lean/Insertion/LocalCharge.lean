@@ -1,5 +1,10 @@
-import Insertion.LocalRow
-import Insertion.LocalPath
+module
+
+public import Insertion.LocalRow
+public import Insertion.LocalPath
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). A uniform bound on the full charge with separate prices for equal and distinct endpoints. -/
 noncomputable section

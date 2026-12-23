@@ -1,4 +1,9 @@
-import Insertion.SpanFan
+module
+
+public import Insertion.SpanFan
+
+@[expose] public section
+
 
 /-! M15–M16 (1569). Open the common visit and add the distinct
 visit estimate. Delete the two forbidden endpoints first. -/

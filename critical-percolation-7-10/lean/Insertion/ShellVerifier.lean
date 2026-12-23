@@ -1,4 +1,9 @@
-import Insertion.ShellPrice
+module
+
+public import Insertion.ShellPrice
+
+@[expose] public section
+
 
 /-! Q07, lines 1611–1638. Integer checks for a nonnegative potential
 on the eleven possible support sizes. Each row packs eleven naturals.

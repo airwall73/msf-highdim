@@ -1,4 +1,9 @@
-import Insertion.GapFeed
+module
+
+public import Insertion.GapFeed
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The uniform translated gap estimate for the actual unweighted output at all depths. -/
 noncomputable section

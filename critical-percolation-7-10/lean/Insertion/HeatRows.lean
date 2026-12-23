@@ -1,5 +1,10 @@
-import Insertion.Losses
-import Insertion.TailBudget
+module
+
+public import Insertion.Losses
+public import Insertion.TailBudget
+
+@[expose] public section
+
 
 /-! A11, lines 861–896. Exact certificates for both long-time terms
 in all nine entries. The numerical bounds are in trillionths. -/

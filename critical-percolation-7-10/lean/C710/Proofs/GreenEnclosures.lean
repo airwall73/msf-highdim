@@ -1,5 +1,10 @@
-import C710.Proofs.ReturnSound
-import C710.Proofs.ReturnTables
+module
+
+public import C710.Proofs.ReturnSound
+public import C710.Proofs.ReturnTables
+
+@[expose] public section
+
 
 /-! Exact rational enclosures for NB5. No quadrature input is required. -/
 noncomputable section

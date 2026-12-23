@@ -1,5 +1,10 @@
-import Insertion.StripReturn
-import Insertion.StripIndependent
+module
+
+public import Insertion.StripReturn
+public import Insertion.StripIndependent
+
+@[expose] public section
+
 
 /-! M14–M16 (1558–1569). At most one leg of the independent
 product has length one. The cut endpoint itself contributes zero. -/

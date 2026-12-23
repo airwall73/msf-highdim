@@ -1,5 +1,10 @@
-import Insertion.DirectedWalk
-import C710.Proofs.Squares
+module
+
+public import Insertion.DirectedWalk
+public import C710.Proofs.Squares
+
+@[expose] public section
+
 
 /-! Geometry of the genuine vertices in the square insertion, lines 553–554. -/
 noncomputable section
@@ -48,7 +53,7 @@ theorem separate {r s : Axis} (h : vector r ≠ vector s) (g : vector r ≠ -vec
     cases b <;> cases c <;> simp [flip])
     (fun he => h (congrArg vector he)) (fun he => g (congrArg vector he))
 
-private theorem test (r s : Axis) :
+theorem test (r s : Axis) :
     (if r.2 then vector s r.1 else -vector s r.1) = (if s = r then 1 else if s = flip r then -1 else 0) := by
   rcases r with ⟨i,b⟩
   rcases s with ⟨j,c⟩

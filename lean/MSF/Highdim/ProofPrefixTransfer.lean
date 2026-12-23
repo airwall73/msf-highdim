@@ -1,14 +1,17 @@
-import MSF.Highdim.StatementsA
-import MSF.Highdim.Vocabulary
+module
+
+public import MSF.Highdim.StatementsA
+public import MSF.Highdim.Vocabulary
+
+@[expose] public section
+
 
 namespace MSF.Highdim
 
 open MeasureTheory
 open WP2 (Site)
-open private capExponent fewDeletedEdgesProb prefixSites prefixTargetEdgeCount retainedPrefix
-  from MSF.Highdim.StatementsA
 
-private theorem retainedPrefix_sites {d R : ℕ} {D : Finset (Site d)}
+theorem retainedPrefix_sites {d R : ℕ} {D : Finset (Site d)}
     {ω : WeakExitWgt R D} {o : D} {n : ℕ} (hn : 1 ≤ n)
     (hRetained : retainedPrefix ω o n) :
     (prefixSites ω o n).Nonempty ∧ prefixSites ω o n ⊆ D := by
@@ -36,7 +39,7 @@ private theorem retainedPrefix_sites {d R : ℕ} {D : Finset (Site d)}
   exact visited (n - 1) (by omega)
 
 /-- A measurable cover of the exceptional event has the same measure as the event. -/
-private theorem integral_le_add_measure {Ω : Type*} [MeasurableSpace Ω]
+theorem integral_le_add_measure {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {f : Ω → ℝ} {A : Set Ω} {t : ℝ}
     (hf₀ : ∀ ω, 0 ≤ f ω) (hf₁ : ∀ ω, f ω ≤ 1) (ht : 0 ≤ t)
     (hf : ∀ ω ∉ A, f ω ≤ t) :
@@ -61,9 +64,9 @@ private theorem integral_le_add_measure {Ω : Type*} [MeasurableSpace Ω]
       rw [integral_add (integrable_const t) hg, integral_const, probReal_univ, one_smul, hMass]
       simp only [cover, measureReal_def, measure_toMeasurable]
 
-private noncomputable def escapeRate (b γ v : ℝ) : ℝ := b ^ (2 : ℕ) * v / (1 + b * v ^ γ)
+noncomputable def escapeRate (b γ v : ℝ) : ℝ := b ^ (2 : ℕ) * v / (1 + b * v ^ γ)
 
-private theorem escapeRate_le_of_le {b γ M v : ℝ} (hb : 0 < b) (hγ : γ ≤ 1)
+theorem escapeRate_le_of_le {b γ M v : ℝ} (hb : 0 < b) (hγ : γ ≤ 1)
     (hM : 0 < M) (hMv : M ≤ v) : escapeRate b γ M ≤ escapeRate b γ v := by
   have hv := hM.trans_le hMv
   have hPower := Real.rpow_le_rpow_of_nonpos hM hMv (sub_nonpos.mpr hγ)
@@ -78,7 +81,7 @@ private theorem escapeRate_le_of_le {b γ M v : ℝ} (hb : 0 < b) (hγ : γ ≤ 
         (sq_nonneg b)
     _ = _ := by ring
 
-private theorem min_div_two_le_escapeRate {b γ M : ℝ} (hb : 0 < b) (hM : 0 < M) :
+theorem min_div_two_le_escapeRate {b γ M : ℝ} (hb : 0 < b) (hM : 0 < M) :
     min (b ^ (2 : ℕ) * M) (b * M ^ (1 - γ)) / 2 ≤ escapeRate b γ M := by
   let a := b * M ^ γ
   let numerator := b ^ (2 : ℕ) * M

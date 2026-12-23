@@ -1,37 +1,42 @@
-import MSF.Highdim.ProofCountCap
-import MSF.Highdim.ProofCorPrefixEnergy
-import MSF.Highdim.ProofPrefixTransfer
-import MSF.Highdim.ProofCapacityVolume
-import MSF.Highdim.ProofExactMoment
-import MSF.Highdim.ProofDyadicDensity
-import MSF.Highdim.ProofForestLower
-import MSF.Highdim.ProofInvasionLower
-import MSF.Highdim.ProofPropUpper
-import MSF.Highdim.Criterion
-import MSF.Highdim.ProofPropPoint
-import MSF.Highdim.ProofExploration
-import MSF.Highdim.ProofLocal
-import MSF.Highdim.ProofClusterTests
-import MSF.Highdim.ProofPrefixRadius
-import MSF.Highdim.ProofCompletedLocation
-import MSF.Highdim.ProofTargetDensity
-import MSF.Highdim.ProofLocalTests
-import MSF.Highdim.ProofPrefixEnergy
-import MSF.Highdim.ProofFlaggedCubes
-import MSF.Highdim.ProofCompletedLaw
-import MSF.Highdim.ProofCompletedPrefix
-import MSF.Highdim.ProofTwoSoftSets
-import MSF.Highdim.ProofOneSoftSet
-import MSF.Highdim.ProofCompeting
-import MSF.Highdim.ProofSoftFarHit
-import MSF.Highdim.ProofReferenceExits
-import MSF.Highdim.ProofWeakEscape
-import MSF.Highdim.ProofTargetManyEdges
-import MSF.Highdim.ProofTargetFewEdges
-import MSF.Highdim.ProofUnusedLabels
-import MSF.Highdim.ProofCorVolume
-import MSF.Highdim.MainTheorem
-import MSF.Highdim.Skeleton
+module
+
+public import MSF.Highdim.ProofCountCap
+public import MSF.Highdim.ProofCorPrefixEnergy
+public import MSF.Highdim.ProofPrefixTransfer
+public import MSF.Highdim.ProofCapacityVolume
+public import MSF.Highdim.ProofExactMoment
+public import MSF.Highdim.ProofDyadicDensity
+public import MSF.Highdim.ProofForestLower
+public import MSF.Highdim.ProofInvasionLower
+public import MSF.Highdim.ProofPropUpper
+public import MSF.Highdim.Criterion
+public import MSF.Highdim.ProofPropPoint
+public import MSF.Highdim.ProofExploration
+public import MSF.Highdim.ProofLocal
+public import MSF.Highdim.ProofClusterTests
+public import MSF.Highdim.ProofPrefixRadius
+public import MSF.Highdim.ProofCompletedLocation
+public import MSF.Highdim.ProofTargetDensity
+public import MSF.Highdim.ProofLocalTests
+public import MSF.Highdim.ProofPrefixEnergy
+public import MSF.Highdim.ProofFlaggedCubes
+public import MSF.Highdim.ProofCompletedLaw
+public import MSF.Highdim.ProofCompletedPrefix
+public import MSF.Highdim.ProofTwoSoftSets
+public import MSF.Highdim.ProofOneSoftSet
+public import MSF.Highdim.ProofCompeting
+public import MSF.Highdim.ProofSoftFarHit
+public import MSF.Highdim.ProofReferenceExits
+public import MSF.Highdim.ProofWeakEscape
+public import MSF.Highdim.ProofTargetManyEdges
+public import MSF.Highdim.ProofTargetFewEdges
+public import MSF.Highdim.ProofUnusedLabels
+public import MSF.Highdim.ProofCorVolume
+public import MSF.Highdim.MainTheorem
+public import MSF.Highdim.Skeleton
+
+@[expose] public section
+
 
 /-! Axiom profile of every proved entry point of the high-dimensional verification.
 Each line must report only propext, Classical.choice, Quot.sound. -/

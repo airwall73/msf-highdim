@@ -1,4 +1,9 @@
-import Insertion.LoopControl
+module
+
+public import Insertion.LoopControl
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. The marked line and its two frequency translates. -/
 noncomputable section

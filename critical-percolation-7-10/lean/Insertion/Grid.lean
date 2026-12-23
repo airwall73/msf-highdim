@@ -1,5 +1,10 @@
-import Insertion.Accuracy
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Insertion.Accuracy
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
+
 
 /-! A08, lines 884–887. Partition every nonzero modular grid into
 signed-permutation classes, preserving the value of the symbol. -/

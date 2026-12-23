@@ -1,4 +1,9 @@
-import Insertion.CutBatch
+module
+
+public import Insertion.CutBatch
+
+@[expose] public section
+
 
 /-! N29, lines 749–750, 1571–1577. Every outgoing kernel is bounded by p times the stopped kernel. -/
 noncomputable section

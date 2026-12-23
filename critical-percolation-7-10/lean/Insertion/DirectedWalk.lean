@@ -1,5 +1,10 @@
-import C710.Proofs.DeletedStart
-import C710.Proofs.PathCount
+module
+
+public import C710.Proofs.DeletedStart
+public import C710.Proofs.PathCount
+
+@[expose] public section
+
 
 /-! Nonbacktracking vertex lists with an optional incoming edge, §4.1–4.2. -/
 noncomputable section

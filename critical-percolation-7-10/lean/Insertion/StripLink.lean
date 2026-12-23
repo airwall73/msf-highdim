@@ -1,4 +1,9 @@
-import Insertion.StripAttach
+module
+
+public import Insertion.StripAttach
+
+@[expose] public section
+
 
 /-! M14–M19 (1558–1575). For each fixed exiting bond and new
 mark, sum out the actual finite cluster. A previous deleted vertex

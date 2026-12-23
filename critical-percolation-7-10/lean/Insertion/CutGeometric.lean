@@ -1,5 +1,10 @@
-import Insertion.CutNorm
-import Insertion.CutPrices
+module
+
+public import Insertion.CutNorm
+public import Insertion.CutPrices
+
+@[expose] public section
+
 
 /-! N29, lines 749, 1577–1584. Spatial geometric bounds before taking any Fourier transforms. -/
 noncomputable section

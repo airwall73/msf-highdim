@@ -1,4 +1,9 @@
-import Insertion.CostRow
+module
+
+public import Insertion.CostRow
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Uniform rational bounds for the unweighted visit and translated gap rates. -/
 noncomputable section

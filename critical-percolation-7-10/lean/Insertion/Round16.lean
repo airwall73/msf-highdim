@@ -1,5 +1,10 @@
-import Insertion.Round15
-import Insertion.CutRemainder
+module
+
+public import Insertion.Round15
+public import Insertion.CutRemainder
+
+@[expose] public section
+
 
 /-! THM, lines 57–77. The leading comparisons are consequences of the
 stopped-event bounds at 1159–1533 and 1556–1575. The latter remain open. -/

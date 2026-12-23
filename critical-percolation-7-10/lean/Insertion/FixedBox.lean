@@ -1,4 +1,9 @@
-import Insertion.ClearCharge
+module
+
+public import Insertion.ClearCharge
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Use the previous-site bound at each possible target in a finite set, retaining the number of nonzero displacements. -/
 noncomputable section

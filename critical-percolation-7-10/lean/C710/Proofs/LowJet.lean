@@ -1,4 +1,9 @@
-import C710.Proofs.FourierCharge
+module
+
+public import C710.Proofs.FourierCharge
+
+@[expose] public section
+
 
 /-! D02 in the scaled variables of the quotient rule. -/
 

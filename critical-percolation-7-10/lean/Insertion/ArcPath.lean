@@ -1,4 +1,9 @@
-import Insertion.ArcRate
+module
+
+public import Insertion.ArcRate
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Charge the path after summing the two marked displacements in their shifted coordinates. -/
 noncomputable section

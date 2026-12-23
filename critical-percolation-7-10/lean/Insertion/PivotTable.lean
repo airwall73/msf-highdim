@@ -1,5 +1,10 @@
-import Insertion.PivotChecks
-import Insertion.Limits13
+module
+
+public import Insertion.PivotChecks
+public import Insertion.Limits13
+
+@[expose] public section
+
 
 /-! N21–N24I, P04, P11–P15. Rational comparisons for the product rule
 at lines 682–738, 769–792. Costs use the same six orbit bounds on every row. -/

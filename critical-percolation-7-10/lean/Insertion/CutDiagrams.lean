@@ -1,4 +1,9 @@
-import Insertion.CutSample
+module
+
+public import Insertion.CutSample
+
+@[expose] public section
+
 
 /-! M14–M23, lines 1558–1584. Reduce the estimate to five positive diagram columns. -/
 noncomputable section

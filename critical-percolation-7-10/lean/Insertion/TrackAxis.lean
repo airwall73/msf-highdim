@@ -1,4 +1,9 @@
-import Insertion.TrackPhysical
+module
+
+public import Insertion.TrackPhysical
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The positive components of a displacement in the twenty orientations. -/
 noncomputable section

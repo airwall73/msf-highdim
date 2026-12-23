@@ -1,5 +1,10 @@
-import Insertion.BoundRoot
-import Insertion.BoundBond
+module
+
+public import Insertion.BoundRoot
+public import Insertion.BoundBond
+
+@[expose] public section
+
 
 /-! M14 (1558–1569). Directed first step. When the source is
 the tip of the deleted bond the marked double-line product

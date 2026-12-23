@@ -1,4 +1,9 @@
-import Insertion.CutNearPrice
+module
+
+public import Insertion.CutNearPrice
+
+@[expose] public section
+
 
 /-! M13–M17, lines 1159–1173 and 1556–1575. Sufficient finite
 sums for completing the remaining event estimates. -/

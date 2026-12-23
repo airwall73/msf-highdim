@@ -1,6 +1,11 @@
-import Insertion.BallBound
-import C710.Proofs.Comparison
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Insertion.BallBound
+public import C710.Proofs.Comparison
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
+
 
 /-! A11, lines 884–894. The arithmetic goals below contain only a finite
 signed-permutation sum and the explicit error expressions of A07.

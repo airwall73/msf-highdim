@@ -1,5 +1,10 @@
-import C710.Proofs.PointLimit
-import C710.Proofs.BoxMean
+module
+
+public import C710.Proofs.PointLimit
+public import C710.Proofs.BoxMean
+
+@[expose] public section
+
 
 /-! Weak tests on the punctured torus via finite truncation. -/
 noncomputable section

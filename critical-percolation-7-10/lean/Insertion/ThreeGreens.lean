@@ -1,4 +1,9 @@
-import Insertion.ShiftPrice
+module
+
+public import Insertion.ShiftPrice
+
+@[expose] public section
+
 
 /-! S12, S14, lines 454–456, 491–498. Three independently shifted
 Green factors with two unshifted steps cost at most e₃. -/
@@ -46,7 +51,7 @@ theorem approach (h : Admissible S) (hn : S.Nonempty) (l : Frequency d)
     simpa using (tendsto_const_nhds (x := (1:ℝ)) |>.sub
       (tendsto_pow_atTop_nhds_zero_of_lt_one hr ht)).mul_const (green S l)
 
-private theorem price_limit {f : ℕ → Frequency d → ℝ} {F : Frequency d → ℝ} {B : ℝ}
+theorem price_limit {f : ℕ → Frequency d → ℝ} {F : Frequency d → ℝ} {B : ℝ}
     (hc : ∀ n, Continuous (f n)) (hm : AEStronglyMeasurable F (torusMeasure d))
     (hb : ∀ n, (∫ l, f n l ∂torusMeasure d) ≤ B)
     (hp : ∀ᵐ l ∂torusMeasure d, (∀ n, 0 ≤ f n l) ∧ Monotone (fun n => f n l) ∧

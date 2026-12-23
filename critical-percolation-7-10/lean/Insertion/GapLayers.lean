@@ -1,4 +1,9 @@
-import Insertion.TrackEnd
+module
+
+public import Insertion.TrackEnd
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). A finite majorant for the radial value and its first two open convolutions. -/
 noncomputable section

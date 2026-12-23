@@ -1,4 +1,9 @@
-import C710.Proofs.SquareStates
+module
+
+public import C710.Proofs.SquareStates
+
+@[expose] public section
+
 
 /-! First-step inequalities with a deleted history. -/
 noncomputable section
@@ -12,10 +17,10 @@ variable {x y a b : Point} {p : unitInterval} {A : Set Point}
 open ProbabilityTheory Deletion
 variable {d : ℕ}
 
-private abbrev coord (e : Sym2 (Site d)) : MeasurableSpace (Labels d) :=
+abbrev coord (e : Sym2 (Site d)) : MeasurableSpace (Labels d) :=
   MeasurableSpace.comap (fun u : Labels d => u e) inferInstance
 
-private theorem coord_le (e : Sym2 (Site d)) : coord e ≤ MeasurableSpace.pi :=
+theorem coord_le (e : Sym2 (Site d)) : coord e ≤ MeasurableSpace.pi :=
   measurable_iff_comap_le.mp (measurable_pi_apply e)
 
 set_option maxHeartbeats 600000 in

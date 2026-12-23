@@ -1,4 +1,9 @@
-import Insertion.RapidData
+module
+
+public import Insertion.RapidData
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). At the initial pivot there is no displacement, so this term keeps the previous quadratic factor. -/
 noncomputable section

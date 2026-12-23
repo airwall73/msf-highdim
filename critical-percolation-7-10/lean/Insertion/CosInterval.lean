@@ -1,8 +1,13 @@
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 
 /-! A11, revised lines 867–875 and 886–896. Fixed point enclosures for the
 cosines in the two heat bounds and the finite grids. The state represents
@@ -20,7 +25,7 @@ def run (f : ℕ → ℕ) : ℕ → ℕ → ℕ
 
 abbrev iterate := run step
 
-private theorem double {x : ℝ} {y : ℕ} (hy : y ≤ 2*scale) :
+theorem double {x : ℝ} {y : ℕ} (hy : y ≤ 2*scale) :
     step y ≤ 2*scale ∧
     |(1+Real.cos (2*x))*scale - step y| ≤ 4*|(1+Real.cos x)*scale - y| + 1 := by
   let z := y - scale + (scale - y)
@@ -50,7 +55,7 @@ private theorem double {x : ℝ} {y : ℕ} (hy : y ≤ 2*scale) :
   rw [Real.cos_two_mul, abs_le]
   constructor <;> apply le_of_mul_le_mul_right _ hs' <;> nlinarith only [ha',hb',h.1,h.2]
 
-private theorem accumulated (n : ℕ) (x : ℝ) (y : ℕ) (hy : y ≤ 2*scale) :
+theorem accumulated (n : ℕ) (x : ℝ) (y : ℕ) (hy : y ≤ 2*scale) :
     |(1+Real.cos ((2:ℝ)^n*x))*scale - iterate n y| + 1 ≤
       4^n * (|(1+Real.cos x)*scale - y| + 1) := by
   induction n generalizing x y with

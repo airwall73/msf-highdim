@@ -1,4 +1,9 @@
-import Insertion.MarkedTransform
+module
+
+public import Insertion.MarkedTransform
+
+@[expose] public section
+
 
 /-! N24, lines 713–726. Bound all four terms in the Laplacian of u²j. -/
 noncomputable section

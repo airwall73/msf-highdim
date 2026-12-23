@@ -1,5 +1,10 @@
-import C710.Proofs.ExteriorMass
-import C710.Proofs.RouteCover
+module
+
+public import C710.Proofs.ExteriorMass
+public import C710.Proofs.RouteCover
+
+@[expose] public section
+
 
 /-! Moving the output past the two summable exteriors in §2.2. -/
 

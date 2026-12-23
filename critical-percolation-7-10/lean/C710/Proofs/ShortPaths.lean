@@ -1,4 +1,9 @@
-import C710.Proofs.Orbit
+module
+
+public import C710.Proofs.Orbit
+
+@[expose] public section
+
 
 /-! Short nearest-neighbour trails in §4.4 and Appendix C. -/
 

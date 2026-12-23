@@ -1,4 +1,9 @@
-import Insertion.Angular
+module
+
+public import Insertion.Angular
+
+@[expose] public section
+
 
 /-! S12–S14, lines 470–486, 495–511. Absolute convergence *before*
 the sharp bootstrap. At z=1, the nonnegative first-step defect has

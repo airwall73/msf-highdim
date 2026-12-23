@@ -1,4 +1,9 @@
-import Insertion.ChainBond
+module
+
+public import Insertion.ChainBond
+
+@[expose] public section
+
 
 /-! M17–M19 (1571–1575). The directed entrance has the price
 of a deleted bond plus one prescribed direction at zero. -/

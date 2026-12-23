@@ -1,6 +1,11 @@
-import C710.Proofs.MiddleGraph
-import C710.Proofs.ReflectedGraph
-import C710.Proofs.LocalOrders
+module
+
+public import C710.Proofs.MiddleGraph
+public import C710.Proofs.ReflectedGraph
+public import C710.Proofs.LocalOrders
+
+@[expose] public section
+
 
 /-! Coordinate identifications for every position of the two marks in §2.2. -/
 

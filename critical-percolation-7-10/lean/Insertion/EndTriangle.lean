@@ -1,5 +1,10 @@
-import Insertion.ShiftedBubble
-import Insertion.CosineRates
+module
+
+public import Insertion.ShiftedBubble
+public import Insertion.CosineRates
+
+@[expose] public section
+
 
 /-! S12 and S14. Reindex the ordinary BCHSS order-one diagram
 by the two endpoint triangles and the intervening displacement.

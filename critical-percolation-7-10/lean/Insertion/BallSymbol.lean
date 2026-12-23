@@ -1,5 +1,10 @@
-import Insertion.Fibres
-import Mathlib.Algebra.Polynomial.Coeff
+module
+
+public import Insertion.Fibres
+public import Mathlib.Algebra.Polynomial.Coeff
+
+@[expose] public section
+
 
 /-! A09, lines 887–889. Sum precisely the positive degrees through R.
 The same polynomial works with Fourier characters and sign-averaged factors. -/
@@ -19,7 +24,7 @@ def numerator (R : ℕ) (u : Fin d → ℕ → ℝ) : ℂ :=
 def estimate (R : ℕ) (u : Fin d → ℕ → ℝ) : ℝ :=
   (numerator R u).re / degree (ballSteps d R)
 
-private theorem factor (u : ℕ → ℝ) (w : ℤ → ℂ) (hz : w 0 = 1)
+theorem factor (u : ℕ → ℝ) (w : ℤ → ℂ) (hz : w 0 = 1)
     (hp : ∀ j : ℕ, w (-↑(j+1)) + w ↑(j+1) = 2 * (u (j+1) : ℂ)) (R : ℕ) :
     polynomial R u = ∑ z ∈ Icc (-(R:ℤ)) R, C (w z) * X^z.natAbs := by
   induction R with
@@ -36,7 +41,7 @@ private theorem factor (u : ℕ → ℝ) (w : ℤ → ℂ) (hz : w 0 = 1)
       sum_range_succ]
     ring
 
-private theorem expand (hr : 0 < R) (u : Fin d → ℕ → ℝ) (w : Fin d → ℤ → ℂ)
+theorem expand (hr : 0 < R) (u : Fin d → ℕ → ℝ) (w : Fin d → ℤ → ℂ)
     (hz : ∀ i, w i 0 = 1)
     (hp : ∀ i (j : ℕ), w i (-↑(j+1)) + w i ↑(j+1) = 2 * (u i (j+1) : ℂ)) :
     numerator R u =

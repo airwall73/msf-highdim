@@ -1,5 +1,10 @@
-import C710.Proofs.CubePrices
-import C710.Proofs.HKSBootstrap
+module
+
+public import C710.Proofs.CubePrices
+public import C710.Proofs.HKSBootstrap
+
+@[expose] public section
+
 
 /-! The cube contribution to the spread-out bootstrap. -/
 noncomputable section

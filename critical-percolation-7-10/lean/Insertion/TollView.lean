@@ -1,4 +1,9 @@
-import Insertion.TollAxis
+module
+
+public import Insertion.TollAxis
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Move one end of the exterior pair by the entire internal displacement before summing the moment. -/
 noncomputable section

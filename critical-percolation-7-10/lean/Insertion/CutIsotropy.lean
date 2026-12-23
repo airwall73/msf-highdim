@@ -1,4 +1,9 @@
-import Insertion.CutInvariant
+module
+
+public import Insertion.CutInvariant
+
+@[expose] public section
+
 
 /-! N29, lines 749–755. Isotropy of both scalar conversion series. -/
 noncomputable section

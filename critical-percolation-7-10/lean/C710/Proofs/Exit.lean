@@ -1,4 +1,9 @@
-import C710.Proofs.ContinuousDiagrams
+module
+
+public import C710.Proofs.ContinuousDiagrams
+
+@[expose] public section
+
 
 /-! Proposition 4.1 for the actual Bernoulli family, with no external assumptions. -/
 noncomputable section

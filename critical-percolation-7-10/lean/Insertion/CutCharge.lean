@@ -1,5 +1,10 @@
-import Insertion.CutPair
-import Insertion.CutIsotropy
+module
+
+public import Insertion.CutPair
+public import Insertion.CutIsotropy
+
+@[expose] public section
+
 
 /-! M21, lines 1577–1584. Charge all directions together before using symmetry. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import C710.Proofs.Exhaustion
+module
+
+public import C710.Proofs.Exhaustion
+
+@[expose] public section
+
 
 /-! Finite graph BCHSS input and the positive diagram comparison on induced graphs. -/
 

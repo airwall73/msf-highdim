@@ -1,5 +1,10 @@
-import C710.Proofs.Returns
-import Mathlib.Logic.Equiv.Fintype
+module
+
+public import C710.Proofs.Returns
+public import Mathlib.Logic.Equiv.Fintype
+
+@[expose] public section
+
 
 /-! Signed coordinate orbits used for uniform endpoint estimates in §4.3. -/
 

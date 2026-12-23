@@ -1,4 +1,9 @@
-import Insertion.CutGateLaw
+module
+
+public import Insertion.CutGateLaw
+
+@[expose] public section
+
 
 /-! M14, line 1556. Translate the second event back to the root. -/
 noncomputable section

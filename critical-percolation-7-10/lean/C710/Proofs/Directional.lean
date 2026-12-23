@@ -1,5 +1,10 @@
-import C710.Proofs.FourierCharge
-import C710.Proofs.PartsMode
+module
+
+public import C710.Proofs.FourierCharge
+public import C710.Proofs.PartsMode
+
+@[expose] public section
+
 
 /-! Coordinate derivative chains for smooth periodic symbols. -/
 noncomputable section

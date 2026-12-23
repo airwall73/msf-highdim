@@ -1,6 +1,11 @@
-import C710.Statements
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import C710.Statements
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 
 /-! Exponent bookkeeping and the conditional endpoint of §2.4. -/
 
@@ -14,7 +19,7 @@ high derivative orders, with φ = 9/4. -/
 def reciprocalSum {h : ℕ} (j : Fin h → ℕ) (s : ℝ) : ℝ :=
   ∑ i, (2 / 5 : ℝ) * ((j i : ℝ) - 9 / 4) / (s - 9 / 4)
 
-private theorem sum_eq {h : ℕ} (j : Fin h → ℕ) (s : ℝ) :
+theorem sum_eq {h : ℕ} (j : Fin h → ℕ) (s : ℝ) :
     reciprocalSum j s = 2 / 5 * (∑ i, ((j i : ℝ) - 9 / 4)) / (s - 9 / 4) := by
   rw [reciprocalSum, Finset.mul_sum, Finset.sum_div]
 

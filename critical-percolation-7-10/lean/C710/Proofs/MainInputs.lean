@@ -1,7 +1,12 @@
-import C710.Proofs.SpatialCriterion
-import C710.Proofs.SpreadFourier
-import C710.Proofs.DeletedEnvelope
-import C710.Proofs.CubeBlocks
+module
+
+public import C710.Proofs.SpatialCriterion
+public import C710.Proofs.SpreadFourier
+public import C710.Proofs.DeletedEnvelope
+public import C710.Proofs.CubeBlocks
+
+@[expose] public section
+
 
 /-! Theorem 1.1 at the remaining diagram and certificate inputs. -/
 namespace C710.Criterion

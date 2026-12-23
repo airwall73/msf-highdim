@@ -1,5 +1,10 @@
-import Insertion.LaceRemainder
-import Insertion.LaceSummation
+module
+
+public import Insertion.LaceRemainder
+public import Insertion.LaceSummation
+
+@[expose] public section
+
 
 /-! INIT and N29, lines 576, 749–750 and 1571–1592. From finite spatial remainders to truncations. -/
 noncomputable section

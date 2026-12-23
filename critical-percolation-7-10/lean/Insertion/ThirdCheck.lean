@@ -1,4 +1,9 @@
-import Insertion.SecondCheck
+module
+
+public import Insertion.SecondCheck
+
+@[expose] public section
+
 
 /-! M17–M19, 1571–1575. The two mass comparisons at N = 3.
 All six rational checks are against the lower side of the certified

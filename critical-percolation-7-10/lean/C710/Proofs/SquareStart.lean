@@ -1,4 +1,9 @@
-import C710.Proofs.SquareMass
+module
+
+public import C710.Proofs.SquareMass
+
+@[expose] public section
+
 
 /-! The strict subcriticality of the three-state starting point. -/
 noncomputable section

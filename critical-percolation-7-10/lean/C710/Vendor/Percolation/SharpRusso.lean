@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright 2026 Anthropic, PBC. Apache-2.0. See LICENSE and NOTICE.
 Selected and modified from tomhutchcroft/near-critical-diffusivity,
@@ -8,14 +10,17 @@ SharpnessDCT.lean.
 C710 adaptation for E01 (paper line 543). Uses the shared bond law,
 local namespaces, trimmed dependencies and Lean 4.35.0-rc2.
 -/
-import C710.Vendor.Percolation.SharpEvents
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Order.Interval.Set.ProjIcc
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
+public import C710.Vendor.Percolation.SharpEvents
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Order.Interval.Set.ProjIcc
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+
+@[expose] public section
+
 
 namespace C710.Percolation
 

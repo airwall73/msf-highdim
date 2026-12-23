@@ -1,4 +1,9 @@
-import C710.Proofs.ClusterPositive
+module
+
+public import C710.Proofs.ClusterPositive
+
+@[expose] public section
+
 
 /-! Splitting a simple connecting path at a separating slab in §2.1. -/
 

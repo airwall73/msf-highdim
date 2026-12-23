@@ -1,6 +1,11 @@
-import Insertion.Grid
-import Insertion.Heat
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+module
+
+public import Insertion.Grid
+public import Insertion.Heat
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+
+@[expose] public section
+
 
 /-! A03, lines 872–876. The projected walk also counts displacements
 that vanish only modulo the period. -/
@@ -12,12 +17,12 @@ open scoped Classical
 
 variable {d P : ℕ} [NeZero P] {S : Set (Site d)}
 
-private def residue (x : Site d) : Node d P →+ ZMod P where
+def residue (x : Site d) : Node d P →+ ZMod P where
   toFun u := ∑ i, u i * x i
   map_zero' := by simp
   map_add' := by intros; simp [add_mul,sum_add_distrib]
 
-private theorem char_grid (x : Site d) (u : Node d P) :
+theorem char_grid (x : Site d) (u : Node d P) :
     character (mode u) x = ZMod.stdAddChar (residue x u) := by
   have he : residue x u = ((∑ i, ((u i).val : ℤ) * x i : ℤ) : ZMod P) := by
     simp [residue]
@@ -29,7 +34,7 @@ private theorem char_grid (x : Site d) (u : Node d P) :
   push_cast
   ring
 
-private theorem char_mean (P : ℕ) [NeZero P] (x : Site d) :
+theorem char_mean (P : ℕ) [NeZero P] (x : Site d) :
     (P : ℝ)^d * (∫ k, (character k x).re ∂torusMeasure d) ≤
       ∑ u : Node d P, (character (mode u) x).re := by
   by_cases hx : x = 0
@@ -52,14 +57,14 @@ private theorem char_mean (P : ℕ) [NeZero P] (x : Site d) :
     positivity
   · simp
 
-private theorem phase_word {n : ℕ} (k : Frequency d) (x : Fin n → Site d) :
+theorem phase_word {n : ℕ} (k : Frequency d) (x : Fin n → Site d) :
     (∏ i, character k (x i)) = character k (∑ i, x i) := by
   unfold character
   rw [← Complex.exp_sum, ← mul_sum, ← Complex.ofReal_sum]
   simp only [Finset.sum_apply,Int.cast_sum,Finset.mul_sum]
   rw [sum_comm]
 
-private theorem expansion (h : Admissible S) (n : ℕ) (k : Frequency d) :
+theorem expansion (h : Admissible S) (n : ℕ) (k : Frequency d) :
     stepSymbol S k ^ n =
       ((degree S : ℝ)⁻¹)^n * ∑ x ∈ Fintype.piFinset (fun _ : Fin n => h.finite.toFinset),
         (character k (∑ i, x i)).re := by

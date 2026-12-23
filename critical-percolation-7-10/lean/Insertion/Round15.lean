@@ -1,6 +1,11 @@
-import Insertion.Round14
-import Insertion.CutClose
-import Insertion.CutExact
+module
+
+public import Insertion.Round14
+public import Insertion.CutClose
+public import Insertion.CutExact
+
+@[expose] public section
+
 
 /-! THM, lines 57–77. Initial and row diagram estimates are open at
 576, 664–677, 749–755, 769–795, 1558–1592. The finite expansion uses

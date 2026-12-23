@@ -1,4 +1,9 @@
-import Insertion.StripBranch
+module
+
+public import Insertion.StripBranch
+
+@[expose] public section
+
 
 /-! C22–C24 and M14–M17, 1175–1205 and 1558–1575. Retain the
 new vertex deletion on a mark attached to the outgoing cluster.

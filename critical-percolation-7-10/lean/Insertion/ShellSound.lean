@@ -1,4 +1,9 @@
-import Insertion.ShellVerifier
+module
+
+public import Insertion.ShellVerifier
+
+@[expose] public section
+
 
 /-! Q07. Verify a packed schedule and apply the transpose of the
 walk recurrence to every finite sum of the length prices. -/

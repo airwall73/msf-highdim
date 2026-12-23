@@ -1,4 +1,9 @@
-import Insertion.CutFactors
+module
+
+public import Insertion.CutFactors
+
+@[expose] public section
+
 
 /-! M22 and M23L, lines 1577–1584. The constant and both leading
 numerator costs, with the direct-edge atom clipped before summation. -/

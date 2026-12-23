@@ -1,4 +1,9 @@
-import Insertion.Round18Cut
+module
+
+public import Insertion.Round18Cut
+
+@[expose] public section
+
 
 /-! M17–M19, 1529–1533, 1571–1575. At the starting point the
 first four delayed shells suffice for the fourth convolution. -/

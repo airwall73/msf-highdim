@@ -1,5 +1,10 @@
-import Insertion.StripShort
-import Insertion.StripCap
+module
+
+public import Insertion.StripShort
+public import Insertion.StripCap
+
+@[expose] public section
+
 
 /-! M13 (1556), outside-shell moment, at the start and on every segment. -/
 noncomputable section

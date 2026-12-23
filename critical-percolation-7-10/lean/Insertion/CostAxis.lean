@@ -1,4 +1,9 @@
-import Insertion.CostCell
+module
+
+public import Insertion.CostCell
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Integrate the site inserted on the first leg, using the uniform translated gap estimate. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import C710.Proofs.NormalizedJets
+module
+
+public import C710.Proofs.NormalizedJets
+
+@[expose] public section
+
 
 /-! Cancellation of the common singular part at every derivative order. -/
 noncomputable section
@@ -10,7 +15,7 @@ open scoped ENNReal
 variable {d j m : ℕ} {s c : ℝ} {N F f : Site d → ℝ} {k : Frequency d} {i : Fin d}
 variable {a b : ℝ} {L : ℕ → ℝ} {W : Frequency d → ℝ} {P V : Values}
 
-private theorem distance {A B y z : ℝ} {u v t : ℂ} (hA : 0 ≤ A) (hB : 0 ≤ B)
+theorem distance {A B y z : ℝ} {u v t : ℂ} (hA : 0 ≤ A) (hB : 0 ≤ B)
     (hy : 0 ≤ y) (hz : 0 ≤ z) (h : ‖u - t‖ ≤ A*y) (h' : ‖v - t‖ ≤ B*z) :
     ‖u - v‖ ≤ (A+B)*(y+z) := by
   have he := norm_sub_le (u-t) (v-t)

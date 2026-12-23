@@ -1,5 +1,10 @@
-import Insertion.GapRoutes
-import Insertion.BackEnd
+module
+
+public import Insertion.GapRoutes
+public import Insertion.BackEnd
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. From the two orientations to the local cosine bounds. -/
 noncomputable section

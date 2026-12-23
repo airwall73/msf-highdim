@@ -1,5 +1,10 @@
-import Insertion.Unimodal
-import Insertion.Fibres
+module
+
+public import Insertion.Unimodal
+public import Insertion.Fibres
+
+@[expose] public section
+
 
 /-! S06, lines 461–468. Translating the filled ball by a coordinate
 unit removes exactly one point in each nonempty fibre. -/
@@ -9,23 +14,23 @@ namespace C710.BallCount
 open Numeric Lace Finset
 variable {d R : ℕ}
 
-private def rest (i : Fin (d+1)) (y : Site (d+1)) : Site d := fun j => y (i.succAbove j)
+def rest (i : Fin (d+1)) (y : Site (d+1)) : Site d := fun j => y (i.succAbove j)
 
-private def edge (i : Fin (d+1)) (R : ℕ) (z : Site d) : Site (d+1) :=
+def edge (i : Fin (d+1)) (R : ℕ) (z : Site d) : Site (d+1) :=
   i.insertNth (-((R-l1 z : ℕ):ℤ)) z
 
-private theorem parts (i : Fin (d+1)) (y : Site (d+1)) :
+theorem parts (i : Fin (d+1)) (y : Site (d+1)) :
     l1 y = (y i).natAbs + l1 (rest i y) := by
   unfold l1
   rw [Fin.sum_univ_succAbove _ i]
   rfl
 
-private theorem parts_shift (i : Fin (d+1)) (y : Site (d+1)) :
+theorem parts_shift (i : Fin (d+1)) (y : Site (d+1)) :
     l1 (Pi.single i 1-y) = (1-y i).natAbs + l1 (rest i y) := by
   rw [parts i]
   simp [l1,rest,Fin.succAbove_ne]
 
-private theorem lost (i : Fin (d+1)) (R : ℕ) :
+theorem lost (i : Fin (d+1)) (R : ℕ) :
     ((fibres (d+1) R).filter (fun y => R < l1 (Pi.single i 1-y))).card = size d R := by
   have he (z : Site d) : rest i (edge i R z) = z := by
     funext j

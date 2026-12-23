@@ -1,19 +1,24 @@
-import C710.Numeric
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Tactic.NormNum.NatFactorial
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Data.Pi.Interval
-import Mathlib.Data.Int.Interval
-import Mathlib.Analysis.Convex.Measure
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import C710.Numeric
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Tactic.NormNum.NatFactorial
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Data.Pi.Interval
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+@[expose] public section
+
 
 /-! Rational certificates and their applications under the paper's diagram bounds. -/
 

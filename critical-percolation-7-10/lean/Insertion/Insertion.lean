@@ -1,4 +1,9 @@
-import Insertion.Corners
+module
+
+public import Insertion.Corners
+
+@[expose] public section
+
 
 /-! N05. Encoding simple paths with variable stacks of oriented squares. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.Fibres
+module
+
+public import Insertion.Fibres
+
+@[expose] public section
+
 
 /-! A05, lines 867–871 and 879–882. A spectral gap off the inner box. -/
 noncomputable section

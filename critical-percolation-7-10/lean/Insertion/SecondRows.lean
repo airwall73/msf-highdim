@@ -1,4 +1,9 @@
-import Insertion.SecondAverage
+module
+
+public import Insertion.SecondAverage
+
+@[expose] public section
+
 
 /-! M17–M19 (1529–1533, 1571–1575). The three averaged
 increases use the shifted orbit prices. -/

@@ -1,4 +1,9 @@
-import Insertion.SpanEnd
+module
+
+public import Insertion.SpanEnd
+
+@[expose] public section
+
 
 /-! M15–M16 (1569). Keep the displacement-independent part,
 the atom at the visit site, and the midpoint contribution separate. -/

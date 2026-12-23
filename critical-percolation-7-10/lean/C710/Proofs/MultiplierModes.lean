@@ -1,5 +1,10 @@
-import C710.Proofs.MultiplierLimit
-import C710.Proofs.PartsMode
+module
+
+public import C710.Proofs.MultiplierLimit
+public import C710.Proofs.PartsMode
+
+@[expose] public section
+
 
 /-! Identification of the strong limit at every Fourier mode. -/
 noncomputable section

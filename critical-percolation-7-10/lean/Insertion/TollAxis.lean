@@ -1,4 +1,9 @@
-import Insertion.QuotaBox
+module
+
+public import Insertion.QuotaBox
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Sum the positive projection using the integral lattice displacement. Keep the nearest-neighbour exception separate. -/
 noncomputable section

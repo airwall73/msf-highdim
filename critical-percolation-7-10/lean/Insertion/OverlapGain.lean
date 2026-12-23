@@ -1,4 +1,9 @@
-import Insertion.OverlapOne
+module
+
+public import Insertion.OverlapOne
+
+@[expose] public section
+
 
 /-! M13–M16, M23L. Count the common contributions on the first two
 shells. Each square corner is counted once. -/

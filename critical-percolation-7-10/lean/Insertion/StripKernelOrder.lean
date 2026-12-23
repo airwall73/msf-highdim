@@ -1,4 +1,9 @@
-import Insertion.StripKernel
+module
+
+public import Insertion.StripKernel
+
+@[expose] public section
+
 
 /-! M14–M19, 1175–1205 and 1558–1575. The positive transition
 upper bound uses only connection products and the order-zero root.

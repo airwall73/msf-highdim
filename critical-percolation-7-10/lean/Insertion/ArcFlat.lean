@@ -1,5 +1,10 @@
-import Insertion.ArcJoint
-import Insertion.ArcSquare
+module
+
+public import Insertion.ArcJoint
+public import Insertion.ArcSquare
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). An old site with a nonzero shift uses the unshifted folded average. At the pivot the whole old charge vanishes. -/
 noncomputable section

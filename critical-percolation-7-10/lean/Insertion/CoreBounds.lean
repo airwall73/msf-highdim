@@ -1,4 +1,9 @@
-import Insertion.FirstInputs
+module
+
+public import Insertion.FirstInputs
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–501. Pointwise cosine costs for the middle two lines. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import MSF.Highdim.ProofTwoSoftSets
+module
+
+public import MSF.Highdim.ProofTwoSoftSets
+
+@[expose] public section
+
 
 /-! Result 31 of the manuscript, the marked contact bound at a prescribed site. -/
 
@@ -8,37 +13,21 @@ namespace MSF.Highdim
 
 open MeasureTheory Set
 open WP2 (Site box rad)
+open WP2.AbsorbAssembly (shellCount)
 open scoped BigOperators Classical ENNReal
 
-open private exteriorCriticalCluster softSetBounds markedContactWeight
-  from MSF.Highdim.StatementsB
-open private spreadLaw_probability from MSF.Highdim.ProofForestLower
-open private rad_triangle from MSF.Highdim.ProofDyadicDensity
-open private rad_sub_rev from MSF.Highdim.ProofExploration
-open private kernel_sub_comm from MSF.Highdim.ProofPropUpper
-open private shellCount from MSF.Highdim.Vocabulary
-open private witnessEvent apart witness_apart certified connectionEvent connectionProb
-  measurable_connectionEvent simpleConnection segment_certified segment_open segment_disjoint
-  connection_bk connection_symm ports mem_ports throughSite kernel_nonnegative bulk_bounds
-  capacityCoefficient potential_weights box_distance separationFactor kernel_far full_symm
-  bulkPotential bulkPotential_bound junctionKernel junction_summable triplet_bound
-  countingPotential countingPotential_nonnegative portPotential portPotential_nonnegative
-  rangeFactor rangeFactor_pos portPotential_bound energyPower energy_four_le kernel_product_sum
-  countingPotential_square farFactor countingPotential_far clusterCount clusterCount_eq countAt
-  countAt_eq_sum measurable_countAt card_mul_markPerContact markPerContact_lower markPerContact
-  scaled_loss_small from MSF.Highdim.ProofTwoSoftSets
 
 attribute [local instance] spreadLaw_probability
 
 variable {d R : ℕ}
 
-private def throughExit (R : ℕ) (W : Set (Site d)) (u x : Site d) (e : Site d × Site d) :
+def throughExit (R : ℕ) (W : Set (Site d)) (u x : Site d) (e : Site d × Site d) :
     Set (SpreadWgt d R) :=
   witnessEvent (apart (certified univ u e.1) (certified W e.2 x))
 
 /-- A simple path either visits an early site or makes its final exit from a late site
 (2210–2218). The two BK witnesses omit the crossing bond. -/
-private theorem oneConnection_cover {U G : Finset (Site d)} {u x : Site d}
+theorem oneConnection_cover {U G : Finset (Site d)} {u x : Site d}
     (hu : u ∈ U) (hx : x ∉ U) {ω : SpreadWgt d R}
     (hω : ω ∈ connectionEvent univ u x) :
     (∃ a ∈ U \ G, ω ∈ throughSite R u a x) ∨
@@ -76,7 +65,7 @@ private theorem oneConnection_cover {U G : Finset (Site d)} {u x : Site d}
     exact witness_apart (segment_open p 0 j) (segment_open p (j + 1) p.length)
       (segment_disjoint hp (by omega)) h₁ h₂
 
-private theorem oneConnection_cost {U G : Finset (Site d)} {u x : Site d}
+theorem oneConnection_cost {U G : Finset (Site d)} {u x : Site d}
     (hu : u ∈ U) (hx : x ∉ U) :
     let W := (U : Set (Site d))ᶜ
     connectionProb R univ u x ≤
@@ -99,18 +88,18 @@ private theorem oneConnection_cost {U G : Finset (Site d)} {u x : Site d}
     exact (connection_bk (R := R) univ W u e.1 e.2 x).trans_eq
       (congrArg (fun E => connectionProb R univ u e.1 * (spreadLaw d R).real E) he.symm)
 
-private abbrev contactMass (R : ℕ) (W : Set (Site d)) (G : Finset (Site d)) (x : Site d) :
+abbrev contactMass (R : ℕ) (W : Set (Site d)) (G : Finset (Site d)) (x : Site d) :
     ℝ :=
   ∑ e ∈ ports R G W, connectionProb R W x e.2
 
-private theorem rad_le_of_mem_centered_box {r : ℝ} (hr : 0 ≤ r) {u : Site d}
+theorem rad_le_of_mem_centered_box {r : ℝ} (hr : 0 ≤ r) {u : Site d}
     (hu : u ∈ box 0 ⌊r / 10⌋₊) : (rad u : ℝ) ≤ r / 10 := by
   have h : rad (u - 0) ≤ ⌊r / 10⌋₊ := hu
   rw [sub_zero] at h
   exact (Nat.cast_le.mpr h).trans (Nat.floor_le (by positivity))
 
 /-- Capacity weights give the first moment lower bound (2206–2219). -/
-private theorem firstContactMoment (mf : MeanField d R) {L : ℝ} (hL : 1 ≤ L) :
+theorem firstContactMoment (mf : MeanField d R) {L : ℝ} (hL : 1 ≤ L) :
     ∃ η₀ : ℝ, 0 < η₀ ∧ ∃ c₀ : ℝ, 0 < c₀ ∧
       ∀ {x : Site d} {U G : Finset (Site d)} {η m : ℝ}, η ≤ η₀ → 0 < m →
         let r := (rad x : ℝ)
@@ -205,13 +194,13 @@ private theorem firstContactMoment (mf : MeanField d R) {L : ℝ} (hL : 1 ≤ L)
   rw [show (lower / (2 * C)) * m * scale = (lower / 2 * m * scale) / C by ring]
   exact (div_le_iff₀ hC).mpr (by linarith only [hMain])
 
-private abbrev contactSecondMass (R : ℕ) (W : Set (Site d)) (G : Finset (Site d))
+abbrev contactSecondMass (R : ℕ) (W : Set (Site d)) (G : Finset (Site d))
     (x : Site d) : ℝ :=
   ∑ e ∈ ports R G W, ∑ f ∈ ports R G W,
     (spreadLaw d R).real (connectionEvent W x e.2 ∩ connectionEvent W x f.2)
 
 /-- Sum the three-point tree bound over both incident bonds (2219–2222). -/
-private theorem contactSecondMass_diagram (mf : MeanField d R) : ∃ K : ℝ, 0 < K ∧
+theorem contactSecondMass_diagram (mf : MeanField d R) : ∃ K : ℝ, 0 < K ∧
     ∀ (W : Set (Site d)) (G : Finset (Site d)) (x : Site d) (B : ℝ),
       (∀ S : Finset (Site d), (∑ a ∈ S, (countingPotential G a) ^ 2 * k 2 (a - x)) ≤ B) →
       contactSecondMass R W G x ≤ K * B := by
@@ -258,7 +247,7 @@ private theorem contactSecondMass_diagram (mf : MeanField d R) : ∃ K : ℝ, 0 
 
 /-- The junction sum uses the energy bound away from the site and the quadratic
 kernel mass near it (2223–2227). -/
-private theorem sitePotential_bound (hd : 6 < d) {L : ℝ} (hL : 1 ≤ L) :
+theorem sitePotential_bound (hd : 6 < d) {L : ℝ} (hL : 1 ≤ L) :
     ∃ D : ℝ, 0 < D ∧ ∀ {x : Site d} {G : Finset (Site d)} {m : ℝ},
       1 ≤ rad x → 0 < m →
       let r := (rad x : ℝ)
@@ -344,7 +333,7 @@ private theorem sitePotential_bound (hd : 6 < d) {L : ℝ} (hL : 1 ≤ L) :
   have h₄ : 0 ≤ D₂ * m * scale * m ^ energyPower d := by positivity
   linarith only [h₃, h₄]
 
-private theorem countAt_real_sum (W : Set (Site d)) (G : Finset (Site d)) (x : Site d)
+theorem countAt_real_sum (W : Set (Site d)) (G : Finset (Site d)) (x : Site d)
     (ω : SpreadWgt d R) :
     (countAt R G W x ω : ℝ) =
       ∑ e ∈ ports R G W, (connectionEvent W x e.2).indicator (fun _ => (1 : ℝ)) ω := by
@@ -352,7 +341,7 @@ private theorem countAt_real_sum (W : Set (Site d)) (G : Finset (Site d)) (x : S
   refine Finset.sum_congr rfl fun e _ => ?_
   by_cases h : ω ∈ connectionEvent W x e.2 <;> simp [indicator, h]
 
-private theorem integral_contactCount (W : Set (Site d)) (G : Finset (Site d)) (x : Site d) :
+theorem integral_contactCount (W : Set (Site d)) (G : Finset (Site d)) (x : Site d) :
     (∫ ω, (countAt R G W x ω : ℝ) ∂spreadLaw d R) = contactMass R W G x := by
   simp_rw [countAt_real_sum]
   rw [integral_finsetSum _ fun e _ =>
@@ -360,7 +349,7 @@ private theorem integral_contactCount (W : Set (Site d)) (G : Finset (Site d)) (
   exact Finset.sum_congr rfl fun e _ => by
     rw [integral_indicator_const _ (measurable_connectionEvent W x e.2), smul_eq_mul, mul_one]
 
-private theorem integral_contactCount_sq (W : Set (Site d)) (G : Finset (Site d)) (x : Site d) :
+theorem integral_contactCount_sq (W : Set (Site d)) (G : Finset (Site d)) (x : Site d) :
     (∫ ω, (countAt R G W x ω : ℝ) ^ 2 ∂spreadLaw d R) = contactSecondMass R W G x := by
   let E := ports R G W
   let A (e : Site d × Site d) := connectionEvent (R := R) W x e.2
@@ -382,7 +371,7 @@ private theorem integral_contactCount_sq (W : Set (Site d)) (G : Finset (Site d)
   exact Finset.sum_congr rfl fun f _ => by
     rw [integral_indicator_const _ (hMeas e f), smul_eq_mul, mul_one]
 
-private theorem integrable_contactFunction (W : Set (Site d)) (G : Finset (Site d)) (x : Site d)
+theorem integrable_contactFunction (W : Set (Site d)) (G : Finset (Site d)) (x : Site d)
     (f : ℕ → ℝ) : Integrable (fun ω => f (countAt R G W x ω)) (spreadLaw d R) := by
   let M := Finset.Iic (ports R G W).card
   let B := ∑ n ∈ M, |f n|
@@ -392,7 +381,7 @@ private theorem integrable_contactFunction (W : Set (Site d)) (G : Finset (Site 
   rw [Real.norm_eq_abs]
   exact Finset.single_le_sum (fun n _ => abs_nonneg (f n)) hn
 
-private theorem mark_ge_quadratic {b : ℝ} (hb : 0 ≤ b) (hb₁ : b ≤ 1) (n : ℕ) :
+theorem mark_ge_quadratic {b : ℝ} (hb : 0 ≤ b) (hb₁ : b ≤ 1) (n : ℕ) :
     (b / 2) * ((n : ℝ) - b * (n : ℝ) ^ 2) ≤ 1 - (1 - b) ^ n := by
   by_cases hLarge : 1 ≤ b * (n : ℝ)
   · calc
@@ -413,7 +402,7 @@ private theorem mark_ge_quadratic {b : ℝ} (hb : 0 ≤ b) (hb₁ : b ≤ 1) (n 
         _ = _ := card_mul_markPerContact b n
 
 /-- The quadratic term controls the loss from large contact counts (2228–2230). -/
-private theorem markedContact_integral_ge (W : Set (Site d)) (G : Finset (Site d)) (x : Site d)
+theorem markedContact_integral_ge (W : Set (Site d)) (G : Finset (Site d)) (x : Site d)
     {b : ℝ} (hb : 0 ≤ b) (hb₁ : b ≤ 1) :
     (b / 2) * (contactMass R W G x - b * contactSecondMass R W G x) ≤
       ∫ ω, markedContactWeight R G (exteriorCriticalCluster ω W x) b ∂spreadLaw d R := by

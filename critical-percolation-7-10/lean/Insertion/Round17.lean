@@ -1,5 +1,10 @@
-import Insertion.Round16
-import Insertion.StripReduction
+module
+
+public import Insertion.Round16
+public import Insertion.StripReduction
+
+@[expose] public section
+
 
 /-! M13–M19, 1159–1173 and 1556–1575. Exact scope of the remaining
 THM input. Both double-connection estimates are proved in every box.

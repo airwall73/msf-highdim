@@ -1,4 +1,9 @@
-import Insertion.GapRates
+module
+
+public import Insertion.GapRates
+
+@[expose] public section
+
 
 /-! S12 and S14. Apply the two local estimates to the unmodified
 finite expansion, lines 176–195, 450–456 and 477–506. -/
@@ -46,7 +51,7 @@ theorem local_orders (hd : 7 ≤ d) (h : Admissible S) (hu : ∀ i, Pi.single i 
   exact ⟨aux _ _ (by norm_num) (fun k hk => (hy k hk).1),
     aux _ _ (by norm_num) (fun k hk => (hy k hk).2)⟩
 
-private theorem geo400 {f : ℕ → ℝ} {b t : ℝ} (hb : 0 ≤ b) (ht : 0 ≤ t)
+theorem geo400 {f : ℕ → ℝ} {b t : ℝ} (hb : 0 ≤ b) (ht : 0 ≤ t)
     (h : ∀ i < N, f i ≤ b*(1/400)^i * t) :
     ∑ i ∈ range N, f i ≤ b*(400/399)*t := by
   have hg := ((hasSum_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1/400)

@@ -1,4 +1,9 @@
-import Insertion.StripTransfer
+module
+
+public import Insertion.StripTransfer
+
+@[expose] public section
+
 
 /-! C22–C24 and M14–M17 (1175–1205, 1558–1575). A path to a
 later mark can leave a minimal finite witness at its last visit.

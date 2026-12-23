@@ -1,4 +1,9 @@
-import MSF.Highdim.Defs
+module
+
+public import MSF.Highdim.Defs
+
+@[expose] public section
+
 
 /-! Statements of the first sixteen numbered results of the manuscript.
 Line numbers refer to paper/main.tex. -/
@@ -13,9 +18,14 @@ open scoped BigOperators Classical
 
 variable {d R : ℕ} {D : Finset (Site d)}
 
+/-- The real number two with an explicit numeral instance, so statement-level
+definitions do not acquire declaration-local auxiliary proof constants. -/
+abbrev palomarTwoR : ℝ :=
+  @Nat.cast ℝ Real.instNatCast (@OfNat.ofNat ℕ 2 (instOfNatNat 2))
+
 /-- Full-lattice Prim step, using a minimum eligible label as in lines 93–108.
 On exhaustion the edge is set to the seed paired with itself. -/
-private def fullPrimNext (ω : SpreadWgt d R) (seen : Finset (Site d)) (o : Site d) :
+def fullPrimNext (ω : SpreadWgt d R) (seen : Finset (Site d)) (o : Site d) :
     Site d × Site d :=
   let eligible (e : Site d × Site d) :=
     e.1 ∈ seen ∧ e.2 ∉ seen ∧ spreadAdj R e.1 e.2
@@ -23,32 +33,29 @@ private def fullPrimNext (ω : SpreadWgt d R) (seen : Finset (Site d)) (o : Site
   if h : ∃ e, eligible e ∧ ∀ e', eligible e' → label e ≤ label e'
     then h.choose else (o, o)
 
-private def fullPrimVisited (ω : SpreadWgt d R) (o : Site d) : ℕ → Finset (Site d)
-  | 0 => {o}
-  | n + 1 =>
-    let seen := fullPrimVisited ω o n
-    insert (fullPrimNext ω seen o).2 seen
+def fullPrimVisited (ω : SpreadWgt d R) (o : Site d) (n : ℕ) : Finset (Site d) :=
+  Nat.rec {o} (fun (k : ℕ) (seen : Finset (Site d)) => insert (fullPrimNext ω seen o).2 seen) n
 
-private def invasionSites (ω : SpreadWgt d R) (o : Site d) : Set (Site d) :=
+def invasionSites (ω : SpreadWgt d R) (o : Site d) : Set (Site d) :=
   {x | ∃ n, x ∈ fullPrimVisited ω o n}
 
 /-- The path around a finite cycle is compared with the tested bond's label
 after that bond is removed, as in the free forest at lines 97–100. -/
-private def forestAdj (ω : SpreadWgt d R) (x y : Site d) : Prop :=
+def forestAdj (ω : SpreadWgt d R) (x y : Site d) : Prop :=
   spreadAdj R x y ∧ ¬ Relation.ReflTransGen
     (fun u v => spreadOpened ω (spreadWeight ω x y) u v ∧ ¬ WP2.sameBond x y u v) x y
 
-private def invasionProb (d R : ℕ) (x : Site d) : ℝ :=
+def invasionProb (d R : ℕ) (x : Site d) : ℝ :=
   (spreadLaw d R).real {ω | x ∈ invasionSites ω 0}
 
-private def forestProb (d R : ℕ) (x : Site d) : ℝ :=
+def forestProb (d R : ℕ) (x : Site d) : ℝ :=
   (spreadLaw d R).real {ω | Relation.ReflTransGen (forestAdj ω) 0 x}
 
-private def infinitelyManyTrees (d R : ℕ) : Prop :=
+def infinitelyManyTrees (d R : ℕ) : Prop :=
   ∀ᵐ ω ∂spreadLaw d R, ∀ m : ℕ, ∃ seeds : Fin m → Site d,
     ∀ i j, i ≠ j → ¬ Relation.ReflTransGen (forestAdj ω) (seeds i) (seeds j)
 
-private def mainConclusion (d R : ℕ) : Prop :=
+def mainConclusion (d R : ℕ) : Prop :=
   (∃ c : ℝ, 0 < c ∧ ∃ C : ℝ, 0 < C ∧ ∀ x : Site d,
     (c * k 4 x ≤ invasionProb d R x ∧ invasionProb d R x ≤ C * k 4 x) ∧
     (c * k 6 x ≤ forestProb d R x ∧ forestProb d R x ≤ C * k 6 x)) ∧
@@ -125,7 +132,7 @@ def paperCorVolume : Prop :=
       (c * r ^ (4 : ℕ) ≤ invasionVol ∧ invasionVol ≤ C * r ^ (4 : ℕ)) ∧
       (c * r ^ (6 : ℕ) ≤ forestVol ∧ forestVol ≤ C * r ^ (6 : ℕ))
 
-private def weakVisitProb (R : ℕ) (o : D) (z : Site d) : ℝ :=
+def weakVisitProb (R : ℕ) (o : D) (z : Site d) : ℝ :=
   (weakExitLaw R D).real {ω | z ∈ D ∧ ∃ n, weakPrimAt ω o n = some z}
 
 /-- `prop:point` (paper lines 569–576).
@@ -146,18 +153,18 @@ def paperPropPoint : Prop :=
       (∀ w ∉ D, (weakExitLaw R D).real {ω | ∃ n, weakPrimAt ω o n = some w}
         ≤ C * k 2 (w - o.val))
 
-private def winningHistory (ω : SpreadWgt d R) (n : ℕ) : (Site d × Site d) × ℝ :=
+def winningHistory (ω : SpreadWgt d R) (n : ℕ) : (Site d × Site d) × ℝ :=
   let e := fullPrimNext ω (fullPrimVisited ω 0 n) 0
   (e, spreadWeight ω e.1 e.2)
 
-private abbrev winningHistoryInfo (d R : ℕ) : MeasurableSpace (SpreadWgt d R) :=
+abbrev winningHistoryInfo (d R : ℕ) : MeasurableSpace (SpreadWgt d R) :=
   MeasurableSpace.comap (winningHistory (d := d) (R := R)) inferInstance
 
 /-- An unordered bond with one endpoint on each of two disjoint sets. -/
-private def bondBetween (e : SpreadBond d R) (A B : Set (Site d)) : Prop :=
+def bondBetween (e : SpreadBond d R) (A B : Set (Site d)) : Prop :=
   (∃ x ∈ e.val, x ∈ A) ∧ (∃ y ∈ e.val, y ∈ B)
 
-private def unusedThreshold (ω : SpreadWgt d R) (e : SpreadBond d R) : unitInterval :=
+def unusedThreshold (ω : SpreadWgt d R) (e : SpreadBond d R) : unitInterval :=
   sSup {l : unitInterval | l = 0 ∨ ∃ n : ℕ,
     let seen : Set (Site d) := (fullPrimVisited ω 0 n : Set (Site d))
     bondBetween e seen seenᶜ ∧ (l : ℝ) = (winningHistory ω n).2}
@@ -217,19 +224,19 @@ def paperPropUpper : Prop :=
 /-! Line 446 fixes the range and assumes (MF) in dimension greater than six
 throughout the proof. The later level bounds use the cutoff from lines 1247–1249. -/
 
-private def connectedIn (A : Set (Site d)) (openEdge : Site d → Site d → Prop)
+def connectedIn (A : Set (Site d)) (openEdge : Site d → Site d → Prop)
     (z y : Site d) : Prop :=
   z ∈ A ∧ y ∈ A ∧ Relation.ReflTransGen (fun u v => u ∈ A ∧ v ∈ A ∧ openEdge u v) z y
 
-private def twoPointIn (R : ℕ) (A : Set (Site d)) (p : ℝ) (z y : Site d) : ℝ :=
+def twoPointIn (R : ℕ) (A : Set (Site d)) (p : ℝ) (z y : Site d) : ℝ :=
   (spreadLaw d R).real {ω | connectedIn A (spreadOpened ω p) z y}
 
-private def innerBoundary (R : ℕ) (B : Set (Site d)) : Set (Site d) :=
+def innerBoundary (R : ℕ) (B : Set (Site d)) : Set (Site d) :=
   {u ∈ B | ∃ v ∉ B, spreadAdj R u v}
 
 /-- Each edge between disjoint sets is oriented from the first set to the second.
 The edge set is finite whenever the first set is finite. -/
-private def edgesBetween (R : ℕ) (A B : Set (Site d)) : Set (Site d × Site d) :=
+def edgesBetween (R : ℕ) (A B : Set (Site d)) : Set (Site d × Site d) :=
   {e | e.1 ∈ A ∧ e.2 ∈ B ∧ spreadAdj R e.1 e.2}
 
 /-- `lem:percolation-inputs` (paper lines 450–468).
@@ -261,8 +268,8 @@ The one-arm proof at lines 474–476 uses the inner layers of this cube.
 def paperLemPercolationInputs : Prop :=
   ∀ d R : ℕ, MeanField d R →
     ∃ c : ℝ, 0 < c ∧ ∃ C : ℝ, 0 < C ∧
-      (∀ (δ r : ℝ) (z : Site d), 0 ≤ δ → δ ≤ (spreadPc d R : ℝ) / 2 →
-        2 * (R : ℝ) + 2 ≤ r →
+      (∀ (δ r : ℝ) (z : Site d), 0 ≤ δ → δ ≤ (spreadPc d R : ℝ) / palomarTwoR →
+        palomarTwoR * (R : ℝ) + palomarTwoR ≤ r →
         (spreadLaw d R).real {ω | ∃ y ∈ innerBoundary R (box z ⌊r⌋₊),
           y ∈ spreadCluster ω ((spreadPc d R : ℝ) - δ) z}
         ≤ C * r ^ (-2 : ℤ) * Real.exp (-c * r * Real.sqrt δ)) ∧
@@ -275,7 +282,7 @@ def paperLemPercolationInputs : Prop :=
           (∑' e : edgesBetween R (A : Set (Site d)) (A : Set (Site d))ᶜ,
             twoPointIn R (A : Set (Site d)) (spreadPc d R : ℝ) z.val e.val.1) ≤ C)
 
-private def cubeTwoPointBounds (d R : ℕ) (c_cube : ℝ) : Prop :=
+def cubeTwoPointBounds (d R : ℕ) (c_cube : ℝ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ (x : Site d) (ℓ h : ℝ), 1 ≤ ℓ →
     0 ≤ h * ℓ ^ (2 : ℕ) → h * ℓ ^ (2 : ℕ) ≤ c_cube →
     ∀ A : Set (Site d), A ⊆ box x ⌊ℓ⌋₊ →
@@ -300,7 +307,7 @@ a face and restrict the same bounds to subsets of the cube.
 def paperLemLocal : Prop :=
   ∀ d R : ℕ, MeanField d R → ∃ c_cube : ℝ, 0 < c_cube ∧ cubeTwoPointBounds d R c_cube
 
-private def rootMass (o : Site d) (z : Site d) : ℝ := if z = o then 1 else 0
+def rootMass (o : Site d) (z : Site d) : ℝ := if z = o then 1 else 0
 
 /-- `lem:exploration` (paper lines 1266–1275).
 
@@ -349,11 +356,11 @@ def paperLemCountCap : Prop :=
     (2 : ℝ) ^ (2 - (d : ℝ)) * (U.card : ℝ) /
       U.sup' hU (fun y => ∑ z ∈ U, k 2 (y - z)) ≤ Cap U
 
-private def capExponent (d : ℕ) : ℝ := 2 / ((d : ℝ) - 2)
+def capExponent (d : ℕ) : ℝ := 2 / ((d : ℝ) - 2)
 
 /-- The interior open bonds and the marked boundary bonds use disjoint coordinates
 of the independent uniform labels. -/
-private def markedHitProb (R : ℕ) (U : Finset (Site d)) (δ : ℝ) (z : Site d) : ℝ :=
+def markedHitProb (R : ℕ) (U : Finset (Site d)) (δ : ℝ) (z : Site d) : ℝ :=
   (spreadLaw d R).real {ω | ∃ u ∉ U, ∃ v ∈ U,
     spreadAdj R u v ∧ spreadWeight ω u v ≤ δ ∧
     connectedIn (U : Set (Site d))ᶜ (spreadOpened ω (spreadPc d R : ℝ)) z u}
@@ -382,10 +389,10 @@ def paperLemSoftFarHit : Prop :=
           (fun z : {z : Site d // z ∉ U} => markedHitProb R U δ z.val / k 2 z.val)
           (Filter.comap (fun z : {z : Site d // z ∉ U} => rad z.val) Filter.atTop)
 
-private def referenceBondParam (R : ℕ) (U : Finset (Site d)) (b : ℝ) (u v : Site d) : ℝ :=
+def referenceBondParam (R : ℕ) (U : Finset (Site d)) (b : ℝ) (u v : Site d) : ℝ :=
   if u ∈ U ∧ v ∈ U then 0 else if u ∈ U ∨ v ∈ U then b else (spreadPc d R : ℝ)
 
-private def referenceConnection (R : ℕ) (U : Finset (Site d)) (b : ℝ)
+def referenceConnection (R : ℕ) (U : Finset (Site d)) (b : ℝ)
     (W : Set (Site d)) (z : Site d) : ℝ :=
   (spreadLaw d R).real {ω | ∃ u ∈ U,
     connectedIn W (fun x y => spreadOpened ω (referenceBondParam R U b x y) x y) u z}
@@ -429,21 +436,21 @@ def paperLemReferenceExits : Prop :=
           c * (b * Cap U / (1 + b * Cap U ^ capExponent d)) ≤ Φ
 
 /-- The target at p_c + h after deleting U, including the original exterior Dᶜ. -/
-private def deletedTarget (ω : WeakExitWgt R D) (U : Finset (Site d)) (h : ℝ) :
+def deletedTarget (ω : WeakExitWgt R D) (U : Finset (Site d)) (h : ℝ) :
     Set (Site d) :=
   (D : Set (Site d))ᶜ ∪ {z | z ∈ D ∧ z ∉ U ∧ ∃ y ∉ D,
     Relation.ReflTransGen (fun u v => u ∈ D ∧ u ∉ U ∧ v ∉ U ∧
       spreadOpened (weakExitExtend ω) ((spreadPc d R : ℝ) + h) u v) z y}
 
-private def deletedTargetEdgeCount (ω : WeakExitWgt R D) (U : Finset (Site d)) (b : ℝ) : ℕ :=
+def deletedTargetEdgeCount (ω : WeakExitWgt R D) (U : Finset (Site d)) (b : ℝ) : ℕ :=
   (edgesBetween R (U : Set (Site d)) (deletedTarget ω U (b / 2))).ncard
 
-private def fewDeletedEdgesProb (R : ℕ) (D U : Finset (Site d)) (b : ℝ) (m : ℕ) : ℝ :=
+def fewDeletedEdgesProb (R : ℕ) (D U : Finset (Site d)) (b : ℝ) (m : ℕ) : ℝ :=
   (weakExitLaw R D).real {ω | deletedTargetEdgeCount ω U b < m}
 
 /-- The independent interpolating law of lines 1585–1597 is realized by thresholding
 the ordinary uniform coordinates. The path stops at its first visit to Dᶜ. -/
-private def weakEscapeFailure (R : ℕ) (D U : Finset (Site d)) (b s : ℝ) : ℝ :=
+def weakEscapeFailure (R : ℕ) (D U : Finset (Site d)) (b s : ℝ) : ℝ :=
   let p (u v : Site d) :=
     if u ∈ U ∧ v ∈ U then 0
     else if u ∈ U ∨ v ∈ U then b + s
@@ -488,14 +495,14 @@ def paperLemWeakEscape : Prop :=
           (∀ m : ℕ, 1 ≤ m → fewDeletedEdgesProb R D U b m
             ≤ Real.exp (C * b * (m : ℝ) - c * rate))
 
-private def retainedPrefix (ω : WeakExitWgt R D) (o : D) (n : ℕ) : Prop :=
+def retainedPrefix (ω : WeakExitWgt R D) (o : D) (n : ℕ) : Prop :=
   ∀ j < n, ∃ z ∈ D, weakPrimAt ω o j = some z
 
 /-- The seed is counted as the first vertex. Used on retained prefixes. -/
-private def prefixSites (ω : WeakExitWgt R D) (o : D) (n : ℕ) : Finset (Site d) :=
+def prefixSites (ω : WeakExitWgt R D) (o : D) (n : ℕ) : Finset (Site d) :=
   weakPrimVisited ω o (n - 1)
 
-private def prefixTargetEdgeCount (ω : WeakExitWgt R D) (o : D) (b : ℝ) (n : ℕ) : ℕ :=
+def prefixTargetEdgeCount (ω : WeakExitWgt R D) (o : D) (b : ℝ) (n : ℕ) : ℕ :=
   (edgesBetween R (prefixSites ω o n : Set (Site d)) (S_b ω (b / 2))).ncard
 
 /-- `lem:target-many-edges` (paper lines 1673–1679).

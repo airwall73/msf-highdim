@@ -1,4 +1,9 @@
-import Insertion.StripSplit
+module
+
+public import Insertion.StripSplit
+
+@[expose] public section
+
 
 /-! M13, lines 1091–1108 and 1556. Expand the first arm to length
 six. Only a stop at two uses the two-bond correction. -/

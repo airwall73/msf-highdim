@@ -1,5 +1,10 @@
-import Insertion.FoldedSum
-import Insertion.IntegerPrice
+module
+
+public import Insertion.FoldedSum
+public import Insertion.IntegerPrice
+
+@[expose] public section
+
 
 /-! A11, lines 886–896. A natural-number recurrence for checking one
 column of the finite orbit certificate. -/

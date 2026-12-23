@@ -1,5 +1,10 @@
-import C710.Proofs.ExteriorGraphs
-import C710.Proofs.InteriorGraphs
+module
+
+public import C710.Proofs.ExteriorGraphs
+public import C710.Proofs.InteriorGraphs
+
+@[expose] public section
+
 
 /-! Tonelli removes the identified variable before the H comparison. -/
 

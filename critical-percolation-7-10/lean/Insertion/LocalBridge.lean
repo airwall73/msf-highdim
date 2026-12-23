@@ -1,4 +1,9 @@
-import Insertion.LocalAverage
+module
+
+public import Insertion.LocalAverage
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Bound the unweighted exterior pair with both punctures at equality and one puncture on all other visits. -/
 noncomputable section

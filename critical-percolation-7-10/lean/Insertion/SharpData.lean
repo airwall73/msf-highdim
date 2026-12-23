@@ -1,4 +1,9 @@
-import Insertion.SharpGrid
+module
+
+public import Insertion.SharpGrid
+
+@[expose] public section
+
 
 /-! N25, 733–746. Reproduce with Insertion/generate_sharp.py. -/
 namespace C710.ReturnCertificate.Sharp

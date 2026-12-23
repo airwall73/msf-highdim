@@ -1,4 +1,9 @@
-import Insertion.BoundLast
+module
+
+public import Insertion.BoundLast
+
+@[expose] public section
+
 
 /-! M14 (1558–1569). For one visit sum the outgoing mark over
 the new cluster. Separate the cases where the visit coincides

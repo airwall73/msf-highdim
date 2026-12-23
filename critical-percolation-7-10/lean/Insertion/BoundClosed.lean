@@ -1,4 +1,9 @@
-import Insertion.BoundPhysical
+module
+
+public import Insertion.BoundPhysical
+
+@[expose] public section
+
 
 /-! M15–M16 (1569). Use the shifted return bounds to sharpen
 the zero-source contribution. -/

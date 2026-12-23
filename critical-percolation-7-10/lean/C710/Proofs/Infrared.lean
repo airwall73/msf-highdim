@@ -1,5 +1,10 @@
-import C710.Proofs.Gap
-import C710.Proofs.Green
+module
+
+public import C710.Proofs.Gap
+public import C710.Proofs.Green
+
+@[expose] public section
+
 
 /-! The quotient representation and the constant in equations (9) and (10). -/
 

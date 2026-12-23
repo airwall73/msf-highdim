@@ -1,5 +1,10 @@
-import C710.Proofs.SecondFourier
-import C710.Proofs.HKSBootstrap
+module
+
+public import C710.Proofs.SecondFourier
+public import C710.Proofs.HKSBootstrap
+
+@[expose] public section
+
 
 /-! Uniform control of the two ordinary lace multipliers in section 3. -/
 noncomputable section
@@ -10,7 +15,7 @@ open Filter Topology Finset Lace Criterion Deconvolution Deconvolution.Endpt
 variable {d j : ℕ} {S : Set (Site d)} {f N F T : Site d → ℝ} {B c : ℝ}
   {k : Frequency d} {i : Fin d} {p : unitInterval}
 
-private theorem from_upper {g : Site d → ℝ} (he : ∀ x, f (-x) = f x)
+theorem from_upper {g : Site d → ℝ} (he : ∀ x, f (-x) = f x)
     (hu : HasSum g B) (hh : ∀ x, bracket x ^ 2 * |f x| ≤ g x) : Controlled f B := by
   have hs := hu.summable.of_nonneg_of_le (fun x => mul_nonneg (sq_nonneg _) (abs_nonneg _)) hh
   exact ⟨hs,he,(hs.tsum_le_tsum hh hu.summable).trans_eq hu.tsum_eq⟩
@@ -46,7 +51,7 @@ theorem translate_bound (x y : Site d) : bracket x ≤ bracket y * bracket (x-y)
 
 def shiftCost (s : Finset (Site d)) := ∑ y ∈ s, bracket y ^ 2
 
-private theorem majorant (hf : Finite N) (s : Finset (Site d)) :
+theorem majorant (hf : Finite N) (s : Finset (Site d)) :
     HasSum (fun x => ∑ y ∈ s, bracket y ^ 2 * (bracket (x-y) ^ 2 * |N (x-y)|))
       (shiftCost s * mass N) := by
   unfold shiftCost

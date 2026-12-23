@@ -1,4 +1,9 @@
-import Insertion.RationalGrid
+module
+
+public import Insertion.RationalGrid
+
+@[expose] public section
+
 
 /-! A09–A11, lines 889–896. Truncated polynomial multiplication in
 degree three or four. Coefficients are differences of naturals so that
@@ -61,7 +66,7 @@ structure Fits (R : ℕ) (x : State) (p : ℚ[X]) : Prop where
 theorem fits_start (R : ℕ) : Fits R start 1 := by
   constructor <;> simp [start,Diff.val, coeff_one]
 
-private theorem expand (p : ℚ[X]) (R P k : ℕ) (w : ℕ → ℕ) :
+theorem expand (p : ℚ[X]) (R P k : ℕ) (w : ℕ → ℕ) :
     p * factor R P w k = p + ∑ j ∈ range R,
       p * C (2*((entry P w k (j+1):ℚ)/unit-1)) * X^(j+1) := by
   rw [factor,mul_add,mul_one,← mul_assoc, mul_sum]

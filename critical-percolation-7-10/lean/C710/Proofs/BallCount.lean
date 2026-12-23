@@ -1,5 +1,10 @@
-import C710.Proofs.Geometry
-import Mathlib.Data.Nat.Choose.Sum
+module
+
+public import C710.Proofs.Geometry
+public import Mathlib.Data.Nat.Choose.Sum
+
+@[expose] public section
+
 
 /-! Appendix A.1. Count by first-coordinate slices, also with a weight on that coordinate. -/
 
@@ -10,7 +15,7 @@ open Numeric Geometry Finset
 
 def size (d R : ℕ) : ℕ := (fullBall d R).ncard
 
-private theorem even_sum (R : ℕ) (f : ℕ → ℕ) :
+theorem even_sum (R : ℕ) (f : ℕ → ℕ) :
     ∑ a ∈ Icc (-(R : ℤ)) R, f a.natAbs = f 0 + 2 * ∑ k ∈ range R, f (k + 1) := by
   induction R with
   | zero => simp
@@ -25,7 +30,7 @@ private theorem even_sum (R : ℕ) (f : ℕ → ℕ) :
     simp only [Int.natAbs_neg, Int.natAbs_natCast]
     omega
 
-private theorem slice_sum (d R : ℕ) (f : ℕ → ℕ) :
+theorem slice_sum (d R : ℕ) (f : ℕ → ℕ) :
     ∑ x ∈ (fullBall_finite (d + 1) R).toFinset, f (x 0).natAbs =
       f 0 * size d R + 2 * ∑ k ∈ range R, f (k + 1) * size d (R - (k + 1)) := by
   let t := (fullBall_finite (d + 1) R).toFinset
@@ -79,7 +84,7 @@ theorem size_succ (d R : ℕ) :
   rw [size, Set.ncard_eq_toFinset_card _ (fullBall_finite _ _)]
   exact h
 
-private theorem choose_sum (R i : ℕ) : ∑ k ∈ range R, k.choose i = R.choose (i + 1) := by
+theorem choose_sum (R i : ℕ) : ∑ k ∈ range R, k.choose i = R.choose (i + 1) := by
   induction R with
   | zero => simp
   | succ R ih => rw [sum_range_succ, ih, Nat.choose_succ_succ, add_comm]

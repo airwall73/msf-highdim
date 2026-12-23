@@ -1,4 +1,9 @@
-import C710.Proofs.PairStrip
+module
+
+public import C710.Proofs.PairStrip
+
+@[expose] public section
+
 
 /-! Hausdorff–Young with constant one. -/
 noncomputable section

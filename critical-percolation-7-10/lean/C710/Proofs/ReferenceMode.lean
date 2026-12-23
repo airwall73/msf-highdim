@@ -1,4 +1,9 @@
-import C710.Proofs.InteriorInputs
+module
+
+public import C710.Proofs.InteriorInputs
+
+@[expose] public section
+
 
 /-! Use the very same walk as in D15 in the endpoint weak derivatives. -/
 

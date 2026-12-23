@@ -1,4 +1,9 @@
-import Insertion.BoundClosed
+module
+
+public import Insertion.BoundClosed
+
+@[expose] public section
+
 
 /-! M15–M16, line 1569. Remaining moment budgets after
 charging the sharpened estimates at the first source zero. -/

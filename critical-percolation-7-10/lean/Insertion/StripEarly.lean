@@ -1,4 +1,9 @@
-import Insertion.StripRatio
+module
+
+public import Insertion.StripRatio
+
+@[expose] public section
+
 
 /-! M17–M19 (1571–1575). Check the two shortest matrix orders
 separately with their actual parities. -/

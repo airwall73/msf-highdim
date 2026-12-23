@@ -1,5 +1,10 @@
-import Insertion.SecondRows
-import Insertion.SecondAdd
+module
+
+public import Insertion.SecondRows
+public import Insertion.SecondAdd
+
+@[expose] public section
+
 
 /-! M17–M19, 1571–1575. Price a mark carried from the last
 deleted vertex without adding an incoming convolution. -/

@@ -1,4 +1,9 @@
-import Insertion.StripHistory
+module
+
+public import Insertion.StripHistory
+
+@[expose] public section
+
 
 /-! M14–M19, lines 1558–1575. At any positive order the extra
 directed history is a slice of the root coefficient. All directions

@@ -1,4 +1,9 @@
-import Insertion.ChainEnd
+module
+
+public import Insertion.ChainEnd
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1205, 1571–1575). A single positive
 transition on the finite truncation, with the squared length

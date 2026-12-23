@@ -1,4 +1,9 @@
-import Insertion.TollPair
+module
+
+public import Insertion.TollPair
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The mark at the common endpoint can be paid by the first line, removing the atom on the other line. -/
 noncomputable section

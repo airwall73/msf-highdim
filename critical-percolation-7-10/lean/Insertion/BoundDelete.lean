@@ -1,4 +1,9 @@
-import Insertion.BoundFold
+module
+
+public import Insertion.BoundFold
+
+@[expose] public section
+
 
 /-! M14–M16, 1558–1569. To pass from bond to vertex deletion
 split a simple path at its visit to the extra deleted vertex.

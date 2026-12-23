@@ -1,5 +1,10 @@
-import C710.Proofs.Iteration
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import C710.Proofs.Iteration
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
+
 
 /-! The reference Green kernel in the endpoint argument of §2.4. -/
 

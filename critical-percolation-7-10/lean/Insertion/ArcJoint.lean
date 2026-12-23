@@ -1,4 +1,9 @@
-import Insertion.ArcLoop
+module
+
+public import Insertion.ArcLoop
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). A previous visit has zero shift if its site is the reference point. -/
 noncomputable section

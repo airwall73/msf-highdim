@@ -1,4 +1,9 @@
-import C710.Proofs.CutChain
+module
+
+public import C710.Proofs.CutChain
+
+@[expose] public section
+
 
 /-! One-ended summation of the two exterior pieces in §2.2. -/
 

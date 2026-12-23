@@ -1,5 +1,10 @@
-import C710.Proofs.Diagrams
-import C710.Proofs.Interval
+module
+
+public import C710.Proofs.Diagrams
+public import C710.Proofs.Interval
+
+@[expose] public section
+
 
 /-! Starting estimates of §4.1 and the final endpoint in §4.4. -/
 

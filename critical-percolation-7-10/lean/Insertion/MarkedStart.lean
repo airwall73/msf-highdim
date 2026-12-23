@@ -1,4 +1,9 @@
-import Insertion.InitialLoss
+module
+
+public import Insertion.InitialLoss
+
+@[expose] public section
+
 
 /-! S03 and S12, lines 450–456, 485 and 491–501.
 The same two marked steps are available at the initial point for

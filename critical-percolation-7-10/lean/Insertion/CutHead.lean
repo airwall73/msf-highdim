@@ -1,4 +1,9 @@
-import Insertion.CutControl
+module
+
+public import Insertion.CutControl
+
+@[expose] public section
+
 
 /-! M21–M25, lines 1577–1592. Sum every conversion term after Φ₀ or F₁. -/
 noncomputable section

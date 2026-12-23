@@ -1,5 +1,10 @@
-import Insertion.ClearCharge
-import Insertion.RapidSpread
+module
+
+public import Insertion.ClearCharge
+public import Insertion.RapidSpread
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Uniform charges for the physical feed. Rotation at the pivot also gives the directional factor. -/
 noncomputable section

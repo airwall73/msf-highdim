@@ -1,4 +1,9 @@
-import Insertion.StripLinear
+module
+
+public import Insertion.StripLinear
+
+@[expose] public section
+
 
 /-! C12–C15 (1110–1128). Derive the required polynomials from
 the walk recurrence before applying the return certificates. -/

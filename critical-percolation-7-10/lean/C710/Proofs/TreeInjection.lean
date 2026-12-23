@@ -1,5 +1,10 @@
-import C710.Proofs.PiecePacking
-import Mathlib.Analysis.MeanInequalities
+module
+
+public import C710.Proofs.PiecePacking
+public import Mathlib.Analysis.MeanInequalities
+
+@[expose] public section
+
 
 /-! The rooted tree sum with edge-dependent translates in (8). -/
 

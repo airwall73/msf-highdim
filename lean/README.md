@@ -11,6 +11,13 @@ This directory is the publication copy. Its only lake dependency is Mathlib, pin
 vendored from `lattice-probability` under its Apache-2.0 licence (`BK.LICENSE`); nothing
 else comes from outside this tree, and nothing here imports a private development.
 
+The sources use Lean's module system. For Palomar preparation this directory also carries
+`Challenge.lean` (standalone, Mathlib-only statements for `MSF.Highdim.criterion_of_literature`
+and `MSF.Highdim.main_of_literature`), `Solution.lean`, `comparator.json`, and
+`formalization.yaml`. The supporting proof modules were mechanically ported to
+`public import` and `@[expose] public section`; there are no `sorry` or `axiom` declarations
+in `MSF/`. The only `sorry` holes are the two deliberate statement holes in `Challenge.lean`.
+
 ## Status
 
 The Lean sources are stated against the 2026-12-06 revision, which has 34 numbered

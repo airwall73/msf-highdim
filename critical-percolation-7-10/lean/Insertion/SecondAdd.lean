@@ -1,4 +1,9 @@
-import Insertion.SecondSame
+module
+
+public import Insertion.SecondSame
+
+@[expose] public section
+
 
 /-! M17–M19 (1571–1575). Linearity of the three incoming
 sums for nonnegative combinations of elementary rows. -/

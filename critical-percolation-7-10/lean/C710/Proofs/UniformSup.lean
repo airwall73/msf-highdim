@@ -1,5 +1,10 @@
-import C710.Proofs.WeightedContinuity
-import C710.Proofs.ClusterPositive
+module
+
+public import C710.Proofs.WeightedContinuity
+public import C710.Proofs.ClusterPositive
+
+@[expose] public section
+
 
 /-! Uniform continuity estimates in the parameter for Fourier suprema. -/
 noncomputable section

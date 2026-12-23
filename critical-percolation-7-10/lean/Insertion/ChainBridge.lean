@@ -1,4 +1,9 @@
-import Insertion.ChainStep
+module
+
+public import Insertion.ChainStep
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1205 and 1571–1575). Keep both deletions at
 coincident visits. Translate the bridge estimate to each directed

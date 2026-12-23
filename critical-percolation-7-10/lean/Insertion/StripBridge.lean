@@ -1,5 +1,10 @@
-import Insertion.StripRoll
-import Insertion.StripShortcut
+module
+
+public import Insertion.StripRoll
+public import Insertion.StripShortcut
+
+@[expose] public section
+
 
 /-! M14–M16 (1558–1569). The initial cut at zero, with endpoint
 in the cut cluster. The two factors come from different configurations.

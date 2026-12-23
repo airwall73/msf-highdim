@@ -1,6 +1,11 @@
-import MSF.Highdim.ProofClusterTests
-import MSF.Highdim.ProofCapacityVolume
-import Mathlib.MeasureTheory.Function.L2Space
+module
+
+public import MSF.Highdim.ProofClusterTests
+public import MSF.Highdim.ProofCapacityVolume
+public import Mathlib.MeasureTheory.Function.L2Space
+
+@[expose] public section
+
 
 /-! Radius and mass before contact, Proposition 25 of the manuscript. -/
 
@@ -12,18 +17,6 @@ open MeasureTheory Set
 open WP2 (Site rad)
 open scoped BigOperators Classical
 
-open private interiorWinningEdges isVolumeExponent measurable_weakPrimAt measurable_X_b
-  preContactMoment preContactRadius testedClusterDiameter V_b_subset_domain
-  weakExitLaw_isProbabilityMeasure from MSF.Highdim.StatementsB
-open private mem_weakPrimVisited_iff prefix_off_domain rad_le_of_spreadAdj rad_triangle
-  weakPrimEdge_minimizes from MSF.Highdim.ProofDyadicDensity
-open private path_crosses from MSF.Highdim.ProofForestLower
-open private at_not_mem_priorSites at_succ_iff contact_of_open_step measurable_contact
-  mem_prefix_iff priorSites prior_subset_visited rad_sub_rev visited_eq_insert_prior
-  from MSF.Highdim.ProofExploration
-open private eventCount integrable_filter_card integral_filter_card testedStep
-  from MSF.Highdim.ProofClusterTests
-open private stretchedExp_le_rpow from MSF.Highdim.ProofCapacityVolume
 
 attribute [local instance] weakExitLaw_isProbabilityMeasure
 
@@ -31,13 +24,13 @@ local instance prefixRadiusOptionMeasurable {α : Type*} : MeasurableSpace (Opti
 
 variable {d R : ℕ} {D : Finset (Site d)}
 
-private theorem radius_le_of_mem_prefix {ω : WeakExitWgt R D} {o : D} {b : ℝ}
+theorem radius_le_of_mem_prefix {ω : WeakExitWgt R D} {o : D} {b : ℝ}
     {z : Site d} (hz : z ∈ V_b ω o b) :
     (rad (z - o.val) : ℝ) ≤ (preContactRadius ω o b : ℝ) := by
   exact_mod_cast (Finset.le_sup (f := fun x => rad (x - o.val))
     (Finset.mem_filter.mpr ⟨V_b_subset_domain ω o b hz, hz⟩))
 
-private theorem exists_far_prefix {ω : WeakExitWgt R D} {o : D} {b r : ℝ}
+theorem exists_far_prefix {ω : WeakExitWgt R D} {o : D} {b r : ℝ}
     (hr : 0 < r) (h : r ≤ (preContactRadius ω o b : ℝ)) :
     ∃ z ∈ V_b ω o b, r ≤ (rad (z - o.val) : ℝ) := by
   let P := D.filter fun z => z ∈ V_b ω o b
@@ -49,7 +42,7 @@ private theorem exists_far_prefix {ω : WeakExitWgt R D} {o : D} {b r : ℝ}
   obtain ⟨z, hz, hSup⟩ := P.exists_mem_eq_sup hP (fun z => rad (z - o.val))
   exact ⟨z, (Finset.mem_filter.mp hz).2, hSup ▸ h⟩
 
-private theorem visited_card_of_visit {ω : WeakExitWgt R D} {o : D} {n : ℕ}
+theorem visited_card_of_visit {ω : WeakExitWgt R D} {o : D} {n : ℕ}
     {z : Site d} (hAt : weakPrimAt ω o n = some z) :
     (weakPrimVisited ω o n).card = n + 1 := by
   induction n generalizing z with
@@ -77,7 +70,7 @@ private theorem visited_card_of_visit {ω : WeakExitWgt R D} {o : D} {n : ℕ}
     rw [visited_eq_insert_prior hAt, Finset.card_insert_of_notMem (at_not_mem_priorSites hAt)]
     exact congrArg (· + 1) (ih hx)
 
-private theorem visit_index_lt_mass {ω : WeakExitWgt R D} {o : D} {b : ℝ}
+theorem visit_index_lt_mass {ω : WeakExitWgt R D} {o : D} {b : ℝ}
     {n : ℕ} {z : Site d} (hAt : weakPrimAt ω o n = some z)
     (hBefore : ∀ x ∈ weakPrimVisited ω o n, x ∉ S_b ω b) :
     n < X_b ω o b := by
@@ -89,7 +82,7 @@ private theorem visit_index_lt_mass {ω : WeakExitWgt R D} {o : D} {b : ℝ}
   have hCard := ncard_le_ncard hSubset (D.finite_toSet.subset (V_b_subset_domain ω o b))
   rwa [Set.ncard_coe_finset, visited_card_of_visit hAt] at hCard
 
-private theorem visited_radius_le (ω : WeakExitWgt R D) (o : D) (n : ℕ)
+theorem visited_radius_le (ω : WeakExitWgt R D) (o : D) (n : ℕ)
     {z : Site d} (hz : z ∈ weakPrimVisited ω o n) :
     rad (z - o.val) ≤ R * n := by
   induction n generalizing z with
@@ -114,7 +107,7 @@ private theorem visited_radius_le (ω : WeakExitWgt R D) (o : D) (n : ℕ)
       · exact (ih hz).trans (Nat.le_add_right _ _)
 
 /-- The terminal-scale deterministic estimate at line 2289. -/
-private theorem radius_le_mul_mass (ω : WeakExitWgt R D) (o : D) (b : ℝ) :
+theorem radius_le_mul_mass (ω : WeakExitWgt R D) (o : D) (b : ℝ) :
     preContactRadius ω o b ≤ R * X_b ω o b := by
   apply Finset.sup_le
   intro z hz
@@ -122,7 +115,7 @@ private theorem radius_le_mul_mass (ω : WeakExitWgt R D) (o : D) (b : ℝ) :
   exact (visited_radius_le ω o n ((mem_weakPrimVisited_iff ω o z n).mpr ⟨n, le_rfl, hAt⟩)).trans
     (Nat.mul_le_mul_left _ (visit_index_lt_mass hAt hBefore).le)
 
-private theorem winner_open_of_contact {ω : WeakExitWgt R D} {o : D} {h : ℝ}
+theorem winner_open_of_contact {ω : WeakExitWgt R D} {o : D} {h : ℝ}
     {n : ℕ} {e : Site d × Site d} (he : weakPrimEdge ω o n = some e)
     {z : Site d} (hz : z ∈ weakPrimVisited ω o n) (hContact : z ∈ S_b ω h) :
     spreadOpened (weakExitExtend ω) ((spreadPc d R : ℝ) + h) e.1 e.2 := by
@@ -135,7 +128,7 @@ private theorem winner_open_of_contact {ω : WeakExitWgt R D} {o : D} {h : ℝ}
 
 /-- At first contact, the entering edge bounds the distance from the earlier
 prefix, and its weight excludes every open edge from that prefix to a new site. -/
-private theorem first_contact_boundary {ω : WeakExitWgt R D} {o : D} {h : ℝ}
+theorem first_contact_boundary {ω : WeakExitWgt R D} {o : D} {h : ℝ}
     {k : ℕ} {z : Site d} (hz : weakPrimAt ω o k = some z) (hContact : z ∈ S_b ω h)
     (hAvoid : ∀ i < k, ∀ x, weakPrimAt ω o i = some x → x ∉ S_b ω h) :
     (rad (z - o.val) : ℝ) ≤ (preContactRadius ω o h : ℝ) + R ∧
@@ -163,7 +156,7 @@ private theorem first_contact_boundary {ω : WeakExitWgt R D} {o : D} {h : ℝ}
       fun u hu v hv hOpen => hHeavy.not_ge ((hMin.2 u v hu hv hOpen.1).trans hOpen.2)⟩
 
 /-- The geometric inclusion behind the radius split, lines 2250–2267. -/
-private theorem diameter_of_radius_gap {ω : WeakExitWgt R D} {o : D} {b h r : ℝ} {m : ℕ}
+theorem diameter_of_radius_gap {ω : WeakExitWgt R D} {o : D} {b h r : ℝ} {m : ℕ}
     (hr : 0 < r) (hrR : 4 * (R : ℝ) ≤ r) (hFar : r ≤ (preContactRadius ω o b : ℝ))
     (hNear : (preContactRadius ω o h : ℝ) < r / 4) (hMass : X_b ω o b ≤ m) :
     testedClusterDiameter ω o m ((spreadPc d R : ℝ) + h) (r / 2) := by
@@ -215,7 +208,7 @@ private theorem diameter_of_radius_gap {ω : WeakExitWgt R D} {o : D} {b h r : �
   rw [rad_sub_rev]
   linarith only [hyFar, hNear, hzNear, hrR, rad_triangle y z o.val]
 
-private theorem radius_split (o : D) {b h r : ℝ} (m : ℕ) (hr : 0 < r)
+theorem radius_split (o : D) {b h r : ℝ} (m : ℕ) (hr : 0 < r)
     (hrR : 4 * (R : ℝ) ≤ r) :
     (weakExitLaw R D).real {ω | r ≤ (preContactRadius ω o b : ℝ)} ≤
       (weakExitLaw R D).real {ω | r / 4 ≤ (preContactRadius ω o h : ℝ)} +
@@ -237,13 +230,13 @@ private theorem radius_split (o : D) {b h r : ℝ} (m : ℕ) (hr : 0 < r)
     _ ≤ μ.real A + μ.real (B ∪ C) := measureReal_union_le _ _
     _ ≤ _ := add_le_add le_rfl (measureReal_union_le _ _)
 
-private theorem measurable_prefix_mem (o : D) (b : ℝ) (z : Site d) :
+theorem measurable_prefix_mem (o : D) (b : ℝ) (z : Site d) :
     Measurable (fun ω : WeakExitWgt R D => z ∈ V_b ω o b) :=
   .exists fun n => ((measurable_weakPrimAt o n).eq_const (some z)).and
     (.forall fun i => measurable_const.imp (.forall fun x =>
       ((measurable_weakPrimAt o i).eq_const (some x)).imp (measurable_contact b x).not))
 
-private theorem measurableSet_radius (o : D) (b r : ℝ) :
+theorem measurableSet_radius (o : D) (b r : ℝ) :
     MeasurableSet {ω : WeakExitWgt R D | r ≤ (preContactRadius ω o b : ℝ)} := by
   have hFinset : Measurable (fun ω : WeakExitWgt R D => D.filter fun z => z ∈ V_b ω o b) :=
     measurable_finset_iff.mpr fun z => by
@@ -253,11 +246,11 @@ private theorem measurableSet_radius (o : D) (b r : ℝ) :
     ((measurable_of_countable (fun P : Finset (Site d) =>
       ((P.sup fun z => rad (z - o.val) : ℕ) : ℝ))).comp hFinset)
 
-private theorem measurable_mass (o : D) (b : ℝ) :
+theorem measurable_mass (o : D) (b : ℝ) :
     Measurable (fun ω : WeakExitWgt R D => (X_b ω o b : ℝ)) :=
   (measurable_of_countable (fun n : ℕ => (n : ℝ))).comp (measurable_X_b o b)
 
-private theorem integrable_mass_pow (o : D) (b : ℝ) (j : ℕ) :
+theorem integrable_mass_pow (o : D) (b : ℝ) (j : ℕ) :
     Integrable (fun ω => (X_b ω o b : ℝ) ^ j) (weakExitLaw R D) := by
   refine (integrable_const ((D.card : ℝ) ^ j)).mono_nonneg
     ((measurable_mass o b).pow_const j).aestronglyMeasurable
@@ -267,7 +260,7 @@ private theorem integrable_mass_pow (o : D) (b : ℝ) (j : ℕ) :
     Set.ncard_le_ncard (V_b_subset_domain ω o b) D.finite_toSet
 
 /-- Markov's inequality on the volume rescaled by `b²`, at lines 2279–2280 and 2289–2290. -/
-private theorem scaled_mass_tail (o : D) {b a M : ℝ} (hb : 0 < b) (ha : 0 < a)
+theorem scaled_mass_tail (o : D) {b a M : ℝ} (hb : 0 < b) (ha : 0 < a)
     (j : ℕ) (hMoment : preContactMoment R o b j ≤ M * b ^ (-(j : ℝ) * 2)) :
     (weakExitLaw R D).real {ω | a ≤ b ^ (2 : ℕ) * (X_b ω o b : ℝ)} ≤ M / a ^ j := by
   let μ := weakExitLaw R D
@@ -293,7 +286,7 @@ private theorem scaled_mass_tail (o : D) {b a M : ℝ} (hb : 0 < b) (ha : 0 < a)
 
 /-- Restrict the distant-site sum to the finite domain before integrating its count.
 The indicator is one everywhere at `r = 0`, so this also bounds the total mass. -/
-private theorem distant_mass_cauchy_schwarz (o : D) (b r : ℝ) :
+theorem distant_mass_cauchy_schwarz (o : D) (b r : ℝ) :
     (∑' z : {z : Site d // r ≤ (rad (z - o.val) : ℝ)}, f_b R o b z.val) ≤
       Real.sqrt (preContactMoment R o b 2) *
         Real.sqrt ((weakExitLaw R D).real {ω | r ≤ (preContactRadius ω o b : ℝ)}) := by
@@ -357,7 +350,7 @@ private theorem distant_mass_cauchy_schwarz (o : D) (b r : ℝ) :
       change (∫ ω, E.indicator X ω ∂μ) ≤ Real.sqrt (∫ ω, X ω ^ (2 : ℕ) ∂μ) * Real.sqrt (μ.real E)
       simpa only [hProd, ← Real.sqrt_eq_rpow, Real.rpow_two, hJSq, hJIntegral] using hCS
 
-private theorem prefix_length_bounds {b u : ℝ} (hb : 0 < b) (hbOne : b ≤ 1) (hu : 1 ≤ u) :
+theorem prefix_length_bounds {b u : ℝ} (hb : 0 < b) (hbOne : b ≤ 1) (hu : 1 ≤ u) :
     let m := ⌈Real.sqrt u / b ^ (2 : ℕ)⌉₊
     1 ≤ m ∧ Real.sqrt u ≤ b ^ (2 : ℕ) * (m : ℝ) ∧
       b ^ (2 : ℕ) * (m : ℝ) ≤ 2 * Real.sqrt u := by
@@ -380,7 +373,7 @@ private theorem prefix_length_bounds {b u : ℝ} (hb : 0 < b) (hbOne : b ≤ 1) 
     linarith only [hLower, ht]
   · linarith only [ht, pow_le_one₀ (n := 2) hb.le hbOne]
 
-private theorem diameter_prefactor_le {b r u : ℝ} {m : ℕ} (hb : 0 < b) (hr : 0 < r)
+theorem diameter_prefactor_le {b r u : ℝ} {m : ℕ} (hb : 0 < b) (hr : 0 < r)
     (huDef : u = r * Real.sqrt b) (hu : 1 ≤ u) (hm : b ^ (2 : ℕ) * (m : ℝ) ≤ 2 * Real.sqrt u) :
     (Real.sqrt m + b * (m : ℝ)) * (r / 2) ^ (-2 : ℤ) ≤ 20 := by
   have hSqrt : b * Real.sqrt m = Real.sqrt (b ^ (2 : ℕ) * (m : ℝ)) := by
@@ -406,14 +399,14 @@ private theorem diameter_prefactor_le {b r u : ℝ} {m : ℕ} (hb : 0 < b) (hr :
     _ = 20 * ((r / 2) ^ (2 : ℕ) * b) := by rw [hSq]; ring
     _ = _ := by ring
 
-private theorem cutoff_level_le_one {armMax c_cube absorbCoeff : ℝ}
+theorem cutoff_level_le_one {armMax c_cube absorbCoeff : ℝ}
     (cut : Cutoffs d R armMax c_cube absorbCoeff) {b : ℝ} (hb : b ≤ cut.b_star) : b ≤ 1 := by
   have hbMax := hb.trans (cut.ordered.2.1.trans cut.ordered.2.2)
   have hPc : 0 ≤ (spreadPc d R : ℝ) := (spreadPc d R).property.1
   linarith only [hbMax, hPc, cut.b_max_bounds.2.2]
 
 /-- The subcritical diameter bound and tilt at `p_c + 64b`, lines 2270–2277. -/
-private theorem tested_diameter_tail (tests : paperLemClusterTests) (mf : MeanField d R)
+theorem tested_diameter_tail (tests : paperLemClusterTests) (mf : MeanField d R)
     {armMax c_cube absorbCoeff : ℝ} (cut : Cutoffs d R armMax c_cube absorbCoeff) (k : ℕ) :
     ∃ U : ℝ, 1 ≤ U ∧ 4 * (R : ℝ) ≤ U ∧ 4 ≤ U ∧
       ∃ K : ℝ, 0 < K ∧ ∀ (D : Finset (Site d)) (o : D) (b r : ℝ),
@@ -500,7 +493,7 @@ private theorem tested_diameter_tail (tests : paperLemClusterTests) (mf : MeanFi
     _ = _ := by rw [mul_div_assoc]
 
 /-- Iterate `(b,r) ↦ (64b,r/4)` until the terminal scale, as in lines 2281–2291. -/
-private theorem radius_tail (tests : paperLemClusterTests) (mf : MeanField d R)
+theorem radius_tail (tests : paperLemClusterTests) (mf : MeanField d R)
     {armMax c_cube absorbCoeff : ℝ} (cut : Cutoffs d R armMax c_cube absorbCoeff)
     (moments : isVolumeExponent d R cut.b_star 2) {H : ℝ} (hH : 0 < H) :
     ∃ C : ℝ, 0 < C ∧ ∀ (D : Finset (Site d)) (o : D) (b r : ℝ),

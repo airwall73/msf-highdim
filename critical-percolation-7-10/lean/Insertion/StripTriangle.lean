@@ -1,6 +1,11 @@
-import Insertion.StripTriple
-import Insertion.StripTransfer
-import Insertion.StripDebit
+module
+
+public import Insertion.StripTriple
+public import Insertion.StripTransfer
+public import Insertion.StripDebit
+
+@[expose] public section
+
 
 /-! M14 (1558–1569). At a zero cut the two missed visits give
 an open triangle followed by a bubble. The configuration before

@@ -1,4 +1,9 @@
-import C710.Proofs.StrongLimit
+module
+
+public import C710.Proofs.StrongLimit
+
+@[expose] public section
+
 /-! D04 for all spatial truncations and their common limit. -/
 
 noncomputable section

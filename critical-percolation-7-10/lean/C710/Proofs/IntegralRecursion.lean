@@ -1,4 +1,9 @@
-import C710.Proofs.Modes
+module
+
+public import C710.Proofs.Modes
+
+@[expose] public section
+
 
 /-! Extension in the number of explicit nearest-neighbour steps, Appendix E.1. -/
 

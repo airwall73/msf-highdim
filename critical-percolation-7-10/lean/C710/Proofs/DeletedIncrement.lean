@@ -1,4 +1,9 @@
-import C710.Proofs.DeletedStart
+module
+
+public import C710.Proofs.DeletedStart
+
+@[expose] public section
+
 
 /-! Integrated Russo upper bound with a forbidden bond. -/
 noncomputable section

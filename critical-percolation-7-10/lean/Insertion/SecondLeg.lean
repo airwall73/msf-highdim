@@ -1,4 +1,9 @@
-import Insertion.SecondShell
+module
+
+public import Insertion.SecondShell
+
+@[expose] public section
+
 
 /-! M17–M19 (1529–1533, 1571–1575). Elementary incoming
 rows. The zeroth row retains the vertex deletion. The next

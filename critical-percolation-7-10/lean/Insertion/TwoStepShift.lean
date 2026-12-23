@@ -1,4 +1,9 @@
-import Insertion.WalkShift
+module
+
+public import Insertion.WalkShift
+
+@[expose] public section
+
 
 /-! S12 and S14. The two-step angular cost at arbitrary translation,
 lines 450–456, 477–486, 491–501. -/

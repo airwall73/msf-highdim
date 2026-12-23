@@ -1,5 +1,10 @@
-import C710.Proofs.PointLimit
-import C710.Proofs.MatchedJet
+module
+
+public import C710.Proofs.PointLimit
+public import C710.Proofs.MatchedJet
+
+@[expose] public section
+
 
 /-! Dimensionless gains for the low multiplier derivatives. -/
 noncomputable section

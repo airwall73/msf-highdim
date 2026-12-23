@@ -1,5 +1,10 @@
-import Insertion.StripWindow
-import Insertion.StripRates
+module
+
+public import Insertion.StripWindow
+public import Insertion.StripRates
+
+@[expose] public section
+
 
 /-! M13 (1091–1155 and 1556). Charge all longer pairs when the
 sum of the exposed lengths first reaches ten. -/

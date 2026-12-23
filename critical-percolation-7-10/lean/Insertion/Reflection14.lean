@@ -1,11 +1,16 @@
-import Insertion.PivotSubstitution
+module
+
+public import Insertion.PivotSubstitution
+
+@[expose] public section
+
 
 /-! N18–N20, lines 668–681. Take the reflection average before absolute values. -/
 noncomputable section
 namespace C710.Continuation.Derivative
 open Orbit Numeric Finset Spectral Criterion Lace Deconvolution Deconvolution.Endpt Symbol
 
-private theorem sine (n : ℕ) (t : ℝ) :
+theorem sine (n : ℕ) (t : ℝ) :
     |Real.sin (t*n)| ≤ (n:ℝ) * |Real.sin t| := by
   induction n with
   | zero => simp
@@ -17,7 +22,7 @@ private theorem sine (n : ℕ) (t : ℝ) :
         (Real.abs_cos_le_one _)).trans ih)
       (mul_le_of_le_one_left (abs_nonneg _) (Real.abs_cos_le_one _))
 
-private theorem sine_int (z : ℤ) (t : ℝ) :
+theorem sine_int (z : ℤ) (t : ℝ) :
     |Real.sin (t*z)| ≤ |(z:ℝ)| * |Real.sin t| := by
   cases z with
   | ofNat n => simpa using sine n t

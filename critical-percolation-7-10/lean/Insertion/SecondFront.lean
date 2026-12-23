@@ -1,4 +1,9 @@
-import Insertion.SecondStep
+module
+
+public import Insertion.SecondStep
+
+@[expose] public section
+
 
 /-! M17–M19 (1571–1575). Price both entrances from the
 unweighted recurrence at any order. -/

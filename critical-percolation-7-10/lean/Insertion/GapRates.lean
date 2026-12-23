@@ -1,4 +1,9 @@
-import Insertion.GapShell
+module
+
+public import Insertion.GapShell
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Exact simultaneous parity budgets for the recurrence. -/
 noncomputable section

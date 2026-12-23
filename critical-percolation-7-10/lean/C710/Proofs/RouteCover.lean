@@ -1,4 +1,9 @@
-import C710.Proofs.ChainMarks
+module
+
+public import C710.Proofs.ChainMarks
+
+@[expose] public section
+
 
 /-! Uniform polynomial loss for summing over the two possible mark positions. -/
 

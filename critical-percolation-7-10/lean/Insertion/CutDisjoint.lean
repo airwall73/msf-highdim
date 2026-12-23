@@ -1,6 +1,11 @@
-import Insertion.CutAugment
-import Insertion.FirstPair
-import Insertion.CutDirectedZero
+module
+
+public import Insertion.CutAugment
+public import Insertion.FirstPair
+public import Insertion.CutDirectedZero
+
+@[expose] public section
+
 
 /-! M13, line 1556. Match the actual stopped root event with
 two disjoint finite witnesses for connection, including the atom at zero. -/

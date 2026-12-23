@@ -1,5 +1,10 @@
-import Insertion.StripShortcut
-import Insertion.StripRoll
+module
+
+public import Insertion.StripShortcut
+public import Insertion.StripRoll
+
+@[expose] public section
+
 
 /-! C21 (1159–1173), M13 (1556). Keep both deleted bonds in the
 second witness when exposing the first two steps of the first arm. -/

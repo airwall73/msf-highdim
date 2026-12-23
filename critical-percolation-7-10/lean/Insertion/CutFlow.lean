@@ -1,4 +1,9 @@
-import Insertion.CutOrder
+module
+
+public import Insertion.CutOrder
+
+@[expose] public section
+
 
 /-! M13, line 1556. A two-path version of the edge form of Menger's
 theorem. The ambient graph may be infinite. Every flow used here has

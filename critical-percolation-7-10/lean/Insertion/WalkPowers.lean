@@ -1,4 +1,9 @@
-import Insertion.Deleted
+module
+
+public import Insertion.Deleted
+
+@[expose] public section
+
 
 /-! R14–R16. Domination and finiteness of the punctured matrix powers. -/
 noncomputable section

@@ -1,8 +1,13 @@
-import Insertion.Main
-import Insertion.InitialTable
-import Insertion.PositiveTests
-import Insertion.Minkowski
-import Insertion.SpatialPrices
+module
+
+public import Insertion.Main
+public import Insertion.InitialTable
+public import Insertion.PositiveTests
+public import Insertion.Minkowski
+public import Insertion.SpatialPrices
+
+@[expose] public section
+
 
 /-! Revision 9df3e54. The kernel-checked table is independent of
 the spread-out estimate and of the NoBLE spectral and rate prices. -/

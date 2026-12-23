@@ -1,4 +1,9 @@
-import Insertion.Bridge
+module
+
+public import Insertion.Bridge
+
+@[expose] public section
+
 
 /-! B05 and BUDGET, lines 938–951. Sum the actual tree coin events by generation.
 Attempt words are nonempty, so index zero denotes a child of the root. -/
@@ -8,10 +13,6 @@ namespace C710.Search
 open MeasureTheory Numeric StartingPoint Punctured
 open MSF10.Subcritical MSF10.Exploration
 open scoped Classical ENNReal
-open private nonroot_retained_mean vertexWord childEquiv prependDirections
-  coinOpenAttempt_measure card_prependDirections vertexWord_nb coinRetained_none
-  coinRetained_some tsum_option_ennreal coinOpenAttempt_partition measurableSet_coinRejected
-  from MSF10.Subcritical
 
 abbrev Word := Attempt 10
 abbrev μ := labelLaw Word
@@ -59,7 +60,7 @@ theorem rejected_finite : (∑' a, rejection a) ≠ ⊤ := by
   rw [lintegral_rejectionCount] at h
   exact h
 
-private theorem partition (n : ℕ) :
+theorem partition (n : ℕ) :
     layer success n = layer rejection n + layer acceptance n := by
   unfold layer
   rw [← ENNReal.tsum_add]
@@ -76,7 +77,7 @@ theorem depth_some (a : Word) : depth (some a) = a.val.length := rfl
 
 theorem depth_pos (a : Word) : depth (some a) ≠ 0 := (List.length_pos_iff.mpr a.2.1).ne'
 
-private theorem step (n : ℕ) :
+theorem step (n : ℕ) :
     layer success n = (if n = 0 then 20 * ENNReal.ofReal pStar else 0) +
       19 * ENNReal.ofReal pStar * ∑' a : Word, if a.val.length = n then acceptance a else 0 := by
   let f := fun a : Word => if a.val.length = n+1 then success a else 0

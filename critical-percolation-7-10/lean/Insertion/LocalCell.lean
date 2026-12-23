@@ -1,5 +1,10 @@
-import Insertion.LocalPair
-import Insertion.LocalAverage
+module
+
+public import Insertion.LocalPair
+public import Insertion.LocalAverage
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Use the averaged exterior convolution on the internal marks. Both costs now depend on the row and on the equality of the endpoints. -/
 noncomputable section

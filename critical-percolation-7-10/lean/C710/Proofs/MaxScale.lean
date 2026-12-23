@@ -1,4 +1,9 @@
-import C710.Proofs.InteriorBounds
+module
+
+public import C710.Proofs.InteriorBounds
+
+@[expose] public section
+
 
 /-! Selecting the scale and maximal coordinate in the interior argument. -/
 

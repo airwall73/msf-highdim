@@ -1,4 +1,9 @@
-import C710.Proofs.SmoothShell
+module
+
+public import C710.Proofs.SmoothShell
+
+@[expose] public section
+
 
 /-! Cutoff derivative supported on the shrinking shell in §2.4. -/
 

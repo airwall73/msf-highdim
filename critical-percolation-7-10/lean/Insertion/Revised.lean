@@ -1,4 +1,9 @@
-import C710.Proofs.GeneralEndpoint
+module
+
+public import C710.Proofs.GeneralEndpoint
+
+@[expose] public section
+
 
 /-! Regression check of Lemma 2.3, lines 325–333 of revision 9df3e54.
 Write the type explicitly so that both weighted hypotheses, nonzero mass

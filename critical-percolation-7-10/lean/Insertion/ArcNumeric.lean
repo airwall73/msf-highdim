@@ -1,4 +1,9 @@
-import Insertion.ArcPrices
+module
+
+public import Insertion.ArcPrices
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Check both moment entrances against the exact matrix recurrence at N = 2 and N = 3. -/
 noncomputable section

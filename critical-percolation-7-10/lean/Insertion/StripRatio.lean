@@ -1,4 +1,9 @@
-import Insertion.MatrixCaps
+module
+
+public import Insertion.MatrixCaps
+
+@[expose] public section
+
 
 /-! M17–M19 (1571–1575). Compare the unweighted and weighted
 root rows with the directed rows after their first update. -/

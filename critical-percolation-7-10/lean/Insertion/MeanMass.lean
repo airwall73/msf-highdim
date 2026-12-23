@@ -1,4 +1,9 @@
-import Insertion.MeanSteady
+module
+
+public import Insertion.MeanSteady
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Both physical masses at every order, with
 a separate check of the first segment at order four. -/

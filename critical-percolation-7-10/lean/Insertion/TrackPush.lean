@@ -1,4 +1,9 @@
-import Insertion.TrackStep
+module
+
+public import Insertion.TrackStep
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The weighted one-step inequalities at all three types of arrival and at a specified direction. -/
 noncomputable section

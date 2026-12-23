@@ -1,4 +1,9 @@
-import Insertion.LazyLimit
+module
+
+public import Insertion.LazyLimit
+
+@[expose] public section
+
 
 /-! S12 and S14. The initial two-step cosine bound at z = 1
 (lines 450–456, 491–501) by positive approximation in space. -/
@@ -33,7 +38,7 @@ theorem limit_upper (h : Admissible S) :
   refine iSup_le fun n => ?_
   exact (he n x).le.trans (conv_mono le_rfl (ht n) x)
 
-private theorem limit_pairing (hd : 7 ≤ d) (h : Admissible S) (hu : ∀ i, Pi.single i 1 ∈ S)
+theorem limit_pairing (hd : 7 ≤ d) (h : Admissible S) (hu : ∀ i, Pi.single i 1 ∈ S)
     (k : Frequency d) (s : Finset (Site d)) :
     ∑ x ∈ s, conv (positiveStep S) (conv (positiveStep S) (limitWalk S)) x *
       limitWalk S x * ENNReal.ofReal (weight k x) ≤

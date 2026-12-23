@@ -1,4 +1,9 @@
-import Insertion.FloorOrders
+module
+
+public import Insertion.FloorOrders
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1529–1533 and 1571–1575. Retain the faster growth of
 the moment matrix and every positive injection into its row. -/

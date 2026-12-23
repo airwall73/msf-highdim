@@ -1,6 +1,11 @@
-import C710.Proofs.Cube
-import C710.Proofs.Symbol
-import Mathlib.Tactic.LinearCombination
+module
+
+public import C710.Proofs.Cube
+public import C710.Proofs.Symbol
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
+
 
 /-! The product kernel and the central trinomial recurrence in Appendix A.2. -/
 
@@ -9,7 +14,7 @@ namespace C710.Cube
 
 open Geometry Symbol Finset
 
-private theorem one_coordinate (t : ℝ) :
+theorem one_coordinate (t : ℝ) :
     ∑ z ∈ Icc (-1 : ℤ) 1, Complex.exp (((t * (z : ℝ) : ℝ) : ℂ) * Complex.I) =
       ((1 + 2 * Real.cos t : ℝ) : ℂ) := by
   have he : Icc (-1 : ℤ) 1 = {-1, 0, 1} := by
@@ -20,7 +25,7 @@ private theorem one_coordinate (t : ℝ) :
   norm_num [Complex.exp_mul_I]
   ring
 
-private theorem cube_product {d : ℕ} (k : Frequency d) :
+theorem cube_product {d : ℕ} (k : Frequency d) :
     ∑ x ∈ Icc (fun _ : Fin d => (-1 : ℤ)) (fun _ => 1), Real.cos (phase k x) =
       ∏ i, (1 + 2 * Real.cos (k i)) := by
   let s := fun _ : Fin d => Icc (-1 : ℤ) 1
@@ -86,7 +91,7 @@ theorem words_step (n : ℕ) (k : ℤ) :
   simp only [hc, Fin.sum_univ_three]
   norm_num
 
-private theorem words_diff (n : ℕ) (k : ℤ) :
+theorem words_diff (n : ℕ) (k : ℤ) :
     (k : ℝ) * words (n + 1) k =
       ((n : ℝ) + 1) * (words n (k - 1) - words n (k + 1)) := by
   induction n generalizing k with
@@ -110,12 +115,12 @@ private theorem words_diff (n : ℕ) (k : ℤ) :
     simp only [sub_add_cancel, add_sub_cancel_right] at hm hp hz hz'
     linear_combination hm + hp + ih k + ((n : ℝ) + 1) * (hz' - hz)
 
-private theorem words_symm (n : ℕ) : words n (-1) = words n 1 := by
+theorem words_symm (n : ℕ) : words n (-1) = words n 1 := by
   have h := words_diff n 0
   norm_num at h
   exact sub_eq_zero.mp (h.resolve_left (by positivity))
 
-private theorem central (n : ℕ) :
+theorem central (n : ℕ) :
     ((n : ℝ) + 2) * words (n + 2) 0 =
       (2 * n + 3) * words (n + 1) 0 + 3 * (n + 1 : ℝ) * words n 0 := by
   have h1 := words_step (n + 1) 0

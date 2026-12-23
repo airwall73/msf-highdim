@@ -1,7 +1,12 @@
-import Insertion.ArcInitial
-import Insertion.ArcNumeric
-import Insertion.ArcVisit
-import Insertion.ArcSecond
+module
+
+public import Insertion.ArcInitial
+public import Insertion.ArcNumeric
+public import Insertion.ArcVisit
+public import Insertion.ArcSecond
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Both moment comparisons at orders two and three, before the affine induction begins. -/
 noncomputable section

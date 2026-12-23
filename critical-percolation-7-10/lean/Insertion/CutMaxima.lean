@@ -1,4 +1,9 @@
-import Insertion.CutLedgers
+module
+
+public import Insertion.CutLedgers
+
+@[expose] public section
+
 
 /-! M24–M25, lines 1586–1592. Monotone evaluation on the common parameter interval. -/
 noncomputable section

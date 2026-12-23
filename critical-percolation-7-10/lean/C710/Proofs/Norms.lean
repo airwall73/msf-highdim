@@ -1,4 +1,9 @@
-import C710.Proofs.Tails
+module
+
+public import C710.Proofs.Tails
+
+@[expose] public section
+
 
 /-! Summation of the shell estimates in §2.1. -/
 

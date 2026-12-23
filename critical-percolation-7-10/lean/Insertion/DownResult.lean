@@ -1,4 +1,9 @@
-import Insertion.DownCheck
+module
+
+public import Insertion.DownCheck
+
+@[expose] public section
+
 
 /-! M17–M19 (1529–1533 and 1571–1575). Translate the integer comparisons into the exact real column bounds. -/
 namespace C710.NoBLE.Finite.Down

@@ -1,5 +1,10 @@
-import MSF.Highdim.StatementsA
-import MSF.Highdim.StatementsB
+module
+
+public import MSF.Highdim.StatementsA
+public import MSF.Highdim.StatementsB
+
+@[expose] public section
+
 
 /-! Logical dependencies of the main theorem and the critical two-point criterion. -/
 
@@ -20,10 +25,8 @@ step distribution on the punctured ℓ¹ ball at lines 3044–3049. -/
 structure HaraVanderHofstadSladeInput : Prop where
   meanField : ∀ d : ℕ, 6 < d → ∃ R₀ : ℕ, ∀ R : ℕ, R₀ ≤ R → MeanField d R
 
-open private fullPrimNext fullPrimVisited from MSF.Highdim.StatementsA in
-open private ordinaryPrimNext ordinaryPrimSites from MSF.Highdim.StatementsB in
 /-- The two Prim recursions agree, since their common seed is always visited. -/
-private theorem fullPrimVisited_eq_ordinaryPrimSites {d R : ℕ}
+theorem fullPrimVisited_eq_ordinaryPrimSites {d R : ℕ}
     (ω : SpreadWgt d R) (o : Site d) (n : ℕ) :
     fullPrimVisited ω o n = ordinaryPrimSites ω {o} n := by
   have seed_mem (m : ℕ) : o ∈ fullPrimVisited ω o m := by
@@ -33,13 +36,14 @@ private theorem fullPrimVisited_eq_ordinaryPrimSites {d R : ℕ}
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [fullPrimVisited, ordinaryPrimSites, ← ih]
+    have hsucc : fullPrimVisited ω o (n + 1) =
+        insert (fullPrimNext ω (fullPrimVisited ω o n) o).2 (fullPrimVisited ω o n) := rfl
+    rw [hsucc, ordinaryPrimSites, ← ih]
     dsimp only [fullPrimNext, ordinaryPrimNext]
     split
     · rfl
     · simp only [Finset.insert_eq_of_mem (seed_mem n)]
 
-open private mainConclusion invasionProb invasionSites forestProb from MSF.Highdim.StatementsA in
 /-- The upper bounds and the two lower bounds imply the criterion (lines 3033–3039). -/
 theorem criterion_of_upper_and_lowers :
     paperPropUpper → paperPropForestLower → paperPropInvasionLower → paperThmCriterion := by

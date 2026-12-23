@@ -1,4 +1,9 @@
-import Insertion.SpanTip
+module
+
+public import Insertion.SpanTip
+
+@[expose] public section
+
 
 /-! M15–M16 (1569). Put the four directed visit cases back
 together, keeping the coefficient of the detour explicit. -/

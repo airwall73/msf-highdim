@@ -1,6 +1,11 @@
-import C710.Proofs.Rotations
-import C710.Proofs.Torus
-import C710.Proofs.Main
+module
+
+public import C710.Proofs.Rotations
+public import C710.Proofs.Torus
+public import C710.Proofs.Main
+
+@[expose] public section
+
 
 /-! Fourier inversion for the positive convolutions of §3. -/
 
@@ -12,10 +17,10 @@ open scoped ENNReal ComplexConjugate
 
 variable {d : ℕ} {S : Set (Site d)} {p : unitInterval}
 
-private theorem character_norm (k : Frequency d) (x : Site d) : ‖character k x‖ = 1 := by
+theorem character_norm (k : Frequency d) (x : Site d) : ‖character k x‖ = 1 := by
   simp [character, Complex.norm_exp]
 
-private theorem shift (k : Frequency d) (x y : Site d) :
+theorem shift (k : Frequency d) (x y : Site d) :
     character (-k) (x - y) = character k y * character (-k) x := by
   unfold character
   rw [← Complex.exp_add]
@@ -64,7 +69,7 @@ theorem constant_represents : Represents (Spread.atom d) (fun _ => 1) := by
   exact ⟨continuous_const, fun x => by rw [he]; split <;> simp,
     fun x => by rw [he]; unfold Spread.atom; split <;> simp⟩
 
-private theorem coeff_sum {u : Frequency d → ℂ} (hu : Continuous u)
+theorem coeff_sum {u : Frequency d → ℂ} (hu : Continuous u)
     {a : Site d → ℝ} (ha : Summable a) (x : Site d) :
     HasSum (fun y => a y * (inverseCoeff u (x - y)).re)
       (inverseCoeff (fun k => fourier a k * u k) x).re := by
@@ -120,7 +125,7 @@ theorem represents_walk (h : Admissible S) (hs : Summable (tau S p)) (n : ℕ) :
   simp only [sq, mul_assoc]
   exact ((hi n).convolve hd hn).convolve hd hn
 
-private theorem norm_step (h : Admissible S) (k : Frequency d) :
+theorem norm_step (h : Admissible S) (k : Frequency d) :
     ‖fourier (stepKernel S) k‖ = |stepSymbol S k| := by
   have he (x) : stepKernel S (-x) = stepKernel S x := by
     have hi : -x ∈ S ↔ x ∈ S :=

@@ -1,5 +1,10 @@
-import Insertion.FourthCheck
-import Insertion.ChainPhysical
+module
+
+public import Insertion.FourthCheck
+public import Insertion.ChainPhysical
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533 and 1571–1575). Exact remaining
 physical cut after both masses at N = 2, 3 and directed mass at N = 4. -/

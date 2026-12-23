@@ -1,5 +1,10 @@
-import Insertion.CutClose
-import Insertion.InitialTable
+module
+
+public import Insertion.CutClose
+public import Insertion.InitialTable
+
+@[expose] public section
+
 
 /-! M13–M16, lines 1556–1569. Small open polygons with a prescribed
 set of external vertices outside the initial cluster. -/

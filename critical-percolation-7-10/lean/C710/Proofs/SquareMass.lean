@@ -1,4 +1,9 @@
-import C710.Proofs.SquareDeletion
+module
+
+public import C710.Proofs.SquareDeletion
+
+@[expose] public section
+
 
 /-! The transfer bound tested on finite subsets of the lattice. -/
 noncomputable section

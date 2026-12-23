@@ -1,6 +1,11 @@
-import MSF.Highdim.ProofCapacityVolume
-import MSF.Highdim.Vocabulary
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import MSF.Highdim.ProofCapacityVolume
+public import MSF.Highdim.Vocabulary
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
+
 
 namespace MSF.Highdim
 
@@ -8,8 +13,6 @@ open Filter MeasureTheory
 open WP2 (Site)
 open scoped BigOperators Topology
 
-open private explorationCutoffBounds isVolumeExponent localTestBounds postContactSites
-  targetDensityBounds weakExitLaw_isProbabilityMeasure from MSF.Highdim.StatementsB
 
 /-- The initial exponent comes from applying result 19 to the deterministic capacity
 bound from `lemCountCap`, at `A = (d - 2) / d`. -/
@@ -19,7 +22,7 @@ theorem initialVolumeExponent_of_prefixTransfer {d R : ℕ} (mf : MeanField d R)
     isVolumeExponent d R cut.h_0 (2 / (((d : ℝ) - 2) / (d : ℝ))) :=
   (capacityVolume_of_prefixTransfer transfer d R mf armMax c_cube absorbCoeff cut).2
 
-private theorem capacity_mono {d : ℕ} {V U : Finset (Site d)} (hVU : V ⊆ U) :
+theorem capacity_mono {d : ℕ} {V U : Finset (Site d)} (hVU : V ⊆ U) :
     Cap V ≤ Cap U := by
   classical
   unfold Cap
@@ -56,7 +59,7 @@ private theorem capacity_mono {d : ℕ} {V U : Finset (Site d)} (hVU : V ⊆ U) 
     · simpa only [one_mul] using (hSum fun _ => 1).symm
 
 /-- Keep the half of the post-contact sites with low counting-measure potential. -/
-private theorem capacity_of_energy {d R : ℕ} (mf : MeanField d R)
+theorem capacity_of_energy {d R : ℕ} (mf : MeanField d R)
     {V U : Finset (Site d)} (hVU : V ⊆ U) {n : ℕ} (hn : 1 ≤ n) {C γ : ℝ} (hC : 0 < C)
     (hSize : (n : ℝ) / 2 ≤ (V.card : ℝ)) (hEnergy : energy 2 V ≤ C * (n : ℝ) * (n : ℝ) ^ γ) :
     (2 : ℝ) ^ (2 - (d : ℝ)) / (16 * C) * (n : ℝ) ^ (1 - γ) ≤ Cap U := by
@@ -99,7 +102,7 @@ private theorem capacity_of_energy {d R : ℕ} (mf : MeanField d R)
     _ ≤ Cap T := lemCountCap d R mf T hT
     _ ≤ Cap U := capacity_mono (hTV.trans hVU)
 
-private theorem log_sq_mul_rpow_tendsto_zero {q : ℝ} (hq : q < 0) :
+theorem log_sq_mul_rpow_tendsto_zero {q : ℝ} (hq : q < 0) :
     Tendsto (fun n : ℕ => Real.log (2 * (n : ℝ)) ^ (2 : ℕ) * (n : ℝ) ^ q) atTop (𝓝 0) := by
   have hLog : Tendsto (fun x : ℝ => Real.log x ^ (2 : ℕ) * x ^ q) atTop (𝓝 0) := by
     refine (isLittleO_log_rpow_rpow_atTop 2 (neg_pos.mpr hq)).tendsto_div_nhds_zero.congr' ?_
@@ -116,7 +119,7 @@ private theorem log_sq_mul_rpow_tendsto_zero {q : ℝ} (hq : q < 0) :
 
 /-- If the energy correction has power strictly below `γ`, the capacity tail gives
 the new volume exponent `2 / (1 - γ)`. Taking `γ = 0` gives the exact exponent. -/
-private theorem improveVolumeExponent {d R : ℕ} (mf : MeanField d R)
+theorem improveVolumeExponent {d R : ℕ} (mf : MeanField d R)
     {armMax c_cube absorbCoeff : ℝ} (cut : Cutoffs d R armMax c_cube absorbCoeff)
     (capacityVolume : paperLemCapacityVolume) (prefixEnergy : paperLemPrefixEnergy)
     {c_arm : ℝ} (hc : 0 < c_arm) (h17 : localTestBounds d R cut.h_0 c_arm)

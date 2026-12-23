@@ -1,4 +1,9 @@
-import Insertion.StripBubble
+module
+
+public import Insertion.StripBubble
+
+@[expose] public section
+
 
 /-! M14–M16 (1558–1569). Three punctured lines cost three
 prescribed initial steps. Their convolution at a neighbour therefore

@@ -1,4 +1,9 @@
-import C710.Proofs.MultiplierLimit
+module
+
+public import C710.Proofs.MultiplierLimit
+
+@[expose] public section
+
 
 /-! Keep the high orders of one dominating product in each finite sum. -/
 noncomputable section

@@ -1,5 +1,10 @@
-import Insertion.TollJoint
-import Insertion.TollBranch
+module
+
+public import Insertion.TollJoint
+public import Insertion.TollBranch
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Combine the two contributions with the half factor on the split product and no enlargement of a marked probability. -/
 noncomputable section

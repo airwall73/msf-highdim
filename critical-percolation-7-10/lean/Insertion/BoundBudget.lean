@@ -1,4 +1,9 @@
-import Insertion.BoundArrival
+module
+
+public import Insertion.BoundArrival
+
+@[expose] public section
+
 
 /-! M14 (1558–1569). Two uniform prices over all six parameter
 boxes, distinguishing attachment at the source. -/

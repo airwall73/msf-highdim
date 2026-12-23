@@ -1,5 +1,10 @@
-import C710.Proofs.ErrorBounds
-import C710.Proofs.SmallOuter
+module
+
+public import C710.Proofs.ErrorBounds
+public import C710.Proofs.SmallOuter
+
+@[expose] public section
+
 
 /-! Integrating both errors of the cutoff argument. -/
 

@@ -1,4 +1,9 @@
-import C710.Proofs.Taylor
+module
+
+public import C710.Proofs.Taylor
+
+@[expose] public section
+
 
 /-! The general generating walk in §§2 and 3, including sets without unit steps. -/
 

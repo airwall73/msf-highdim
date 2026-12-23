@@ -1,5 +1,10 @@
-import C710.Proofs.LadderTests
-import C710.Proofs.Routes
+module
+
+public import C710.Proofs.LadderTests
+public import C710.Proofs.Routes
+
+@[expose] public section
+
 
 /-! The summation over lace orders in §2.2, after the local marked estimates. -/
 

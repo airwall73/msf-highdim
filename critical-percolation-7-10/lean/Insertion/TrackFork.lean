@@ -1,4 +1,9 @@
-import Insertion.TrackLine
+module
+
+public import Insertion.TrackLine
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Branch inequalities with a common finite truncation of all attachment sums. -/
 noncomputable section

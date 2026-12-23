@@ -1,5 +1,10 @@
-import Insertion.CutOrdered
-import Insertion.CutReduced
+module
+
+public import Insertion.CutOrdered
+public import Insertion.CutReduced
+
+@[expose] public section
+
 
 /-! C20 and M13, lines 1156–1173, 1556. The nearest-neighbour
 contribution to the order-zero root mass and moment. If the direct

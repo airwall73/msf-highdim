@@ -1,4 +1,9 @@
-import Insertion.DirectedSystem
+module
+
+public import Insertion.DirectedSystem
+
+@[expose] public section
+
 
 /-! N29, lines 749–750 and 1577–1584. Exact error at any finite conversion order. -/
 noncomputable section

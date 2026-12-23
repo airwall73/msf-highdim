@@ -1,4 +1,9 @@
-import Insertion.TrackMove
+module
+
+public import Insertion.TrackMove
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Pass finite inequalities first in the attachment site and then in the branching site. -/
 noncomputable section

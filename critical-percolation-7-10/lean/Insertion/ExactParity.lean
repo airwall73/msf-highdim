@@ -1,4 +1,9 @@
-import Insertion.ExactMatrix
+module
+
+public import Insertion.ExactMatrix
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1571–1575. Sum the five exact diagram prices over each parity through order 49. -/
 namespace C710.NoBLE.Finite

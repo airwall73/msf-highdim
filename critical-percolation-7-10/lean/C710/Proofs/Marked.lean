@@ -1,4 +1,9 @@
-import C710.Proofs.CubeStep
+module
+
+public import C710.Proofs.CubeStep
+
+@[expose] public section
+
 
 /-! Uniform Fourier bounds in §§2.2 and 3. -/
 

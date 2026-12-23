@@ -1,4 +1,9 @@
-import Insertion.TrackTip
+module
+
+public import Insertion.TrackTip
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Translate both bridge bounds to arbitrary incoming directions and retain the deletion at the terminal visit. -/
 noncomputable section

@@ -1,5 +1,10 @@
-import C710.Proofs.CriticalEquation
-import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+module
+
+public import C710.Proofs.CriticalEquation
+public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+
+@[expose] public section
+
 
 /-! Passage to the limit in the critical lace equation, §2.3. -/
 

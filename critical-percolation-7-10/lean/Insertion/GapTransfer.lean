@@ -1,4 +1,9 @@
-import Insertion.OrdinaryOne
+module
+
+public import Insertion.OrdinaryOne
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456. Transfer on the displacement
 of a pair. Its column sum is a reversed ordinary row sum, including

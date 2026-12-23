@@ -1,5 +1,10 @@
-import C710.Proofs.TriangleInitial
-import Insertion.WeightedRows
+module
+
+public import C710.Proofs.TriangleInitial
+public import Insertion.WeightedRows
+
+@[expose] public section
+
 
 /-! N12, revised lines 558–562. Mark one of the unit increments of
 an ordinary nearest-neighbour walk. Translation commutes with the marked
@@ -66,7 +71,7 @@ theorem moment (t : ℕ) (i : Fin 10) (x : V) :
     rw [Pi.sub_apply,Int.cast_sub] at ht
     linear_combination η * ht
 
-private theorem unit (y : V) (hy : y ∈ E) : ∑ i, (y i : ℝ)^2 = 1 := by
+theorem unit (y : V) (hy : y ∈ E) : ∑ i, (y i : ℝ)^2 = 1 := by
   have h := nn.finite.mem_toFinset.mp hy
   rw [nnSteps,← Returns.step_image] at h
   obtain ⟨⟨i,b⟩,_,rfl⟩ := h
@@ -120,7 +125,7 @@ theorem bridge_step (t : ℕ) (x : V) :
   rw [h,mean_square,bridge,Nat.cast_succ]
   ring
 
-private theorem triangle (f : ℕ → ℕ → ℝ≥0∞) :
+theorem triangle (f : ℕ → ℕ → ℝ≥0∞) :
     (∑' i, ∑' j, f i j) = ∑' n, ∑ i ∈ range (n+1), f i (n-i) := by
   simp_rw [← Nat.sum_antidiagonal_eq_sum_range_succ f]
   rw [← ENNReal.tsum_prod,
@@ -129,7 +134,7 @@ private theorem triangle (f : ℕ → ℕ → ℝ≥0∞) :
   exact tsum_congr fun n => (Finset.tsum_subtype (antidiagonal n)
     (fun p => f p.1 p.2))
 
-private theorem recurrence (F G : ℕ → PositiveKernel 10) (h₀ : G 0 = F 0)
+theorem recurrence (F G : ℕ → PositiveKernel 10) (h₀ : G 0 = F 0)
     (h : ∀ n x, G (n+1) x = conv J (G n) x + F (n+1) x) :
     conv walkGreen (fun x => ∑' t, F t x) = fun x => ∑' t, G t x := by
   have he (t : ℕ) (x : V) : (∑ i ∈ range (t+1), conv (convPow J i) (F (t-i)) x) = G t x := by
@@ -339,7 +344,7 @@ theorem radial (t : ℕ) (x : V) :
   simpa only [weighted,euclidean, Real.sq_sqrt (sum_nonneg fun _ _ => sq_nonneg _),
     show dot x x = ∑ i, (x i:ℝ)^2 by simp [dot,pow_two],hd] using project t x x
 
-private theorem acute {y z : V} (hy : y ∈ E) (hz : z ∈ E) (h : z ≠ y) : dot z y ≤ 0 := by
+theorem acute {y z : V} (hy : y ∈ E) (hz : z ∈ E) (h : z ≠ y) : dot z y ≤ 0 := by
   have hy' := nn.finite.mem_toFinset.mp hy
   have hz' := nn.finite.mem_toFinset.mp hz
   rw [nnSteps,← Returns.step_image] at hy' hz'
@@ -488,7 +493,7 @@ theorem diagram_le (n l : ℕ) :
     simpa [Spread.pow_one] using shorten (n+1) 1
   · exact shift2_mono (shorten (n+2) l)
 
-private theorem shrink (r : ℕ) (x : V) (hr : r ≤ l1 x) :
+theorem shrink (r : ℕ) (x : V) (hr : r ≤ l1 x) :
     ∃ y : V, l1 y = r ∧ ∀ i, (y i).natAbs ≤ (x i).natAbs := by
   by_cases h : l1 x = r
   · exact ⟨x,h,fun _ => le_rfl⟩
@@ -513,7 +518,7 @@ private theorem shrink (r : ℕ) (x : V) (hr : r ≤ l1 x) :
 termination_by l1 x
 decreasing_by change l1 y < l1 x; omega
 
-private theorem drop_two {x y : V} (hx : 8 ≤ l1 x) (hy : y ∈ E) : 6 ≤ l1 (x-y-y) := by
+theorem drop_two {x y : V} (hx : 8 ≤ l1 x) (hy : y ∈ E) : 6 ≤ l1 (x-y-y) := by
   have h : l1 y ≤ 1 := (nn.finite.mem_toFinset.mp hy).2
   have ht : l1 x ≤ l1 (x-y-y) + l1 y + l1 y := by
     unfold l1

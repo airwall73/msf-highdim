@@ -1,5 +1,10 @@
-import Insertion.SpanPhysical
-import Insertion.FloorOrders
+module
+
+public import Insertion.SpanPhysical
+public import Insertion.FloorOrders
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1205 and 1571–1575). Uniform terminal costs
 at all incoming nodes. Keep the deleted leg for the common visit

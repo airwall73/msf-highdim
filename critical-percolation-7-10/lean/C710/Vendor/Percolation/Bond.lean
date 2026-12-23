@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright 2026 Anthropic, PBC. Apache-2.0. See LICENSE and NOTICE in this directory.
 Selected and modified for C710 from tomhutchcroft/near-critical-diffusivity
@@ -7,11 +9,14 @@ Upstream anthropics/formal-math, percolation, 795efb86f191735c5481675763537cfb4f
 Only the bond model, its event measurability and finite cylinders are retained.
 Imports reduced, files combined, namespace isolated and measurability stated directly.
 -/
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Maps
-import Mathlib.Logic.Equiv.List
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Probability.Distributions.SetBernoulli
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Maps
+public import Mathlib.Logic.Equiv.List
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Probability.Distributions.SetBernoulli
+
+@[expose] public section
+
 
 namespace C710.Percolation
 

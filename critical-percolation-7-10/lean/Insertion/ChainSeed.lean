@@ -1,4 +1,9 @@
-import Insertion.ChainPair
+module
+
+public import Insertion.ChainPair
+
+@[expose] public section
+
 
 /-! M17–M19 (1571–1575). Exact initialisation of both
 unweighted arrival tests for the terminal mass row. -/

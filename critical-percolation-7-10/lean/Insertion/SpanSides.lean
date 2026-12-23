@@ -1,4 +1,9 @@
-import Insertion.SpanGap
+module
+
+public import Insertion.SpanGap
+
+@[expose] public section
+
 
 /-! M15–M16 (1569). Sum both exterior arms and the nontrivial
 gap. The two atom placements each leave an open pair. -/

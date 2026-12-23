@@ -1,5 +1,10 @@
-import C710.Proofs.ScaledRule
-import C710.Proofs.LowTerms
+module
+
+public import C710.Proofs.ScaledRule
+public import C710.Proofs.LowTerms
+
+@[expose] public section
+
 
 /-! Radial and Fourier powers for the integrated high terms. -/
 noncomputable section

@@ -1,6 +1,11 @@
-import Insertion.BallNeighbour
-import Insertion.SpreadEquation
-import Insertion.Regular
+module
+
+public import Insertion.BallNeighbour
+public import Insertion.SpreadEquation
+public import Insertion.Regular
+
+@[expose] public section
+
 
 /-! S02–S13, revised lines 441–506. Connect the actual ball and cube
 neighbour estimates and the common walk majorants to the two tests.

@@ -1,4 +1,9 @@
-import C710.Proofs.LowLimit
+module
+
+public import C710.Proofs.LowLimit
+
+@[expose] public section
+
 
 /-! The absolute 9/4 moment gives simultaneous low-order Taylor estimates. -/
 noncomputable section

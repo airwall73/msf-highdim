@@ -1,6 +1,11 @@
-import Insertion.ArcInitial
-import Insertion.ArcDrive
-import Insertion.ArcVisit
+module
+
+public import Insertion.ArcInitial
+public import Insertion.ArcDrive
+public import Insertion.ArcVisit
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Bound the three physical moment prices by the smaller affine functions at all depths. -/
 noncomputable section

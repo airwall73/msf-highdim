@@ -1,4 +1,9 @@
-import Insertion.Insertion
+module
+
+public import Insertion.Insertion
+
+@[expose] public section
+
 
 /-! N06. A left inverse that reads the actual vertex list. -/
 noncomputable section

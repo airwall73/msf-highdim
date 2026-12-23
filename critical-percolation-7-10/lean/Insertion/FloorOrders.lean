@@ -1,4 +1,9 @@
-import Insertion.FloorData
+module
+
+public import Insertion.FloorData
+
+@[expose] public section
+
 
 /-! M17–M19 (1571–1575). Exact geometric allowances for the
 masses and quadratic times geometric allowances for the two moments. -/

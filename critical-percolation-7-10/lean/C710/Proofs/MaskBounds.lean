@@ -1,4 +1,9 @@
-import C710.Proofs.PeriodicMask
+module
+
+public import C710.Proofs.PeriodicMask
+
+@[expose] public section
+
 
 /-! The higher cutoff derivatives on the annulus. -/
 noncomputable section

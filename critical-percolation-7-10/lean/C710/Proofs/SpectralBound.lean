@@ -1,6 +1,11 @@
-import C710.Proofs.SecondFourier
-import C710.Proofs.LowTerms
-import C710.Proofs.Gap
+module
+
+public import C710.Proofs.SecondFourier
+public import C710.Proofs.LowTerms
+public import C710.Proofs.Gap
+
+@[expose] public section
+
 
 /-! Uniform quotient estimates. The product form avoids dividing at the origin. -/
 noncomputable section

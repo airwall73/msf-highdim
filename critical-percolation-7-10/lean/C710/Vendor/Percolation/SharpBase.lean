@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright 2026 Anthropic, PBC. Apache-2.0. See LICENSE and NOTICE.
 Selected and modified from tomhutchcroft/near-critical-diffusivity,
@@ -11,38 +13,41 @@ SiteConnectionTools.lean.
 C710 adaptation for E01 (paper line 543). Uses the shared bond law,
 local namespaces, trimmed dependencies and Lean 4.35.0-rc2.
 -/
-import C710.Defs
-import Mathlib.Algebra.Group.Pi.Lemmas
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.SuccPred
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Combinatorics.SimpleGraph.Circulant
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Combinatorics.SimpleGraph.Hasse
-import Mathlib.Data.Finset.Sym
-import Mathlib.Data.Int.SuccPred
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.Pi.Interval
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.Order.Interval.Finset.Basic
-import Mathlib.Topology.Order.Basic
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Combinatorics.SimpleGraph.Maps
-import Mathlib.Data.Set.Card
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Order.Interval.Set.ProjIcc
-import Mathlib.Probability.Distributions.SetBernoulli
-import Mathlib.Probability.ProductMeasure
-import Mathlib.Topology.UnitInterval
-import Mathlib.Logic.Equiv.List
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Probability.Independence.Basic
-import Mathlib.Probability.Independence.InfinitePi
+public import C710.Defs
+public import Mathlib.Algebra.Group.Pi.Lemmas
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.SuccPred
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Circulant
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Combinatorics.SimpleGraph.Hasse
+public import Mathlib.Data.Finset.Sym
+public import Mathlib.Data.Int.SuccPred
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Data.Pi.Interval
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Order.Interval.Finset.Basic
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Combinatorics.SimpleGraph.Maps
+public import Mathlib.Data.Set.Card
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Order.Interval.Set.ProjIcc
+public import Mathlib.Probability.Distributions.SetBernoulli
+public import Mathlib.Probability.ProductMeasure
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Logic.Equiv.List
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.Probability.Independence.InfinitePi
+
+@[expose] public section
+
 
 namespace C710.Percolation.LatticeModels
 

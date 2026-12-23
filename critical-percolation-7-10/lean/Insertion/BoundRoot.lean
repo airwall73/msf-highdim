@@ -1,4 +1,9 @@
-import Insertion.BoundFront
+module
+
+public import Insertion.BoundFront
+
+@[expose] public section
+
 
 /-! M14, lines 1558–1569. The marked double connection costs
 one copy at either endpoint and a punctured triangle elsewhere. -/

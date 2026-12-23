@@ -1,4 +1,9 @@
-import Insertion.SpatialExpansion
+module
+
+public import Insertion.SpatialExpansion
+
+@[expose] public section
+
 
 /-! N29, line 749. Linearity of the spatial contraction on summable arrays. -/
 noncomputable section

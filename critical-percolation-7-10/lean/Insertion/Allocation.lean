@@ -1,4 +1,9 @@
-import Insertion.Generations
+module
+
+public import Insertion.Generations
+
+@[expose] public section
+
 
 /-! B06–B11, lines 953–992. Group the polygon charges by ancestor depth
 and partition the rejection events before summing the depth bounds. -/
@@ -8,23 +13,19 @@ namespace C710.Search
 open MeasureTheory Numeric StartingPoint Punctured
 open MSF10.Subcritical MSF10.Exploration
 open scoped Classical ENNReal
-open private ChargeIndex chargeLeftWord indexedCharge armCharge measurableSet_armCharge
-  rejection_sub_charge_union measurableSet_coinRejected polygonWeight_nonneg
-  degree_charge_le allowedPolygons_card AllowedWord SplitIndex splitEvent
-  tsum_option_ennreal coinRetained_none coinRetained_some from MSF10.Subcritical
 
-private abbrev Index := ChargeIndex 10
-private abbrev fiber (a : Word) (n : ℕ) :=
+abbrev Index := ChargeIndex 10
+abbrev fiber (a : Word) (n : ℕ) :=
   {t : Index // chargeLeftWord t = a.val ∧ depth t.1 = n}
 
-private def covered (a : Word) (n : ℕ) :=
+def covered (a : Word) (n : ℕ) :=
   {ω | coinRejected earlier ω a} ∩ ⋃ t : fiber a n, indexedCharge earlier t.val
 
-private theorem measurable_covered (a : Word) (n : ℕ) : MeasurableSet (covered a n) :=
+theorem measurable_covered (a : Word) (n : ℕ) : MeasurableSet (covered a n) :=
   (measurableSet_coinRejected _ _).inter
     (MeasurableSet.iUnion fun _ => measurableSet_armCharge _ _ _ _)
 
-private theorem all_depths (a : Word) :
+theorem all_depths (a : Word) :
     ⋃ n, covered a n = {ω | coinRejected earlier ω a} := by
   refine Set.Subset.antisymm (Set.iUnion_subset fun n => Set.inter_subset_left) ?_
   intro ω hr
@@ -32,9 +33,9 @@ private theorem all_depths (a : Word) :
   exact Set.mem_iUnion.mpr ⟨depth t.val.1,hr,Set.mem_iUnion.mpr ⟨⟨t.val,t.property,rfl⟩,ht⟩⟩
 
 /-- Count a rejection once, at the first depth that certifies its polygon. -/
-private def bill (n : ℕ) := ∑' a : Word, μ (disjointed (covered a) n)
+def bill (n : ℕ) := ∑' a : Word, μ (disjointed (covered a) n)
 
-private theorem conservation : ∑' n, bill n = ∑' a, rejection a := by
+theorem conservation : ∑' n, bill n = ∑' a, rejection a := by
   unfold bill
   rw [ENNReal.tsum_comm]
   refine tsum_congr fun a => ?_
@@ -42,9 +43,9 @@ private theorem conservation : ∑' n, bill n = ∑' a, rejection a := by
     iUnion_disjointed, all_depths]
   rfl
 
-private def mass (t : Index) := μ (indexedCharge earlier t)
+def mass (t : Index) := μ (indexedCharge earlier t)
 
-private theorem depth_cost (n : ℕ) :
+theorem depth_cost (n : ℕ) :
     bill n ≤ ∑' t : Index, if depth t.1 = n then mass t else 0 := by
   let f (a : Word) (t : Index) :=
     if chargeLeftWord t = a.val ∧ depth t.1 = n then mass t else 0
@@ -64,10 +65,10 @@ private theorem depth_cost (n : ℕ) :
   · have he (b : Word) : chargeLeftWord t ≠ b.val := fun h => ht ⟨b,h⟩
     simp [f,he]
 
-private def budget := polygonBudget 10 pStar
-private def ρ (u : Option Word) : ℝ := if u = none then 1 else 18/20
+def budget := polygonBudget 10 pStar
+def ρ (u : Option Word) : ℝ := if u = none then 1 else 18/20
 
-private theorem ancestor_bound (u : Option Word) :
+theorem ancestor_bound (u : Option Word) :
     (∑' t : Σ n : ℕ, SplitIndex n × AllowedWord 10 u n, mass ⟨u,t⟩) ≤
       μ {ω | coinRetained earlier ω u} * ENNReal.ofReal (ρ u) * ENNReal.ofReal budget := by
   have hρ : 0 ≤ ρ u := by cases u <;> norm_num [ρ]
@@ -91,7 +92,7 @@ private theorem ancestor_bound (u : Option Word) :
     ENNReal.ofReal_mul (polygonWeight_nonneg earlier n), ENNReal.ofReal_pow earlier.property.1]
   ac_rfl
 
-private theorem depth_bound (n : ℕ) :
+theorem depth_bound (n : ℕ) :
     bill n ≤ (if n = 0 then ENNReal.ofReal budget else 0) +
       ENNReal.ofReal (18/20) * ENNReal.ofReal budget *
         ∑' a : Word, if a.val.length = n then acceptance a else 0 := by
@@ -115,14 +116,14 @@ private theorem depth_bound (n : ℕ) :
   refine tsum_congr fun a => ?_
   split <;> first | rfl | ac_rfl
 
-private theorem budget_nonneg : 0 ≤ budget := by
+theorem budget_nonneg : 0 ≤ budget := by
   exact tsum_nonneg fun n =>
     mul_nonneg (mul_nonneg (polygonWeight_nonneg earlier n) (Nat.cast_nonneg _))
       (pow_nonneg earlier.property.1 _)
 
 /-- The root charge and charges at all nonroot depths have exactly the
 required total and use the common B22 budget. -/
-private def allocation : Charges.Allocation (mean acceptance) (mean rejection) budget where
+def allocation : Charges.Allocation (mean acceptance) (mean rejection) budget where
   root := (bill 0).toReal
   byDepth n := (bill (n+1)).toReal
   conserved := by

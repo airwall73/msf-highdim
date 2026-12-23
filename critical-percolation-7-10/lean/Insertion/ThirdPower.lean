@@ -1,5 +1,10 @@
-import Insertion.SecondLeg
-import Insertion.SecondRows
+module
+
+public import Insertion.SecondLeg
+public import Insertion.SecondRows
+
+@[expose] public section
+
 
 /-! M17–M19 (1529–1533 and 1571–1575). Use the actual
 Fourier bound and the right endpoint of each segment when

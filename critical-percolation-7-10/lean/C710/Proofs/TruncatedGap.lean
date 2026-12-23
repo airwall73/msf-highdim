@@ -1,5 +1,10 @@
-import C710.Proofs.Truncation
-import C710.Proofs.Taylor
+module
+
+public import C710.Proofs.Truncation
+public import C710.Proofs.Taylor
+
+@[expose] public section
+
 
 /-! The denominator gap and weighted spatial tail under truncation, §2.4. -/
 

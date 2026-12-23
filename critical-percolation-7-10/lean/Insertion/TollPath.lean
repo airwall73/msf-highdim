@@ -1,5 +1,10 @@
-import Insertion.TollLead
-import Insertion.TollSum
+module
+
+public import Insertion.TollLead
+public import Insertion.TollSum
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). The marked line ending at the double connection costs one translated gap and one ceiling. -/
 noncomputable section

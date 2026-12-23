@@ -1,4 +1,9 @@
-import Insertion.Quotient14
+module
+
+public import Insertion.Quotient14
+
+@[expose] public section
+
 
 /-! N18–N21, lines 664–689. Separate the nearest-neighbor linear term. -/
 noncomputable section

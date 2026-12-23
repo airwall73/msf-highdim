@@ -1,4 +1,9 @@
-import Insertion.TollBridge
+module
+
+public import Insertion.TollBridge
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Sum marks on the second arm after fixing the gap to the attachment. -/
 noncomputable section

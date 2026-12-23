@@ -1,5 +1,10 @@
-import Insertion.SpanRates
-import Insertion.SpanFourth
+module
+
+public import Insertion.SpanRates
+public import Insertion.SpanFourth
+
+@[expose] public section
+
 
 /-! M15–M16, 1569. Integrate the midpoint price against the
 punctured gap instead of taking its supremum before summation. -/

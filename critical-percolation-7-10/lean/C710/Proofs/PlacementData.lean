@@ -1,4 +1,9 @@
-import C710.Proofs.RootOffsets
+module
+
+public import C710.Proofs.RootOffsets
+
+@[expose] public section
+
 
 /-! The coordinate identifications still needed for the seven graphs in §2.2.
 The comparison is non-strict because a marked identification has zero weight. -/

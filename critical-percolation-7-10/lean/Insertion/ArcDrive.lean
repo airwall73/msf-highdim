@@ -1,4 +1,9 @@
-import Insertion.ArcCycle
+module
+
+public import Insertion.ArcCycle
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Propagate a constant vector and a linear increment at the common spectral rate. -/
 noncomputable section

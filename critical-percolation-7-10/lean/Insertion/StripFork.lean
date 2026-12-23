@@ -1,4 +1,9 @@
-import Insertion.StripCrossing
+module
+
+public import Insertion.StripCrossing
+
+@[expose] public section
+
 
 /-! M14–M17, 1159–1173 and 1558–1575. A four-connection upper
 bound for each mark. The infinite sum is over the split vertex. -/

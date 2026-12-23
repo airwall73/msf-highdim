@@ -1,4 +1,9 @@
-import C710.Proofs.ReturnPolynomial
+module
+
+public import C710.Proofs.ReturnPolynomial
+
+@[expose] public section
+
 
 /-! A finite verifier for the five inverse-coefficient estimates, lines 842–844. -/
 noncomputable section

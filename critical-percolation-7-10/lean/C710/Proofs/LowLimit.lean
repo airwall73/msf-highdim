@@ -1,4 +1,9 @@
-import C710.Proofs.Samples
+module
+
+public import C710.Proofs.Samples
+
+@[expose] public section
+
 
 /-! Low Fourier derivatives without truncation. -/
 noncomputable section

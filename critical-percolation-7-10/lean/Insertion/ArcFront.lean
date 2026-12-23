@@ -1,5 +1,10 @@
-import Insertion.ArcDepth
-import Insertion.ArcEdge
+module
+
+public import Insertion.ArcDepth
+public import Insertion.ArcEdge
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Verify both moment entrances against the alternating reserve at all later orders. -/
 noncomputable section

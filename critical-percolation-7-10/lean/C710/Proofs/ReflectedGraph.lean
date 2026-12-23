@@ -1,4 +1,9 @@
-import C710.Proofs.GraphSplit
+module
+
+public import C710.Proofs.GraphSplit
+
+@[expose] public section
+
 
 /-! Reflected sums, with the original orientation of the output test. -/
 

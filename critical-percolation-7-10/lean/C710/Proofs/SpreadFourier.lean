@@ -1,6 +1,11 @@
-import C710.Proofs.SpreadControl
-import C710.Proofs.SpreadGap
-import C710.Proofs.SpectralBound
+module
+
+public import C710.Proofs.SpreadControl
+public import C710.Proofs.SpreadGap
+public import C710.Proofs.SpectralBound
+
+@[expose] public section
+
 
 /-! Section 3. The spread-out Fourier input to the spatial criterion. -/
 noncomputable section

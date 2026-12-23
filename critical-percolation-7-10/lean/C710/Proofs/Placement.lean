@@ -1,4 +1,9 @@
-import C710.Proofs.PlacedExteriors
+module
+
+public import C710.Proofs.PlacedExteriors
+
+@[expose] public section
+
 
 /-! Combining the marked local sums with both exteriors, at fixed order. -/
 

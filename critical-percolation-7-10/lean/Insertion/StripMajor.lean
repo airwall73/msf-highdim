@@ -1,4 +1,9 @@
-import Insertion.StripGreen
+module
+
+public import Insertion.StripGreen
+
+@[expose] public section
+
 
 /-! M13 (1091–1155, 1556), N22. Only the end of the integrated
 pivotal bound needs a Fourier estimate. The starting term uses

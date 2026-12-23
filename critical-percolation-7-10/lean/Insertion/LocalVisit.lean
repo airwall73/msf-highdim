@@ -1,4 +1,9 @@
-import Insertion.LocalCharge
+module
+
+public import Insertion.LocalCharge
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Return to the actual feed. The diagonal estimate uses the same full average after enlarging both observation sets. -/
 noncomputable section

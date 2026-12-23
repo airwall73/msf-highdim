@@ -1,4 +1,9 @@
-import C710.Proofs.FirstGreen
+module
+
+public import C710.Proofs.FirstGreen
+
+@[expose] public section
+
 
 /-! The scalar estimate for the two parity channels of the deleted walk. -/
 noncomputable section

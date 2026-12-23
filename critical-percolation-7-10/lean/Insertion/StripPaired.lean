@@ -1,4 +1,9 @@
-import Insertion.StripCenter
+module
+
+public import Insertion.StripCenter
+
+@[expose] public section
+
 
 /-! M15–M16, 1569. Pair the reflected summands, then fix the gap
 between the two marks. Only one open and one closed triangle remain. -/

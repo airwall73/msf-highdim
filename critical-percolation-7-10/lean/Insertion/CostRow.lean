@@ -1,4 +1,9 @@
-import Insertion.CostPlace
+module
+
+public import Insertion.CostPlace
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Uniform weighted one-step prices over all finite boxes. These bounds will only be used at large orders. -/
 noncomputable section

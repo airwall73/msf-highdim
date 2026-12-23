@@ -1,5 +1,10 @@
-import Insertion.BoundDelete
-import Insertion.BoundBudget
+module
+
+public import Insertion.BoundDelete
+public import Insertion.BoundBudget
+
+@[expose] public section
+
 
 /-! M14–M16 (1558–1569). Charge the two vertex-deleted legs
 to the existing bridge estimate, excluding the two endpoints. -/

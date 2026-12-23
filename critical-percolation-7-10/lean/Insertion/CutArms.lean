@@ -1,4 +1,9 @@
-import Insertion.CutLast
+module
+
+public import Insertion.CutLast
+
+@[expose] public section
+
 
 /-! M14–M17, lines 1159–1183 and 1558–1575. Split each arm at a
 prescribed vertex. The inequalities below use the original history

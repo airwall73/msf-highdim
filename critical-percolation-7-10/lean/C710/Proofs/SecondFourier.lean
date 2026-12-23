@@ -1,5 +1,10 @@
-import C710.Proofs.LowLimit
-import Mathlib.Analysis.Calculus.SmoothSeries
+module
+
+public import C710.Proofs.LowLimit
+public import Mathlib.Analysis.Calculus.SmoothSeries
+
+@[expose] public section
+
 
 /-! The untruncated Fourier estimates common to sections 3 and 4.5. -/
 noncomputable section
@@ -64,30 +69,30 @@ theorem Controlled.first (hf : Controlled f B) (k : Frequency d) (i : Fin d) :
   exact (mul_le_mul ht hc (norm_nonneg _)
     (mul_nonneg (bracket_pos x).le (abs_nonneg _))).trans_eq (by ring)
 
-private theorem term_series {X : Type} {g g' : X → ℝ → ℂ} {u : X → ℝ}
+theorem term_series {X : Type} {g g' : X → ℝ → ℂ} {u : X → ℝ}
     (hs : Summable u) (h0 : Summable fun x => g x 0)
     (hh : ∀ x t, HasDerivAt (g x) (g' x t) t)
     (hu : ∀ x t, ‖g' x t‖ ≤ u x) (t : ℝ) :
     HasDerivAt (fun s => ∑' x, g x s) (∑' x, g' x t) t :=
   hasDerivAt_tsum hs hh hu h0 t
 
-private def part (f : Site d → ℝ) (i : Fin d) (k : Frequency d)
+def part (f : Site d → ℝ) (i : Fin d) (k : Frequency d)
     (j : ℕ) (x : Site d) (t : ℝ) := multiplier i j f x * character (k+Pi.single i t) x
 
-private theorem part_summable (hf : Finite f) (hj : j+1 ≤ 2) (i : Fin d) (k : Frequency d) :
+theorem part_summable (hf : Finite f) (hj : j+1 ≤ 2) (i : Fin d) (k : Frequency d) :
     Summable (fun x => part f i k j x 0) := by
   unfold part
   simp only [Pi.single_zero,add_zero]
   apply hf.series
   omega
 
-private theorem part_bound (hj : j+1 ≤ 2) (i : Fin d) (k : Frequency d)
+theorem part_bound (hj : j+1 ≤ 2) (i : Fin d) (k : Frequency d)
     (x : Site d) (t : ℝ) : ‖part f i k (j+1) x t‖ ≤ bracket x ^ 2 * |f x| := by
   unfold part
   apply coeff
   exact hj
 
-private theorem part_deriv (f : Site d → ℝ) (i : Fin d) (k : Frequency d)
+theorem part_deriv (f : Site d → ℝ) (i : Fin d) (k : Frequency d)
     (j : ℕ) (x : Site d) (t : ℝ) : HasDerivAt (part f i k j x) (part f i k (j+1) x t) t := by
   have he : part f i k (j+1) x t = multiplier i j f x *
       (character (k+Pi.single i t) x * (Complex.I * (x i : ℂ))) := by

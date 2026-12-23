@@ -1,4 +1,9 @@
-import Insertion.CostTail
+module
+
+public import Insertion.CostTail
+
+@[expose] public section
+
 
 /-! M17–M19, 1159–1533, 1571–1575. The high-order tail is
 independent of every remaining short-order comparison. -/

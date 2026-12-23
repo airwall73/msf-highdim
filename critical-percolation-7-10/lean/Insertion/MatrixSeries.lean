@@ -1,4 +1,9 @@
-import Insertion.OrderEnvelope
+module
+
+public import Insertion.OrderEnvelope
+
+@[expose] public section
+
 
 /-! M17–M19, lines 1571–1575. Infinite parity sums for all six sets of numerical matrix inputs. -/
 namespace C710.NoBLE.Finite

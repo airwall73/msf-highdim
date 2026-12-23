@@ -1,4 +1,9 @@
-import Insertion.CutTree
+module
+
+public import Insertion.CutTree
+
+@[expose] public section
+
 
 /-! N29, lines 749 and 1571–1577. The percolation lace kernels, with signs included. -/
 noncomputable section

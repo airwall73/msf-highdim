@@ -1,4 +1,9 @@
-import Insertion.TollArray
+module
+
+public import Insertion.TollArray
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Sum the charge on all marked split lines, including the three vertex cases. -/
 noncomputable section

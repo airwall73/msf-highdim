@@ -1,4 +1,9 @@
-import Insertion.GapRoutes
+module
+
+public import Insertion.GapRoutes
+
+@[expose] public section
+
 
 /-! S12/S14, lines 176–195, 450–456, 491–506. Entering-leg prices and the maximum column entry. -/
 noncomputable section

@@ -1,5 +1,10 @@
-import Insertion.Round18
-import Insertion.ChainHead
+module
+
+public import Insertion.Round18
+public import Insertion.ChainHead
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Uniform one-step comparisons on
 finite boxes suffice for all four physical sums, with the same boxes

@@ -1,4 +1,9 @@
-import Insertion.StripMiss
+module
+
+public import Insertion.StripMiss
+
+@[expose] public section
+
 
 /-! M15–M16, 1569. Close the weighted bubble at zero by taking
 a first step on the unweighted line. Keep a common bound for every

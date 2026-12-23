@@ -1,5 +1,10 @@
-import Insertion.AngularLine
-import Insertion.OrdinaryZ
+module
+
+public import Insertion.AngularLine
+public import Insertion.OrdinaryZ
+
+@[expose] public section
+
 
 /-! S12, S14, lines 450–456 and 491–501. The translated bubble
 with a cosine on one of its two smeared lines. -/

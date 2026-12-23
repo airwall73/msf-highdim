@@ -1,5 +1,10 @@
-import Insertion.CutAxis
-import Insertion.DiagramBudget
+module
+
+public import Insertion.CutAxis
+public import Insertion.DiagramBudget
+
+@[expose] public section
+
 
 /-! M14–M19, lines 1558–1577. Compare the first coordinate to fixed rational prices in each box. -/
 noncomputable section

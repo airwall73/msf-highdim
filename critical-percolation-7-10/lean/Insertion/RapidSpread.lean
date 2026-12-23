@@ -1,4 +1,9 @@
-import Insertion.RapidMass
+module
+
+public import Insertion.RapidMass
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Propagate the improved mass bound, including its average and its single-direction contribution. -/
 noncomputable section

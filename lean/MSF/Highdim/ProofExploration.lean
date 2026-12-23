@@ -1,5 +1,10 @@
-import MSF.Highdim.ProofPropPoint
-import MSF.Highdim.ProofPropUpper
+module
+
+public import MSF.Highdim.ProofPropPoint
+public import MSF.Highdim.ProofPropUpper
+
+@[expose] public section
+
 
 /-! Exploration at a fixed level, Lemma 9 of the manuscript. -/
 
@@ -11,20 +16,6 @@ open MeasureTheory Set
 open WP2 (Site box rad)
 open scoped Classical
 
-open private connectedIn cubeTwoPointBounds rootMass twoPointIn weakVisitProb
-  from MSF.Highdim.StatementsA
-open private measurable_reflTransGen measurable_weakPrimAt measurable_weakPrimNext measurable_weakWeight
-  weakExitLaw_isProbabilityMeasure from MSF.Highdim.StatementsB
-open private arrival_off_domain conv_eq_sum_at_source conv_tsum_at_source kernel_two_pos K_nonneg
-  mem_weakPrimVisited_iff oneR_nonneg parent_mem_preContact phi_nonneg prefix_off_domain
-  rad_le_of_spreadAdj rad_triangle weakPrimEdge_minimizes from MSF.Highdim.ProofDyadicDensity
-open private cubeBonds measurableSet_labelInfo measurable_spreadOpened spreadLaw_probability
-  spreadLaw_real_inter spreadWeight_eq_label from MSF.Highdim.ProofForestLower
-open private contactSet_update incidentEdge spreadPc_lt_one_of_meanField weakExit_map_eval weakMarginal
-  weakPrimNext_congr weakWeight_incident weakWeight_update_of_ne from MSF.Highdim.ProofPropPoint
-open private measurable_weakLabels reachable_translate resampleLabels spreadAdj_translate
-  spreadWeight_translate translateBond translateBond_injective translateLabels weakLabels
-  weakLabels_map weakLabels_weight weakThreshold weakThreshold_edge from MSF.Highdim.ProofPropUpper
 
 attribute [local instance] spreadLaw_probability weakExitLaw_isProbabilityMeasure
 
@@ -32,7 +23,7 @@ local instance explorationOptionMeasurable {α : Type*} : MeasurableSpace (Optio
 
 variable {d R : ℕ} {D : Finset (Site d)}
 
-private theorem measurable_visited (o : D) (n : ℕ) :
+theorem measurable_visited (o : D) (n : ℕ) :
     Measurable fun ω : WeakExitWgt R D => weakPrimVisited ω o n := by
   induction n with
   | zero => exact measurable_const
@@ -41,16 +32,16 @@ private theorem measurable_visited (o : D) (n : ℕ) :
       match a.2 with | some e => insert e.2 a.1 | none => a.1)).comp
       (ih.prodMk (measurable_weakPrimNext ih))
 
-private theorem measurable_winner (o : D) (n : ℕ) :
+theorem measurable_winner (o : D) (n : ℕ) :
     Measurable fun ω : WeakExitWgt R D => weakPrimEdge ω o n :=
   measurable_weakPrimNext (measurable_visited o n)
 
-private theorem visited_mono (ω : WeakExitWgt R D) (o : D) : Monotone (weakPrimVisited ω o) := by
+theorem visited_mono (ω : WeakExitWgt R D) (o : D) : Monotone (weakPrimVisited ω o) := by
   intro n m h z hz
   obtain ⟨j, hj, hAt⟩ := (mem_weakPrimVisited_iff ω o z n).mp hz
   exact (mem_weakPrimVisited_iff ω o z m).mpr ⟨j, hj.trans h, hAt⟩
 
-private theorem at_succ_iff {ω : WeakExitWgt R D} {o : D} {n : ℕ} {z : Site d} :
+theorem at_succ_iff {ω : WeakExitWgt R D} {o : D} {n : ℕ} {z : Site d} :
     weakPrimAt ω o (n + 1) = some z ↔ ∃ u, weakPrimEdge ω o n = some (u, z) := by
   cases h : weakPrimEdge ω o n with
   | none => simp [weakPrimAt, h]
@@ -58,7 +49,7 @@ private theorem at_succ_iff {ω : WeakExitWgt R D} {o : D} {n : ℕ} {z : Site d
 
 /-- A fixed visited set determines which labels can affect the history through
 the next comparison (lines 1281–1286). -/
-private theorem history_congr {ω η : WeakExitWgt R D} (o : D) (n : ℕ)
+theorem history_congr {ω η : WeakExitWgt R D} (o : D) (n : ℕ)
     (h : ∀ u ∈ weakPrimVisited ω o n, ∀ v, spreadAdj R u v →
       spreadWeight (weakExitExtend ω) u v = spreadWeight (weakExitExtend η) u v) :
     weakPrimVisited ω o n = weakPrimVisited η o n ∧ weakPrimEdge ω o n = weakPrimEdge η o n := by
@@ -76,11 +67,11 @@ private theorem history_congr {ω η : WeakExitWgt R D} (o : D) (n : ℕ)
   rw [← hSeen]
   exact weakPrimNext_congr fun u v hu _ ha => h u hu v ha
 
-private def priorSites (ω : WeakExitWgt R D) (o : D) : ℕ → Finset (Site d)
+def priorSites (ω : WeakExitWgt R D) (o : D) : ℕ → Finset (Site d)
   | 0 => ∅
   | n + 1 => weakPrimVisited ω o n
 
-private theorem priorSites_mono (ω : WeakExitWgt R D) (o : D) : Monotone (priorSites ω o) := by
+theorem priorSites_mono (ω : WeakExitWgt R D) (o : D) : Monotone (priorSites ω o) := by
   intro n m h
   cases n with
   | zero => exact Finset.empty_subset _
@@ -89,7 +80,7 @@ private theorem priorSites_mono (ω : WeakExitWgt R D) (o : D) : Monotone (prior
     | zero => omega
     | succ m => exact visited_mono ω o (by omega : n ≤ m)
 
-private theorem at_not_mem_priorSites {ω : WeakExitWgt R D} {o : D} {z : Site d} {n : ℕ}
+theorem at_not_mem_priorSites {ω : WeakExitWgt R D} {o : D} {z : Site d} {n : ℕ}
     (h : weakPrimAt ω o n = some z) : z ∉ priorSites ω o n := by
   cases n with
   | zero => simp [priorSites]
@@ -97,7 +88,7 @@ private theorem at_not_mem_priorSites {ω : WeakExitWgt R D} {o : D} {z : Site d
     obtain ⟨u, hu⟩ := at_succ_iff.mp h
     exact (weakPrimEdge_minimizes hu).1.2.2.1
 
-private theorem at_time_unique {ω : WeakExitWgt R D} {o : D} {z : Site d} {n m : ℕ}
+theorem at_time_unique {ω : WeakExitWgt R D} {o : D} {z : Site d} {n m : ℕ}
     (hn : weakPrimAt ω o n = some z) (hm : weakPrimAt ω o m = some z) : n = m := by
   have hLe {i j : ℕ} (hi : weakPrimAt ω o i = some z) (hj : weakPrimAt ω o j = some z) : i ≤ j := by
     apply le_of_not_gt
@@ -110,19 +101,19 @@ private theorem at_time_unique {ω : WeakExitWgt R D} {o : D} {z : Site d} {n m 
 
 /-- An entrance at the root, across the boundary of the allowed region, or
 across an edge above the level being tested. -/
-private def entersAt (ω : WeakExitWgt R D) (o : D) (q : ℝ) (A : Set (Site d))
+def entersAt (ω : WeakExitWgt R D) (o : D) (q : ℝ) (A : Set (Site d))
     (z : Site d) : ℕ → Prop
   | 0 => z = o.val
   | n + 1 => ∃ u, weakPrimEdge ω o n = some (u, z) ∧
       (u ∉ A ∨ q < spreadWeight (weakExitExtend ω) u z)
 
-private theorem entersAt_visit {ω : WeakExitWgt R D} {o : D} {q : ℝ} {A : Set (Site d)}
+theorem entersAt_visit {ω : WeakExitWgt R D} {o : D} {q : ℝ} {A : Set (Site d)}
     {z : Site d} {n : ℕ} (h : entersAt ω o q A z n) : weakPrimAt ω o n = some z := by
   cases n with
   | zero => exact congrArg some h.symm
   | succ n => exact at_succ_iff.mpr (h.imp fun _ hu => hu.1)
 
-private theorem entersAt_prior_subset {ω : WeakExitWgt R D} {o : D} {q : ℝ} {A : Set (Site d)}
+theorem entersAt_prior_subset {ω : WeakExitWgt R D} {o : D} {q : ℝ} {A : Set (Site d)}
     {z : Site d} {n : ℕ} (h : entersAt ω o q A z n) : priorSites ω o n ⊆ D := by
   cases n with
   | zero => exact Finset.empty_subset _
@@ -131,7 +122,7 @@ private theorem entersAt_prior_subset {ω : WeakExitWgt R D} {o : D} {q : ℝ} {
 /-- Follow the attachment edges back to the first entrance along this path.
 Every edge of the remaining path lies in the region unvisited at that entrance
 (lines 1278–1291 and 1321–1328). -/
-private theorem visit_has_entrance (ω : WeakExitWgt R D) (o : D) (q : ℝ)
+theorem visit_has_entrance (ω : WeakExitWgt R D) (o : D) (q : ℝ)
     (A : Set (Site d)) (n : ℕ) (y : Site d) (hy : y ∈ A) (hAt : weakPrimAt ω o n = some y) :
     ∃ i ≤ n, ∃ z, entersAt ω o q A z i ∧
       connectedIn (A \ (priorSites ω o i : Set (Site d))) (spreadOpened (weakExitExtend ω) q) z y := by
@@ -154,13 +145,13 @@ private theorem visit_has_entrance (ω : WeakExitWgt R D) (o : D) (q : ℝ)
         ⟨hy, fun h => at_not_mem_priorSites hAt (priorSites_mono ω o (by omega : i ≤ n + 1) h)⟩
       exact ⟨i, by omega, z, hEntrance, hz, hy', hPath.tail ⟨hu', hy', hOpen⟩⟩
 
-private theorem weakWeight_eq_of_eqOn {ω η : WeakExitWgt R D} {E : Set (SpreadBond d R)}
+theorem weakWeight_eq_of_eqOn {ω η : WeakExitWgt R D} {E : Set (SpreadBond d R)}
     (h : EqOn ω η {e | e.val ∈ E}) {u v : Site d} (hu : u ∈ D) (ha : spreadAdj R u v)
     (he : (⟨s(u, v), ha⟩ : SpreadBond d R) ∈ E) :
     spreadWeight (weakExitExtend ω) u v = spreadWeight (weakExitExtend η) u v := by
   rw [weakWeight_incident ω hu ha, weakWeight_incident η hu ha, h he]
 
-private theorem weakExit_real_inter {E F : Set (SpreadBond d R)} {H T : Set (WeakExitWgt R D)}
+theorem weakExit_real_inter {E F : Set (SpreadBond d R)} {H T : Set (WeakExitWgt R D)}
     (h : Disjoint E F) (hH : MeasurableSet H) (hT : MeasurableSet T)
     (hHist : ∀ ⦃ω η⦄, EqOn ω η {e : IncidentBond R D | e.val ∈ E} → ω ∈ H → η ∈ H)
     (hTest : ∀ ⦃ω η⦄, EqOn ω η {e : IncidentBond R D | e.val ∈ F} → ω ∈ T → η ∈ T) :
@@ -174,23 +165,23 @@ private theorem weakExit_real_inter {E F : Set (SpreadBond d R)} {H T : Set (Wea
     (measurableSet_labelInfo (measurable_weakLabels D hT) fun ω η he =>
       hTest (fun e hF => congrArg (Icc.convexComb (weakThreshold (D : Set (Site d)) e.val) 1) (he hF)))
 
-private def connection (A : Set (Site d)) (q : ℝ) (z y : Site d) : Set (WeakExitWgt R D) :=
+def connection (A : Set (Site d)) (q : ℝ) (z y : Site d) : Set (WeakExitWgt R D) :=
   {ω | connectedIn A (spreadOpened (weakExitExtend ω) q) z y}
 
-private theorem measurable_connection (A : Set (Site d)) (q : ℝ) (z y : Site d) :
+theorem measurable_connection (A : Set (Site d)) (q : ℝ) (z y : Site d) :
     MeasurableSet (connection (D := D) (R := R) A q z y) :=
   (measurable_const.and (measurable_const.and (measurable_reflTransGen
     (fun u v => measurable_const.and (measurable_const.and (measurable_const.and
       ((measurable_weakWeight u v).le' measurable_const)))) z y))).setOf
 
-private theorem connection_congr {ω η : WeakExitWgt R D} {A : Set (Site d)} {q : ℝ} {z y : Site d}
+theorem connection_congr {ω η : WeakExitWgt R D} {A : Set (Site d)} {q : ℝ} {z y : Site d}
     (h : ∀ u ∈ A, ∀ v ∈ A, spreadAdj R u v →
       spreadWeight (weakExitExtend ω) u v = spreadWeight (weakExitExtend η) u v)
     (hc : ω ∈ connection A q z y) : η ∈ connection A q z y := by
   refine ⟨hc.1, hc.2.1, Relation.ReflTransGen.mono (fun u v he => ?_) z y hc.2.2⟩
   exact ⟨he.1, he.2.1, he.2.2.1, (h u he.1 v he.2.1 he.2.2.1) ▸ he.2.2.2⟩
 
-private theorem connection_probability {A : Set (Site d)} (hA : A ⊆ (D : Set (Site d)))
+theorem connection_probability {A : Set (Site d)} (hA : A ⊆ (D : Set (Site d)))
     (q : ℝ) (z y : Site d) :
     (weakExitLaw R D).real (connection A q z y) = twoPointIn R A q z y := by
   rw [← weakLabels_map D, map_measureReal_apply (measurable_weakLabels D) (measurable_connection A q z y)]
@@ -207,11 +198,11 @@ private theorem connection_probability {A : Set (Site d)} (hA : A ⊆ (D : Set (
     Relation.ReflTransGen.mono (fun u v h => ⟨h.1, h.2.1, h.2.2.1,
       (he u h.1 v h.2.1 h.2.2.1).symm ▸ h.2.2.2⟩) z y⟩
 
-private def entranceRecord (o : D) (q : ℝ) (A : Set (Site d)) (P : Finset (Site d))
+def entranceRecord (o : D) (q : ℝ) (A : Set (Site d)) (P : Finset (Site d))
     (z : Site d) : Set (WeakExitWgt R D) :=
   {ω | z ∈ A ∧ ∃ n, priorSites ω o n = P ∧ entersAt ω o q A z n}
 
-private theorem measurable_entranceRecord (o : D) (q : ℝ) (A : Set (Site d))
+theorem measurable_entranceRecord (o : D) (q : ℝ) (A : Set (Site d))
     (P : Finset (Site d)) (z : Site d) : MeasurableSet (entranceRecord (R := R) o q A P z) := by
   have hPrior (n : ℕ) : Measurable (fun ω : WeakExitWgt R D => priorSites ω o n) := by
     cases n with
@@ -225,7 +216,7 @@ private theorem measurable_entranceRecord (o : D) (q : ℝ) (A : Set (Site d))
         (measurable_const.or (measurable_const.lt (measurable_weakWeight u z)))
   exact (measurable_const.and (.exists fun n => ((hPrior n).eq_const P).and (hEnter n))).setOf
 
-private theorem entranceRecord_stable {ω η : WeakExitWgt R D} {o : D} {q : ℝ} {A : Set (Site d)}
+theorem entranceRecord_stable {ω η : WeakExitWgt R D} {o : D} {q : ℝ} {A : Set (Site d)}
     {P : Finset (Site d)} {z : Site d} (hP : P ⊆ D)
     (hEq : EqOn ω η {e | e.val ∈ (cubeBonds R (A \ (P : Set (Site d))))ᶜ})
     (h : ω ∈ entranceRecord o q A P z) : η ∈ entranceRecord o q A P z := by
@@ -247,7 +238,7 @@ private theorem entranceRecord_stable {ω η : WeakExitWgt R D} {o : D} {q : ℝ
 
 /-- Sum over the visited-set records for a fixed entrance. The context can
 also fix the contact set, as in the cube estimate. -/
-private theorem entrance_probability_le {ι : Type*} [Fintype ι] (o : D) (q : ℝ)
+theorem entrance_probability_le {ι : Type*} [Fintype ι] (o : D) (q : ℝ)
     (A : ι → Set (Site d)) (H : ι → Finset (Site d) → Set (WeakExitWgt R D))
     (hA : ∀ i, A i ⊆ (D : Set (Site d))) (hH : ∀ i P, MeasurableSet (H i P))
     (hDis : ∀ ⦃i j⦄, i ≠ j → ∀ P P', Disjoint (H i P) (H j P'))
@@ -302,14 +293,14 @@ private theorem entrance_probability_le {ι : Type*} [Fintype ι] (o : D) (q : �
     _ ≤ w * μ.real M := mul_le_mul_of_nonneg_left (measureReal_mono (iUnion_subset fun p =>
       hMass p.1 p.2) (measure_ne_top μ _)) hw
 
-private def arrival (o : D) (b : ℝ) (z : Site d) : Set (WeakExitWgt R D) :=
+def arrival (o : D) (b : ℝ) (z : Site d) : Set (WeakExitWgt R D) :=
   {ω | z ∈ D ∧ z ≠ o.val ∧ ∃ n u, u ∈ D ∧ weakPrimEdge ω o n = some (u, z) ∧
     (spreadPc d R : ℝ) + b < spreadWeight (weakExitExtend ω) u z}
 
-private def seedOrArrival (o : D) (b : ℝ) (z : Site d) : Set (WeakExitWgt R D) :=
+def seedOrArrival (o : D) (b : ℝ) (z : Site d) : Set (WeakExitWgt R D) :=
   {ω | z = o.val ∨ ω ∈ arrival o b z}
 
-private theorem seedOrArrival_probability (o : D) (b : ℝ) (z : Site d) :
+theorem seedOrArrival_probability (o : D) (b : ℝ) (z : Site d) :
     (weakExitLaw R D).real (seedOrArrival o b z) = rootMass o.val z + a_b R o b z := by
   by_cases hz : z = o.val
   · have h : seedOrArrival (R := R) o b z = univ := eq_univ_of_forall fun _ => Or.inl hz
@@ -319,7 +310,7 @@ private theorem seedOrArrival_probability (o : D) (b : ℝ) (z : Site d) :
     rw [h]
     simp [rootMass, hz, arrival, a_b]
 
-private theorem heavy_mem_arrival {ω : WeakExitWgt R D} {o : D} {b : ℝ} {n : ℕ} {u z : Site d}
+theorem heavy_mem_arrival {ω : WeakExitWgt R D} {o : D} {b : ℝ} {n : ℕ} {u z : Site d}
     (hz : z ∈ D) (he : weakPrimEdge ω o n = some (u, z))
     (hHeavy : (spreadPc d R : ℝ) + b < spreadWeight (weakExitExtend ω) u z) :
     ω ∈ arrival o b z := by
@@ -327,12 +318,12 @@ private theorem heavy_mem_arrival {ω : WeakExitWgt R D} {o : D} {b : ℝ} {n : 
   have hRoot : o.val ∈ weakPrimVisited ω o n := visited_mono ω o (Nat.zero_le n) (by simp [weakPrimVisited])
   exact ⟨hz, fun h => hMin.2.2.1 (h ▸ hRoot), n, u, hMin.1 hMin.2.1, he, hHeavy⟩
 
-private theorem root_add_arrival_off_domain (o : D) (b : ℝ) (z : Site d) (hz : z ∉ D) :
+theorem root_add_arrival_off_domain (o : D) (b : ℝ) (z : Site d) (hz : z ∉ D) :
     (rootMass o.val + a_b R o b) z = 0 := by
   have hne : z ≠ o.val := fun h => hz (h.symm ▸ o.property)
   simp [rootMass, hne, arrival_off_domain o b hz]
 
-private theorem critical_twoPoint_le (mf : MeanField d R) :
+theorem critical_twoPoint_le (mf : MeanField d R) :
     ∃ C : ℝ, 0 < C ∧ ∀ (A : Set (Site d)) (z y : Site d),
       twoPointIn R A (spreadPc d R : ℝ) z y ≤ C * k 2 (y - z) := by
   obtain ⟨c, C, hc, hcC, hMF⟩ := mf.bounds
@@ -397,7 +388,7 @@ theorem exploration_visit_bound (mf : MeanField d R) :
     _ ≤ ∑ z ∈ D, μ.real (E z) := measureReal_biUnion_finset_le _ _
     _ ≤ _ := Finset.sum_le_sum fun z _ => (hE z).trans_eq (by simp only [Pi.add_apply]; ring)
 
-private theorem mem_prefix_iff {ω : WeakExitWgt R D} {o : D} {b : ℝ} {u : Site d} :
+theorem mem_prefix_iff {ω : WeakExitWgt R D} {o : D} {b : ℝ} {u : Site d} :
     u ∈ V_b ω o b ↔ ∃ n, weakPrimAt ω o n = some u ∧
       ∀ x ∈ weakPrimVisited ω o n, x ∉ S_b ω b := by
   refine exists_congr fun n => and_congr_right fun _ => ⟨?_, ?_⟩
@@ -407,13 +398,13 @@ private theorem mem_prefix_iff {ω : WeakExitWgt R D} {o : D} {b : ℝ} {u : Sit
   · intro h i hi x hAt
     exact h x ((mem_weakPrimVisited_iff ω o x n).mpr ⟨i, hi, hAt⟩)
 
-private theorem measurable_contact (b : ℝ) (x : Site d) :
+theorem measurable_contact (b : ℝ) (x : Site d) :
     Measurable (fun ω : WeakExitWgt R D => x ∈ S_b ω b) :=
   measurable_const.or (measurable_const.and (.exists fun y => measurable_const.and
     (measurable_reflTransGen (fun u v => measurable_const.and (measurable_const.and
       ((measurable_weakWeight u v).le' measurable_const))) x y)))
 
-private theorem measurable_arrival (o : D) (b : ℝ) (z : Site d) :
+theorem measurable_arrival (o : D) (b : ℝ) (z : Site d) :
     MeasurableSet (arrival (R := R) o b z) :=
   (measurable_const.and (measurable_const.and (.exists fun n => .exists fun u =>
     measurable_const.and (((measurable_winner o n).eq_const (some (u, z))).and
@@ -421,17 +412,17 @@ private theorem measurable_arrival (o : D) (b : ℝ) (z : Site d) :
 
 /-- The event (A_e) of lines 1298–1305, with the first endpoint visited
 strictly before contact. -/
-private def parentFirst (o : D) (b : ℝ) (u z : Site d) : Set (WeakExitWgt R D) :=
+def parentFirst (o : D) (b : ℝ) (u z : Site d) : Set (WeakExitWgt R D) :=
   {ω | ∃ n, weakPrimAt ω o n = some u ∧ z ∉ weakPrimVisited ω o n ∧
     ∀ x ∈ weakPrimVisited ω o n, x ∉ S_b ω b}
 
-private theorem measurable_parentFirst (o : D) (b : ℝ) (u z : Site d) :
+theorem measurable_parentFirst (o : D) (b : ℝ) (u z : Site d) :
     MeasurableSet (parentFirst (R := R) o b u z) :=
   (Measurable.exists fun n => ((measurable_weakPrimAt o n).eq_const (some u)).and
     (((measurable_finset_iff.mp (measurable_visited o n) z).not).and (.forall fun x =>
       (measurable_finset_iff.mp (measurable_visited o n) x).imp (measurable_contact b x).not))).setOf
 
-private theorem parentFirst_of_heavy {ω : WeakExitWgt R D} {o : D} {b : ℝ} {n : ℕ} {u z : Site d}
+theorem parentFirst_of_heavy {ω : WeakExitWgt R D} {o : D} {b : ℝ} {n : ℕ} {u z : Site d}
     (he : weakPrimEdge ω o n = some (u, z))
     (hHeavy : (spreadPc d R : ℝ) + b < spreadWeight (weakExitExtend ω) u z) :
     ω ∈ parentFirst o b u z := by
@@ -441,7 +432,7 @@ private theorem parentFirst_of_heavy {ω : WeakExitWgt R D} {o : D} {b : ℝ} {n
   have hj := at_time_unique hAt' hAt
   exact ⟨i, hAt, fun hz => hWin.2.2.1 (visited_mono ω o hi hz), hj ▸ hBefore⟩
 
-private theorem parentFirst_stable {ω η : WeakExitWgt R D} {o : D} {b : ℝ} {u z : Site d}
+theorem parentFirst_stable {ω η : WeakExitWgt R D} {o : D} {b : ℝ} {u z : Site d}
     (hWeights : ∀ x y, s(x, y) ≠ s(u, z) →
       spreadWeight (weakExitExtend ω) x y = spreadWeight (weakExitExtend η) x y)
     (hS : S_b ω b = S_b η b) (h : ω ∈ parentFirst o b u z) : η ∈ parentFirst o b u z := by
@@ -464,7 +455,7 @@ private theorem parentFirst_stable {ω η : WeakExitWgt R D} {o : D} {b : ℝ} {
       rfl
   exact ⟨n, hSame.1 ▸ hn, hSame.2 ▸ hz, fun x hx => hS ▸ hBefore x (hSame.2.symm ▸ hx)⟩
 
-private theorem parentFirst_reset {ω : WeakExitWgt R D} (o : D) {b : ℝ} {u z : Site d}
+theorem parentFirst_reset {ω : WeakExitWgt R D} (o : D) {b : ℝ} {u z : Site d}
     (hu : u ∈ D) (ha : spreadAdj R u z) (hq : (spreadPc d R : ℝ) + b < 1)
     (he : (spreadPc d R : ℝ) + b < (ω (incidentEdge hu ha) : ℝ)) :
     Function.update ω (incidentEdge hu ha) 1 ∈ parentFirst o b u z ↔ ω ∈ parentFirst o b u z := by
@@ -474,7 +465,7 @@ private theorem parentFirst_reset {ω : WeakExitWgt R D} (o : D) {b : ℝ} {u z 
     parentFirst_stable (fun x y h => (hWeight x y h).symm) hSet.symm⟩
 
 /-- The one-bond estimate of lines 1298–1314. -/
-private theorem interior_bin_le (o : D) {u z : Site d} (hu : u ∈ D) (hz : z ∈ D)
+theorem interior_bin_le (o : D) {u z : Site d} (hu : u ∈ D) (hz : z ∈ D)
     (ha : spreadAdj R u z) {b : ℝ} (hb : 0 < b) (hTop : (spreadPc d R : ℝ) + 2 * b < 1) :
     (weakExitLaw R D).real {ω | ∃ n, weakPrimEdge ω o n = some (u, z) ∧
       (spreadPc d R : ℝ) + b < spreadWeight (weakExitExtend ω) u z ∧
@@ -547,7 +538,7 @@ private theorem interior_bin_le (o : D) {u z : Site d} (hu : u ∈ D) (hz : z �
     _ = (2 / (1 - pc)) * b * (((1 - pc) / 2) * μ.real H) := by field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left hLower (by positivity)
 
-private theorem oneR_apply_sub (u z : Site d) :
+theorem oneR_apply_sub (u z : Site d) :
     oneR R (z - u) = if spreadAdj R u z then 1 else 0 := by
   have ha := spreadAdj_translate (R := R) u 0 (z - u)
   rw [add_zero, show u + (z - u) = z by abel] at ha
@@ -595,7 +586,7 @@ theorem exploration_bin_bound (mf : MeanField d R) :
     exact Finset.sum_nonneg fun u _ => mul_nonneg (mul_nonneg hC.le hb.le)
       (mul_nonneg measureReal_nonneg (oneR_nonneg R (z - u)))
 
-private theorem contact_of_open_step {ω : WeakExitWgt R D} {b : ℝ} {u v : Site d}
+theorem contact_of_open_step {ω : WeakExitWgt R D} {b : ℝ} {u v : Site d}
     (hu : u ∈ D) (he : spreadOpened (weakExitExtend ω) ((spreadPc d R : ℝ) + b) u v)
     (hv : v ∈ S_b ω b) : u ∈ S_b ω b := by
   rcases hv with hOut | ⟨_, y, hy, hp⟩
@@ -604,7 +595,7 @@ private theorem contact_of_open_step {ω : WeakExitWgt R D} {b : ℝ} {u v : Sit
 
 /-- A fixed contact set is determined by labels on bonds with an endpoint
 in that set (line 1320). -/
-private theorem contact_congr {ω η : WeakExitWgt R D} (b : ℝ)
+theorem contact_congr {ω η : WeakExitWgt R D} (b : ℝ)
     (h : ∀ u ∈ D, ∀ v ∈ S_b ω b, spreadAdj R u v →
       spreadWeight (weakExitExtend ω) u v = spreadWeight (weakExitExtend η) u v) :
     S_b ω b = S_b η b := by
@@ -623,12 +614,12 @@ private theorem contact_congr {ω η : WeakExitWgt R D} (b : ℝ)
     intro u v he _ hv
     exact contact_of_open_step he.1 ⟨he.2.1, (h u he.1 v hv he.2.1).symm ▸ he.2.2⟩ hv
 
-private theorem measurable_contact_eq (b : ℝ) (P : Finset (Site d)) :
+theorem measurable_contact_eq (b : ℝ) (P : Finset (Site d)) :
     Measurable fun ω : WeakExitWgt R D => C_b ω b = (P : Set (Site d)) := by
   simp_rw [Set.ext_iff]
   exact .forall fun x => ((measurable_contact b x).and measurable_const).iff measurable_const
 
-private theorem visited_eq_insert_prior {ω : WeakExitWgt R D} {o : D} {z : Site d} {n : ℕ}
+theorem visited_eq_insert_prior {ω : WeakExitWgt R D} {o : D} {z : Site d} {n : ℕ}
     (hAt : weakPrimAt ω o n = some z) : weakPrimVisited ω o n = insert z (priorSites ω o n) := by
   cases n with
   | zero => rw [← Option.some.inj hAt]; rfl
@@ -639,26 +630,26 @@ private theorem visited_eq_insert_prior {ω : WeakExitWgt R D} {o : D} {z : Site
     rw [hu]
     rfl
 
-private theorem prior_subset_visited (ω : WeakExitWgt R D) (o : D) {i n : ℕ} (h : i ≤ n) :
+theorem prior_subset_visited (ω : WeakExitWgt R D) (o : D) {i n : ℕ} (h : i ≤ n) :
     priorSites ω o i ⊆ weakPrimVisited ω o n := by
   cases i with
   | zero => exact Finset.empty_subset _
   | succ i => exact visited_mono ω o (by omega : i ≤ n)
 
-private def inInnerLayers (R r : ℕ) (y z : Site d) : Prop :=
+def inInnerLayers (R r : ℕ) (y z : Site d) : Prop :=
   z ∈ box y r ∧ r < rad (z - y) + R
 
-private theorem rad_sub_rev (y z : Site d) : rad (y - z) = rad (z - y) := by
+theorem rad_sub_rev (y z : Site d) : rad (y - z) = rad (z - y) := by
   exact_mod_cast (show (rad (y - z) : ℝ) = (rad (z - y) : ℝ) by
     rw [WP2.ModelChecks.rad_eq_norm, norm_sub_rev, ← WP2.ModelChecks.rad_eq_norm])
 
-private theorem in_centered_box {y z : Site d} {r s : ℕ} (h : z ∈ box y r) (hrs : r ≤ s) :
+theorem in_centered_box {y z : Site d} {r s : ℕ} (h : z ∈ box y r) (hrs : r ≤ s) :
     y - z ∈ box 0 s := by
   change rad (y - z - 0) ≤ s
   rw [sub_zero, rad_sub_rev]
   exact (show rad (z - y) ≤ r from h).trans hrs
 
-private theorem face_kernel_le (hd : 1 ≤ d) {ℓ r : ℕ} (hℓ : 2 * R + 2 ≤ ℓ) (hr : ℓ ≤ r)
+theorem face_kernel_le (hd : 1 ≤ d) {ℓ r : ℕ} (hℓ : 2 * R + 2 ≤ ℓ) (hr : ℓ ≤ r)
     {y z : Site d} (hz : inInnerLayers R r y z) :
     k 1 (y - z) ≤ (2 : ℝ) ^ ((d : ℝ) - 1) * (ℓ : ℝ) ^ (1 - (d : ℝ)) := by
   have hDist : ℓ ≤ 2 * (1 + rad (y - z)) := by
@@ -676,7 +667,7 @@ private theorem face_kernel_le (hd : 1 ≤ d) {ℓ r : ℕ} (hℓ : 2 * R + 2 �
         ← Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2), neg_sub, mul_comm]
 
 /-- The estimate at one radius before averaging, as displayed in lines 1330–1333. -/
-private theorem face_at_radius (hd : 1 ≤ d) (o : D) (b : ℝ) (y : Site d) {ℓ r : ℕ}
+theorem face_at_radius (hd : 1 ≤ d) (o : D) (b : ℝ) (y : Site d) {ℓ r : ℕ}
     (hℓ : 2 * R + 2 ≤ ℓ) (hr : ℓ ≤ r) (hr' : r ≤ 2 * ℓ) {C : ℝ} (hC : 0 < C)
     (hLocal : ∀ A ⊆ box y r, ∀ z ∈ A, y ∈ A →
       twoPointIn R A ((spreadPc d R : ℝ) + b) z y ≤ C * k 2 (y - z) ∧
@@ -801,7 +792,7 @@ private theorem face_at_radius (hd : 1 ≤ d) (o : D) (b : ℝ) (y : Site d) {�
         simp only [w, ite_eq_right hz, zero_mul, ite_eq_right hRim, mul_zero, add_zero]
         exact hK
 
-private theorem inner_layers_sum (o : D) (b : ℝ) (y : Site d) (ℓ : ℕ) :
+theorem inner_layers_sum (o : D) (b : ℝ) (y : Site d) (ℓ : ℕ) :
     (∑ r ∈ Finset.Ico ℓ (2 * ℓ), ∑ z ∈ D, if inInnerLayers R r y z then f_b R o b z else 0) ≤
       (R : ℝ) * ∑ z ∈ D, if y - z ∈ box 0 (3 * ℓ) then f_b R o b z else 0 := by
   rw [Finset.sum_comm, Finset.mul_sum]

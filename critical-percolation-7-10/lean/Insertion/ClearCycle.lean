@@ -1,4 +1,9 @@
-import Insertion.ClearData
+module
+
+public import Insertion.ClearData
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Check the three affine inequalities for each further update. -/
 noncomputable section

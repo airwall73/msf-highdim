@@ -1,4 +1,9 @@
-import Insertion.TollCharge
+module
+
+public import Insertion.TollCharge
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Prices for the initial step and each later insertion using the translated gaps for the actual unweighted profiles. -/
 noncomputable section

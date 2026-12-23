@@ -1,4 +1,9 @@
-import Insertion.ChainDirected
+module
+
+public import Insertion.ChainDirected
+
+@[expose] public section
+
 
 /-! M17–M19 (1571–1575). Scalar bounds for the two mass
 entrances and the two anchored displacement entrances. -/

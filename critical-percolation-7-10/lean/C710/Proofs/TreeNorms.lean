@@ -1,5 +1,10 @@
-import C710.Proofs.TreeMean
-import C710.Proofs.LineCapacity
+module
+
+public import C710.Proofs.TreeMean
+public import C710.Proofs.LineCapacity
+
+@[expose] public section
+
 
 /-! The exact translated rooted-graph inequality (8), including zero norms. -/
 

@@ -1,4 +1,9 @@
-import Insertion.CosineBoxes
+module
+
+public import Insertion.CosineBoxes
+
+@[expose] public section
+
 
 /-! S12–S14, lines 495–506. Parity and the signed multiplier tests
 from the finite cosine sums and the proved unweighted estimates. -/
@@ -9,7 +14,7 @@ variable {d : ℕ} {S : Set (Site d)} {p : unitInterval} {a E : ℕ → Site d �
 
 def residue (a : ℕ → Site d → ℝ) (j : ℕ → ℕ) (x : Site d) := ∑' i, a (j i) x
 
-private theorem residue_bound {j : ℕ → ℕ} (hj : Function.Injective j)
+theorem residue_bound {j : ℕ → ℕ} (hj : Function.Injective j)
     (ha : ∀ x, Summable (fun n => a n x)) (k : Frequency d) (s : Finset (Site d))
     {B : ℝ} (hc : ∀ n, charge k s a j n ≤ B) :
     ∑ x ∈ s, residue a j x * weight k x ≤ B := by

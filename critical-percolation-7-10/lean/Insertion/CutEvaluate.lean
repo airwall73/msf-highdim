@@ -1,4 +1,9 @@
-import Insertion.CutMaxima
+module
+
+public import Insertion.CutMaxima
+
+@[expose] public section
+
 
 /-! M22–M25 (1577–1592). Evaluation of the geometric remainders
 and the two denominator terms in the same variables. -/

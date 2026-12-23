@@ -1,5 +1,10 @@
-import Insertion.StripGreen
-import Insertion.SharpDelay
+module
+
+public import Insertion.StripGreen
+public import Insertion.SharpDelay
+
+@[expose] public section
+
 
 /-! M13 (1091–1128, 1556). Even returns through eight steps,
 and signed nonbacktracking polynomials at the ten-step cutoff. -/

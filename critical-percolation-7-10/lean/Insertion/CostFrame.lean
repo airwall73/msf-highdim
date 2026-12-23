@@ -1,4 +1,9 @@
-import Insertion.CostMark
+module
+
+public import Insertion.CostMark
+
+@[expose] public section
+
 
 /-! M17–M19 (1159–1533, 1571–1575). Use a common bound for both ways of meeting the two marks. -/
 noncomputable section

@@ -1,4 +1,9 @@
-import Insertion.LaceConversion
+module
+
+public import Insertion.LaceConversion
+
+@[expose] public section
+
 
 /-! N29, lines 749–750 and 1571–1577. Sum physical lace terms in either order. -/
 noncomputable section

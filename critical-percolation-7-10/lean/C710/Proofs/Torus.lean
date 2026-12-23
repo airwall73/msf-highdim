@@ -1,8 +1,13 @@
-import C710.Proofs.Symbol
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import C710.Proofs.Symbol
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
+
 
 /-! The normalized torus, character orthogonality and the quadratic symbol gap. -/
 
@@ -14,7 +19,7 @@ open scoped ENNReal
 
 variable {d : ℕ} {S : Set (Site d)}
 
-private theorem mass_pos (d : ℕ) : ENNReal.ofReal ((2 * Real.pi) ^ d) ≠ 0 :=
+theorem mass_pos (d : ℕ) : ENNReal.ofReal ((2 * Real.pi) ^ d) ≠ 0 :=
   (ENNReal.ofReal_pos.mpr (by positivity)).ne'
 
 /-- Line 108. The normalized box has probability mass one. -/
@@ -34,7 +39,7 @@ theorem integrable_continuous {E : Type*} [NormedAddCommGroup E] {f : Frequency 
     h.continuousOn.integrableOn_compact isCompact_Icc
   exact ht.smul_measure (ENNReal.inv_ne_top.mpr (mass_pos d))
 
-private theorem integral_mode (n : ℤ) (hn : n ≠ 0) :
+theorem integral_mode (n : ℤ) (hn : n ≠ 0) :
     (∫ t in Icc (-Real.pi) Real.pi, Complex.exp ((Complex.I * n) * (t : ℂ))) = 0 := by
   rw [setIntegral_congr_set Ioc_ae_eq_Icc.symm,
     ← intervalIntegral.integral_of_le (neg_le_self Real.pi_pos.le),
