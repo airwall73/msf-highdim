@@ -1,0 +1,27 @@
+name: Palomar mechanical preflight
+
+on:
+  workflow_dispatch:
+
+jobs:
+  paper-a:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: da3848c7ad9afbcc0b500209447885d2578bd38a
+      request_id: a20261224msf
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"lean","comparator_config_path":"lean/comparator.json","formalization_metadata_path":"lean/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  paper-c:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: da3848c7ad9afbcc0b500209447885d2578bd38a
+      request_id: c20261224msf
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"critical-percolation-7-10/lean","comparator_config_path":"critical-percolation-7-10/lean/comparator.json","formalization_metadata_path":"critical-percolation-7-10/lean/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

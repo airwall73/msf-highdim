@@ -199,7 +199,10 @@ in `ChallengeC.lean` for C. The C root modules are deliberately suffixed (`Chall
 `Challenge` / `Solution`; without the suffix, module lookup on the dependency search path
 would resolve the wrong `Challenge`. The comparator's sandboxed mode needs Linux with bubblewrap; `--inadvisably-no-sandbox`
 allows the same kernel check during local development, but is not a substitute for the
-sandboxed check.
+sandboxed check. `.github/workflows/palomar-preflight.yml` calls the official
+`PalomarRegistry/PalomarSubmission` reusable workflow at the same pinned full commit as its
+`pipeline_commit` input, once for each manuscript, using `mode: full` and
+`execution_profile: palomar-standard-v1`.
 
 Comparator equality is equality of elaborated `ConstantInfo`, not merely of pretty-printed
 statement text. Three harmless definitional changes keep the A statement definitions identical
