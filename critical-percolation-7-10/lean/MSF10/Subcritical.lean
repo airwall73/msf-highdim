@@ -1752,7 +1752,7 @@ def increments {H : SimpleGraph (Site d)} {x y : Site d} : H.Walk x y → List (
 theorem scan_increments {H : SimpleGraph (Site d)} {x y : Site d} (w : H.Walk x y) :
     (increments w).scanl (· + ·) x = w.support := by
   induction w with
-  | nil => rfl
+  | nil => simp [increments]
   | @cons u v y _ w ih =>
     have he : u + (v - u) = v := by abel
     simp [increments, he, ih]
