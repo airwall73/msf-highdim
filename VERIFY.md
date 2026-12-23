@@ -193,8 +193,10 @@ The comparator builds the Challenge and the Solution separately, checks that the
 declarations have the same names and types, and restricts the proof to `propext`,
 `Quot.sound`, and `Classical.choice`. The machine-readable metadata for both projects is
 in `lean/formalization.yaml` and `critical-percolation-7-10/lean/formalization.yaml`;
-the challenge declarations live in the corresponding `Challenge.lean` files. The GitHub
-Actions workflow in `.github/workflows/palomar-ci.yml` repeats these checks.
+the challenge declarations live in the corresponding `Challenge.lean` files. The
+comparator's sandboxed mode needs Linux with bubblewrap; `--inadvisably-no-sandbox`
+allows the same kernel check during local development, but is not a substitute for the
+sandboxed check.
 
 Comparator equality is equality of elaborated `ConstantInfo`, not merely of pretty-printed
 statement text. Three harmless definitional changes keep the A statement definitions identical

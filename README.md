@@ -43,7 +43,7 @@ proof development, a `comparator.json`, and a `formalization.yaml` in the v0.4 f
 All Lean source files in the repository now use Lean's module system and are below the
 10,000-line limit; the two former oversized certificate files are split into bounded parts.
 The selected project paths for submission are `lean/` and `critical-percolation-7-10/lean/`.
-See [VERIFY.md](VERIFY.md) for local and CI checks. Registration in the registry has not
+See [VERIFY.md](VERIFY.md) for local mechanical checks. Registration in the registry has not
 yet been requested.
 
 ## Abstract

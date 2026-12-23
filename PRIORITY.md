@@ -40,8 +40,9 @@ of the public release record.
 - Palomar submission surfaces were added for both public manuscripts: standalone
   Mathlib-only `Challenge.lean`, `Solution.lean`, `comparator.json`, and
   `formalization.yaml` (v0.4) under `lean/` and `critical-percolation-7-10/lean/`.
-  The repository now includes the Palomar source-rule scanner, a Linux GitHub Actions
-  workflow that runs `lake comparator`, and the complete CC-BY-4.0 legal text in `LICENSE`.
+  The repository now includes the Palomar source-rule scanner and the complete
+  CC-BY-4.0 legal text in `LICENSE`; the local comparator commands are documented
+  in `VERIFY.md`.
 
 ## Version 0.4.2 — 2026-12-23, 11:54 UTC
 
