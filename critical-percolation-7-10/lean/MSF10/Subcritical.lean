@@ -6,7 +6,6 @@ public import MSF10.PolygonBudget
 
 @[expose] public section
 
-
 /-! Statements and proofs for [8], `support/msf_subcritical_9_10.tex` (5 December 2026), and
 the refinement at `pTwo` in the Dec6 manuscript. -/
 
@@ -388,9 +387,9 @@ def genuineMark : Square d ⊕ Site d → Option (Site d) :=
   | .inl _ => none
   | .inr a => some a
 
-@[simp] theorem genuineMark_inl (s : Square d) : genuineMark (.inl s) = none := rfl
+@[simp] private theorem genuineMark_inl (s : Square d) : genuineMark (.inl s) = none := rfl
 
-@[simp] theorem genuineMark_inr (a : Site d) : genuineMark (.inr a) = some a := rfl
+@[simp] private theorem genuineMark_inr (a : Site d) : genuineMark (.inr a) = some a := rfl
 
 theorem genuine_parseMarks (w : List (Site d)) :
     (parseMarks w).filterMap genuineMark = decode w := by
@@ -737,7 +736,7 @@ def prependEmbedding : (List (Site d) × Site d) ↪ List (Site d) where
   toFun x := x.2 :: x.1
   inj' := by rintro ⟨w, a⟩ ⟨w', a'⟩ h; simpa [and_comm] using h
 
-@[simp] theorem prependEmbedding_apply (w : List (Site d)) (a : Site d) :
+@[simp] private theorem prependEmbedding_apply (w : List (Site d)) (a : Site d) :
     prependEmbedding (w, a) = a :: w := rfl
 
 def nnWords (d : ℕ) : ℕ → Finset (List (Site d))
@@ -1728,6 +1727,7 @@ section PercolationWalks
 
 open MSF.Highdim (SpreadBond SpreadWgt spreadGraph spreadOpened)
 open scoped ENNReal
+open MSF.Highdim (spreadOpened_symm spreadWeight_eq_label)
 
 variable {d : ℕ}
 
@@ -2583,6 +2583,7 @@ section BreadthFirstSearch
 open MSF.Highdim (SpreadBond SpreadWgt spreadGraph spreadOpened spreadWeight)
 open Exploration Exploration.Search
 open scoped ENNReal
+open MSF.Highdim (measurable_reachable measurable_spreadOpened)
 
 variable {d : ℕ}
 
@@ -2942,10 +2943,10 @@ theorem coin_reached_measure (p : unitInterval) (x : Site d) :
 def coinRetained (p : unitInterval) (ω : Attempt d → unitInterval) (v : Option (Attempt d)) : Prop :=
   (walkSearch d).Retained (walkSchedule d) treeKey (treeRead p ω) v
 
-@[simp] theorem coinRetained_none (p : unitInterval) (ω : Attempt d → unitInterval) :
+@[simp] private theorem coinRetained_none (p : unitInterval) (ω : Attempt d → unitInterval) :
     coinRetained p ω none := by simp [coinRetained, Retained]
 
-@[simp] theorem coinRetained_some (p : unitInterval) (ω : Attempt d → unitInterval) (a : Attempt d) :
+@[simp] private theorem coinRetained_some (p : unitInterval) (ω : Attempt d → unitInterval) (a : Attempt d) :
     coinRetained p ω (some a) ↔ coinAccepted p ω a := by
   simp [coinRetained, Retained, coinAccepted]
 

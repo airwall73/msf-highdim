@@ -7,6 +7,10 @@
     "C710.Bootstrap.exit",
     "C710.Deconvolution.of_walk"
   ],
-  "definition_names": [],
+  "definition_names": [
+    "C710.Percolation.criticalProb_mem_Icc",
+    "C710.convPow",
+    "C710.offOriginSup"
+  ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

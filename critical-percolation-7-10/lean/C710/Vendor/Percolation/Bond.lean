@@ -77,8 +77,10 @@ so that `p_c = 1` when `θ_x ≡ 0` (e.g. `x` in a finite component); without th
 noncomputable def criticalProb (G : SimpleGraph V) (x : V) : ℝ :=
   sInf ({p : ℝ | ∃ h : p ∈ unitInterval, 0 < theta G x ⟨p, h⟩} ∪ {1})
 
-/-- `0 ≤ p_c ≤ 1`. (Grimmett 1999, §1.4.) [cite: GrimmettPercolation1999, §1.4] -/
-theorem criticalProb_mem_Icc (G : SimpleGraph V) (x : V) : criticalProb G x ∈ Set.Icc 0 1 := by
+/-- `0 ≤ p_c ≤ 1`. (Grimmett 1999, §1.4.) [cite: GrimmettPercolation1999, §1.4]
+This proof is an opaque definition boundary for the comparator: its type fixes the
+membership theorem, and proof irrelevance makes the implementation immaterial. -/
+def criticalProb_mem_Icc (G : SimpleGraph V) (x : V) : criticalProb G x ∈ Set.Icc 0 1 := by
   have h0 : ∀ p ∈ ({p : ℝ | ∃ h : p ∈ unitInterval, 0 < theta G x ⟨p, h⟩} ∪ {1}), 0 ≤ p := by
     rintro p (⟨h, -⟩ | h)
     · exact h.1

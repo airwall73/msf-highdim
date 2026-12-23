@@ -7,7 +7,6 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-
 /-! Finite exploration transcripts for the product of independent threshold coins. -/
 
 noncomputable section

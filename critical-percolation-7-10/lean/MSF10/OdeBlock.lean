@@ -5,7 +5,6 @@ public import MSF.Highdim.ProofWeakEscape
 
 @[expose] public section
 
-
 /-! The deleted-edge resolvent and susceptibility estimates in Section 3. -/
 
 noncomputable section
@@ -17,6 +16,13 @@ open MSF.Highdim
 open WP2 (Site)
 open scoped Classical ComplexConjugate ENNReal Topology
 
+open MSF10.Subcritical (unitSteps mem_unitSteps card_unitSteps unitStep_iff_signed unitStep_neg signedStep Jpow_fourier adjacency adjacency_tsum Jpow_succ_eq Jpow_bounds originMass nbEnding mem_nbEnding nbCount_eq_card avoidsReturn_two_iff)
+open MSF10 (chi_one_le tau_param_mono)
+open MSF10 (fullWalkKernel fullWalkInverse punctureCorrection parityForm)
+open MSF10 (puncturedWalks)
+open MSF.Highdim (spreadAdj_translate)
+open MSF.Highdim (configProb configWeight configWeight_split otherWeight pivotalWeight closedPivotal hasDerivAt_configProb)
+open MSF.Highdim (spreadLaw_probability spreadWeight_eq_label measurable_spreadOpened measurable_reachable spreadOpened_symm)
 
 attribute [local instance] spreadLaw_probability
 
@@ -73,6 +79,7 @@ theorem infraredBound_mono {p g g' : ℝ} (h : InfraredBound p g) (hg : g ≤ g'
 
 section Fourier
 
+open MSF10.PolygonBudget (boxMeasure periodMeasure periodBox latticeCharacter coordinateCharacter latticeCharacter_integral latticeCharacter_single coordinateCharacter_sum walkSymbol continuous_walkSymbol continuous_integrable_box)
 
 theorem torusMeasure_eq : torusMeasure = boxMeasure dd := by
   symm
@@ -542,6 +549,7 @@ theorem V_four_two_le_return {p g : ℝ} (hs : Summable (tau p))
   dsimp only [R]
   simpa only [mul_pow, mul_left_comm] using hb
 
+open MSF10.PolygonBudget (walkIntegrand continuous_latticeCharacter)
 
 theorem Jpow_le_evenReturn (m n : ℕ) (hn : 2 * n ≤ m) (x : Site dd) :
     Jpow m x ≤ PolygonBudget.evenReturn n := by
@@ -3539,6 +3547,13 @@ theorem increment_le_of_hasDerivAt {f : ℝ → ℝ} {a b C : ℝ} (hab : a ≤ 
 
 section Sharpness
 
+open MSF.Highdim (cubeBonds labelInfo labelInfo_union measurableSet_labelInfo spreadLaw_real_inter markEvent markEvent_info markEvent_real)
+open MSF.Highdim (uniformConfig uniformConfig_probability measurable_uniformConfig configEdge configEdge_mono reachesExterior reachesExterior_mono measurable_reachesExterior escapeEvent escapeEvent_upper unreachedSlice measurable_unreachedSlice unreachedSlice_stable unreached_partition unreachedSlice_disjoint cutIndex cutIndex_injective)
+open MSF.Highdim (connectedIn edgesBetween)
+open MSF.Highdim (finite_referenceExits)
+open MSF.Highdim (clusterLabels)
+open MSF.Highdim (last_departure)
+open MSF.Highdim (incidentEdge)
 
 attribute [local instance] MSF.Highdim.weakEscapeIncidentFintype
 

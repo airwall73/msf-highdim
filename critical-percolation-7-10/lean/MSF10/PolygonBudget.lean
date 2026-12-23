@@ -4,7 +4,6 @@ public import MSF10.Defs
 
 @[expose] public section
 
-
 /-! Return-walk estimates for the polygon budget in Section 4 of the companion note. -/
 
 noncomputable section

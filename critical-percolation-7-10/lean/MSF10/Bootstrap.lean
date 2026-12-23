@@ -4,7 +4,6 @@ public import MSF10.Fourier
 
 @[expose] public section
 
-
 /-! The three bootstrap functionals and the six spatial entries used in the continuation. -/
 
 noncomputable section

@@ -4,7 +4,6 @@ public import MSF10.InputDefinitions
 
 @[expose] public section
 
-
 /-! The prescribed NoBLE quotient enclosures.
 
 The exact rational tables give the scalar endpoints of `FourierAt` and

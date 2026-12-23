@@ -4,7 +4,6 @@ public import MSF10.Functionals
 
 @[expose] public section
 
-
 /-! Fourier notation on the centred frequency box of the ten-dimensional lattice. -/
 
 noncomputable section

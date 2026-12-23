@@ -5,7 +5,6 @@ public import MSF.Highdim.Defs
 
 @[expose] public section
 
-
 /-! Objects of `msf_dimension_ten_lace-Dec6.tex`.
 
 Section numbers refer to the Dec6 manuscript. This file fixes the vocabulary only: the

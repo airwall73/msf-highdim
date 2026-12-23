@@ -6,7 +6,6 @@ public import MSF.Highdim.MainTheorem
 
 @[expose] public section
 
-
 /-! Statement-only layer for the labelled Dec6 manuscript. Numbers follow `inventory-labels.tsv`. -/
 
 noncomputable section

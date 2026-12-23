@@ -205,8 +205,14 @@ when elaborated in the standalone challenge: the product-measure binder is named
 adjusted); and `StatementsA.palomarTwoR` gives the real numeral `2` an explicit global numeral
 instance so its proof term does not depend on declaration-local auxiliary names. In the
 vendored `MSF10.PolygonBudget`, several `rfl`/`simp` calls were adjusted to explicit
-`List.scanl` simplification now that imported definitions are module-protected. None of these
-changes alters a mathematical statement.
+`List.scanl` simplification now that imported definitions are module-protected. The vendored
+`MSF10.*` files retain their original `private` declarations and use namespace-qualified
+`open` commands for the now-public `MSF.Highdim.*` lemmas. In manuscript C the comparator
+configuration treats `C710.convPow`, `C710.offOriginSup`, and the proof-irrelevant
+`C710.Percolation.criticalProb_mem_Icc` as definition boundaries: their types and safety are
+checked, while their values contain module-local generated names. All other reachable
+statement definitions are compared by value. None of these changes alters a mathematical
+statement.
 
 The historical `PRIORITY.md` entries below version 0.5.0 describe `dimension-ten/`, which
 has been archived privately and removed from this public tree. Its earlier timestamp

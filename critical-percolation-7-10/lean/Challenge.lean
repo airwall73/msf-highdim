@@ -1,6 +1,17 @@
 module
 
-public import Mathlib
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Maps
+public import Mathlib.Logic.Equiv.List
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Probability.Distributions.SetBernoulli
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Combinatorics.SimpleGraph.Circulant
+public import Mathlib.Data.Set.Card
+public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 @[expose] public section
 
@@ -74,8 +85,10 @@ so that `p_c = 1` when `θ_x ≡ 0` (e.g. `x` in a finite component); without th
 noncomputable def criticalProb (G : SimpleGraph V) (x : V) : ℝ :=
   sInf ({p : ℝ | ∃ h : p ∈ unitInterval, 0 < theta G x ⟨p, h⟩} ∪ {1})
 
-/-- `0 ≤ p_c ≤ 1`. (Grimmett 1999, §1.4.) [cite: GrimmettPercolation1999, §1.4] -/
-theorem criticalProb_mem_Icc (G : SimpleGraph V) (x : V) : criticalProb G x ∈ Set.Icc 0 1 := by
+/-- `0 ≤ p_c ≤ 1`. (Grimmett 1999, §1.4.) [cite: GrimmettPercolation1999, §1.4]
+This proof is an opaque definition boundary for the comparator: its type fixes the
+membership theorem, and proof irrelevance makes the implementation immaterial. -/
+def criticalProb_mem_Icc (G : SimpleGraph V) (x : V) : criticalProb G x ∈ Set.Icc 0 1 := by
   have h0 : ∀ p ∈ ({p : ℝ | ∃ h : p ∈ unitInterval, 0 < theta G x ⟨p, h⟩} ∪ {1}), 0 ≤ p := by
     rintro p (⟨h, -⟩ | h)
     · exact h.1
@@ -273,7 +286,7 @@ def degree (S : Set (Site d)) : ℕ := S.ncard
 
 /-- Normalized step distribution D, called J in §4. -/
 def stepKernel (S : Set (Site d)) : Site d → ℝ :=
-  S.indicator (fun _ => (degree S : ℝ)⁻¹)
+  S.indicator (fun _x => (degree S : ℝ)⁻¹)
 
 /-- Rescaled parameter z = mp. We index T_z by the corresponding p. -/
 def z (S : Set (Site d)) (p : unitInterval) : ℝ := degree S * (p : ℝ)
@@ -319,7 +332,7 @@ def claim_main : Prop :=
 abbrev Frequency (d : ℕ) := Fin d → ℝ
 
 def torusBox (d : ℕ) : Set (Frequency d) :=
-  Set.Icc (fun _ => -Real.pi) (fun _ => Real.pi)
+  Set.Icc (fun _i => -Real.pi) (fun _i => Real.pi)
 
 def torusMeasure (d : ℕ) : Measure (Frequency d) :=
   (ENNReal.ofReal ((2 * Real.pi) ^ d))⁻¹ • volume.restrict (torusBox d)

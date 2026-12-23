@@ -94,7 +94,7 @@ def degree (S : Set (Site d)) : ℕ := S.ncard
 
 /-- Normalized step distribution D, called J in §4. -/
 def stepKernel (S : Set (Site d)) : Site d → ℝ :=
-  S.indicator (fun _ => (degree S : ℝ)⁻¹)
+  S.indicator (fun _x => (degree S : ℝ)⁻¹)
 
 /-- Rescaled parameter z = mp. We index T_z by the corresponding p. -/
 def z (S : Set (Site d)) (p : unitInterval) : ℝ := degree S * (p : ℝ)

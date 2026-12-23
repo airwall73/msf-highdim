@@ -4,7 +4,6 @@ public import MSF10.Defs
 
 @[expose] public section
 
-
 /-! The weighted diagrams of §1 and §4 of `msf_dimension_ten_lace-Dec6.tex`.
 
 `V n l p` is `tau_p^{*n} * J^{*l}` and `W n l p` is `(|x|^2 tau_p) * tau_p^{*n} * J^{*l}`.

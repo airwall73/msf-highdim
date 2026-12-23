@@ -4,7 +4,6 @@ public import MSF10.Bootstrap
 
 @[expose] public section
 
-
 /-! Literature inputs with their source hypotheses. The released criterion is in `MSF.Highdim`. -/
 
 noncomputable section

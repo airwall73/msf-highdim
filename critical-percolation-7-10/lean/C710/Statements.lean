@@ -45,7 +45,7 @@ def claim_main : Prop :=
 abbrev Frequency (d : ℕ) := Fin d → ℝ
 
 def torusBox (d : ℕ) : Set (Frequency d) :=
-  Set.Icc (fun _ => -Real.pi) (fun _ => Real.pi)
+  Set.Icc (fun _i => -Real.pi) (fun _i => Real.pi)
 
 def torusMeasure (d : ℕ) : Measure (Frequency d) :=
   (ENNReal.ofReal ((2 * Real.pi) ^ d))⁻¹ • volume.restrict (torusBox d)

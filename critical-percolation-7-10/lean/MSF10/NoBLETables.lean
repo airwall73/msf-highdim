@@ -4,7 +4,6 @@ public import Mathlib
 
 @[expose] public section
 
-
 namespace MSF10.NoBLE
 
 /-- [NUMERICAL] Rational ceilings on the five positive order sums and on the

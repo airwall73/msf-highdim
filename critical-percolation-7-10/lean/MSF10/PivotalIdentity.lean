@@ -5,7 +5,6 @@ public import MSF.Highdim.BK
 
 @[expose] public section
 
-
 /-! The deleted-edge lower bound on the susceptibility derivative. -/
 
 noncomputable section
@@ -17,6 +16,11 @@ open MSF.Highdim
 open WP2 (Site)
 open scoped Classical ENNReal Topology
 
+open MSF.Highdim (spreadLaw_probability spreadWeight_eq_label measurable_reachable labelInfo measurableSet_labelInfo spreadLaw_real_inter markEvent markEvent_real)
+open MSF.Highdim (spreadAdj_translate)
+open MSF10 (chi_one_le tau_param_mono)
+open MSF10.Subcritical (unitSteps mem_unitSteps card_unitSteps)
+open MSF10 (volumeOpen deletedBondSet closedPivotalEvent pivotalContribution reach_add_bond connection connectionEvent connection_eq_tau cluster_finite_ae deletedTau_le_tau volumeConfig volumeConfig_prob finiteConnection_upper finiteConnection_preimage bond_has_endpoints matrix_cube_eq_chain chainTerm pullLabels pullLabels_preserving opened_pullLabels coordinatePerm coordinatePerm_adj constant_on_neighbours adj_sub eOne_adj increment_le_of_hasDerivAt infraredBound_mono)
 
 attribute [local instance] spreadLaw_probability
 
@@ -1142,6 +1146,8 @@ end Susceptibility
 
 section RussoMajorant
 
+open MSF10 (Cut cutMass insideEvent exists_small_cut homogeneous_first_exit)
+open MSF.Highdim (finite_referenceExits)
 
 theorem latticeL1_sub_le (x y : Sites) : latticeL1 x ≤ latticeL1 (x - y) + latticeL1 y := by
   unfold latticeL1

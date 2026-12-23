@@ -6,7 +6,6 @@ public import MSF10.QuotientEnclosure
 
 @[expose] public section
 
-
 /-! Numerical enclosures for the analytic objects in the Dec6 manuscript. -/
 
 noncomputable section
