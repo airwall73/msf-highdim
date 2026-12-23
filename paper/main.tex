@@ -142,7 +142,7 @@ the square-summability criterion of Newman and Stein \cite[Sections~4--5]{NS}.
  \E\big[\big|T(0)\cap[-r,r]^d\big|\big]\asymp r^6.
 \]
 \item We proved in the computer-assisted companion paper \cite{BP} that \MF{} holds (thereby implying disconnectedness) on the nearest-neighbor lattice
-$\mathbb Z^{10}$ and on the spread-out lattices $G_7(4)$, $G_8(3)$, and $G_9(3)$.
+$\mathbb Z^{10}$ and on the spread-out lattices $G_7(4)$, $G_8(3)$, and $G_9(3)$. An ongoing study has improved this companion work to nearest-neighbor lattice on $\mathbb Z^d$ on all $d\ge 7$ by determining \MF{}.
 \item In the same github repository \cite{github}, the present paper, the companion
 paper \cite{BP}, and the earlier $d=10$ argument are formalized in Lean,
 conditionally on the input results quoted from the literature, which are not
@@ -152,8 +152,8 @@ themselves formalized.
 
 \subsection{History and related work}
 
-On the square lattice, Chayes, Chayes and Newman
-\cite[Appendix, Theorem~A.1]{CCN85} proved that invasion clusters from
+Chayes, Chayes and Newman
+\cite[Appendix, Theorem~A.1]{CCN85} proved that, on $\mathbb Z^2$,  invasion clusters from
 different seeds have finite symmetric difference almost surely. Alexander
 \cite[Proposition~2.1 and Theorem~4.2]{Alex95} identified the forest bonds
 through invasion on the lattice and characterized membership in the same
@@ -171,10 +171,10 @@ infinite cluster at a chosen supercritical level, all subsequent
 vertices belong to that cluster \cite[Section~3, before (3.7)]{Jarai03}.
 
 Newman and Stein \cite{NS94,NS} related the number of trees in the
-lattice invasion forest to the number of ground states of a highly
+minimal spanning forest to the number of ground states of a highly
 disordered spin glass. They constructed the forest as the union of
 invasions from all seeds and proved that square summability of $g$
-implies the existence of infinitely many disjoint invasions
+implies the existence of infinitely many disjoint invasion clusters
 \cite[Sections~4--5]{NS}. A comparison with two independent sets of fractal dimension four, whose
 intersection is empty once the ambient dimension exceeds eight, led them to suggest $8$
 as the critical dimension.
@@ -2317,10 +2317,64 @@ For nearest-neighbor percolation in $d\ge11$, Fitzner and van der Hofstad \cite[
 \end{proof}
 
 
-\section*{AI statement}
-Our first proof of Theorem \ref{thm:main} was more involved and used heavily the recent work~\cite{GHL}. We then used Chatgpt 6.2 to simplify the argument and Claude opus 5.5 to polish the exposition.
- The authors verified all mathematical content and take full responsibility
- for the paper.
+
+{
+\section*{Declaration on the use of AI}
+\label{sec:ai}
+
+The results of this paper were obtained through  interaction with
+generative AI.  
+\begin{enumerate}
+
+\item \textbf{The question, and a first pass over the dimension.}
+One of us (Y.P.) has been thinking about MSF connectivity for 20 years (see~\cite{LPS}). The current project was motivated by recent progress on high-dimensional percolation, which led us to refine heuristics for disconnection in high dimension, building on the ideas of Newman-Stein~\cite{NS} and Jackson-Read~\cite{JR}.   We applied these heuristics to
+an AI-assisted study of the connectivity question.
+After the first few rounds, AI gave disconnectedness for all $d\ge 56$.  
+
+\item \textbf{Isolating the mean-field input, and the case $d\ge 11$.}
+The $d\ge 56$ argument used comparatively crude consequences of the
+percolation estimates available in high dimensions.  To make the statement
+sharp we changed the target at
+Theorem~\ref{thm:criterion}.  This reformulation drew substantially on the
+recent work \cite{GHL}.  In order to use its techniques systematically we
+went through the relevant heuristics with one of the authors of \cite{GHL},
+after which we let the AI continue the argument.  The outcome is the
+criterion itself, which combined with \cite{FH} gives
+Theorem~\ref{thm:main}\,(i).
+
+ 
+
+ 
+Further exploration from these versions stalled at $d=11$.  The reason is
+structural: the only percolation input is the mean-field two point function, and for the
+nearest-neighbor lattice this estimate was known only from $d\ge 11$ onward
+\cite{FH}, so no improvement is possible within that scheme.  A physical
+picture, supplied by us and independent of the formal argument, indicated
+that spread-out lattices escape the obstruction: on $G_d(R)$ the estimate
+\MF{} holds for every $d>6$ once the range $R$ is large \cite{HHS}.
+The AI developed this indication into Theorem~\ref{thm:main}\,(ii), giving
+disconnectedness for $d\ge 7$ on sufficiently spread-out lattices, together
+with the matching volume estimates.
+
+\item \textbf{Consolidation, the case $d=10$, and formalization.}
+We used AI to reorganize and condense the exposition, and made the remaining
+small edits by hand after reading the arguments jointly and checking them.
+Separately, an AI-assisted line of exploration that introduced further
+physical heuristics and numerical methods produced a computer-assisted proof
+for $\mathbb Z^{10}$, reported in the remark following
+Theorem~\ref{thm:criterion} and in \cite{github}; we keep it outside the main
+argument.  Finally, we used AI to formalize the proofs in Lean, including the
+$d=10$ patch; the formalization is conditioned on the input references and is
+available at \cite{github}.
+
+\end{enumerate}
+
+   We personally checked all mathematical arguments and take full
+responsibility for them  and for the final manuscript.
+
+}
+
+
 
 
 \section*{Funding}

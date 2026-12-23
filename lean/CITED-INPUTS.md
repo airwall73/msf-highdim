@@ -1,6 +1,7 @@
 > Numbers, labels and line ranges in this file are those of the 2026-12-06 revision,
-> the revision the formalization is stated against. The 2026-12-13 revision renumbers the
-> results; see `README.md` for the correspondence.
+> the revision the formalization is stated against. The 2026-12-13 exposition rewrite,
+> retained in the current 2026-12-23 revision, renumbers the results; see `README.md`
+> for the correspondence.
 
 # CITED-INPUTS — what this formalization rests on
 
@@ -13,9 +14,9 @@ literature.
 reports `propext`, `Classical.choice`, `Quot.sound` and nothing else. There is no `sorry`
 and no `axiom` declaration in this tree.
 
-Result numbers and line ranges below refer to the current revision of `paper/main.tex`
-(2026-12-06). See `README.md` for how they differ from the revision the formalization was
-first checked against.
+Result numbers and line ranges below refer to the 2026-12-06 revision of `paper/main.tex`,
+the revision the formalization is stated against (not the current numbering). See
+`README.md` for how they differ from the current revision.
 
 ## The final statement
 

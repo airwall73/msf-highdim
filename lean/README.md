@@ -34,20 +34,22 @@ MSF.Highdim.main_of_literature :
 ## Manuscript revision
 
 The formalization was checked against the 2026-12-05 revision and documented against the
-2026-12-06 revision. The repository now carries the 2026-12-13 revision, which the authors
-describe as an expository rewrite: it has 33 numbered results instead of 34, the labels
+2026-12-06 revision. The repository now carries the 2026-12-23 revision. Its numbered
+results and line ranges are unchanged from the 2026-12-13 exposition rewrite, which the
+authors describe as follows: it has 33 numbered results instead of 34, the labels
 `cor:volume` and `lem:count-cap` are no longer attached to numbered results (they appear
 as a remark item and as equation `eq:count-cap`, and remain proved by `corVolume_proved`
 and `lemCountCap`), the old lemma `lem:unused-labels` is presented as Lemma
 `lem:cond-product` plus Corollary `cor:unused-labels` (the Lean entry point
 `unusedLabels_proved` proves the special case used downstream), and several labels were
 renamed (`prefix-*` to `seg-*`). Statement texts were reworded but the mathematical claims
-are the same.
+are the same. The 2026-12-23 revision updates the related-work remarks and the declaration
+on the use of AI; it does not alter the numbered results.
 
 **Line citations are for the 2026-12-06 revision.** The 269 `Paper lines N–M` citations in
 the docstrings of 25 modules under `MSF/Highdim/` still count lines in the 2026-12-06
 revision. They are comments only; no declaration's meaning depends on them. The table
-below uses the current 2026-12-13 numbering and line ranges.
+below uses the current 2026-12-23 numbering and line ranges.
 
 The citations count lines in `paper/main.tex` as released at version 0.3.0, which is an
 editorial revision of the source submitted to arXiv; `../PRIORITY.md` records the hashes
@@ -55,9 +57,9 @@ of each released revision and says what changed.
 
 ## Results
 
-Numbering and line ranges follow the 2026-12-13 revision of `paper/main.tex`. The Lean
-declarations were written against the 2026-12-06 numbering; the paragraph above gives the
-correspondence.
+Numbering and line ranges follow the 2026-12-23 revision of `paper/main.tex`; they are
+unchanged from the 2026-12-13 numbering. The Lean declarations were written against the
+2026-12-06 numbering; the paragraph above gives the correspondence.
 
 | # | Paper | Lines | Lean declaration | Status |
 |---|---|---|---|---|
@@ -86,8 +88,8 @@ correspondence.
 | 23 | `lem:cluster-tests` | 1517–1527 | ``clusterTests_of_inputs`` | **PROVED** (from 3, 21) |
 | 24 | `prop:seg-radius` | 1624–1635 | ``prefixRadius_of_inputs`` | **PROVED** (from 3,23,21) |
 | 25 | `lem:dyadic-density` | 1724–1729 | ``dyadicDensity_of_exploration_and_radius`` | **PROVED** (from 9, 21, 24) |
-| 26 | `lem:completed-law` | 1832–1834 | ``completedLaw_proved`` | **PROVED** (no input) |
-| 27 | `lem:completed-location` | 1836–1839 | ``completedLocation_proved`` | **PROVED** (from 3, 21) |
+| 26 | `lem:completed-law` | 1836–1838 | ``completedLaw_proved`` | **PROVED** (no input) |
+| 27 | `lem:completed-location` | 1840–1843 | ``completedLocation_proved`` | **PROVED** (from 3, 21) |
 | 28 | `lem:completed-seg` | 1884–1892 | ``completedPrefix_proved`` | **PROVED** (from 3, 21) |
 | 29 | `lem:two-soft-sets` | 1953–1967 | ``twoSoftSets_proved`` | **PROVED** (no input) |
 | 30 | `lem:one-soft-set` | 2027–2040 | ``oneSoftSet_proved`` | **PROVED** (no input) |

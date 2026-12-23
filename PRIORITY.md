@@ -9,7 +9,8 @@ Three manuscripts are released here:
 - **A** — *The minimal spanning forest is disconnected in high dimensions.*
   Tianyi Bai, Chenlin Gu, Yuval Peres. Directory `paper/`. On arXiv as
   [arXiv:2612.09960](https://arxiv.org/abs/2612.09960) [math.PR] (v1, the 2026-12-06
-  revision); the repository carries the later 2026-12-13 revision.
+  revision); the repository carries the later 2026-12-23 revision, whose numbered results
+  and line ranges are unchanged from the 2026-12-13 exposition rewrite.
 - **B** — *Critical percolation and disconnection of the minimal spanning forest
   on $\mathbb{Z}^{10}$.* Directory `dimension-ten/`. Computer-assisted; its
   verification bundle and the companion notes it cites are under
@@ -18,6 +19,31 @@ Three manuscripts are released here:
   lattices above dimension six.* Tianyi Bai, Yuval Peres. Directory
   `critical-percolation-7-10/`, with its Lean formalization in that directory's
   `lean/`.
+
+## Version 0.4.2 — 2026-12-23, 11:54 UTC
+
+- Manuscript **A** updated to the author-supplied 2026-12-23 revision. The history and
+  related-work remarks are revised, including a note that an ongoing study extends the
+  companion work to nearest-neighbour lattices on $\mathbb{Z}^d$ for all $d\ge 7$; the
+  declaration on the use of AI is expanded into its own section. The typo `curent` in
+  that declaration is corrected to `current`, and `paper/main.pdf` is rebuilt from the
+  corrected source with `pdflatex` (three passes, 36 pages). The 33 numbered results and
+  their line ranges remain unchanged from the 2026-12-13 revision. The Lean
+  correspondence table's line ranges for results 26 and 27 are corrected to match the
+  source. No other manuscript is changed.
+
+| File | Size (bytes) | SHA-256 |
+| --- | ---: | --- |
+| `paper/main.tex` | 123352 | `fa6413bc76698053f97e4895f256763e862574a800e9afac0a77b8549f4fa789` |
+| `paper/main.pdf` | 816229 | `c1761844e6ccb5e9f2e9601f1db252bd55e417643569559379dd580d71070b96` |
+
+| Artifact | Token | Serial | GenTime |
+| --- | --- | --- | --- |
+| `paper/main.tex` | `timestamps/v042-paper-main.tex.tsr` | `0x0B1277E4` | 2026-12-23 11:54:31 UTC |
+| `paper/main.pdf` | `timestamps/v042-paper-main.pdf.tsr` | `0x0B127803` | 2026-12-23 11:54:41 UTC |
+
+Both tokens were issued by the Free TSA and verify against
+`timestamps/freetsa-cacert.pem` and `timestamps/freetsa-tsa.crt`.
 
 ## Version 0.4.1 — 2026-12-14, 22:15 UTC
 

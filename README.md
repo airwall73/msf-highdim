@@ -5,9 +5,11 @@
 [[arXiv:2612.09960]](https://arxiv.org/abs/2612.09960) &nbsp;·&nbsp; [[PDF]](paper/main.pdf) &nbsp;·&nbsp; [[Source]](paper/main.tex) &nbsp;·&nbsp; [[Timestamp record]](PRIORITY.md) &nbsp;·&nbsp; [[Cite]](CITATION.cff)
 
 > Manuscript A is on arXiv as [arXiv:2612.09960](https://arxiv.org/abs/2612.09960)
-> (math.PR, v1 submitted 2026-12-06). The repository carries the later 2026-12-13
-> revision, which rewrites the exposition and renumbers the results; the mathematical
-> claims are unchanged. `PRIORITY.md` records the hashes of every released revision.
+> (math.PR, v1 submitted 2026-12-06). The repository carries the later 2026-12-23
+> revision, which updates the related-work remarks and expands the declaration on the
+> use of AI. Its numbered results and their line ranges are unchanged from the
+> 2026-12-13 exposition rewrite; the mathematical claims are unchanged. `PRIORITY.md`
+> records the hashes of every released revision.
 
 ## Manuscripts
 
@@ -21,9 +23,9 @@ Lean formalization in `critical-percolation-7-10/lean/` with the audit record in
 `critical-percolation-7-10/AUDIT.txt`. Read its `README.md` before relying on it.
 
 `lean/` contains a Lean 4 formalization of the numbered results of the first manuscript's
-2026-12-06 revision; the current 2026-12-13 revision renumbers them, and `lean/README.md`
-gives the correspondence. Neither formalization contains a `sorry` or an `axiom`; both
-leave cited literature results as explicit hypotheses.
+2026-12-06 revision; the current 2026-12-23 revision keeps the 2026-12-13 numbering, and
+`lean/README.md` gives the correspondence. Neither formalization contains a `sorry` or an
+`axiom`; both leave cited literature results as explicit hypotheses.
 
 ## Abstract
 
