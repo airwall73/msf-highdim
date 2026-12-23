@@ -1,7 +1,5 @@
 name = "c710"
 defaultTargets = ["C710", "ChallengeC", "SolutionC"]
-# Keep this project's outputs local; the shared Mathlib build is read-only.
-buildDir = ".build"
 
 [[require]]
 name = "mathlib"
