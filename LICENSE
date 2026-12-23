@@ -1,17 +1,3 @@
-The minimal spanning forest is disconnected in high dimensions
-Copyright (c) 2026 Tianyi Bai, Chenlin Gu, Yuval Peres
-
-The contents of this repository are licensed under the Creative Commons
-Attribution 4.0 International License (CC-BY-4.0). The full license text follows.
-
-Suggested attribution:
-
-  Tianyi Bai, Chenlin Gu, and Yuval Peres.
-  The minimal spanning forest is disconnected in high dimensions.
-  Preprint, 2026. https://github.com/airwall73/msf-highdim
-
-=======================================================================
-
 Attribution 4.0 International
 
 =======================================================================
@@ -407,3 +393,4 @@ the avoidance of doubt, this paragraph does not form part of the
 public licenses.
 
 Creative Commons may be contacted at creativecommons.org.
+
