@@ -72,7 +72,7 @@ volume of order $r^4$, and the tree containing the origin has volume of order $r
 | `paper/Makefile` | Build target (`make`) |
 | `critical-percolation-7-10/main.tex` | Source of the critical two-point manuscript |
 | `critical-percolation-7-10/main.pdf` | Compiled manuscript, 30 pages |
-| `critical-percolation-7-10/lean/` | Lean 4 formalization of the four named results, with `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`, and the vendored `MSF10/` subtree |
+| `critical-percolation-7-10/lean/` | Lean 4 formalization of the four named results, with `ChallengeC.lean`, `SolutionC.lean`, `comparator.json`, `formalization.yaml`, and the vendored `MSF10/` subtree |
 | `critical-percolation-7-10/AUDIT.txt` | Historical audit record of the formalization |
 | `lean/` | Lean 4 formalization of the numbered results of the first manuscript, with `Challenge.lean`, `Solution.lean`, `comparator.json`, and `formalization.yaml` |
 | `timestamps/` | RFC 3161 timestamp tokens for the sources and PDFs |

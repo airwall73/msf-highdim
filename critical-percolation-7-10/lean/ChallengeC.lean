@@ -498,15 +498,27 @@ def Divergence (S : Set (Site d)) : Prop :=
   ∀ p : ℕ → unitInterval, StrictMono p → (∀ n, p n < pc S) →
     Tendsto p atTop (𝓝 (pc S)) → Tendsto (fun n => ∑' x, tau S (p n) x) atTop atTop
 
-namespace Marked
+end C710.Criterion
+
+namespace C710.Marked
+
+open Filter Topology MeasureTheory Asymptotics Finset
+open scoped ENNReal
+
+variable {d : ℕ}
 
 /-- LEXP: summability of the subcritical two-point function. -/
 def SubcriticalSum (S : Set (Site d)) : Prop :=
   ∀ p : unitInterval, z S p < zc S → Summable (tau S p)
 
-end Marked
+end C710.Marked
 
-namespace Tails
+namespace C710.Tails
+
+open Filter Topology MeasureTheory Asymptotics Finset
+open scoped ENNReal
+
+variable {d : ℕ}
 
 /-- LBK: two finite open-bond witnesses for the two connection events. -/
 def separated (x y u v : Site d) : Set (Configuration d) :=
@@ -518,7 +530,14 @@ def ConnectionBK (S : Set (Site d)) (p : unitInterval) : Prop :=
   ∀ x y u v, (bondLaw S p).real (separated x y u v) ≤
     (bondLaw S p).real (connection x y) * (bondLaw S p).real (connection u v)
 
-end Tails
+end C710.Tails
+
+namespace C710.Criterion
+
+open Filter Topology MeasureTheory Asymptotics Finset
+open scoped ENNReal
+
+variable {d : ℕ}
 
 /-- Per-coordinate isotropic variance of the random walk with step kernel of `S`. -/
 def variance (S : Set (Site d)) : ℝ :=
@@ -538,8 +557,8 @@ def Hara (S : Set (Site d)) : Prop :=
 /-- CRIT: the four cited inputs (LAB, LEXP, LBK and LHARA). -/
 structure Literature (S : Set (Site d)) : Prop where
   sharp : Divergence S
-  decay : Marked.SubcriticalSum S
-  bk : ∀ q : unitInterval, Tails.ConnectionBK S q
+  decay : C710.Marked.SubcriticalSum S
+  bk : ∀ q : unitInterval, C710.Tails.ConnectionBK S q
   walk : Hara S
 
 end C710.Criterion

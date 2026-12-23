@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "challenge_module": "ChallengeC",
+  "solution_module": "SolutionC",
   "theorem_names": [
     "C710.Criterion.main_of_literature",
     "C710.Criterion.spatial_of_literature",
@@ -10,7 +10,38 @@
   "definition_names": [
     "C710.Percolation.criticalProb_mem_Icc",
     "C710.convPow",
-    "C710.offOriginSup"
+    "C710.offOriginSup",
+    "C710.Criterion.Divergence",
+    "C710.Marked.SubcriticalSum",
+    "C710.Tails.separated",
+    "C710.Tails.ConnectionBK",
+    "C710.Criterion.variance",
+    "C710.Criterion.green",
+    "C710.Criterion.Hara",
+    "C710.Packing.Tree",
+    "C710.Packing.Packed",
+    "C710.Packing.NashWilliams",
+    "C710.Lace.doubleEvent",
+    "C710.Lace.signed",
+    "C710.Blocks.Pair",
+    "C710.Exhaustion.inside",
+    "C710.Exhaustion.prob",
+    "C710.Exhaustion.step",
+    "C710.Exhaustion.tail",
+    "C710.Exhaustion.graphNet",
+    "C710.Exhaustion.Net.tri",
+    "C710.Exhaustion.Net.bond",
+    "C710.Exhaustion.Net.bridge",
+    "C710.Exhaustion.Net.link",
+    "C710.Exhaustion.Net.links",
+    "C710.Exhaustion.Net.diagram",
+    "C710.Exhaustion.residual",
+    "C710.Exhaustion.FiniteBCH",
+    "C710.Deconvolution.NearestHara"
   ],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

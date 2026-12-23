@@ -387,9 +387,9 @@ def genuineMark : Square d ⊕ Site d → Option (Site d) :=
   | .inl _ => none
   | .inr a => some a
 
-@[simp] private theorem genuineMark_inl (s : Square d) : genuineMark (.inl s) = none := rfl
+@[simp] theorem genuineMark_inl (s : Square d) : genuineMark (.inl s) = none := rfl
 
-@[simp] private theorem genuineMark_inr (a : Site d) : genuineMark (.inr a) = some a := rfl
+@[simp] theorem genuineMark_inr (a : Site d) : genuineMark (.inr a) = some a := rfl
 
 theorem genuine_parseMarks (w : List (Site d)) :
     (parseMarks w).filterMap genuineMark = decode w := by
@@ -736,7 +736,7 @@ def prependEmbedding : (List (Site d) × Site d) ↪ List (Site d) where
   toFun x := x.2 :: x.1
   inj' := by rintro ⟨w, a⟩ ⟨w', a'⟩ h; simpa [and_comm] using h
 
-@[simp] private theorem prependEmbedding_apply (w : List (Site d)) (a : Site d) :
+@[simp] theorem prependEmbedding_apply (w : List (Site d)) (a : Site d) :
     prependEmbedding (w, a) = a :: w := rfl
 
 def nnWords (d : ℕ) : ℕ → Finset (List (Site d))
@@ -2943,10 +2943,10 @@ theorem coin_reached_measure (p : unitInterval) (x : Site d) :
 def coinRetained (p : unitInterval) (ω : Attempt d → unitInterval) (v : Option (Attempt d)) : Prop :=
   (walkSearch d).Retained (walkSchedule d) treeKey (treeRead p ω) v
 
-@[simp] private theorem coinRetained_none (p : unitInterval) (ω : Attempt d → unitInterval) :
+@[simp] theorem coinRetained_none (p : unitInterval) (ω : Attempt d → unitInterval) :
     coinRetained p ω none := by simp [coinRetained, Retained]
 
-@[simp] private theorem coinRetained_some (p : unitInterval) (ω : Attempt d → unitInterval) (a : Attempt d) :
+@[simp] theorem coinRetained_some (p : unitInterval) (ω : Attempt d → unitInterval) (a : Attempt d) :
     coinRetained p ω (some a) ↔ coinAccepted p ω a := by
   simp [coinRetained, Retained, coinAccepted]
 

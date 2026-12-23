@@ -1,5 +1,5 @@
 name = "c710"
-defaultTargets = ["C710", "Challenge", "Solution"]
+defaultTargets = ["C710", "ChallengeC", "SolutionC"]
 # Keep this project's outputs local; the shared Mathlib build is read-only.
 buildDir = ".build"
 
@@ -19,9 +19,9 @@ name = "C710"
 globs = ["C710.+", "C710", "Insertion.+", "MSF10.+"]
 
 [[lean_lib]]
-name = "Challenge"
-roots = ["Challenge"]
+name = "ChallengeC"
+roots = ["ChallengeC"]
 
 [[lean_lib]]
-name = "Solution"
-roots = ["Solution"]
+name = "SolutionC"
+roots = ["SolutionC"]

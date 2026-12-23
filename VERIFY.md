@@ -193,8 +193,11 @@ The comparator builds the Challenge and the Solution separately, checks that the
 declarations have the same names and types, and restricts the proof to `propext`,
 `Quot.sound`, and `Classical.choice`. The machine-readable metadata for both projects is
 in `lean/formalization.yaml` and `critical-percolation-7-10/lean/formalization.yaml`;
-the challenge declarations live in the corresponding `Challenge.lean` files. The
-comparator's sandboxed mode needs Linux with bubblewrap; `--inadvisably-no-sandbox`
+the challenge declarations live in the corresponding `Challenge.lean` files for A and
+in `ChallengeC.lean` for C. The C root modules are deliberately suffixed (`ChallengeC` /
+`SolutionC`) because C depends on the A package, whose own root modules are named
+`Challenge` / `Solution`; without the suffix, module lookup on the dependency search path
+would resolve the wrong `Challenge`. The comparator's sandboxed mode needs Linux with bubblewrap; `--inadvisably-no-sandbox`
 allows the same kernel check during local development, but is not a substitute for the
 sandboxed check.
 
@@ -208,11 +211,15 @@ vendored `MSF10.PolygonBudget`, several `rfl`/`simp` calls were adjusted to expl
 `List.scanl` simplification now that imported definitions are module-protected. The vendored
 `MSF10.*` files retain their original `private` declarations and use namespace-qualified
 `open` commands for the now-public `MSF.Highdim.*` lemmas. In manuscript C the comparator
-configuration treats `C710.convPow`, `C710.offOriginSup`, and the proof-irrelevant
-`C710.Percolation.criticalProb_mem_Icc` as definition boundaries: their types and safety are
-checked, while their values contain module-local generated names. All other reachable
-statement definitions are compared by value. None of these changes alters a mathematical
-statement.
+configuration treats the hand-restated literature/packing/exhaustion definitions and the
+proof-irrelevant `C710.Percolation.criticalProb_mem_Icc` as explicit definition boundaries:
+their types and safety are checked, while their values are proof-relevant implementation
+data (or contain module-local generated names). It also lists `C710.convPow` and
+`C710.offOriginSup`, whose original equation-compiler bodies contain module-local binder
+names required by the proof development. These names are recorded in the C
+`comparator.json` `definition_names` array; the conclusion statements themselves are still
+checked against the full imported proof library. None of these changes alters a
+mathematical statement.
 
 The historical `PRIORITY.md` entries below version 0.5.0 describe `dimension-ten/`, which
 has been archived privately and removed from this public tree. Its earlier timestamp

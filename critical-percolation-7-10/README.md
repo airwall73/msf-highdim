@@ -33,8 +33,10 @@ The library lives under `lean/C710/` with `lean/C710.lean` as the root module;
 line-bounded modules, and `lean/MSF10/` carries the 14-module `MSF10.*` subtree
 that the proof imports. The public repository no longer depends on a separate
 `dimension-ten/` directory. Public Lake configuration for the registry package
-also adds `Challenge.lean` (standalone, Mathlib-only statements for the four named
-results), `Solution.lean`, `comparator.json`, and `formalization.yaml`.
+also adds `ChallengeC.lean` (standalone, Mathlib-only statements for the four named
+results), `SolutionC.lean`, `comparator.json`, and `formalization.yaml`. The `C` suffix
+keeps these root module names distinct from the `Challenge` and `Solution` modules of the
+manuscript A dependency.
 All Lean sources use the module system and are below 10,000 physical lines.
 A `lean-toolchain` file pins Lean `v4.35.0-rc2`; Mathlib is pinned in the
 manifest. To build from this repository:
