@@ -4,6 +4,8 @@
 
 [[arXiv:2612.09960]](https://arxiv.org/abs/2612.09960) &nbsp;·&nbsp; [[PDF]](paper/main.pdf) &nbsp;·&nbsp; [[Source]](paper/main.tex) &nbsp;·&nbsp; [[Timestamp record]](PRIORITY.md) &nbsp;·&nbsp; [[Cite]](CITATION.cff)
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-24-000138.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000138)
+
 > Manuscript A is on arXiv as [arXiv:2612.09960](https://arxiv.org/abs/2612.09960)
 > (math.PR, v1 submitted 2026-12-06). The repository carries the later 2026-12-23
 > revision, which updates the related-work remarks and expands the declaration on the
@@ -34,17 +36,23 @@ removed here. Manuscript C's proof still used 14 transitive `MSF10.*` modules fr
 development; those modules are vendored under `critical-percolation-7-10/lean/MSF10/` so
 the public project builds on its own.
 
-## Palomar Registry preparation
+## Palomar Registry
 
-Both Lean projects are being prepared for submission to the
+**Manuscript A is registered in the Palomar Registry as
+[PALOMAR-2026-12-24-000138](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000138&version=1),
+version 1** (registered 2026-12-24; source snapshot `7c63f779818c4fd0f8d45b12dc47cdf0147de828`).
+
+Both Lean projects include submission surfaces for the
 [Palomar Registry](https://palomar-registry.org). Each project directory contains a
-standalone `Challenge.lean` restricted to Mathlib, a `Solution.lean` importing the
+standalone Challenge module restricted to Mathlib, a Solution module importing the
 proof development, a `comparator.json`, and a `formalization.yaml` in the v0.4 format.
-All Lean source files in the repository now use Lean's module system and are below the
-10,000-line limit; the two former oversized certificate files are split into bounded parts.
-The selected project paths for submission are `lean/` and `critical-percolation-7-10/lean/`.
-See [VERIFY.md](VERIFY.md) for local mechanical checks. Registration in the registry has not
-yet been requested.
+Manuscript A uses `Challenge.lean` / `Solution.lean`; manuscript C uses
+`ChallengeC.lean` / `SolutionC.lean` to keep its root module names distinct from the
+manuscript A dependency. All Lean source files in the repository use Lean's module
+system and are below the 10,000-line limit; the former oversized certificate files are
+split into bounded parts. The selected project paths are `lean/` and
+`critical-percolation-7-10/lean/`. See [VERIFY.md](VERIFY.md) for local mechanical checks
+and the preflight workflow. Manuscript C is submitted but not registered.
 
 ## Abstract
 
