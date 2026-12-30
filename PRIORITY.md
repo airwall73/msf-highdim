@@ -9,8 +9,9 @@ Two manuscripts are released in the public tree:
 - **A** — *The minimal spanning forest is disconnected in high dimensions.*
   Tianyi Bai, Chenlin Gu, Yuval Peres. Directory `paper/`. On arXiv as
   [arXiv:2612.09960](https://arxiv.org/abs/2612.09960) [math.PR] (v1, the 2026-12-06
-  revision); the repository carries the later 2026-12-23 revision, whose numbered results
-  and line ranges are unchanged from the 2026-12-13 exposition rewrite.
+  revision); the repository carries the later 2026-12-29 revision, which strengthens
+  Theorem 1 to nearest-neighbour lattices for every $d\ge 7$ (from $d\ge 11$), using the
+  two-point function of Bai–Peres (hexagon:2612.11418v2).
 - **C** — *Critical two-point functions on $\mathbb{Z}^{10}$ and on spread-out
   lattices above dimension six.* Tianyi Bai, Yuval Peres. Directory
   `critical-percolation-7-10/`, with its Lean formalization in that directory's
@@ -19,6 +20,32 @@ Two manuscripts are released in the public tree:
 The former manuscript **B** (`dimension-ten/`) was archived privately on 2026-12-23
 before being removed from the public tree; its historical entries remain below as part
 of the public release record.
+
+## Version 0.5.1 — 2026-12-30, 02:42 UTC
+
+- Manuscript **A** updated to the author-supplied 2026-12-29 revision. Theorem 1
+  (`thm:main`) now states that the minimal spanning forest is disconnected on the
+  nearest-neighbour lattice $\mathbb{Z}^d$ for every $d\ge 7$ (formerly $d\ge 11$); its
+  proof applies the critical two-point criterion together with the estimate of Bai–Peres
+  (`hexagon:2612.11418v2`, Theorem 1.1) for $d\ge 7$, retaining the Fitzner–van der
+  Hofstad citation for $d\ge 11$. The abstract, the remark following Theorem 1.2, the
+  formal-verification section, and the bibliography are updated; `paper/main.pdf` is
+  rebuilt from the new source with `pdflatex` (three passes, 36 pages). The Lean
+  formalization and its Palomar registration still cover the earlier statements and have
+  not been re-checked in this release. No other manuscript is changed.
+
+| File | Size (bytes) | SHA-256 |
+| --- | ---: | --- |
+| `paper/main.tex` | 122607 | `813ceb1672be3ef5114ae23668ab4a342b064868b0d985704650250fae57a10b` |
+| `paper/main.pdf` | 815076 | `37906dacbba836f43716835fa37e384be16f437f21a688d25c9b16c6bb220413` |
+
+| Artifact | Token | Serial | GenTime |
+| --- | --- | --- | --- |
+| `paper/main.tex` | `timestamps/v051-paper-main.tex.tsr` | `0x0B3EE47D` | 2026-12-30 02:42:48 UTC |
+| `paper/main.pdf` | `timestamps/v051-paper-main.pdf.tsr` | `0x0B3EE4A8` | 2026-12-30 02:42:52 UTC |
+
+Both tokens were issued by the Free TSA and verify against
+`timestamps/freetsa-cacert.pem` and `timestamps/freetsa-tsa.crt`.
 
 ## Version 0.5.0 — 2026-12-23
 
@@ -434,4 +461,3 @@ lake exe cache get
 lake build MSF.Highdim.Skeleton      # and the other targets, one at a time
 lake env lean MainAxioms.lean
 ```
-

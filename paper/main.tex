@@ -56,9 +56,7 @@
 
 \begin{abstract}
 We prove that the minimal spanning forest has infinitely many components
-almost surely on the nearest-neighbor lattice $\mathbb Z^d$ for $d\ge 11$
-and on sufficiently spread-out lattices for $d\ge 7$. In both settings,
-the probability that two vertices at distance $r$ belong to the same
+almost surely on the nearest-neighbor and spread-out lattices $\mathbb Z^d$ for $d\ge 7$. We also show that the probability that two vertices at distance $r$ belong to the same
 tree is of order $r^{6-d}$, and the probability that invasion percolation
 from one vertex visits the other is of order $r^{4-d}$.
 More generally, for the finite-range models considered here in $d>6$,
@@ -68,7 +66,7 @@ To prove the upper bound on forest connectivity, we condition on the first invas
 second invasion first meets it. For the lower bound, we study the
 probability that both invasions enter a common critical cluster. As a corollary, we show that within distance $r$ of the
 origin, the invasion has expected volume of order $r^4$,
-and the tree containing the origin has volume of order $r^6$.
+and the tree containing the origin has expected volume of order $r^6$.
 \end{abstract}
 
 \section{Introduction}
@@ -100,18 +98,14 @@ F = \bigcup_{x \in \mathbb Z^d} I(x),\qquad
 \]
 In this paper, we study the connectivity of $F$ in high dimensions through estimates of $g$ and $\tau_F$.
 \begin{theorem}\label{thm:main}
-\begin{enumerate}
-\item For every $d\ge 11$, on the
+For every $d\ge 7$, on the
       nearest-neighbor lattice $G_d(1)=\mathbb Z^d$, $F$ has infinitely many
       components almost surely.
-\item For every $d\ge 7$, there is $R_0(d)<\infty$ such that, on $G_d(R)$ for every $R\ge R_0(d)$, $F$ has infinitely many components almost surely.
-\end{enumerate}
 In both cases, uniformly in $x\in\mathbb Z^d$,
 \begin{equation}\label{eq:main}
   g(x)\asymp (1+|x|)^{4-d},\qquad
-  \tau_F(x)\asymp (1+|x|)^{6-d},
+  \tau_F(x)\asymp (1+|x|)^{6-d}.
 \end{equation}
-where the comparison constants depend on $d$ and $R$.
 \end{theorem}
 
 Invasion percolation is closely related to the critical Bernoulli percolation.
@@ -124,7 +118,7 @@ At criticality $p_c=p_c(G_d(R))$, we consider the condition
 \end{equation*}
 
 \begin{theorem}\label{thm:criterion}
-Fix $d>6$ and any finite integer range $R\ge1$. Suppose that (MF) holds for
+Fix $d\ge 7$ and any finite integer range $R\ge1$. Suppose that (MF) holds for
 some $0<c\le C<\infty$ and all $x\in\mathbb Z^d$,
 then \eqref{eq:main} holds on $G_d(R)$ (with comparison constants
 depending on $d$, $R$ and on the constants $c,C$ in \MF) and its minimal spanning
@@ -133,20 +127,14 @@ forest $F$ has infinitely many components almost surely.
 
 \begin{remark}\leavevmode
 \begin{itemize}
-\item When $d=7,8$, on sufficiently spread-out lattices, the forest $F$ is disconnected, while $\sum_x g(x)^2$ diverges. These cases lie beyond
+\item When $d=7,8$, the forest $F$ is disconnected, while $\sum_x g(x)^2$ diverges. These cases lie beyond
 the square-summability criterion of Newman and Stein \cite[Sections~4--5]{NS}.
-\item If one can prove (MF) for the nearest-neighbor model $G_d(1)$ in dimensions $7\le d\le 9$, then disconnectedness follows immediately from Theorem \ref{thm:criterion}.
 \item Under the hypotheses of Theorem~\ref{thm:criterion}, let $T(0)$ be the component of the origin in $F$; then we immediately obtain the following volume estimates. For $r\ge1$,
 \[
  \E\big[\big|I(0)\cap[-r,r]^d\big|\big]\asymp r^4,\qquad
  \E\big[\big|T(0)\cap[-r,r]^d\big|\big]\asymp r^6.
 \]
-\item We proved in the computer-assisted companion paper \cite{BP} that \MF{} holds (thereby implying disconnectedness) on the nearest-neighbor lattice
-$\mathbb Z^{10}$ and on the spread-out lattices $G_7(4)$, $G_8(3)$, and $G_9(3)$. An ongoing study has improved this companion work to nearest-neighbor lattice on $\mathbb Z^d$ on all $d\ge 7$ by determining \MF{}.
-\item In the same github repository \cite{github}, the present paper, the companion
-paper \cite{BP}, and the earlier $d=10$ argument are formalized in Lean,
-conditionally on the input results quoted from the literature, which are not
-themselves formalized.
+
 \end{itemize}
 \end{remark}
 
@@ -2313,7 +2301,9 @@ Under \MF, Proposition~\ref{prop:upper} establishes the upper bounds in \eqref{e
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-For nearest-neighbor percolation in $d\ge11$, Fitzner and van der Hofstad \cite[Theorem~1.4]{FH} establish \MF. For the spread-out lattice $G_d(R)$ in $d>6$, Hara, van der Hofstad and Slade \cite[Definition~1.1 and Theorem~1.2]{HHS} establish \MF{} for all sufficiently large $R$. Applying Theorem~\ref{thm:criterion} in both cases completes the proof.
+Fitzner and van der Hofstad \cite[Theorem~1.4]{FH} establish \MF{} for $d\ge 11$, and \cite[Theorem 1.1]{TP} extends it to dimensions $d\ge 7$. Applying Theorem~\ref{thm:criterion} completes the proof.
+
+
 \end{proof}
 
 
@@ -2327,7 +2317,7 @@ generative AI.
 \begin{enumerate}
 
 \item \textbf{The question, and a first pass over the dimension.}
-One of us (Y.P.) has been thinking about MSF connectivity for 20 years (see~\cite{LPS}). The current project was motivated by recent progress on high-dimensional percolation, which led us to refine heuristics for disconnection in high dimension, building on the ideas of Newman-Stein~\cite{NS} and Jackson-Read~\cite{JR}.   We applied these heuristics to
+One of us (Y.P.) has been thinking about MSF connectivity for 20 years (see~\cite{LPS}). The curent  project was motivated by recent progress on high-dimensional percolation, which led us to refine heuristics for disconnection in high dimension, building on the ideas of Newman-Stein~\cite{NS} and Jackson-Read~\cite{JR}.   We applied these heuristics to
 an AI-assisted study of the connectivity question.
 After the first few rounds, AI gave disconnectedness for all $d\ge 56$.  
 
@@ -2367,6 +2357,10 @@ argument.  Finally, we used AI to formalize the proofs in Lean, including the
 $d=10$ patch; the formalization is conditioned on the input references and is
 available at \cite{github}.
 
+\item \textbf{Extension to all $d\ge7$}. The present revision applies the same criterion with the estimate
+of \cite{TP} in dimensions $d\ge 7$.
+
+
 \end{enumerate}
 
    We personally checked all mathematical arguments and take full
@@ -2374,7 +2368,11 @@ responsibility for them  and for the final manuscript.
 
 }
 
+\section*{Formal verification}
+\addcontentsline{toc}{section}{Computation and formal verification}
 
+The paper is formalized in Lean~4 with Mathlib \cite{github}, and verified in Palomar Registry \cite{palomar}, conditionally on the input results quoted from the literature, which are not
+themselves formalized.
 
 
 \section*{Funding}
@@ -2383,8 +2381,7 @@ Tianyi Bai (Grant Nos.\ 12595284, 12595280, and 12501195),
 Chenlin Gu (Grant Nos.\ 12622111, 12595284, and 12595280), and
 Yuval Peres (Grant No.\ W2531011).
 
-\begin{thebibliography}{99}\small\raggedright
-\setlength{\itemsep}{0.4pt plus .3pt}
+\begin{thebibliography}{}
 \bibitem{ABNW} M. Aizenman, A. Burchard, C. M. Newman and D. B. Wilson.
 Scaling limits for minimal and random spanning trees in two dimensions.
 \emph{Random Structures Algorithms} \textbf{15} (1999), 319--367.
@@ -2400,6 +2397,15 @@ Percolation of level sets for two-dimensional random fields with lattice symmetr
 \bibitem{AGdHS} O. Angel, J. Goodman, F. den Hollander and G. Slade.
 Invasion percolation on regular trees. \emph{Ann. Probab.} \textbf{36} (2008), 420--466.
 \href{https://doi.org/10.1214/07-AOP346}{doi:10.1214/07-AOP346}.
+\bibitem{github} T. Bai. Lean formalization of
+the paper.
+\href{https://github.com/airwall73/msf-highdim}{github.com/airwall73/msf-highdim}
+(2026).
+\bibitem{palomar} T. Bai. Palomar registry of the lean code.
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000138&version=1}{palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000138} (2026).
+\bibitem{TP} T.~Bai and Y.~Peres.
+\emph{The two-point function for nearest-neighbor bond
+percolation in dimensions $d\ge 7$}. \href{https://hexagonmath.org/2612.11418v2}{{hexagon:2612.11418v2}} (2026).
 \bibitem{BK} J. van den Berg and H. Kesten. Inequalities with applications to percolation and reliability. \emph{J. Appl. Probab.} \textbf{22} (1985), 556--569. \href{https://doi.org/10.2307/3213860}{doi:10.2307/3213860}.
 \bibitem{BD} B. Bock and M. Damron.
 The acceptance profile of invasion percolation at $p_c$ in two dimensions.
@@ -2425,17 +2431,17 @@ In \emph{Perplexing Problems in Probability: Festschrift in Honor of Harry Keste
 M. Bramson and R. Durrett (eds.), Birkh\"auser (1999), 69--90.
 \href{https://www.math.ucla.edu/~rhs/papers/hps.pdf}{Author version}.
 \bibitem{HHS} T. Hara, R. van der Hofstad and G. Slade. Critical two-point functions and the lace expansion for spread-out high-dimensional percolation and related models. \emph{Ann. Probab.} \textbf{31} (2003), 349--408. \href{https://arxiv.org/abs/math-ph/0011046}{arXiv:math-ph/0011046}.
+\bibitem{HS} T. Hara and G. Slade. Mean-field critical behaviour for percolation in high dimensions. \emph{Comm. Math. Phys.} {\bf 128} (1990), 333--391. \href{https://doi.org/10.1007/BF02108785}{doi:10.1007/BF02108785}.
 \bibitem{HJ} R. van der Hofstad and A. A. J\'arai.
 The incipient infinite cluster for high-dimensional unoriented percolation.
 \emph{J. Statist. Phys.} \textbf{114} (2004), 625--663.
 \href{https://doi.org/10.1023/B:JOSS.0000012505.39213.6a}{doi:10.1023/B:JOSS.0000012505.39213.6a}.
 \bibitem{HMS} T. Hutchcroft, E. Michta and G. Slade. High-dimensional near-critical percolation and the torus plateau. \emph{Ann. Probab.} \textbf{51} (2023), 580--625. \href{https://arxiv.org/abs/2107.12971}{arXiv:2107.12971}.
+\bibitem{JR} T. S. Jackson and N. Read. Theory of minimum spanning trees. I. Mean-field theory and strongly disordered spin-glass model. \emph{Phys. Rev. E} \textbf{81} (2010), 021130. \href{https://doi.org/10.1103/PhysRevE.81.021130}{doi:10.1103/PhysRevE.81.021130}.
 \bibitem{Jarai03} A. A. J\'arai.
 Invasion percolation and the incipient infinite cluster in 2D.
 \emph{Comm. Math. Phys.} \textbf{236} (2003), 311--334.
 \href{https://doi.org/10.1007/s00220-003-0796-6}{doi:10.1007/s00220-003-0796-6}.
-\bibitem{HS} T. Hara and G. Slade. Mean-field critical behaviour for percolation in high dimensions. \emph{Comm. Math. Phys.} {\bf 128} (1990), 333--391. \href{https://doi.org/10.1007/BF02108785}{doi:10.1007/BF02108785}.
-\bibitem{JR} T. S. Jackson and N. Read. Theory of minimum spanning trees. I. Mean-field theory and strongly disordered spin-glass model. \emph{Phys. Rev. E} \textbf{81} (2010), 021130. \href{https://doi.org/10.1103/PhysRevE.81.021130}{doi:10.1103/PhysRevE.81.021130}.
 \bibitem{KN} G. Kozma and A. Nachmias. Arm exponents in high dimensional percolation.
 \emph{J. Amer. Math. Soc.} \textbf{24} (2011), 375--409.
 \href{https://doi.org/10.1090/S0894-0347-2010-00684-4}{doi:10.1090/S0894-0347-2010-00684-4}.
@@ -2454,10 +2460,5 @@ Critical percolation and the minimal spanning tree in slabs.
 \href{https://doi.org/10.1002/cpa.21714}{doi:10.1002/cpa.21714}.
 \bibitem{PS} R. Panis and B. Schapira. Sharp bounds on the half-space two-point function for high-dimensional Bernoulli percolation. \href{https://arxiv.org/abs/2512.13624}{arXiv:2512.13624} (2025).
 \bibitem{PSflux} R. Panis and B. Schapira. On reversing the Simon--Lieb inequality in high-dimensional percolation. \href{https://arxiv.org/abs/2605.30299}{arXiv:2605.30299} (2026).
-\bibitem{BP} T. Bai and Y. Peres. Critical two-point functions on $\mathbb Z^{10}$ and on spread-out lattices above dimension six. Manuscript, 2026. \href{https://github.com/airwall73/msf-highdim}{github.com/airwall73/msf-highdim}.
-\bibitem{github} T. Bai, C. Gu and Y. Peres. Lean formalization of
-the proofs, including the numerical verification in the $d=10$ case.
-\href{https://github.com/airwall73/msf-highdim}{github.com/airwall73/msf-highdim}
-(2026).
 \end{thebibliography}
 \end{document}

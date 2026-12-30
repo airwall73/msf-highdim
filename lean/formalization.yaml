@@ -34,9 +34,12 @@ sources:
     location: "https://arxiv.org/abs/2612.09960"
     relationship: "formalizes"
     note: >-
-      The formalization follows the paper's numbered statements and the
-      repository's 2026-12-23 manuscript. It proves the conditional implications
-      from explicitly stated literature inputs rather than reproving those inputs.
+      The formalization follows the paper's 2026-12-06 numbered statements. The
+      2026-12-13 and 2026-12-23 revisions renumber or reword them without changing
+      the formalized claims; the 2026-12-29 revision strengthens Theorem 1 to
+      nearest-neighbour dimensions d >= 7 and is not yet reflected here. It proves the
+      conditional implications from explicitly stated literature inputs rather than
+      reproving those inputs.
     author_endorsement: "participated"
 
 related_formalizations: []
@@ -84,8 +87,11 @@ fidelity:
     as in the formalization's `main_of_literature`; those inputs are documented in
     `CITED-INPUTS.md` and `lean/README.md`. This is a conditional formalization of
     the cited results, not an unconditional formalization of their proofs. The
-    numbered-result layout follows the 2026-12-06 revision; later exposition edits
-    do not change the statements. No mathematical claim is intentionally weakened.
+    numbered-result layout and the statements follow the 2026-12-06 revision. The
+    current 2026-12-29 revision strengthens Theorem 1 (nearest-neighbour d >= 7
+    instead of d >= 11); this formalization still states and proves the earlier
+    version, so it does not yet cover the strengthened main theorem. No mathematical
+    claim is intentionally weakened.
 
 review:
   status: "self-assessed"
@@ -112,7 +118,9 @@ alignment:
       status: "proved from explicit inputs"
       note: >-
         Takes the same two hypotheses plus the nearest-neighbour and spread-out
-        mean-field inputs supplied by the two cited papers.
+        mean-field inputs supplied by the two cited papers. This is the 2026-12-06 /
+        2026-12-23 statement (nearest-neighbour d >= 11); the 2026-12-29 manuscript
+        strengthens it to nearest-neighbour d >= 7.
 
 acknowledgements: >-
   Lean 4, Mathlib, the Lean FRO, and the authors of the cited percolation

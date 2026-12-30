@@ -1,6 +1,8 @@
 > Numbers, labels and line ranges in this file are those of the 2026-12-06 revision,
 > the revision the formalization is stated against. The 2026-12-13 exposition rewrite,
-> retained in the current 2026-12-23 revision, renumbers the results; see `README.md`
+> retained in the current 2026-12-29 revision, renumbers the results; the 2026-12-29
+> revision also strengthens Theorem 1 (nearest-neighbour $d\ge 7$, citing Bai–Peres,
+> `hexagon:2612.11418v2`), which this formalization does not yet reflect. See `README.md`
 > for the correspondence.
 
 # CITED-INPUTS — what this formalization rests on
@@ -29,7 +31,10 @@ MSF.Highdim.criterion_of_literature :
   paperLemPercolationInputs → ForestMeetingInput → paperThmCriterion
 ```
 
-Theorem 1 and Theorem 2 of the paper follow from these four inputs and from nothing else.
+Theorem 1 and Theorem 2 as formalized here follow from these four inputs and from nothing
+else. The 2026-12-29 manuscript strengthens Theorem 1 (nearest-neighbour $d\ge 7$) and
+cites Bai–Peres, `hexagon:2612.11418v2`, for that extension; the Lean statements have not
+been updated to it.
 
 ## The four literature inputs
 
