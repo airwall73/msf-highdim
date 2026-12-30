@@ -19,11 +19,6 @@
 | Directory | Contents | Pages |
 | --- | --- | --- |
 | `paper/` | *The minimal spanning forest is disconnected in high dimensions* — nearest-neighbour and spread-out lattices in $\mathbb{Z}^d$ for $d \ge 7$ | 36 |
-| `critical-percolation-7-10/` | *Critical two-point functions on $\mathbb{Z}^{10}$ and on spread-out lattices above dimension six* — computer-assisted critical two-point asymptotic in dimensions $7$–$10$ | 30 |
-
-Each directory carries its own verification material. `critical-percolation-7-10/` has its
-Lean formalization in `critical-percolation-7-10/lean/` with the audit record in
-`critical-percolation-7-10/AUDIT.txt`. Read its `README.md` before relying on it.
 
 `lean/` contains a Lean 4 formalization of the numbered results of the first manuscript's
 2026-12-06 revision; the current 2026-12-29 revision keeps the 2026-12-13 numbering but
@@ -33,31 +28,23 @@ a `sorry` or an `axiom`; both leave cited literature results as explicit hypothe
 formal `Challenge.lean` files contain deliberate `sorry` holes as required for statement
 isolation.
 
-The public repository carries only manuscripts A and C. The earlier `dimension-ten/`
-manuscript and its files were archived in the private `spanning-minimal` repository and
-removed here. Manuscript C's proof still used 14 transitive `MSF10.*` modules from that
-development; those modules are vendored under `critical-percolation-7-10/lean/MSF10/` so
-the public project builds on its own.
+`critical-percolation-7-10/` and `dimension-ten/` contain our old results that gives partial estimates on (MF) in dimensions $7\le d\le 10$.
 
 ## Palomar Registry
 
-**Manuscript A is registered in the Palomar Registry as
+**The manuscript is registered in the Palomar Registry as
 [PALOMAR-2026-12-24-000138](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000138&version=1),
 version 1** (registered 2026-12-24; source snapshot `7c63f779818c4fd0f8d45b12dc47cdf0147de828`).
 The registration covers the 2026-12-23 manuscript and its Lean statements; the
 2026-12-29 revision has not been re-checked or re-registered.
 
-Both Lean projects include submission surfaces for the
-[Palomar Registry](https://palomar-registry.org). Each project directory contains a
-standalone Challenge module restricted to Mathlib, a Solution module importing the
-proof development, a `comparator.json`, and a `formalization.yaml` in the v0.4 format.
-Manuscript A uses `Challenge.lean` / `Solution.lean`; manuscript C uses
-`ChallengeC.lean` / `SolutionC.lean` to keep its root module names distinct from the
-manuscript A dependency. All Lean source files in the repository use Lean's module
-system and are below the 10,000-line limit; the former oversized certificate files are
-split into bounded parts. The selected project paths are `lean/` and
-`critical-percolation-7-10/lean/`. See [VERIFY.md](VERIFY.md) for local mechanical checks
-and the preflight workflow. Manuscript C is submitted but not registered.
+The manuscript's Lean project at `lean/` includes submission surfaces for the
+[Palomar Registry](https://palomar-registry.org): a standalone `Challenge.lean`
+restricted to Mathlib, a `Solution.lean` importing the proof development, a
+`comparator.json`, and a `formalization.yaml` in the v0.4 format. All Lean source
+files in the repository use Lean's module system and are below the 10,000-line limit;
+the former oversized certificate files are split into bounded parts. See
+[VERIFY.md](VERIFY.md) for local mechanical checks and the preflight workflow.
 
 ## Abstract
 
@@ -102,8 +89,8 @@ cd paper && make
 
 ## Status
 
-Manuscript A is on arXiv as [2612.09960](https://arxiv.org/abs/2612.09960) [math.PR];
-the critical two-point manuscript is not submitted anywhere. Comments and corrections are
+The manuscript is on arXiv as [2612.09960](https://arxiv.org/abs/2612.09960) [math.PR]. 
+Comments and corrections are
 welcome via the issue tracker and by email; errata will be recorded in the commit history
 and in `PRIORITY.md` rather than by silently replacing a released version.
 
